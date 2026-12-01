@@ -1109,6 +1109,8 @@ fun CameraScreen(angleState: MutableIntState) {
                             .padding(6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        thumb()
+                        Spacer(Modifier.width(8.dp))
                         orientationLockBtn()
                         Spacer(Modifier.width(8.dp))
                         shutter()
@@ -1174,6 +1176,8 @@ fun CameraScreen(angleState: MutableIntState) {
                             .padding(6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        thumb()
+                        Spacer(Modifier.width(8.dp))
                         orientationLockBtn()
                         Spacer(Modifier.width(8.dp))
                         shutter()
