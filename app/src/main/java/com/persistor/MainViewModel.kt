@@ -133,6 +133,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         selected.value = if (uri in selected.value) selected.value - uri else selected.value + uri
     }
 
+    fun removeImage(uri: Uri) {
+        images.value = images.value.filterNot { it.uri == uri }
+        selected.value = selected.value - uri
+    }
+
     fun selectAll() { selected.value = images.value.map { it.uri }.toSet() }
     fun selectCategory(pdf: Boolean) {
         val current = images.value

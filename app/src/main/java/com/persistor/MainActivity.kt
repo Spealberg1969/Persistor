@@ -35,6 +35,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.Lifecycle
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
@@ -417,6 +418,19 @@ fun MainScreen(vm: MainViewModel) {
             index = previewIndex,
             onIndex = { previewIndex = it.coerceIn(0, s.images.lastIndex) },
             onClose = { previewIndex = -1 },
+            onDelete = { item ->
+                val itemCount = s.images.size
+                val deletedIndex = s.images.indexOfFirst { it.uri == item.uri }
+                val deleted = runCatching {
+                    DocumentFile.fromSingleUri(ctx, item.uri)?.delete() == true
+                }.getOrDefault(false)
+                if (deleted) {
+                    vm.removeImage(item.uri)
+                    previewIndex = reviewIndexAfterDeleting(deletedIndex, itemCount) ?: -1
+                } else {
+                    Toast.makeText(ctx, "Не удалось удалить ${item.name}", Toast.LENGTH_SHORT).show()
+                }
+            },
         )
     }
 
