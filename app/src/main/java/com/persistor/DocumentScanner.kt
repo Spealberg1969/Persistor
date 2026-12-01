@@ -60,6 +60,36 @@ internal fun defaultDocumentFrame(viewportWidth: Int, viewportHeight: Int): Docu
     return DocumentFrame(left, top, left + width, top + height)
 }
 
+/** Reorients the frame on viewport rotation while preserving its center and normalized area. */
+internal fun reflowDocumentFrameForViewport(
+    frame: DocumentFrame,
+    previousViewportAspect: Float,
+    newViewportAspect: Float,
+): DocumentFrame {
+    require(previousViewportAspect > 0f && newViewportAspect > 0f)
+    val previousPhysicalAspect = frame.width / frame.height * previousViewportAspect
+    val orientationChanged = (previousViewportAspect < 1f && newViewportAspect > 1f) ||
+        (previousViewportAspect > 1f && newViewportAspect < 1f)
+    val newPhysicalAspect = if (orientationChanged) 1f / previousPhysicalAspect else previousPhysicalAspect
+    val newWidth: Float
+    val newHeight: Float
+    if (orientationChanged) {
+        val normalizedAspect = newPhysicalAspect / newViewportAspect
+        val area = frame.width * frame.height
+        newWidth = sqrt(area * normalizedAspect)
+        newHeight = sqrt(area / normalizedAspect)
+    } else {
+        newWidth = newPhysicalAspect * frame.height / newViewportAspect
+        newHeight = frame.height
+    }
+    return clampDocumentFrame(frame.copy(
+        left = frame.centerX - newWidth / 2f,
+        top = frame.centerY - newHeight / 2f,
+        right = frame.centerX + newWidth / 2f,
+        bottom = frame.centerY + newHeight / 2f,
+    ))
+}
+
 /** Uniformly scale from the center while dragging the lower-right corner. */
 internal fun resizeDocumentFrameFromLowerRight(
     frame: DocumentFrame,

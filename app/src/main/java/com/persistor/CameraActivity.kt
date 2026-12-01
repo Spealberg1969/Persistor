@@ -856,12 +856,7 @@ fun CameraScreen(angleState: MutableIntState) {
                         documentFrame = when {
                             existing == null -> defaultDocumentFrame(previewWidthPx.roundToInt(), previewHeightPx.roundToInt())
                             previousAspect > 0f && abs(previousAspect - newAspect) > 0.01f -> {
-                                val physicalAspect = existing.width / existing.height * previousAspect
-                                val newWidth = physicalAspect * existing.height / newAspect
-                                clampDocumentFrame(existing.copy(
-                                    left = existing.centerX - newWidth / 2f,
-                                    right = existing.centerX + newWidth / 2f,
-                                ))
+                                reflowDocumentFrameForViewport(existing, previousAspect, newAspect)
                             }
                             else -> existing
                         }

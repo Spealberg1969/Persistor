@@ -96,6 +96,38 @@ class DocumentScannerTest {
     }
 
     @Test
+    fun portraitFrameTurnsIntoLandscapeWhenViewportRotates() {
+        val portrait = defaultDocumentFrame(400, 800)
+        val landscape = reflowDocumentFrameForViewport(portrait, previousViewportAspect = 0.5f, newViewportAspect = 2f)
+        val physicalAspect = landscape.width * 2f / landscape.height
+
+        assertEquals(0.5f, landscape.centerX, 0.0001f)
+        assertEquals(0.5f, landscape.centerY, 0.0001f)
+        assertEquals(portrait.width * portrait.height, landscape.width * landscape.height, 0.0001f)
+        assertEquals(297f / 210f, physicalAspect, 0.001f)
+    }
+
+    @Test
+    fun landscapeFrameTurnsIntoPortraitWhenViewportRotatesBack() {
+        val landscape = defaultDocumentFrame(800, 400)
+        val portrait = reflowDocumentFrameForViewport(landscape, previousViewportAspect = 2f, newViewportAspect = 0.5f)
+        val physicalAspect = portrait.width * 0.5f / portrait.height
+
+        assertEquals(0.5f, portrait.centerX, 0.0001f)
+        assertEquals(0.5f, portrait.centerY, 0.0001f)
+        assertEquals(landscape.width * landscape.height, portrait.width * portrait.height, 0.0001f)
+        assertEquals(210f / 297f, physicalAspect, 0.001f)
+    }
+
+    @Test
+    fun framePreservesPhysicalOrientationWhenViewportResizesWithoutRotating() {
+        val initial = defaultDocumentFrame(400, 800)
+        val resized = reflowDocumentFrameForViewport(initial, previousViewportAspect = 0.5f, newViewportAspect = 0.6f)
+
+        assertEquals(initial.width * 0.5f / initial.height, resized.width * 0.6f / resized.height, 0.001f)
+    }
+
+    @Test
     fun lowerRightDragResizesUniformlyAboutFrameCenter() {
         val initial = DocumentFrame(0.2f, 0.2f, 0.8f, 0.8f)
         val resized = resizeDocumentFrameFromLowerRight(initial, pointerX = 0.95f, pointerY = 0.95f)
