@@ -218,6 +218,7 @@ fun CameraScreen(angleState: MutableIntState) {
     var reviewIdx by remember { mutableStateOf<Int?>(null) }
     var torch by remember { mutableStateOf(false) }
     var clean by remember { mutableStateOf(true) }
+    var cameraSettingsVisible by remember { mutableStateOf(true) }
     var showDiag by remember { mutableStateOf(false) }
     var showResDialog by remember { mutableStateOf(false) }
     var showCustomDialog by remember { mutableStateOf(false) }
@@ -686,6 +687,22 @@ fun CameraScreen(angleState: MutableIntState) {
     val diagBtn: @Composable () -> Unit = {
         PButton(onClick = { showDiag = true }) { Text("Диагностика", color = Color.White) }
     }
+    val settingsVisibilityBtn: @Composable () -> Unit = {
+        PButton(
+            onClick = { cameraSettingsVisible = !cameraSettingsVisible },
+            modifier = Modifier.semantics {
+                contentDescription = if (cameraSettingsVisible) "Скрыть настройки камеры" else "Показать настройки камеры"
+            },
+            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+        ) {
+            Text(
+                if (cameraSettingsVisible) "Скрыть" else "Настройки",
+                color = Color.White,
+                style = MaterialTheme.typography.labelSmall,
+                maxLines = 1,
+            )
+        }
+    }
     val overlayBtn: @Composable () -> Unit = {
         PButton(onClick = { showOverlayDialog = true }) {
             Text(if (overlaySettings.enabled) "Надпись: вкл" else "Надпись: выкл", color = Color.White)
@@ -1042,81 +1059,121 @@ fun CameraScreen(angleState: MutableIntState) {
             ) { preview() }
 
             if (landscape) {
-                // Альбомное положение: панель справа, кнопка спуска закреплена внизу панели
-                Column(
-                    Modifier.align(Alignment.CenterEnd).width(230.dp).fillMaxHeight()
-                        .background(Color.Black.copy(alpha = 0.6f)).padding(8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
+                if (cameraSettingsVisible) {
                     Column(
-                        Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                        Modifier.align(Alignment.CenterEnd).width(230.dp).fillMaxHeight()
+                            .background(Color.Black.copy(alpha = 0.6f)).padding(8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        closeBtn()
-                        diagBtn()
-                        lensBtn()
-                        flashBtn()
-                        focusBtn()
-                        overlayBtn()
-                        captureModeBtn()
-                        photoFormatBtn()
-                        documentControls()
-                        pdfSettingsBtn()
-                        pdfSessionControls()
-                        cleanSw()
+                        Column(
+                            Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            closeBtn()
+                            settingsVisibilityBtn()
+                            diagBtn()
+                            lensBtn()
+                            flashBtn()
+                            focusBtn()
+                            overlayBtn()
+                            captureModeBtn()
+                            photoFormatBtn()
+                            documentControls()
+                            pdfSettingsBtn()
+                            pdfSessionControls()
+                            cleanSw()
+                            Spacer(Modifier.height(8.dp))
+                            infoTexts()
+                        }
                         Spacer(Modifier.height(8.dp))
-                        infoTexts()
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            thumb()
+                            Spacer(Modifier.width(2.dp))
+                            orientationLockBtn()
+                            Spacer(Modifier.width(2.dp))
+                            shutter()
+                        }
                     }
-                    Spacer(Modifier.height(8.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        thumb()
-                        Spacer(Modifier.width(2.dp))
+                } else {
+                    Column(
+                        Modifier.align(Alignment.TopEnd).padding(4.dp)
+                            .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(24.dp))
+                            .padding(4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        settingsVisibilityBtn()
+                    }
+                    Row(
+                        Modifier.align(Alignment.BottomEnd).padding(8.dp)
+                            .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(56.dp))
+                            .padding(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         orientationLockBtn()
-                        Spacer(Modifier.width(2.dp))
+                        Spacer(Modifier.width(8.dp))
                         shutter()
                     }
                 }
             } else {
-                Column(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.5f))) {
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        closeBtn()
-                        Spacer(Modifier.weight(1f))
-                        diagBtn()
-                    }
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.weight(1f)) { lensBtn() }
-                        flashBtn()
-                    }
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        focusBtn()
-                        Spacer(Modifier.width(8.dp))
-                        overlayBtn()
-                    }
-                }
-                Column(
-                    Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-                        .background(Color.Black.copy(alpha = 0.5f)).padding(12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    infoTexts()
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.weight(1f)) { captureModeBtn() }
-                        if (captureMode == CameraOutputMode.PHOTO) {
-                            Spacer(Modifier.width(6.dp))
-                            photoFormatBtn()
-                        } else {
-                            Spacer(Modifier.width(6.dp))
-                            pdfSettingsBtn()
+                if (cameraSettingsVisible) {
+                    Column(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.5f))) {
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            closeBtn()
+                            Spacer(Modifier.weight(1f))
+                            settingsVisibilityBtn()
+                            diagBtn()
+                        }
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Box(Modifier.weight(1f)) { lensBtn() }
+                            flashBtn()
+                        }
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            focusBtn()
+                            Spacer(Modifier.width(8.dp))
+                            overlayBtn()
                         }
                     }
-                    documentControls()
-                    pdfSessionControls()
-                    Spacer(Modifier.height(8.dp))
-                    // Кнопка спуска справа внизу
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.weight(1f)) { cleanSw() }
-                        thumb()
-                        Spacer(Modifier.width(14.dp))
+                    Column(
+                        Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                            .background(Color.Black.copy(alpha = 0.5f)).padding(12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        infoTexts()
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Box(Modifier.weight(1f)) { captureModeBtn() }
+                            if (captureMode == CameraOutputMode.PHOTO) {
+                                Spacer(Modifier.width(6.dp))
+                                photoFormatBtn()
+                            } else {
+                                Spacer(Modifier.width(6.dp))
+                                pdfSettingsBtn()
+                            }
+                        }
+                        documentControls()
+                        pdfSessionControls()
+                        Spacer(Modifier.height(8.dp))
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Box(Modifier.weight(1f)) { cleanSw() }
+                            thumb()
+                            Spacer(Modifier.width(14.dp))
+                            orientationLockBtn()
+                            Spacer(Modifier.width(8.dp))
+                            shutter()
+                        }
+                    }
+                } else {
+                    Row(
+                        Modifier.align(Alignment.TopEnd).padding(horizontal = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        settingsVisibilityBtn()
+                    }
+                    Row(
+                        Modifier.align(Alignment.BottomEnd).padding(horizontal = 16.dp, vertical = 12.dp)
+                            .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(56.dp))
+                            .padding(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         orientationLockBtn()
                         Spacer(Modifier.width(8.dp))
                         shutter()
