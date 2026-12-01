@@ -177,7 +177,7 @@ fun MainScreen(vm: MainViewModel) {
 
                     Spacer(Modifier.height(8.dp))
                     PText("Папки съёмки", style = MaterialTheme.typography.titleSmall)
-                    FolderRow("Снимки JPG камеры", s.cameraJpgFolder?.let(vm.repo::folderName)) { pickCameraJpg.launch(null) }
+                    FolderRow("Фото камеры (JPEG и другие форматы)", s.cameraJpgFolder?.let(vm.repo::folderName)) { pickCameraJpg.launch(null) }
                     FolderRow("Снимки PDF камеры", s.cameraPdfFolder?.let(vm.repo::folderName)) { pickCameraPdf.launch(null) }
                     Text(
                         "Эти папки автоматически добавляются в список файлов для просмотра и обработки.",

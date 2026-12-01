@@ -18,6 +18,7 @@ data class ImageItem(
     val isPdf: Boolean get() = mimeType.equals("application/pdf", ignoreCase = true) || name.endsWith(".pdf", ignoreCase = true)
     val isJpeg: Boolean get() = mimeType.equals("image/jpeg", ignoreCase = true) ||
         name.endsWith(".jpg", ignoreCase = true) || name.endsWith(".jpeg", ignoreCase = true)
+    val isJxl: Boolean get() = mimeType.equals("image/jxl", ignoreCase = true) || name.endsWith(".jxl", ignoreCase = true)
 }
 
 internal fun categorySelectionIndices(jpegFlags: List<Boolean>, pdfFlags: List<Boolean>, pdf: Boolean): Set<Int> {

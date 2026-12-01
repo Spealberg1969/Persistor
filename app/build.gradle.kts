@@ -13,8 +13,8 @@ android {
         applicationId = "com.persistor"
         minSdk = 28
         targetSdk = 34
-        versionCode = 5
-        versionName = "0.4.1"
+        versionCode = 6
+        versionName = "0.5.0"
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
         }
@@ -53,5 +53,6 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.heifwriter:heifwriter:1.2.0-rc02")
     implementation("io.github.awxkee:jxl-coder:2.2.0")
+    implementation("org.opencv:opencv:5.1.0")
     testImplementation("junit:junit:4.13.2")
 }

@@ -73,34 +73,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import java.io.File
 
 private const val MAX_PDF_SESSION_PAGES = 100
 private const val MAX_PDF_SESSION_BYTES = 256L * 1024L * 1024L
-
-private fun moveDocumentQuadCorner(quad: DocumentQuad, index: Int, dx: Float, dy: Float): DocumentQuad {
-    val points = quad.points().toMutableList()
-    val point = points[index]
-    points[index] = DocumentPoint((point.x + dx).coerceIn(0.005f, 0.995f), (point.y + dy).coerceIn(0.005f, 0.995f))
-    var sign = 0
-    for (i in points.indices) {
-        val a = points[i]
-        val b = points[(i + 1) % 4]
-        val c = points[(i + 2) % 4]
-        val cross = (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x)
-        if (kotlin.math.abs(cross) < 0.0005f) return quad
-        val current = if (cross > 0f) 1 else -1
-        if (sign != 0 && sign != current) return quad
-        sign = current
-    }
-    val area = kotlin.math.abs(points.indices.sumOf { i ->
-        val a = points[i]
-        val b = points[(i + 1) % points.size]
-        (a.x * b.y - b.x * a.y).toDouble()
-    }) / 2.0
-    if (area < 0.04) return quad
-    return quad.copy(topLeft = points[0], topRight = points[1], bottomRight = points[2], bottomLeft = points[3])
-}
 
 /**
  * Камера Persistor. Экран вращается вместе с телефоном по датчику положения,
@@ -224,6 +201,7 @@ fun CameraScreen(angleState: MutableIntState) {
     val cameraPdfFolder by store.cameraPdfFolder.collectAsState(initial = null)
     val overlaySettings by store.cameraOverlay.collectAsState(initial = CameraOverlaySettings())
     val documentSettings by store.documentCapture.collectAsState(initial = DocumentCaptureSettings())
+    val cameraPhotoFormat by store.cameraPhotoFormat.collectAsState(initial = CompressionMethod.ANDROID)
     var captureMode by remember { mutableStateOf(CameraOutputMode.PHOTO) }
     val target: Uri? = if (captureMode.isPdf) cameraPdfFolder else cameraJpgFolder
 
@@ -245,6 +223,7 @@ fun CameraScreen(angleState: MutableIntState) {
     var showCustomDialog by remember { mutableStateOf(false) }
     var showOverlayDialog by remember { mutableStateOf(false) }
     var showCaptureModeMenu by remember { mutableStateOf(false) }
+    var showPhotoFormatMenu by remember { mutableStateOf(false) }
     var showPdfSettings by remember { mutableStateOf(false) }
     var showDocumentProfileMenu by remember { mutableStateOf(false) }
     var pdfCodec by remember { mutableStateOf(PdfJpegCodec.ANDROID_JPEG) }
@@ -263,11 +242,12 @@ fun CameraScreen(angleState: MutableIntState) {
     var lensIdx by remember { mutableIntStateOf(-1) }
     var lensMenu by remember { mutableStateOf(false) }
     var focusMark by remember { mutableStateOf<Offset?>(null) }
-    var detectedDocument by remember { mutableStateOf<DocumentQuad?>(null) }
-    var candidateDocument by remember { mutableStateOf<DocumentQuad?>(null) }
-    var documentDetectionProgress by remember { mutableIntStateOf(0) }
-    var manualDocumentFrame by remember { mutableStateOf(false) }
-    var manualDocumentQuad by remember { mutableStateOf<DocumentQuad?>(null) }
+    var documentFrame by remember { mutableStateOf<DocumentFrame?>(null) }
+    var frameResetToken by remember { mutableIntStateOf(0) }
+    var autoDocumentProfile by remember { mutableStateOf(DocumentCaptureProfile.STANDARD) }
+    var densityCandidateProfile by remember { mutableStateOf<DocumentCaptureProfile?>(null) }
+    var densityCandidateFrames by remember { mutableIntStateOf(0) }
+    var textEstimate by remember { mutableStateOf<DocumentTextEstimate?>(null) }
 
     LaunchedEffect(target) {
         reviewIdx = null
@@ -290,6 +270,8 @@ fun CameraScreen(angleState: MutableIntState) {
                     savedCount++
                     lastSaved = name
                     errorText = null
+                    documentFrame = null
+                    frameResetToken++
                     repo.item(uri)?.let { item ->
                         shots.removeAll { it.uri == uri }
                         shots.add(0, item)
@@ -326,6 +308,8 @@ fun CameraScreen(angleState: MutableIntState) {
                                 lastSaved = "PDF: ${saved.first}"
                                 errorText = null
                                 savedCount++
+                                documentFrame = null
+                                frameResetToken++
                             }
                             CameraOutputMode.PDF_MULTI_PAGE -> {
                                 val existingBytes = pdfPages.sumOf { it.file.length() }
@@ -339,6 +323,8 @@ fun CameraScreen(angleState: MutableIntState) {
                                 retainPage = true
                                 lastSaved = "Страница добавлена в PDF · ${pdfPages.size}"
                                 errorText = null
+                                documentFrame = null
+                                frameResetToken++
                             }
                             CameraOutputMode.PHOTO -> error("Неизвестный режим съёмки PDF")
                         }
@@ -355,15 +341,16 @@ fun CameraScreen(angleState: MutableIntState) {
             },
         )
     }
+    val activeDocumentProfile = if (documentSettings.autoResolution) autoDocumentProfile else documentSettings.profile
+    val activeDocumentSettings = remember(documentSettings, activeDocumentProfile) {
+        documentSettings.copy(profile = activeDocumentProfile)
+    }
     SideEffect {
         controller.saveDir = target
         controller.overlaySettings = overlaySettings
-        controller.documentSettings = documentSettings
-        controller.documentQuadOverride = when {
-            !documentSettings.enabled -> null
-            manualDocumentFrame -> manualDocumentQuad
-            else -> detectedDocument
-        }
+        controller.documentSettings = activeDocumentSettings
+        controller.documentFrame = documentFrame
+        controller.photoFormat = cameraPhotoFormat
         controller.updateDeviceAngle(angleState.intValue)
         controller.outputMode = captureMode
     }
@@ -393,9 +380,9 @@ fun CameraScreen(angleState: MutableIntState) {
             ?: if (nativeSizes.any { it.width == 1600 && it.height == 1200 }) Resolution.Native(1600, 1200)
             else Resolution.Custom(1600, 1200)
     }
-    val resolution: Resolution = remember(preferredResolution, nativeSizes, documentSettings) {
+    val resolution: Resolution = remember(preferredResolution, nativeSizes, documentSettings.enabled, activeDocumentProfile) {
         if (!documentSettings.enabled) preferredResolution
-        else documentSettings.profile.selectCaptureSize(
+        else activeDocumentProfile.selectCaptureSize(
             nativeSizes.map { DocumentCaptureSize(it.width, it.height) },
         )?.let { Resolution.Native(it.width, it.height) } ?: preferredResolution
     }
@@ -436,15 +423,15 @@ fun CameraScreen(angleState: MutableIntState) {
     val tvRef = remember { mutableStateOf<TextureView?>(null) }
     val planHolder = rememberUpdatedState(plan)
     val rotationHolder = rememberUpdatedState(rotation)
-    LaunchedEffect(documentSettings.enabled, hasPermission, plan) {
-        detectedDocument = null
-        candidateDocument = null
-        documentDetectionProgress = 0
-        val stabilizer = DocumentQuadStabilizer()
-        if (!documentSettings.enabled || !hasPermission || plan == null) return@LaunchedEffect
+    val currentFrame = rememberUpdatedState(documentFrame)
+    LaunchedEffect(documentSettings.enabled, documentSettings.autoResolution, hasPermission, plan) {
+        densityCandidateProfile = null
+        densityCandidateFrames = 0
+        if (!documentSettings.enabled || !documentSettings.autoResolution || !hasPermission || plan == null) return@LaunchedEffect
         while (true) {
             val textureView = tvRef.value
-            if (!controller.busy && textureView?.isAvailable == true && textureView.width >= 64 && textureView.height >= 64) {
+            val frame = currentFrame.value
+            if (!controller.busy && frame != null && textureView?.isAvailable == true && textureView.width >= 64 && textureView.height >= 64) {
                 val scale = minOf(1f, 480f / maxOf(textureView.width, textureView.height))
                 val bitmap = runCatching {
                     textureView.getBitmap(
@@ -453,20 +440,30 @@ fun CameraScreen(angleState: MutableIntState) {
                     )
                 }.getOrNull()
                 if (bitmap != null) {
-                    val result = try {
-                        withContext(Dispatchers.Default) { DocumentQuadDetector.detect(bitmap) }
+                    val estimate = try {
+                        withContext(Dispatchers.Default) { DocumentTextDensityEstimator.estimate(bitmap, frame) }
                     } catch (_: Exception) {
                         null
                     } finally {
                         bitmap.recycle()
                     }
-                    val tracking = stabilizer.observe(result?.takeIf { it.isReliableAutomaticCandidate() })
-                    detectedDocument = tracking.stable
-                    candidateDocument = tracking.candidate
-                    documentDetectionProgress = tracking.consecutiveFrames
+                    textEstimate = estimate
+                    val suggested = estimate?.recommendedProfile
+                    if (suggested == null) {
+                        densityCandidateProfile = null
+                        densityCandidateFrames = 0
+                    } else if (suggested == densityCandidateProfile) {
+                        densityCandidateFrames++
+                        if (densityCandidateFrames >= 3 && suggested != autoDocumentProfile) {
+                            autoDocumentProfile = suggested
+                        }
+                    } else {
+                        densityCandidateProfile = suggested
+                        densityCandidateFrames = 1
+                    }
                 }
             }
-            delay(650)
+            delay(900)
         }
     }
     val openCamera = rememberUpdatedState<() -> Unit>({
@@ -554,7 +551,8 @@ fun CameraScreen(angleState: MutableIntState) {
 
     val pdfSessionLimitReached = captureMode == CameraOutputMode.PDF_MULTI_PAGE &&
         (pdfPages.size >= MAX_PDF_SESSION_PAGES || pdfPages.sumOf { it.file.length() } >= MAX_PDF_SESSION_BYTES)
-    val ready = target != null && plan != null && hasPermission && !controller.busy && !isFinalizingPdf && !pdfSessionLimitReached
+    val ready = target != null && plan != null && hasPermission && controller.cameraReady &&
+        !controller.busy && !isFinalizingPdf && !pdfSessionLimitReached
 
     // ---- Элементы управления ----
     val closeBtn: @Composable () -> Unit = {
@@ -580,63 +578,84 @@ fun CameraScreen(angleState: MutableIntState) {
         }
     }
     val documentControls: @Composable () -> Unit = {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-            PButton(
-                onClick = {
-                    if (documentSettings.enabled) {
-                        manualDocumentFrame = false
-                        manualDocumentQuad = null
-                    }
-                    scope.launch { store.setDocumentScanEnabled(!documentSettings.enabled) }
-                },
-                enabled = !controller.busy && !isFinalizingPdf,
-            ) {
-                Text(if (documentSettings.enabled) "Скан: вкл" else "Скан: выкл", color = Color.White)
-            }
-            if (documentSettings.enabled) {
-                Box {
-                    PButton(onClick = { showDocumentProfileMenu = true }) {
-                        Text("Цель: ${documentSettings.profile.title.substringBefore("·").trim()}", color = Color.White)
-                    }
-                    DropdownMenu(
-                        expanded = showDocumentProfileMenu,
-                        onDismissRequest = { showDocumentProfileMenu = false },
-                    ) {
-                        DocumentCaptureProfile.entries.forEach { profile ->
-                            DropdownMenuItem(
-                                text = { Text(profile.title) },
-                                onClick = {
-                                    scope.launch { store.setDocumentCaptureProfile(profile) }
-                                    showDocumentProfileMenu = false
-                                },
-                            )
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                PButton(
+                    onClick = { scope.launch { store.setDocumentScanEnabled(!documentSettings.enabled) } },
+                    enabled = !controller.busy && !isFinalizingPdf,
+                ) {
+                    Text(if (documentSettings.enabled) "Скан: вкл" else "Скан: выкл", color = Color.White)
+                }
+                if (documentSettings.enabled && !documentSettings.autoResolution) {
+                    Box {
+                        PButton(onClick = { showDocumentProfileMenu = true }) {
+                            Text("Профиль: ${documentSettings.profile.title.substringBefore("·").trim()}", color = Color.White)
+                        }
+                        DropdownMenu(
+                            expanded = showDocumentProfileMenu,
+                            onDismissRequest = { showDocumentProfileMenu = false },
+                        ) {
+                            DocumentCaptureProfile.entries.forEach { profile ->
+                                DropdownMenuItem(
+                                    text = { Text(profile.title) },
+                                    onClick = {
+                                        scope.launch { store.setDocumentCaptureProfile(profile) }
+                                        showDocumentProfileMenu = false
+                                    },
+                                )
+                            }
                         }
                     }
                 }
             }
+            if (documentSettings.enabled) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Switch(
+                        checked = documentSettings.autoResolution,
+                        onCheckedChange = { enabled ->
+                            densityCandidateProfile = null
+                            densityCandidateFrames = 0
+                            if (enabled) autoDocumentProfile = DocumentCaptureProfile.STANDARD
+                            scope.launch { store.setDocumentAutoResolution(enabled) }
+                        },
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    PText("Автоподбор разрешения", color = Color.White)
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Switch(
+                        checked = documentSettings.cleanupPaper,
+                        onCheckedChange = { enabled -> scope.launch { store.setPaperCleanup(enabled) } },
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    PText("Очистка фона бумаги", color = Color.White)
+                }
+            }
         }
     }
-    val manualFrameBtn: @Composable () -> Unit = {
-        if (documentSettings.enabled) {
-            PButton(
-                onClick = {
-                    if (manualDocumentFrame) {
-                        manualDocumentFrame = false
-                        manualDocumentQuad = null
-                    } else {
-                        manualDocumentQuad = detectedDocument ?: DocumentQuad(
-                            topLeft = DocumentPoint(0.08f, 0.08f),
-                            topRight = DocumentPoint(0.92f, 0.08f),
-                            bottomRight = DocumentPoint(0.92f, 0.92f),
-                            bottomLeft = DocumentPoint(0.08f, 0.92f),
-                            confidence = 1f,
+    val photoFormatBtn: @Composable () -> Unit = {
+        if (captureMode == CameraOutputMode.PHOTO) {
+            Box {
+                PButton(onClick = { showPhotoFormatMenu = true }, enabled = !controller.busy && !isFinalizingPdf) {
+                    Text("Формат: ${cameraPhotoFormat.label}", color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                DropdownMenu(expanded = showPhotoFormatMenu, onDismissRequest = { showPhotoFormatMenu = false }) {
+                    CompressionMethod.entries.forEach { format ->
+                        val supported = when (format) {
+                            CompressionMethod.HEIF -> Build.VERSION.SDK_INT >= 29
+                            CompressionMethod.AVIF -> Build.VERSION.SDK_INT >= 34
+                            else -> true
+                        }
+                        DropdownMenuItem(
+                            text = { Text(format.label + if (supported) "" else " · Android старше нужен") },
+                            enabled = supported,
+                            onClick = {
+                                scope.launch { store.setCameraPhotoFormat(format) }
+                                showPhotoFormatMenu = false
+                            },
                         )
-                        manualDocumentFrame = true
                     }
-                },
-                enabled = !controller.busy && !isFinalizingPdf,
-            ) {
-                Text(if (manualDocumentFrame) "Готово с рамкой" else "Править углы", color = Color.White)
+                }
             }
         }
     }
@@ -703,7 +722,7 @@ fun CameraScreen(angleState: MutableIntState) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Switch(checked = clean, onCheckedChange = { clean = it })
             Spacer(Modifier.width(6.dp))
-            PText("Чистая", color = Color.White)
+            PText("Качество камеры", color = Color.White)
         }
     }
     val infoTexts: @Composable () -> Unit = {
@@ -721,25 +740,24 @@ fun CameraScreen(angleState: MutableIntState) {
                 )
             }
             if (documentSettings.enabled) {
-                val profile = documentSettings.profile
+                val profile = activeDocumentProfile
                 val captureSize = plan?.captureSize?.let { "${it.width}×${it.height}" } ?: "—"
                 PText(
-                    "Кадр $captureSize → документ ≤${profile.maxLongEdge} px · ${if (captureMode.isPdf) "страница PDF" else "≤${profile.maxBytes / 1024} КБ"}",
+                    "Снимок $captureSize → ${profile.maxLongEdge} px · ${if (captureMode.isPdf) "страница PDF" else "≤${profile.maxBytes / 1024} КБ"}",
                     color = Color.White,
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 PText(
-                    when {
-                        manualDocumentFrame -> "Перетащите маркеры к углам документа"
-                        detectedDocument != null -> "Границы документа найдены · можно уточнить вручную"
-                        candidateDocument != null -> "Проверяем границы ${documentDetectionProgress}/3 · держите камеру неподвижно"
-                        else -> "Наведите камеру на документ"
-                    },
-                    color = when {
-                        manualDocumentFrame || detectedDocument != null -> Color(0xFF9CCC65)
-                        candidateDocument != null -> Color(0xFFFFD180)
-                        else -> Color.LightGray
-                    },
+                    if (documentSettings.autoResolution) {
+                        textEstimate?.let { "Авто: ${profile.title.substringBefore("·").trim()} · мелкий текст ${"%.1f".format(it.medianGlyphHeightPx)} px" }
+                            ?: "Авто: анализ текста в зелёной рамке · профиль по умолчанию Обычный"
+                    } else "Профиль: ${profile.title}",
+                    color = if (documentSettings.autoResolution) Color(0xFF9CCC65) else Color.LightGray,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                PText(
+                    "Внутри рамки — документ. Правый нижний угол меняет масштаб от центра; нижняя метка меняет высоту.",
+                    color = Color.LightGray,
                     style = MaterialTheme.typography.bodySmall,
                 )
                 controller.documentStatus?.let {
@@ -748,8 +766,8 @@ fun CameraScreen(angleState: MutableIntState) {
             }
             PText(
                 if (target != null) {
-                    "Папка ${if (captureMode.isPdf) "PDF" else "JPG"}: ${repo.folderName(target)}"
-                } else "Папка для съёмки ${if (captureMode.isPdf) "PDF" else "JPG"} не выбрана: откройте Настройки Persistor",
+                    "Папка ${if (captureMode.isPdf) "PDF" else "фото"}: ${repo.folderName(target)}"
+                } else "Папка для ${if (captureMode.isPdf) "PDF" else "фото"} не выбрана: откройте Настройки Persistor",
                 color = Color.LightGray,
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -826,9 +844,29 @@ fun CameraScreen(angleState: MutableIntState) {
                 val aspect = if (plan.resolution is Resolution.Custom) previewCropAspect!!
                     else if (landscape) 1f / plan.uprightAspect else plan.uprightAspect
                 BoxWithConstraints(Modifier.aspectRatio(aspect)) {
-                    val manualQuadState = rememberUpdatedState(manualDocumentQuad)
                     val previewWidthPx = with(LocalDensity.current) { maxWidth.toPx().coerceAtLeast(1f) }
                     val previewHeightPx = with(LocalDensity.current) { maxHeight.toPx().coerceAtLeast(1f) }
+                    val currentFrameState = rememberUpdatedState(documentFrame)
+                    var previousFrameViewportAspect by remember { mutableFloatStateOf(0f) }
+                    LaunchedEffect(documentSettings.enabled, previewWidthPx, previewHeightPx, frameResetToken) {
+                        if (!documentSettings.enabled) return@LaunchedEffect
+                        val newAspect = previewWidthPx / previewHeightPx
+                        val previousAspect = previousFrameViewportAspect
+                        val existing = documentFrame
+                        documentFrame = when {
+                            existing == null -> defaultDocumentFrame(previewWidthPx.roundToInt(), previewHeightPx.roundToInt())
+                            previousAspect > 0f && abs(previousAspect - newAspect) > 0.01f -> {
+                                val physicalAspect = existing.width / existing.height * previousAspect
+                                val newWidth = physicalAspect * existing.height / newAspect
+                                clampDocumentFrame(existing.copy(
+                                    left = existing.centerX - newWidth / 2f,
+                                    right = existing.centerX + newWidth / 2f,
+                                ))
+                            }
+                            else -> existing
+                        }
+                        previousFrameViewportAspect = newAspect
+                    }
                     AndroidView(
                         factory = { c ->
                             TextureView(c).apply {
@@ -884,42 +922,68 @@ fun CameraScreen(angleState: MutableIntState) {
                             drawRect(Color.White.copy(alpha = 0.8f), Offset(left, top), Size(rw, rh), style = Stroke(2.dp.toPx()))
                         }
                         if (documentSettings.enabled) {
-                            val acceptedFrame = manualDocumentFrame || detectedDocument != null
-                            (if (manualDocumentFrame) manualDocumentQuad else detectedDocument ?: candidateDocument)?.let { quad ->
-                                val frameColor = if (acceptedFrame) Color(0xFF76FF03) else Color(0xFFFFD180)
-                                val corners = quad.points().map { Offset(it.x * size.width, it.y * size.height) }
-                                corners.indices.forEach { i ->
-                                    drawLine(frameColor, corners[i], corners[(i + 1) % corners.size], strokeWidth = 3.dp.toPx())
-                                    drawCircle(frameColor, radius = 5.dp.toPx(), center = corners[i])
-                                }
+                            documentFrame?.let { frame ->
+                                val left = frame.left * size.width
+                                val top = frame.top * size.height
+                                val right = frame.right * size.width
+                                val bottom = frame.bottom * size.height
+                                val dim = Color.Black.copy(alpha = 0.32f)
+                                drawRect(dim, Offset.Zero, Size(size.width, top))
+                                drawRect(dim, Offset(0f, bottom), Size(size.width, size.height - bottom))
+                                drawRect(dim, Offset(0f, top), Size(left, bottom - top))
+                                drawRect(dim, Offset(right, top), Size(size.width - right, bottom - top))
+                                drawRect(
+                                    Color(0xFF76FF03),
+                                    Offset(left, top),
+                                    Size(right - left, bottom - top),
+                                    style = Stroke(1.25.dp.toPx()),
+                                )
                             }
                         }
                         focusMark?.let {
                             drawCircle(Color(0xFFFFD54F), radius = 36.dp.toPx(), center = it, style = Stroke(3.dp.toPx()))
                         }
                     }
-                    if (documentSettings.enabled && manualDocumentFrame) {
-                        manualDocumentQuad?.points()?.forEachIndexed { cornerIndex, point ->
+                    if (documentSettings.enabled) {
+                        documentFrame?.let { frame ->
                             Box(
                                 Modifier.offset(
-                                    x = maxWidth * point.x - 24.dp,
-                                    y = maxHeight * point.y - 24.dp,
+                                    x = maxWidth * frame.right - 24.dp,
+                                    y = maxHeight * frame.bottom - 24.dp,
                                 ).size(48.dp)
-                                    .pointerInput(cornerIndex, previewWidthPx, previewHeightPx) {
+                                    .pointerInput(previewWidthPx, previewHeightPx) {
                                         detectDragGestures { change, amount ->
                                             change.consume()
-                                            val current = manualQuadState.value ?: return@detectDragGestures
-                                            manualDocumentQuad = moveDocumentQuadCorner(
+                                            val current = currentFrameState.value ?: return@detectDragGestures
+                                            documentFrame = resizeDocumentFrameFromLowerRight(
                                                 current,
-                                                cornerIndex,
-                                                amount.x / previewWidthPx,
-                                                amount.y / previewHeightPx,
+                                                current.right + amount.x / previewWidthPx,
+                                                current.bottom + amount.y / previewHeightPx,
                                             )
                                         }
                                     },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Box(Modifier.size(18.dp).background(Color(0xFF76FF03), CircleShape))
+                                Box(Modifier.size(10.dp).background(Color(0xFF76FF03), CircleShape))
+                            }
+                            Box(
+                                Modifier.offset(
+                                    x = maxWidth * frame.centerX - 24.dp,
+                                    y = maxHeight * frame.bottom - 24.dp,
+                                ).size(48.dp)
+                                    .pointerInput(previewHeightPx) {
+                                        detectDragGestures { change, amount ->
+                                            change.consume()
+                                            val current = currentFrameState.value ?: return@detectDragGestures
+                                            documentFrame = dragDocumentFrameBottom(
+                                                current,
+                                                current.bottom + amount.y / previewHeightPx,
+                                            )
+                                        }
+                                    },
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Box(Modifier.width(24.dp).height(4.dp).background(Color(0xFF76FF03), RoundedCornerShape(2.dp)))
                             }
                         }
                     }
@@ -1000,8 +1064,8 @@ fun CameraScreen(angleState: MutableIntState) {
                         focusBtn()
                         overlayBtn()
                         captureModeBtn()
+                        photoFormatBtn()
                         documentControls()
-                        manualFrameBtn()
                         pdfSettingsBtn()
                         pdfSessionControls()
                         cleanSw()
@@ -1042,13 +1106,15 @@ fun CameraScreen(angleState: MutableIntState) {
                     infoTexts()
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.weight(1f)) { captureModeBtn() }
-                        if (captureMode.isPdf) {
+                        if (captureMode == CameraOutputMode.PHOTO) {
+                            Spacer(Modifier.width(6.dp))
+                            photoFormatBtn()
+                        } else {
                             Spacer(Modifier.width(6.dp))
                             pdfSettingsBtn()
                         }
                     }
                     documentControls()
-                    manualFrameBtn()
                     pdfSessionControls()
                     Spacer(Modifier.height(8.dp))
                     // Кнопка спуска справа внизу

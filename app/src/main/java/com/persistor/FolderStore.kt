@@ -67,6 +67,7 @@ class FolderStore(private val context: Context) {
     private val HISTORY = stringPreferencesKey("history")
     private val THEME = stringPreferencesKey("theme")
     private val CAM_RES = stringPreferencesKey("camera_res")
+    private val CAMERA_PHOTO_FORMAT = stringPreferencesKey("camera_photo_format")
     private val CAM_OVERLAY_ENABLED = booleanPreferencesKey("camera_overlay_enabled")
     private val CAM_OVERLAY_DATE_TIME = booleanPreferencesKey("camera_overlay_date_time")
     private val CAM_OVERLAY_NAME_ENABLED = booleanPreferencesKey("camera_overlay_name_enabled")
@@ -75,6 +76,8 @@ class FolderStore(private val context: Context) {
     private val CAM_OVERLAY_FONT_SIZE = androidx.datastore.preferences.core.intPreferencesKey("camera_overlay_font_size")
     private val CAMERA_DOCUMENT_SCAN = booleanPreferencesKey("camera_document_scan")
     private val CAMERA_DOCUMENT_PROFILE = stringPreferencesKey("camera_document_profile")
+    private val CAMERA_AUTO_RESOLUTION = booleanPreferencesKey("camera_auto_resolution")
+    private val CAMERA_PAPER_CLEANUP = booleanPreferencesKey("camera_paper_cleanup")
 
     val sources: Flow<Set<Uri>> = context.dataStore.data
         .map { p -> p[SOURCES].orEmpty().map(Uri::parse).toSet() }
@@ -112,6 +115,9 @@ class FolderStore(private val context: Context) {
 
     val theme: Flow<ThemeMode> = context.dataStore.data.map { p -> ThemeMode.fromKey(p[THEME]) }
     val cameraRes: Flow<String?> = context.dataStore.data.map { p -> p[CAM_RES] }
+    val cameraPhotoFormat: Flow<CompressionMethod> = context.dataStore.data.map { p ->
+        CompressionMethod.fromKey(p[CAMERA_PHOTO_FORMAT])
+    }
     val cameraOverlay: Flow<CameraOverlaySettings> = context.dataStore.data.map { p ->
         CameraOverlaySettings(
             enabled = p[CAM_OVERLAY_ENABLED] ?: false,
@@ -127,6 +133,8 @@ class FolderStore(private val context: Context) {
         DocumentCaptureSettings(
             enabled = p[CAMERA_DOCUMENT_SCAN] ?: true,
             profile = DocumentCaptureProfile.fromKey(p[CAMERA_DOCUMENT_PROFILE]),
+            autoResolution = p[CAMERA_AUTO_RESOLUTION] ?: true,
+            cleanupPaper = p[CAMERA_PAPER_CLEANUP] ?: true,
         )
     }
 
@@ -174,6 +182,8 @@ class FolderStore(private val context: Context) {
     suspend fun setQuickMode(v: Boolean) = context.dataStore.edit { it[QUICK] = v }
     suspend fun setTheme(v: ThemeMode) = context.dataStore.edit { it[THEME] = v.key }
     suspend fun setCameraRes(v: String) = context.dataStore.edit { it[CAM_RES] = v }
+    suspend fun setCameraPhotoFormat(v: CompressionMethod) =
+        context.dataStore.edit { it[CAMERA_PHOTO_FORMAT] = v.key }
     suspend fun setCameraOverlayEnabled(v: Boolean) = context.dataStore.edit { it[CAM_OVERLAY_ENABLED] = v }
     suspend fun setCameraOverlayDateTime(v: Boolean) = context.dataStore.edit { it[CAM_OVERLAY_DATE_TIME] = v }
     suspend fun setCameraOverlayNameEnabled(v: Boolean) = context.dataStore.edit { it[CAM_OVERLAY_NAME_ENABLED] = v }
@@ -185,6 +195,10 @@ class FolderStore(private val context: Context) {
     suspend fun setDocumentScanEnabled(v: Boolean) = context.dataStore.edit { it[CAMERA_DOCUMENT_SCAN] = v }
     suspend fun setDocumentCaptureProfile(v: DocumentCaptureProfile) =
         context.dataStore.edit { it[CAMERA_DOCUMENT_PROFILE] = v.key }
+    suspend fun setDocumentAutoResolution(v: Boolean) =
+        context.dataStore.edit { it[CAMERA_AUTO_RESOLUTION] = v }
+    suspend fun setPaperCleanup(v: Boolean) =
+        context.dataStore.edit { it[CAMERA_PAPER_CLEANUP] = v }
 
     // --- Статистика ---
     suspend fun addHistory(entry: HistoryEntry) = context.dataStore.edit { prefs ->

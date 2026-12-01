@@ -2,8 +2,6 @@ package com.persistor
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -72,173 +70,119 @@ class DocumentScannerTest {
     }
 
     @Test
-    fun detectorRejectsBlankFrame() {
-        val gray = ByteArray(320 * 240) { 220.toByte() }
-        assertNull(DocumentQuadDetector.detectGray(320, 240, gray))
+    fun portraitDefaultIsCenteredA4WithViewportMargins() {
+        val frame = defaultDocumentFrame(400, 800)
+        val viewportAspect = 400f / 800f
+        val pixelAspect = frame.width * 400f / (frame.height * 800f)
+
+        assertEquals(0.5f, frame.centerX, 0.0001f)
+        assertEquals(0.5f, frame.centerY, 0.0001f)
+        assertEquals(0.84f, frame.width, 0.0001f)
+        assertEquals(210f / 297f, pixelAspect, 0.001f)
+        assertTrue(frame.left >= 0.079f && frame.right <= 0.921f)
+        assertTrue(viewportAspect < 1f)
     }
 
     @Test
-    fun trackerRequiresThreeConsistentFramesBeforeAcceptingGreenQuad() {
-        val tracker = DocumentQuadStabilizer()
+    fun landscapeDefaultUsesLandscapeA4AndFitsWithinMargins() {
+        val frame = defaultDocumentFrame(800, 400)
+        val pixelAspect = frame.width * 800f / (frame.height * 400f)
 
-        val first = tracker.observe(sampleQuad())
-        val second = tracker.observe(sampleQuad(dx = 0.01f))
-        val third = tracker.observe(sampleQuad(dx = 0.02f))
-
-        assertNull(first.stable)
-        assertEquals(1, first.consecutiveFrames)
-        assertNull(second.stable)
-        assertEquals(2, second.consecutiveFrames)
-        assertNotNull(third.stable)
-        assertNull(third.candidate)
+        assertEquals(0.5f, frame.centerX, 0.0001f)
+        assertEquals(0.5f, frame.centerY, 0.0001f)
+        assertEquals(0.84f, frame.height, 0.0001f)
+        assertEquals(297f / 210f, pixelAspect, 0.001f)
+        assertTrue(frame.left >= 0.08f && frame.right <= 0.92f)
     }
 
     @Test
-    fun trackerDoesNotJumpToAnInconsistentRectangle() {
-        val tracker = DocumentQuadStabilizer()
-        repeat(3) { tracker.observe(sampleQuad()) }
+    fun lowerRightDragResizesUniformlyAboutFrameCenter() {
+        val initial = DocumentFrame(0.2f, 0.2f, 0.8f, 0.8f)
+        val resized = resizeDocumentFrameFromLowerRight(initial, pointerX = 0.95f, pointerY = 0.95f)
 
-        val jump = tracker.observe(sampleQuad(dx = 0.20f))
-        val nextDifferent = tracker.observe(sampleQuad(dx = 0.35f))
-
-        assertNull(jump.stable)
-        assertNotNull(jump.candidate)
-        assertNull(nextDifferent.stable)
-        assertEquals(1, nextDifferent.consecutiveFrames)
-
-        repeat(2) { tracker.observe(sampleQuad(dx = 0.35f)) }
-        val accepted = tracker.observe(sampleQuad(dx = 0.35f))
-        assertNotNull(accepted.stable)
-        assertNull(accepted.candidate)
+        assertEquals(0.05f, resized.left, 0.0001f)
+        assertEquals(0.05f, resized.top, 0.0001f)
+        assertEquals(0.95f, resized.right, 0.0001f)
+        assertEquals(0.95f, resized.bottom, 0.0001f)
+        assertEquals(initial.centerX, resized.centerX, 0.0001f)
+        assertEquals(initial.centerY, resized.centerY, 0.0001f)
+        assertEquals(initial.width / initial.height, resized.width / resized.height, 0.0001f)
     }
 
     @Test
-    fun trackerSmoothsSmallMotionAndClearsAfterThreeMisses() {
-        val tracker = DocumentQuadStabilizer()
-        repeat(3) { tracker.observe(sampleQuad()) }
+    fun lowerRightDragClampsAtViewportBoundsAndMinimumSize() {
+        val initial = DocumentFrame(0.2f, 0.2f, 0.8f, 0.8f)
+        val expanded = resizeDocumentFrameFromLowerRight(initial, pointerX = 2f, pointerY = 2f)
+        val shrunk = resizeDocumentFrameFromLowerRight(initial, pointerX = 0.5f, pointerY = 0.5f)
 
-        val smoothed = tracker.observe(sampleQuad(dx = 0.02f))
-        assertNotNull(smoothed.stable)
-        assertTrue(smoothed.stable!!.topLeft.x < 0.12f)
-        assertNotNull(tracker.observe(null).stable)
-        assertNotNull(tracker.observe(null).stable)
-        assertNull(tracker.observe(null).stable)
+        assertTrue(expanded.left >= 0f && expanded.top >= 0f)
+        assertTrue(expanded.right <= 1f && expanded.bottom <= 1f)
+        assertEquals(0.5f, expanded.centerX, 0.0001f)
+        assertTrue(shrunk.width >= MIN_DOCUMENT_FRAME_SIZE)
+        assertTrue(shrunk.height >= MIN_DOCUMENT_FRAME_SIZE)
     }
 
     @Test
-    fun automaticDetectionRejectsLowConfidenceButAllowsManualQuad() {
-        assertFalse(sampleQuad(confidence = 0.49f).isReliableAutomaticCandidate())
-        assertTrue(sampleQuad(confidence = 0.50f).isReliableAutomaticCandidate())
-        // Manual overrides are applied directly by the image processor and are not confidence-gated.
-        assertEquals(1f, sampleQuad(confidence = 1f).confidence)
+    fun bottomEdgeDragChangesOnlyHeightAndKeepsTopFixed() {
+        val initial = DocumentFrame(0.2f, 0.15f, 0.8f, 0.75f)
+        val resized = dragDocumentFrameBottom(initial, pointerY = 0.55f)
+        val clampedSmall = dragDocumentFrameBottom(initial, pointerY = 0f)
+        val clampedLarge = dragDocumentFrameBottom(initial, pointerY = 2f)
+
+        assertEquals(initial.left, resized.left, 0f)
+        assertEquals(initial.right, resized.right, 0f)
+        assertEquals(initial.top, resized.top, 0f)
+        assertEquals(0.55f, resized.bottom, 0f)
+        assertEquals(initial.top + MIN_DOCUMENT_FRAME_SIZE, clampedSmall.bottom, 0.0001f)
+        assertEquals(1f, clampedLarge.bottom, 0f)
     }
 
     @Test
-    fun mapsManualPointsFromNarrowerViewportIntoWiderSource() {
-        val viewport = sampleQuad()
-        val mapped = DocumentImageProcessor.mapViewportQuadToFrame(viewport, sourceAspect = 2f, viewportAspect = 1f)
+    fun clampsArbitraryFrameIntoViewportAndMinimumBounds() {
+        val clamped = clampDocumentFrame(DocumentFrame(-0.3f, 0.9f, 0.02f, 1.2f))
 
-        assertEquals(0.30f, mapped.topLeft.x, 0.001f)
-        assertEquals(0.70f, mapped.topRight.x, 0.001f)
-        assertEquals(viewport.topLeft.y, mapped.topLeft.y, 0.001f)
+        assertEquals(0f, clamped.left, 0f)
+        assertEquals(0.9f, clamped.top, 0f)
+        assertEquals(MIN_DOCUMENT_FRAME_SIZE, clamped.width, 0.0001f)
+        assertEquals(1f, clamped.bottom, 0f)
     }
 
     @Test
-    fun mapsManualPointsFromShorterViewportIntoTallerSource() {
-        val viewport = sampleQuad()
-        val mapped = DocumentImageProcessor.mapViewportQuadToFrame(viewport, sourceAspect = 1f, viewportAspect = 2f)
+    fun centerFillMappingMapsNarrowViewportIntoWiderSource() {
+        val viewport = DocumentFrame(0.2f, 0.1f, 0.8f, 0.9f)
+        val mapped = mapViewportFrameToSource(viewport, sourceAspect = 2f, viewportAspect = 1f)
 
-        assertEquals(0.30f, mapped.topLeft.y, 0.001f)
-        assertEquals(0.70f, mapped.bottomLeft.y, 0.001f)
-        assertEquals(viewport.topLeft.x, mapped.topLeft.x, 0.001f)
+        assertEquals(0.35f, mapped.left, 0.0001f)
+        assertEquals(0.65f, mapped.right, 0.0001f)
+        assertEquals(viewport.top, mapped.top, 0.0001f)
+        assertEquals(viewport.bottom, mapped.bottom, 0.0001f)
     }
 
     @Test
-    fun detectorFindsPerspectiveDocumentInSyntheticFrame() {
-        val width = 320
-        val height = 240
-        val gray = ByteArray(width * height) { 225.toByte() }
-        val corners = listOf(
-            46 to 28,
-            274 to 42,
-            260 to 210,
-            54 to 198,
-        )
-        corners.indices.forEach { i ->
-            val a = corners[i]
-            val b = corners[(i + 1) % corners.size]
-            drawLine(gray, width, a.first, a.second, b.first, b.second, 20)
-        }
+    fun centerFillMappingMapsShorterViewportIntoTallerSource() {
+        val viewport = DocumentFrame(0.1f, 0.2f, 0.9f, 0.8f)
+        val mapped = mapViewportFrameToSource(viewport, sourceAspect = 0.5f, viewportAspect = 1f)
 
-        val quad = DocumentQuadDetector.detectGray(width, height, gray)
-
-        assertNotNull("Expected the high-contrast document outline to be detected", quad)
-        val found = quad!!
-        assertEquals(0.14f, found.topLeft.x, 0.08f)
-        assertEquals(0.12f, found.topLeft.y, 0.08f)
-        assertEquals(0.85f, found.topRight.x, 0.08f)
-        assertEquals(0.18f, found.topRight.y, 0.08f)
-        assertEquals(0.81f, found.bottomRight.x, 0.08f)
-        assertEquals(0.87f, found.bottomRight.y, 0.08f)
-        assertEquals(0.17f, found.bottomLeft.x, 0.08f)
-        assertEquals(0.82f, found.bottomLeft.y, 0.08f)
-        assertTrue(found.confidence >= MIN_AUTO_DOCUMENT_CONFIDENCE)
+        assertEquals(0.35f, mapped.top, 0.0001f)
+        assertEquals(0.65f, mapped.bottom, 0.0001f)
+        assertEquals(viewport.left, mapped.left, 0.0001f)
+        assertEquals(viewport.right, mapped.right, 0.0001f)
     }
 
     @Test
-    fun detectorPrefersOuterDocumentBoundaryOverInternalPrintedGrid() {
-        val width = 320
-        val height = 240
-        val gray = ByteArray(width * height) { 225.toByte() }
-        val outer = listOf(42 to 22, 278 to 34, 267 to 216, 50 to 205)
-        val inner = listOf(95 to 70, 232 to 72, 230 to 174, 98 to 171)
-        listOf(outer to 55, inner to 8).forEach { (corners, value) ->
-            corners.indices.forEach { i ->
-                val a = corners[i]
-                val b = corners[(i + 1) % corners.size]
-                drawLine(gray, width, a.first, a.second, b.first, b.second, value)
-            }
-        }
-        drawLine(gray, width, 162, 72, 162, 171, 8)
-        drawLine(gray, width, 98, 120, 230, 120, 8)
+    fun pixelCropBoundsAreAxisAlignedAndUseExclusiveEdges() {
+        val crop = documentFrameToPixelRect(DocumentFrame(0.25f, 0.2f, 0.75f, 0.8f), 100, 200)
 
-        val found = DocumentQuadDetector.detectGray(width, height, gray)
-
-        assertNotNull("Expected the detector to prefer the outer page boundary", found)
-        assertEquals(0.13f, found!!.topLeft.x, 0.10f)
-        assertEquals(0.09f, found.topLeft.y, 0.10f)
-        assertEquals(0.87f, found.topRight.x, 0.10f)
-        assertEquals(0.14f, found.topRight.y, 0.10f)
+        assertEquals(DocumentPixelRect(25, 40, 75, 160), crop)
+        assertEquals(50, crop.width)
+        assertEquals(120, crop.height)
     }
 
-    private fun drawLine(gray: ByteArray, width: Int, x0: Int, y0: Int, x1: Int, y1: Int, value: Int) {
-        var x = x0
-        var y = y0
-        val dx = kotlin.math.abs(x1 - x0)
-        val sx = if (x0 < x1) 1 else -1
-        val dy = -kotlin.math.abs(y1 - y0)
-        val sy = if (y0 < y1) 1 else -1
-        var error = dx + dy
-        while (true) {
-            for (oy in -1..1) for (ox in -1..1) {
-                val px = x + ox
-                val py = y + oy
-                if (px in 0 until width && py >= 0 && py * width + px < gray.size) {
-                    gray[py * width + px] = value.toByte()
-                }
-            }
-            if (x == x1 && y == y1) break
-            val twice = 2 * error
-            if (twice >= dy) { error += dy; x += sx }
-            if (twice <= dx) { error += dx; y += sy }
-        }
-    }
+    @Test
+    fun pixelCropBoundsClampToSourceAndRemainNonempty() {
+        val crop = documentFrameToPixelRect(DocumentFrame(0.999f, 0.999f, 1f, 1f), 100, 80)
 
-    private fun sampleQuad(dx: Float = 0f, confidence: Float = 1f) = DocumentQuad(
-        topLeft = DocumentPoint(0.1f + dx, 0.1f),
-        topRight = DocumentPoint(0.9f + dx, 0.1f),
-        bottomRight = DocumentPoint(0.9f + dx, 0.9f),
-        bottomLeft = DocumentPoint(0.1f + dx, 0.9f),
-        confidence = confidence,
-    )
+        assertEquals(DocumentPixelRect(99, 79, 100, 80), crop)
+        assertTrue(crop.width > 0 && crop.height > 0)
+    }
 }

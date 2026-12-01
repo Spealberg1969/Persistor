@@ -57,6 +57,54 @@ private data class PdfPreviewState(
 )
 
 @Composable
+private fun JxlImagePreview(
+    item: ImageItem,
+    modifier: Modifier,
+    contentScale: ContentScale,
+    maxDimension: Int,
+) {
+    val context = LocalContext.current
+    val bitmap by produceState<Bitmap?>(initialValue = null, key1 = item.uri, key2 = maxDimension) {
+        value = withContext(Dispatchers.IO) {
+            try {
+                val decoded = context.contentResolver.openInputStream(item.uri)?.use { input ->
+                    JxlEncoder.decode(input.readBytes())
+                } ?: return@withContext null
+                val edge = maxOf(decoded.width, decoded.height)
+                if (edge <= maxDimension) decoded else {
+                    val scale = maxDimension.toFloat() / edge
+                    Bitmap.createScaledBitmap(
+                        decoded,
+                        (decoded.width * scale).roundToInt().coerceAtLeast(1),
+                        (decoded.height * scale).roundToInt().coerceAtLeast(1),
+                        true,
+                    ).also { if (it !== decoded) decoded.recycle() }
+                }
+            } catch (_: Exception) {
+                null
+            } catch (_: LinkageError) {
+                null
+            }
+        }
+    }
+    DisposableEffect(bitmap) {
+        onDispose { bitmap?.takeUnless { it.isRecycled }?.recycle() }
+    }
+    if (bitmap != null && !bitmap!!.isRecycled) {
+        Image(
+            bitmap!!.asImageBitmap(),
+            contentDescription = item.name,
+            contentScale = contentScale,
+            modifier = modifier,
+        )
+    } else {
+        Box(modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color(0xFF111111)), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator(color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(28.dp))
+        }
+    }
+}
+
+@Composable
 fun FileThumbnail(
     item: ImageItem,
     modifier: Modifier = Modifier,
@@ -78,6 +126,8 @@ fun FileThumbnail(
                 fontSize = 10.sp,
             )
         }
+    } else if (item.isJxl) {
+        JxlImagePreview(item, modifier, contentScale, maxDimension = 480)
     } else {
         AsyncImage(
             model = item.uri,
@@ -170,6 +220,13 @@ fun FullScreenMediaViewer(
                 maxDimension = 2400,
                 onPageCount = { pdfPageCount = it.coerceAtLeast(1) },
                 modifier = previewModifier,
+            )
+        } else if (item.isJxl) {
+            JxlImagePreview(
+                item = item,
+                modifier = previewModifier,
+                contentScale = ContentScale.Fit,
+                maxDimension = maxOf(previewWidthPx, previewHeightPx),
             )
         } else {
             AsyncImage(

@@ -2,6 +2,8 @@ package com.persistor
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.ImageFormat
 import android.graphics.SurfaceTexture
 import android.hardware.camera2.CameraCaptureSession
@@ -26,6 +28,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.documentfile.provider.DocumentFile
+import androidx.exifinterface.media.ExifInterface
+import java.io.ByteArrayInputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -103,6 +107,8 @@ class CameraController(
     @Volatile var saveDir: Uri? = null
     var busy by mutableStateOf(false)
         private set
+    var cameraReady by mutableStateOf(false)
+        private set
     var manualFocus by mutableStateOf(false)
         private set
     var documentStatus by mutableStateOf<String?>(null)
@@ -122,8 +128,9 @@ class CameraController(
 
     @Volatile var outputMode: CameraOutputMode = CameraOutputMode.PHOTO
     @Volatile var documentSettings: DocumentCaptureSettings = DocumentCaptureSettings()
-    @Volatile var documentQuadOverride: DocumentQuad? = null
+    @Volatile var documentFrame: DocumentFrame? = null
     @Volatile var documentViewportAspect: Float? = null
+    @Volatile var photoFormat: CompressionMethod = CompressionMethod.ANDROID
     @Volatile private var torch = false
     @Volatile private var clean = true
     @Volatile private var latestDeviceAngle = 0
@@ -131,6 +138,8 @@ class CameraController(
     @Volatile private var pendingAngleLocked = false
     @Volatile private var pendingOutputDimensions: Pair<Int, Int>? = null
     @Volatile private var pendingOutputMode: CameraOutputMode = CameraOutputMode.PHOTO
+    @Volatile private var pendingDocumentFrame: DocumentFrame? = null
+    @Volatile private var pendingPhotoFormat: CompressionMethod = CompressionMethod.ANDROID
     @Volatile var overlaySettings: CameraOverlaySettings = CameraOverlaySettings()
     @Volatile private var pendingOverlaySettings = CameraOverlaySettings()
     @Volatile private var pendingCaptureTime = 0L
@@ -282,13 +291,17 @@ class CameraController(
 
                 override fun onDisconnected(device: CameraDevice) {
                     device.close()
-                    if (g == gen) camera = null
+                    if (g == gen) {
+                        camera = null
+                        cameraReady = false
+                    }
                 }
 
                 override fun onError(device: CameraDevice, error: Int) {
                     device.close()
                     if (g == gen) {
                         camera = null
+                        cameraReady = false
                         onError("Ошибка камеры (код $error)")
                     }
                 }
@@ -318,13 +331,16 @@ class CameraController(
                         session = s
                         try {
                             startPreview(device, surface)
+                            cameraReady = true
                         } catch (e: Exception) {
+                            cameraReady = false
                             onError("Не удалось запустить превью: ${e.message}")
                         }
                     }
 
                     override fun onConfigureFailed(s: CameraCaptureSession) {
                         if (g == gen) {
+                            cameraReady = false
                             onError(
                                 "Не удалось настроить камеру: эта связка объектива и размера, возможно, " +
                                     "не поддерживается. Выберите другой размер."
@@ -349,6 +365,7 @@ class CameraController(
 
     fun close() {
         active = false
+        cameraReady = false
         gen++
         handler.removeCallbacks(afTimeout)
         waitingLock = false
@@ -548,6 +565,8 @@ class CameraController(
         }
         busy = true
         pendingOutputMode = outputMode
+        pendingDocumentFrame = documentFrame
+        pendingPhotoFormat = photoFormat
         updateDeviceAngle(deviceAngle)
         synchronized(this) {
             pendingAngleLocked = lockedAngle != null
@@ -653,6 +672,7 @@ class CameraController(
         try {
             val plan = planInUse
             val scanSettings = documentSettings
+            val outputFormat = if (pendingOutputMode.isPdf) CompressionMethod.ANDROID else pendingPhotoFormat
             val output = if (scanSettings.enabled) {
                 try {
                     val result = DocumentImageProcessor.processJpeg(
@@ -661,36 +681,34 @@ class CameraController(
                         stamp = pendingOverlaySettings,
                         timestampMillis = pendingCaptureTime,
                         fitByteTarget = !pendingOutputMode.isPdf,
-                        quadOverride = documentQuadOverride,
+                        frame = pendingDocumentFrame,
                         manualViewportAspect = documentViewportAspect,
+                        cleanupPaper = scanSettings.cleanupPaper,
+                        outputFormat = outputFormat,
+                        cacheDir = context.cacheDir,
                     )
-                    documentStatus = when {
-                        !result.detected -> "Границы документа не найдены · кадр сохранён целиком"
-                        pendingOutputMode.isPdf -> "Страница PDF ${result.width}×${result.height} px · качество PDF задаётся отдельно"
-                        result.targetReached == false -> "Документ ${result.width}×${result.height} · цель размера недостижима"
-                        else -> "Документ ${result.width}×${result.height} · ${result.bytes.size / 1024} КБ"
+                    val cleanupMessage = if (scanSettings.cleanupPaper && !result.cleanupApplied) " · фон не очищен" else ""
+                    documentStatus = if (pendingOutputMode.isPdf) {
+                        "Страница PDF ${result.width}×${result.height} px${if (result.cleanupApplied) " · фон выровнен" else cleanupMessage} · JPEG сжатие задаётся настройкой PDF"
+                    } else {
+                        val targetMessage = if (result.targetReached == false) "цель размера не достигнута · " else ""
+                        "${result.width}×${result.height} · ${result.bytes.size / 1024} КБ · ${outputFormat.label}$cleanupMessage $targetMessage".trim()
                     }
                     result.bytes
                 } catch (failure: OutOfMemoryError) {
-                    documentStatus = "Не хватило памяти для сканирования · сохранён исходный кадр"
-                    bytes
+                    documentStatus = "Не хватило памяти для сканирования · сохранён исходный кадр без crop"
+                    if (outputFormat == CompressionMethod.ANDROID) {
+                        CameraOverlayRenderer.applyToJpeg(bytes, pendingOverlaySettings, pendingCaptureTime)
+                    } else {
+                        processOrdinaryPhoto(bytes, plan, outputFormat)
+                    }
                 } catch (failure: Exception) {
-                    documentStatus = "Сканирование не удалось · сохранён исходный кадр"
+                    documentStatus = "Сканирование не удалось · сохранён исходный кадр без crop"
                     onError("Не удалось обработать документ: ${failure.message ?: failure.javaClass.simpleName}")
-                    CameraOverlayRenderer.applyToJpeg(bytes, pendingOverlaySettings, pendingCaptureTime)
+                    processOrdinaryPhoto(bytes, plan, outputFormat)
                 }
             } else {
-                val cropped = if (plan != null && plan.resolution is Resolution.Custom) {
-                    try {
-                        val (targetWidth, targetHeight) = pendingOutputDimensions
-                            ?: (plan.outputSize.width to plan.outputSize.height)
-                        PhotoProcessor.cropResize(bytes, targetWidth, targetHeight)
-                    } catch (failure: Throwable) {
-                        onError("Не удалось обработать снимок: ${failure.message}")
-                        bytes
-                    }
-                } else bytes
-                CameraOverlayRenderer.applyToJpeg(cropped, pendingOverlaySettings, pendingCaptureTime)
+                processOrdinaryPhoto(bytes, plan, outputFormat)
             }
             if (pendingOutputMode.isPdf) {
                 deferredBusyReset = true
@@ -701,7 +719,7 @@ class CameraController(
                     throw failure
                 }
             } else {
-                save(output)
+                save(output, outputFormat)
             }
         } catch (e: OutOfMemoryError) {
             onError("Не хватило памяти для обработки снимка. Файл не сохранён.")
@@ -713,6 +731,34 @@ class CameraController(
         }
     }
 
+    private fun processOrdinaryPhoto(bytes: ByteArray, plan: CameraPlan?, format: CompressionMethod): ByteArray {
+        val sourceBytes = if (plan != null && plan.resolution is Resolution.Custom) {
+            val (targetWidth, targetHeight) = pendingOutputDimensions ?: (plan.outputSize.width to plan.outputSize.height)
+            PhotoProcessor.cropResize(bytes, targetWidth, targetHeight, quality = 100)
+        } else bytes
+        if (format == CompressionMethod.ANDROID) {
+            return CameraOverlayRenderer.applyToJpeg(sourceBytes, pendingOverlaySettings, pendingCaptureTime)
+        }
+
+        val exifOrientation = ExifInterface(ByteArrayInputStream(sourceBytes)).getAttributeInt(
+            ExifInterface.TAG_ORIENTATION,
+            ExifInterface.ORIENTATION_NORMAL,
+        )
+        val decoded = BitmapFactory.decodeByteArray(sourceBytes, 0, sourceBytes.size)
+            ?: error("Не удалось декодировать снимок для ${format.label}")
+        val oriented = decoded.applyExifOrientation(exifOrientation)
+        val mutable = if (oriented.isMutable) oriented else
+            oriented.copy(Bitmap.Config.ARGB_8888, true) ?: error("Не удалось подготовить изображение для ${format.label}")
+        try {
+            CameraOverlayRenderer.drawOnBitmap(mutable, pendingOverlaySettings, pendingCaptureTime)
+            return CameraPhotoEncoder.encode(mutable, format, quality = 95, cacheDir = context.cacheDir)
+        } finally {
+            if (mutable !== oriented && !mutable.isRecycled) mutable.recycle()
+            if (!oriented.isRecycled) oriented.recycle()
+            if (!decoded.isRecycled) decoded.recycle()
+        }
+    }
+
     private fun completePendingOrientationLock() {
         val callback = synchronized(this) {
             pendingAngleLocked = false
@@ -721,14 +767,14 @@ class CameraController(
         callback?.invoke()
     }
 
-    private fun save(bytes: ByteArray) {
+    private fun save(bytes: ByteArray, format: CompressionMethod) {
         val dirUri = saveDir ?: return onError("Папка для снимков не выбрана")
         val dir = DocumentFile.fromTreeUri(context, dirUri) ?: return onError("Не удалось открыть папку")
         val base = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
-        var name = "$base.jpg"
+        var name = "$base.${format.extension}"
         var i = 2
-        while (dir.findFile(name) != null) { name = "${base}_$i.jpg"; i++ }
-        val file = dir.createFile("image/jpeg", name) ?: return onError("Не удалось создать файл в папке")
+        while (dir.findFile(name) != null) { name = "${base}_$i.${format.extension}"; i++ }
+        val file = dir.createFile(format.mimeType, name) ?: return onError("Не удалось создать файл в папке")
         val out = context.contentResolver.openOutputStream(file.uri) ?: return onError("Не удалось записать файл")
         out.use { it.write(bytes) }
         onSaved(file.name ?: name, file.uri)

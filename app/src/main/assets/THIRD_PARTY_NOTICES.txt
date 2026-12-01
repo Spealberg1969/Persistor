@@ -1285,3 +1285,12 @@ SOFTWARE.
 
 ===== AndroidX HeifWriter / AvifWriter =====
 Artifact: androidx.heifwriter:heifwriter:1.2.0-rc02. Licensed under Apache License 2.0; the full text is included earlier in this notice file.
+
+
+===== OpenCV Android SDK 5.1.0 =====
+OpenCV Android library, Maven coordinate org.opencv:opencv:5.1.0.
+Copyright OpenCV Team. Licensed under the Apache License, Version 2.0.
+The complete Apache License 2.0 text is included above in this notices file.
+Upstream: https://github.com/opencv/opencv
+License information: https://opencv.org/license/
+Maven Central POM: https://repo.maven.apache.org/maven2/org/opencv/opencv/5.1.0/opencv-5.1.0.pom

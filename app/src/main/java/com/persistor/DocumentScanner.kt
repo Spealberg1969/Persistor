@@ -2,130 +2,152 @@ package com.persistor
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Matrix
-import android.graphics.Paint
 import androidx.exifinterface.media.ExifInterface
 import java.io.ByteArrayInputStream
-import java.io.ByteArrayOutputStream
-import kotlin.math.abs
-import kotlin.math.atan2
+import java.io.File
 import kotlin.math.ceil
-import kotlin.math.cos
-import kotlin.math.hypot
+import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
-import kotlin.math.sin
 import kotlin.math.sqrt
 
-/** Координаты углов документа нормализованы относительно кадра: 0..1. */
-data class DocumentPoint(val x: Float, val y: Float)
-
-data class DocumentQuad(
-    val topLeft: DocumentPoint,
-    val topRight: DocumentPoint,
-    val bottomRight: DocumentPoint,
-    val bottomLeft: DocumentPoint,
-    val confidence: Float,
+/** Normalized axis-aligned crop rectangle in viewport coordinates (all values 0..1). */
+data class DocumentFrame(
+    val left: Float,
+    val top: Float,
+    val right: Float,
+    val bottom: Float,
 ) {
-    fun points(): List<DocumentPoint> = listOf(topLeft, topRight, bottomRight, bottomLeft)
+    val width: Float get() = right - left
+    val height: Float get() = bottom - top
+    val centerX: Float get() = (left + right) / 2f
+    val centerY: Float get() = (top + bottom) / 2f
 }
 
-internal const val MIN_AUTO_DOCUMENT_CONFIDENCE = 0.50f
-
-internal fun DocumentQuad.isReliableAutomaticCandidate(): Boolean =
-    confidence >= MIN_AUTO_DOCUMENT_CONFIDENCE
-
-data class DocumentQuadTrackingState(
-    val stable: DocumentQuad?,
-    val candidate: DocumentQuad?,
-    val consecutiveFrames: Int,
-    val requiredFrames: Int,
-)
-
-/** Suppresses frame-to-frame Hough jitter and rejects isolated alternate rectangles. */
-class DocumentQuadStabilizer(
-    private val requiredFrames: Int = 3,
-    private val matchDistance: Float = 0.04f,
-    private val stableDistance: Float = 0.04f,
-    private val smoothing: Float = 0.25f,
-    private val missingFramesToReset: Int = 3,
+/** Integer pixel bounds using an exclusive right and bottom edge. */
+data class DocumentPixelRect(
+    val left: Int,
+    val top: Int,
+    val right: Int,
+    val bottom: Int,
 ) {
-    private var accepted: DocumentQuad? = null
-    private var candidate: DocumentQuad? = null
-    private var candidateFrames = 0
-    private var missedFrames = 0
+    val width: Int get() = right - left
+    val height: Int get() = bottom - top
+}
 
-    init {
-        require(requiredFrames >= 2)
-        require(matchDistance > 0f && stableDistance > 0f)
-        require(smoothing in 0f..1f && missingFramesToReset >= 1)
+internal const val MIN_DOCUMENT_FRAME_SIZE = 0.08f
+private const val DEFAULT_FRAME_MARGIN = 0.08f
+
+/** A centered A4-shaped frame, oriented to the viewport and fitted within 8% margins. */
+internal fun defaultDocumentFrame(viewportWidth: Int, viewportHeight: Int): DocumentFrame {
+    require(viewportWidth > 0 && viewportHeight > 0)
+    val viewportAspect = viewportWidth.toFloat() / viewportHeight
+    val paperAspect = if (viewportAspect >= 1f) 297f / 210f else 210f / 297f
+    val normalizedAspect = paperAspect / viewportAspect
+    val available = 1f - 2f * DEFAULT_FRAME_MARGIN
+    val width: Float
+    val height: Float
+    if (normalizedAspect >= 1f) {
+        width = available
+        height = width / normalizedAspect
+    } else {
+        height = available
+        width = height * normalizedAspect
     }
+    val left = (1f - width) / 2f
+    val top = (1f - height) / 2f
+    return DocumentFrame(left, top, left + width, top + height)
+}
 
-    fun reset() {
-        accepted = null
-        candidate = null
-        candidateFrames = 0
-        missedFrames = 0
+/** Uniformly scale from the center while dragging the lower-right corner. */
+internal fun resizeDocumentFrameFromLowerRight(
+    frame: DocumentFrame,
+    pointerX: Float,
+    pointerY: Float,
+    minSize: Float = MIN_DOCUMENT_FRAME_SIZE,
+): DocumentFrame {
+    requireValidFrame(frame)
+    require(minSize > 0f && minSize <= 1f)
+    val halfWidth = frame.width / 2f
+    val halfHeight = frame.height / 2f
+    val vx = pointerX - frame.centerX
+    val vy = pointerY - frame.centerY
+    val denominator = halfWidth * halfWidth + halfHeight * halfHeight
+    val requestedScale = if (denominator <= 0f) 1f else
+        (vx * halfWidth + vy * halfHeight) / denominator
+    val maxScale = min(
+        min(frame.centerX, 1f - frame.centerX) / halfWidth,
+        min(frame.centerY, 1f - frame.centerY) / halfHeight,
+    ).coerceAtLeast(0f)
+    val minScale = max(minSize / frame.width, minSize / frame.height)
+    val scale = requestedScale.coerceIn(minScale.coerceAtMost(maxScale), maxScale)
+    val newHalfWidth = halfWidth * scale
+    val newHalfHeight = halfHeight * scale
+    return DocumentFrame(
+        frame.centerX - newHalfWidth,
+        frame.centerY - newHalfHeight,
+        frame.centerX + newHalfWidth,
+        frame.centerY + newHalfHeight,
+    )
+}
+
+/** Change only height; the top edge and horizontal bounds remain fixed. */
+internal fun dragDocumentFrameBottom(
+    frame: DocumentFrame,
+    pointerY: Float,
+    minHeight: Float = MIN_DOCUMENT_FRAME_SIZE,
+): DocumentFrame {
+    requireValidFrame(frame)
+    require(minHeight > 0f && minHeight <= 1f)
+    return frame.copy(bottom = pointerY.coerceIn(frame.top + minHeight, 1f))
+}
+
+internal fun clampDocumentFrame(frame: DocumentFrame, minSize: Float = MIN_DOCUMENT_FRAME_SIZE): DocumentFrame {
+    require(minSize > 0f && minSize <= 1f)
+    val left = frame.left.coerceIn(0f, 1f - minSize)
+    val top = frame.top.coerceIn(0f, 1f - minSize)
+    val right = frame.right.coerceIn(left + minSize, 1f)
+    val bottom = frame.bottom.coerceIn(top + minSize, 1f)
+    return DocumentFrame(left, top, right, bottom)
+}
+
+private fun requireValidFrame(frame: DocumentFrame) {
+    require(frame.left >= 0f && frame.top >= 0f && frame.right <= 1f && frame.bottom <= 1f)
+    require(frame.right - frame.left >= MIN_DOCUMENT_FRAME_SIZE)
+    require(frame.bottom - frame.top >= MIN_DOCUMENT_FRAME_SIZE)
+}
+
+/** Map viewport coordinates through center-fill into the oriented source image. */
+internal fun mapViewportFrameToSource(
+    frame: DocumentFrame,
+    sourceAspect: Float,
+    viewportAspect: Float,
+): DocumentFrame {
+    require(sourceAspect > 0f && viewportAspect > 0f)
+    if (sourceAspect > viewportAspect) {
+        val visibleFraction = (viewportAspect / sourceAspect).coerceIn(0f, 1f)
+        return clampDocumentFrame(frame.copy(
+            left = (frame.left - 0.5f) * visibleFraction + 0.5f,
+            right = (frame.right - 0.5f) * visibleFraction + 0.5f,
+        ), minSize = 0.000001f)
     }
+    val visibleFraction = (sourceAspect / viewportAspect).coerceIn(0f, 1f)
+    return clampDocumentFrame(frame.copy(
+        top = (frame.top - 0.5f) * visibleFraction + 0.5f,
+        bottom = (frame.bottom - 0.5f) * visibleFraction + 0.5f,
+    ), minSize = 0.000001f)
+}
 
-    fun observe(detected: DocumentQuad?): DocumentQuadTrackingState {
-        if (detected == null) {
-            missedFrames++
-            candidate = null
-            candidateFrames = 0
-            if (missedFrames >= missingFramesToReset) accepted = null
-            return DocumentQuadTrackingState(accepted, null, 0, requiredFrames)
-        }
-
-        missedFrames = 0
-        val current = accepted
-        if (current != null && maximumCornerDistance(current, detected) <= stableDistance) {
-            accepted = blend(current, detected, smoothing)
-            candidate = null
-            candidateFrames = 0
-            return DocumentQuadTrackingState(accepted, null, requiredFrames, requiredFrames)
-        }
-
-        val previousCandidate = candidate
-        if (previousCandidate != null && maximumCornerDistance(previousCandidate, detected) <= matchDistance) {
-            candidate = blend(previousCandidate, detected, smoothing)
-            candidateFrames++
-        } else {
-            candidate = detected
-            candidateFrames = 1
-        }
-
-        if (candidateFrames >= requiredFrames) {
-            accepted = candidate
-            candidate = null
-            candidateFrames = 0
-            return DocumentQuadTrackingState(accepted, null, requiredFrames, requiredFrames)
-        }
-        // Hide an old accepted frame while a contradictory rectangle is being verified.
-        return DocumentQuadTrackingState(null, candidate, candidateFrames, requiredFrames)
-    }
-
-    private fun maximumCornerDistance(a: DocumentQuad, b: DocumentQuad): Float =
-        a.points().zip(b.points()).maxOf { (first, second) ->
-            hypot(first.x - second.x, first.y - second.y)
-        }
-
-    private fun blend(a: DocumentQuad, b: DocumentQuad, amount: Float): DocumentQuad {
-        fun point(first: DocumentPoint, second: DocumentPoint) = DocumentPoint(
-            first.x + (second.x - first.x) * amount,
-            first.y + (second.y - first.y) * amount,
-        )
-        return DocumentQuad(
-            topLeft = point(a.topLeft, b.topLeft),
-            topRight = point(a.topRight, b.topRight),
-            bottomRight = point(a.bottomRight, b.bottomRight),
-            bottomLeft = point(a.bottomLeft, b.bottomLeft),
-            confidence = a.confidence + (b.confidence - a.confidence) * amount,
-        )
-    }
+/** Convert normalized source-frame bounds to a nonempty axis-aligned pixel crop. */
+internal fun documentFrameToPixelRect(frame: DocumentFrame, sourceWidth: Int, sourceHeight: Int): DocumentPixelRect {
+    require(sourceWidth > 0 && sourceHeight > 0)
+    val bounded = clampDocumentFrame(frame, minSize = 0.000001f)
+    val left = floor(bounded.left * sourceWidth).toInt().coerceIn(0, sourceWidth - 1)
+    val top = floor(bounded.top * sourceHeight).toInt().coerceIn(0, sourceHeight - 1)
+    val right = ceil(bounded.right * sourceWidth).toInt().coerceIn(left + 1, sourceWidth)
+    val bottom = ceil(bounded.bottom * sourceHeight).toInt().coerceIn(top + 1, sourceHeight)
+    return DocumentPixelRect(left, top, right, bottom)
 }
 
 enum class DocumentCaptureProfile(
@@ -146,6 +168,8 @@ enum class DocumentCaptureProfile(
 data class DocumentCaptureSettings(
     val enabled: Boolean = true,
     val profile: DocumentCaptureProfile = DocumentCaptureProfile.STANDARD,
+    val autoResolution: Boolean = true,
+    val cleanupPaper: Boolean = true,
 )
 
 data class DocumentCaptureSize(val width: Int, val height: Int) {
@@ -164,285 +188,6 @@ internal fun DocumentCaptureProfile.selectCaptureSize(sizes: List<DocumentCaptur
     return candidates.minWithOrNull(compareBy<DocumentCaptureSize> { it.longEdge }.thenBy { it.area })
 }
 
-/** Детектор прямоугольных границ документа на preview/кадре, без внешнего CV runtime. */
-object DocumentQuadDetector {
-    private const val MAX_ANALYSIS_EDGE = 480
-    private const val THETA_COUNT = 90 // шаг 2°
-
-    fun detect(bitmap: Bitmap): DocumentQuad? {
-        if (bitmap.width < 64 || bitmap.height < 64) return null
-        val scale = min(1f, MAX_ANALYSIS_EDGE.toFloat() / max(bitmap.width, bitmap.height))
-        val w = max(1, (bitmap.width * scale).roundToInt())
-        val h = max(1, (bitmap.height * scale).roundToInt())
-        val analysis = if (w == bitmap.width && h == bitmap.height) bitmap
-        else Bitmap.createScaledBitmap(bitmap, w, h, true)
-        return try {
-            val pixels = IntArray(w * h)
-            analysis.getPixels(pixels, 0, w, 0, 0, w, h)
-            val gray = ByteArray(pixels.size)
-            for (i in pixels.indices) {
-                val c = pixels[i]
-                val r = (c ushr 16) and 0xff
-                val g = (c ushr 8) and 0xff
-                val b = c and 0xff
-                gray[i] = ((77 * r + 150 * g + 29 * b) ushr 8).toByte()
-            }
-            detectGray(w, h, gray)
-        } finally {
-            if (analysis !== bitmap) analysis.recycle()
-        }
-    }
-
-    /** Pure-array entry point used by regression tests and preview processing. */
-    internal fun detectGray(width: Int, height: Int, gray: ByteArray): DocumentQuad? {
-        if (width < 64 || height < 64 || gray.size != width * height) return null
-        val magnitude = IntArray(gray.size)
-        val gradientX = IntArray(gray.size)
-        val gradientY = IntArray(gray.size)
-        val histogram = IntArray(2041)
-        var count = 0
-        for (y in 1 until height - 1) {
-            val row = y * width
-            for (x in 1 until width - 1) {
-                val i = row + x
-                fun p(k: Int) = gray[k].toInt() and 0xff
-                val gx = -p(i - width - 1) + p(i - width + 1) - 2 * p(i - 1) + 2 * p(i + 1) - p(i + width - 1) + p(i + width + 1)
-                val gy = -p(i - width - 1) - 2 * p(i - width) - p(i - width + 1) + p(i + width - 1) + 2 * p(i + width) + p(i + width + 1)
-                val m = (abs(gx) + abs(gy)).coerceIn(0, 2040)
-                magnitude[i] = m
-                gradientX[i] = gx
-                gradientY[i] = gy
-                if (m > 0) {
-                    histogram[m]++
-                    count++
-                }
-            }
-        }
-        if (count < min(width, height)) return null
-        val percentileRank = (count * 0.82).roundToInt().coerceAtLeast(1)
-        var cumulative = 0
-        var threshold = 0
-        for (v in histogram.indices) {
-            cumulative += histogram[v]
-            if (cumulative >= percentileRank) { threshold = v; break }
-        }
-        threshold = threshold.coerceIn(45, 520)
-
-        val edgeIndices = ArrayList<Int>()
-        for (y in 2 until height - 2) {
-            val row = y * width
-            for (x in 2 until width - 2) {
-                val i = row + x
-                val m = magnitude[i]
-                if (m < threshold) continue
-                val gx = gradientX[i]
-                val gy = gradientY[i]
-                val (dx, dy) = when {
-                    abs(gx) >= abs(gy) * 2 -> 1 to 0
-                    abs(gy) >= abs(gx) * 2 -> 0 to 1
-                    gx * gy >= 0 -> 1 to 1
-                    else -> 1 to -1
-                }
-                if (m >= magnitude[i - dy * width - dx] && m >= magnitude[i + dy * width + dx]) {
-                    edgeIndices += i
-                }
-            }
-        }
-        if (edgeIndices.size < min(width, height)) return null
-
-        val rhoLimit = ceil(hypot(width.toDouble(), height.toDouble())).toInt()
-        val rhoBins = rhoLimit * 2 + 1
-        val accumulator = IntArray(THETA_COUNT * rhoBins)
-        val cosTable = DoubleArray(THETA_COUNT) { cos(Math.toRadians(it * 2.0)) }
-        val sinTable = DoubleArray(THETA_COUNT) { sin(Math.toRadians(it * 2.0)) }
-        val stride = max(1, edgeIndices.size / 14_000)
-        for (pointIndex in edgeIndices.indices step stride) {
-            val index = edgeIndices[pointIndex]
-            val x = index % width
-            val y = index / width
-            for (t in 0 until THETA_COUNT) {
-                val rho = (x * cosTable[t] + y * sinTable[t]).roundToInt() + rhoLimit
-                if (rho in 0 until rhoBins) accumulator[t * rhoBins + rho]++
-            }
-        }
-
-        val minVotes = max(24, (min(width, height) * 0.16f).roundToInt())
-        val peaks = ArrayList<HoughLine>()
-        for (t in 0 until THETA_COUNT) {
-            for (r in 3 until rhoBins - 3) {
-                val votes = accumulator[t * rhoBins + r]
-                if (votes < minVotes) continue
-                var maximum = true
-                loop@ for (dt in -1..1) for (dr in -3..3) {
-                    if (dt == 0 && dr == 0) continue
-                    val nt = t + dt
-                    val nr = r + dr
-                    if (nt in 0 until THETA_COUNT && nr in 0 until rhoBins &&
-                        accumulator[nt * rhoBins + nr] > votes
-                    ) { maximum = false; break@loop }
-                }
-                if (maximum) peaks += HoughLine(t * 2.0, (r - rhoLimit).toDouble(), votes)
-            }
-        }
-        if (peaks.isEmpty()) return null
-
-        val lines = ArrayList<HoughLine>()
-        for (line in peaks.sortedByDescending { it.votes }) {
-            if (lines.none { sameHoughLine(it, line) }) lines += line
-            if (lines.size == 24) break
-        }
-        val minSide = min(width, height) * 0.16
-        val maxSeparation = hypot(width.toDouble(), height.toDouble()) * 0.95
-        val pairs = ArrayList<LinePair>()
-        for (i in lines.indices) for (j in i + 1 until lines.size) {
-            val pair = parallelPair(lines[i], lines[j]) ?: continue
-            if (pair.separation < minSide || pair.separation > maxSeparation) continue
-            pairs += pair
-        }
-        if (pairs.size < 2) return null
-
-        fun edgeCoverage(a: PointD, b: PointD): Double {
-            val steps = max(12, (distance(a, b) / 6.0).roundToInt())
-            var supported = 0
-            for (step in 0..steps) {
-                val fraction = step.toDouble() / steps
-                val x = (a.x + (b.x - a.x) * fraction).roundToInt()
-                val y = (a.y + (b.y - a.y) * fraction).roundToInt()
-                var hasEdge = false
-                loop@ for (dy in -2..2) for (dx in -2..2) {
-                    val px = x + dx
-                    val py = y + dy
-                    if (px in 1 until width - 1 && py in 1 until height - 1 &&
-                        magnitude[py * width + px] >= threshold
-                    ) {
-                        hasEdge = true
-                        break@loop
-                    }
-                }
-                if (hasEdge) supported++
-            }
-            return supported.toDouble() / (steps + 1)
-        }
-
-        var best: Candidate? = null
-        for (i in pairs.indices) for (j in i + 1 until pairs.size) {
-            val a = pairs[i]
-            val b = pairs[j]
-            if (a.a === b.a || a.a === b.b || a.b === b.a || a.b === b.b) continue
-            val angle = angleDifference(a.angle, b.angle)
-            if (angle !in 68.0..112.0) continue
-            val raw = listOf(
-                intersect(a.a, b.a) ?: continue,
-                intersect(a.a, b.b) ?: continue,
-                intersect(a.b, b.a) ?: continue,
-                intersect(a.b, b.b) ?: continue,
-            )
-            if (raw.any { it.x < 0.0 || it.y < 0.0 || it.x > width - 1.0 || it.y > height - 1.0 }) continue
-            val ordered = orderCorners(raw) ?: continue
-            val area = polygonArea(ordered)
-            val areaRatio = area / (width.toDouble() * height)
-            if (areaRatio !in 0.12..0.94 || !isConvex(ordered)) continue
-            val sides = ordered.indices.map { k -> distance(ordered[k], ordered[(k + 1) % 4]) }
-            if (sides.minOrNull()!! < minSide) continue
-            val continuity = ordered.indices.map { k -> edgeCoverage(ordered[k], ordered[(k + 1) % 4]) }
-            if (continuity.any { it < 0.40 }) continue
-            val aspect = max(sides[0], sides[2]) / min(sides[1], sides[3]).coerceAtLeast(1.0)
-            if (aspect !in 0.24..4.2) continue
-            val support = minOf(a.a.votes, a.b.votes, b.a.votes, b.b.votes)
-            val confidence = (support / (min(width, height) * 0.38f)).coerceIn(0f, 1f)
-            if (confidence < 0.25f) continue
-            val score = support + (a.support + b.support) * 0.12 +
-                areaRatio * min(width, height) * 0.42 + continuity.minOrNull()!! * min(width, height) * 0.15
-            if (best == null || score > best!!.score) best = Candidate(ordered, confidence, score)
-        }
-        val result = best ?: return null
-        return DocumentQuad(
-            topLeft = result.points[0].normalized(width, height),
-            topRight = result.points[1].normalized(width, height),
-            bottomRight = result.points[2].normalized(width, height),
-            bottomLeft = result.points[3].normalized(width, height),
-            confidence = result.confidence,
-        )
-    }
-
-    private data class HoughLine(val angle: Double, val rho: Double, val votes: Int)
-    private data class LinePair(val a: HoughLine, val b: HoughLine, val angle: Double, val separation: Double) {
-        val support: Int get() = a.votes + b.votes
-    }
-    private data class PointD(val x: Double, val y: Double) {
-        fun normalized(w: Int, h: Int) = DocumentPoint((x / w).toFloat(), (y / h).toFloat())
-    }
-    private data class Candidate(val points: List<PointD>, val confidence: Float, val score: Double)
-
-    private fun sameHoughLine(a: HoughLine, b: HoughLine): Boolean {
-        val (ba, br) = align(b, a.angle)
-        return angleDifference(a.angle, ba) < 5.0 && abs(a.rho - br) < 18.0
-    }
-
-    private fun align(line: HoughLine, referenceAngle: Double): Pair<Double, Double> {
-        var angle = line.angle
-        var rho = line.rho
-        while (angle - referenceAngle > 90.0) { angle -= 180.0; rho = -rho }
-        while (angle - referenceAngle < -90.0) { angle += 180.0; rho = -rho }
-        return angle to rho
-    }
-
-    private fun parallelPair(first: HoughLine, second: HoughLine): LinePair? {
-        val (angleB, rhoB) = align(second, first.angle)
-        if (abs(angleB - first.angle) > 12.0) return null
-        val mean = ((first.angle + angleB) / 2.0).let { ((it % 180.0) + 180.0) % 180.0 }
-        return LinePair(first, second, mean, abs(first.rho - rhoB))
-    }
-
-    private fun angleDifference(a: Double, b: Double): Double {
-        val raw = abs(a - b) % 180.0
-        return min(raw, 180.0 - raw)
-    }
-
-    private fun intersect(a: HoughLine, b: HoughLine): PointD? {
-        val a1 = Math.toRadians(a.angle)
-        val b1 = Math.toRadians(b.angle)
-        val ca = cos(a1); val sa = sin(a1)
-        val cb = cos(b1); val sb = sin(b1)
-        val det = ca * sb - sa * cb
-        if (abs(det) < 1e-5) return null
-        return PointD((a.rho * sb - b.rho * sa) / det, (ca * b.rho - cb * a.rho) / det)
-    }
-
-    private fun orderCorners(points: List<PointD>): List<PointD>? {
-        val cx = points.sumOf { it.x } / 4.0
-        val cy = points.sumOf { it.y } / 4.0
-        val around = points.sortedBy { atan2(it.y - cy, it.x - cx) }
-        val start = around.indices.minByOrNull { around[it].x + around[it].y } ?: return null
-        val ordered = List(4) { around[(start + it) % 4] }
-        if (ordered.indices.any { i -> distance(ordered[i], ordered[(i + 1) % 4]) < 2.0 }) return null
-        return ordered
-    }
-
-    private fun isConvex(points: List<PointD>): Boolean {
-        var sign = 0
-        for (i in points.indices) {
-            val a = points[i]
-            val b = points[(i + 1) % 4]
-            val c = points[(i + 2) % 4]
-            val cross = (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x)
-            if (abs(cross) < 1.0) return false
-            val current = if (cross > 0) 1 else -1
-            if (sign != 0 && sign != current) return false
-            sign = current
-        }
-        return true
-    }
-
-    private fun polygonArea(points: List<PointD>): Double = abs(points.indices.sumOf { i ->
-        val a = points[i]
-        val b = points[(i + 1) % points.size]
-        a.x * b.y - b.x * a.y
-    }) / 2.0
-
-    private fun distance(a: PointD, b: PointD): Double = hypot(a.x - b.x, a.y - b.y)
-}
-
 internal data class JpegByteFit(
     val bytes: ByteArray,
     val quality: Int,
@@ -450,7 +195,7 @@ internal data class JpegByteFit(
     val minQualityBytes: ByteArray,
 )
 
-/** Максимизирует JPEG quality под byte cap, не предполагая точную линейность размера файла. */
+/** Maximizes JPEG quality under a byte cap without assuming linear file-size behavior. */
 internal object JpegByteTargetSearch {
     fun choose(
         targetBytes: Int,
@@ -490,25 +235,33 @@ internal object JpegByteTargetSearch {
 
 data class DocumentImageResult(
     val bytes: ByteArray,
-    val detected: Boolean,
+    val cropped: Boolean,
+    val cleanupApplied: Boolean,
     val targetReached: Boolean?,
     val quality: Int,
     val width: Int,
     val height: Int,
 )
 
-/** Перспективное выравнивание, ресайз и bounded-size JPEG encode для камеры. */
+/** Axis-aligned manual frame crop, resize, and bounded-size JPEG encoding for camera captures. */
 object DocumentImageProcessor {
     private const val MIN_LONG_EDGE = 720
 
+    /**
+     * Applies EXIF orientation, crops the provided normalized viewport frame (or an A4 default),
+     * then applies the existing overlay, size policy, and JPEG byte-target search.
+     */
     fun processJpeg(
         jpeg: ByteArray,
         profile: DocumentCaptureProfile,
         stamp: CameraOverlaySettings,
         timestampMillis: Long,
         fitByteTarget: Boolean,
-        quadOverride: DocumentQuad? = null,
+        frame: DocumentFrame? = null,
         manualViewportAspect: Float? = null,
+        cleanupPaper: Boolean = true,
+        outputFormat: CompressionMethod = CompressionMethod.ANDROID,
+        cacheDir: File,
     ): DocumentImageResult {
         val exifOrientation = ExifInterface(ByteArrayInputStream(jpeg)).getAttributeInt(
             ExifInterface.TAG_ORIENTATION,
@@ -518,17 +271,37 @@ object DocumentImageProcessor {
             ?: error("Не удалось декодировать снимок камеры")
         val oriented = decoded.applyExifOrientation(exifOrientation)
         try {
-            val quad = quadOverride?.let {
-                mapViewportQuadToFrame(it, oriented.width.toFloat() / oriented.height, manualViewportAspect)
-            } ?: DocumentQuadDetector.detect(oriented)?.takeIf { it.isReliableAutomaticCandidate() }
-            val warped = quad?.let { perspectiveCrop(oriented, it, profile.maxLongEdge) }
-            val source = warped ?: oriented
+            val viewportAspect = manualViewportAspect?.takeIf { it > 0f }
+                ?: oriented.width.toFloat() / oriented.height
+            val viewportFrame = frame ?: defaultDocumentFrame(
+                viewportWidth = (viewportAspect * 10000f).roundToInt().coerceAtLeast(1),
+                viewportHeight = 10000,
+            )
+            val sourceFrame = mapViewportFrameToSource(
+                viewportFrame,
+                sourceAspect = oriented.width.toFloat() / oriented.height,
+                viewportAspect = viewportAspect,
+            )
+            val cropRect = documentFrameToPixelRect(sourceFrame, oriented.width, oriented.height)
+            val cropped = Bitmap.createBitmap(oriented, cropRect.left, cropRect.top, cropRect.width, cropRect.height)
+            val enhanced = if (cleanupPaper) {
+                try {
+                    DocumentPaperCleanup.clean(cropped)
+                } catch (failure: OutOfMemoryError) {
+                    throw failure
+                } catch (_: Exception) {
+                    null
+                } catch (_: LinkageError) {
+                    null
+                }
+            } else null
+            val source = enhanced ?: cropped
             try {
                 var edge = min(profile.maxLongEdge, max(source.width, source.height))
                 var final: EncodedAtEdge? = null
                 var attemptNumber = 0
                 while (attemptNumber++ < 5) {
-                    val attempt = encodeAtEdge(source, edge, profile, stamp, timestampMillis, fitByteTarget)
+                    val attempt = encodeAtEdge(source, edge, profile, stamp, timestampMillis, fitByteTarget, outputFormat, cacheDir)
                     final = attempt
                     if (attempt.targetReached != false || edge <= MIN_LONG_EDGE) break
                     val minSize = attempt.minQualitySize.coerceAtLeast(1)
@@ -537,17 +310,19 @@ object DocumentImageProcessor {
                     if (next >= edge) break
                     edge = next
                 }
-                val result = final ?: error("Не удалось сформировать JPEG")
+                val result = final ?: error("Не удалось сформировать файл изображения")
                 return DocumentImageResult(
                     bytes = result.bytes,
-                    detected = warped != null,
+                    cropped = true,
+                    cleanupApplied = enhanced != null,
                     targetReached = if (fitByteTarget) result.targetReached else null,
                     quality = result.quality,
                     width = result.width,
                     height = result.height,
                 )
             } finally {
-                if (source !== oriented) source.recycle()
+                if (enhanced != null && enhanced !== cropped) enhanced.recycle()
+                if (cropped !== oriented) cropped.recycle()
             }
         } finally {
             oriented.recycle()
@@ -563,31 +338,6 @@ object DocumentImageProcessor {
         val height: Int,
     )
 
-    internal fun mapViewportQuadToFrame(
-        quad: DocumentQuad,
-        sourceAspect: Float,
-        viewportAspect: Float?,
-    ): DocumentQuad {
-        if (viewportAspect == null || sourceAspect <= 0f || viewportAspect <= 0f ||
-            kotlin.math.abs(sourceAspect - viewportAspect) < 0.001f
-        ) return quad
-        val points = quad.points().map { point ->
-            if (sourceAspect > viewportAspect) {
-                val visibleFraction = (viewportAspect / sourceAspect).coerceIn(0f, 1f)
-                DocumentPoint((point.x - 0.5f) * visibleFraction + 0.5f, point.y)
-            } else {
-                val visibleFraction = (sourceAspect / viewportAspect).coerceIn(0f, 1f)
-                DocumentPoint(point.x, (point.y - 0.5f) * visibleFraction + 0.5f)
-            }
-        }
-        return quad.copy(
-            topLeft = points[0],
-            topRight = points[1],
-            bottomRight = points[2],
-            bottomLeft = points[3],
-        )
-    }
-
     private fun encodeAtEdge(
         source: Bitmap,
         edge: Int,
@@ -595,15 +345,19 @@ object DocumentImageProcessor {
         stamp: CameraOverlaySettings,
         timestampMillis: Long,
         fitByteTarget: Boolean,
+        outputFormat: CompressionMethod,
+        cacheDir: File,
     ): EncodedAtEdge {
         val scaled = scaledCopy(source, edge)
         try {
             CameraOverlayRenderer.drawOnBitmap(scaled, stamp, timestampMillis)
             if (!fitByteTarget) {
-                val bytes = encodeJpeg(scaled, 95)
+                val bytes = CameraPhotoEncoder.encode(scaled, outputFormat, 95, cacheDir)
                 return EncodedAtEdge(bytes, 95, null, bytes.size, scaled.width, scaled.height)
             }
-            val fit = JpegByteTargetSearch.choose(profile.maxBytes) { quality -> encodeJpeg(scaled, quality) }
+            val fit = JpegByteTargetSearch.choose(profile.maxBytes) { quality ->
+                CameraPhotoEncoder.encode(scaled, outputFormat, quality, cacheDir)
+            }
             return EncodedAtEdge(
                 fit.bytes,
                 fit.quality,
@@ -629,65 +383,4 @@ object DocumentImageProcessor {
         return mutable ?: error("Не удалось подготовить bitmap для кодирования")
     }
 
-    private fun perspectiveCrop(source: Bitmap, quad: DocumentQuad, maxEdge: Int): Bitmap? {
-        if (!isValidQuad(quad)) return null
-        val pts = quad.points().map { p ->
-            DocumentPoint(
-                (p.x * source.width).coerceIn(0f, (source.width - 1).toFloat()),
-                (p.y * source.height).coerceIn(0f, (source.height - 1).toFloat()),
-            )
-        }
-        fun side(a: Int, b: Int): Double = hypot(
-            (pts[a].x - pts[b].x).toDouble(),
-            (pts[a].y - pts[b].y).toDouble(),
-        )
-        val outW = ((side(0, 1) + side(3, 2)) / 2.0).roundToInt().coerceAtLeast(1)
-        val outH = ((side(0, 3) + side(1, 2)) / 2.0).roundToInt().coerceAtLeast(1)
-        if (outW < 80 || outH < 80) return null
-        val scale = min(1.0, maxEdge.toDouble() / max(outW, outH))
-        val w = max(1, (outW * scale).roundToInt())
-        val h = max(1, (outH * scale).roundToInt())
-        val src = floatArrayOf(
-            pts[0].x, pts[0].y, pts[1].x, pts[1].y,
-            pts[2].x, pts[2].y, pts[3].x, pts[3].y,
-        )
-        val dst = floatArrayOf(0f, 0f, w.toFloat(), 0f, w.toFloat(), h.toFloat(), 0f, h.toFloat())
-        val matrix = Matrix()
-        if (!matrix.setPolyToPoly(src, 0, dst, 0, 4)) return null
-        val output = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        Canvas(output).apply {
-            drawColor(Color.WHITE)
-            drawBitmap(source, matrix, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
-        }
-        return output
-    }
-
-    private fun isValidQuad(quad: DocumentQuad): Boolean {
-        val points = quad.points()
-        var sign = 0
-        for (i in points.indices) {
-            val a = points[i]
-            val b = points[(i + 1) % 4]
-            val c = points[(i + 2) % 4]
-            val cross = (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x)
-            if (kotlin.math.abs(cross) < 0.0005f) return false
-            val current = if (cross > 0f) 1 else -1
-            if (sign != 0 && sign != current) return false
-            sign = current
-        }
-        val area = kotlin.math.abs(points.indices.sumOf { i ->
-            val a = points[i]
-            val b = points[(i + 1) % 4]
-            (a.x * b.y - b.x * a.y).toDouble()
-        }) / 2.0
-        return area in 0.04..0.96
-    }
-
-    private fun encodeJpeg(bitmap: Bitmap, quality: Int): ByteArray {
-        val out = ByteArrayOutputStream()
-        check(bitmap.compress(Bitmap.CompressFormat.JPEG, quality.coerceIn(1, 100), out)) {
-            "Не удалось сжать снимок в JPEG"
-        }
-        return out.toByteArray()
-    }
 }
