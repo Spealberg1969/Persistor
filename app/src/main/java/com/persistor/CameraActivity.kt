@@ -169,11 +169,8 @@ fun CameraScreen(angleState: MutableIntState) {
 
     val config = LocalConfiguration.current
     val landscape = config.screenWidthDp > config.screenHeightDp
-    val cleanPreviewThumbnailSize = minOf(
-        320.dp,
-        config.screenHeightDp.dp * (if (landscape) 0.70f else 0.34f),
-        config.screenWidthDp.dp * (if (landscape) 0.40f else 0.62f),
-    ).coerceAtLeast(96.dp)
+    val cleanControlBarHeight = 132.dp
+    val cleanThumbnailSize = 112.dp
     val rotation = displayRotation(activity)
     var orientationLocked by remember { mutableStateOf(false) }
     var lockedCaptureAngle by remember { mutableIntStateOf(angleState.intValue) }
@@ -851,6 +848,21 @@ fun CameraScreen(angleState: MutableIntState) {
         }
     }
 
+    val cleanBottomBar: @Composable () -> Unit = {
+        Row(
+            Modifier.fillMaxWidth().height(cleanControlBarHeight)
+                .background(Color.Black.copy(alpha = 0.62f))
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (shots.isNotEmpty()) thumb(cleanThumbnailSize)
+            Spacer(Modifier.weight(1f))
+            orientationLockBtn()
+            Spacer(Modifier.width(8.dp))
+            shutter()
+        }
+    }
+
     // ---- Превью: всегда в одном месте дерева, поэтому при повороте не пересоздаётся ----
     val preview: @Composable () -> Unit = {
         when {
@@ -1060,7 +1072,9 @@ fun CameraScreen(angleState: MutableIntState) {
     Box(Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
             Box(
-                Modifier.fillMaxSize(),
+                Modifier.fillMaxSize().then(
+                    if (cameraSettingsVisible) Modifier else Modifier.padding(bottom = cleanControlBarHeight),
+                ),
                 contentAlignment = if (landscape) Alignment.CenterStart else Alignment.Center,
             ) { preview() }
 
@@ -1109,16 +1123,7 @@ fun CameraScreen(angleState: MutableIntState) {
                     ) {
                         settingsVisibilityBtn()
                     }
-                    Row(
-                        Modifier.align(Alignment.BottomEnd).padding(8.dp)
-                            .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(56.dp))
-                            .padding(6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        orientationLockBtn()
-                        Spacer(Modifier.width(8.dp))
-                        shutter()
-                    }
+                    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) { cleanBottomBar() }
                 }
             } else {
                 if (cameraSettingsVisible) {
@@ -1174,26 +1179,7 @@ fun CameraScreen(angleState: MutableIntState) {
                     ) {
                         settingsVisibilityBtn()
                     }
-                    Row(
-                        Modifier.align(Alignment.BottomEnd).padding(horizontal = 16.dp, vertical = 12.dp)
-                            .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(56.dp))
-                            .padding(6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        orientationLockBtn()
-                        Spacer(Modifier.width(8.dp))
-                        shutter()
-                    }
-                }
-            }
-            if (!cameraSettingsVisible && shots.isNotEmpty()) {
-                Box(
-                    Modifier.align(Alignment.BottomStart)
-                        .padding(start = 8.dp, bottom = if (landscape) 8.dp else 120.dp)
-                        .background(Color.Black.copy(alpha = 0.34f), RoundedCornerShape(14.dp))
-                        .padding(6.dp),
-                ) {
-                    thumb(cleanPreviewThumbnailSize)
+                    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) { cleanBottomBar() }
                 }
             }
         }
