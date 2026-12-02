@@ -7,6 +7,12 @@ import org.junit.Test
 
 class DocumentPaperCleanupTest {
     @Test
+    fun usesConservativePaperThresholdAndChromaLimit() {
+        assertEquals(232, DocumentPaperCleanup.PAPER_THRESHOLD)
+        assertEquals(32, DocumentPaperCleanup.MAX_THRESHOLD_CHROMA)
+    }
+
+    @Test
     fun normalizesLowFrequencyPaperGradient() {
         val gray = intArrayOf(180, 195, 210, 225, 240)
         val pixels = IntArray(gray.size) { 0xff000000.toInt() or (gray[it] shl 16) or (gray[it] shl 8) or gray[it] }
@@ -86,6 +92,23 @@ class DocumentPaperCleanupTest {
 
         assertNotSame("Pure helper must allocate a new result", pixels, cleaned)
         assertTrue("A flat-white page should remain pixel-identical", pixels.contentEquals(cleaned))
+    }
+
+    @Test
+    fun widenedPaperMaskWhitensMildTintButPreservesMoreChromaticMarks() {
+        val mildPaperTint = 0xfff6e6d6.toInt() // chroma 32: inside the paper mask
+        val coloredMark = 0xffffeedd.toInt() // chroma 34: outside the paper mask
+
+        assertEquals(
+            "Mild paper tint should be whitened",
+            0xffffffff.toInt(),
+            DocumentPaperCleanup.whitenThresholdedNearWhitePixel(mildPaperTint, aboveThreshold = true),
+        )
+        assertEquals(
+            "More chromatic marks should remain unchanged",
+            coloredMark,
+            DocumentPaperCleanup.whitenThresholdedNearWhitePixel(coloredMark, aboveThreshold = true),
+        )
     }
 
     @Test

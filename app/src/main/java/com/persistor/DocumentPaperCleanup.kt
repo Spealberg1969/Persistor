@@ -16,13 +16,13 @@ import kotlin.math.roundToInt
 object DocumentPaperCleanup {
     private const val MAX_BACKGROUND_EDGE = 640
     private const val PAPER_WHITE = 248f
-    private const val PAPER_THRESHOLD = 240
-    private const val MAX_THRESHOLD_CHROMA = 26
+    internal const val PAPER_THRESHOLD = 232
+    internal const val MAX_THRESHOLD_CHROMA = 32
     private const val THRESHOLD_BATCH_ROWS = 32
     private const val MIN_NEUTRAL_LUMA = 100f
-    private const val MAX_BACKGROUND_CHROMA = 26
+    private const val MAX_BACKGROUND_CHROMA = 32
     private const val FULL_PROTECTION_CHROMA = 14
-    private const val NO_ADJUSTMENT_CHROMA = 26
+    private const val NO_ADJUSTMENT_CHROMA = 32
 
     /**
      * Returns a distinct, mutable ARGB_8888 bitmap. Failures are propagated to the caller;
@@ -168,9 +168,10 @@ object DocumentPaperCleanup {
             check(weightedMat.put(0, 0, weightedLuminance) > 0) { "OpenCV rejected paper luminance samples" }
             check(weightsMat.put(0, 0, candidateWeight) > 0) { "OpenCV rejected paper confidence samples" }
 
-            // Blur only the small estimation maps, not the source image. The normalized
-            // weighted average excludes dark ink and the broad blur removes local detail.
-            val sigma = (min(width, height) * 0.035).coerceIn(2.0, 18.0)
+            // Blur only the bounded estimation maps, not the source image. The normalized
+            // weighted average excludes dark ink; the smaller scale follows uneven paper
+            // illumination more locally while keeping writing out of the correction field.
+            val sigma = (min(width, height) * 0.025).coerceIn(2.0, 12.0)
             val kernel = Size(0.0, 0.0)
             Imgproc.GaussianBlur(weightedMat, blurredWeightedMat, kernel, sigma, sigma)
             Imgproc.GaussianBlur(weightsMat, blurredWeightsMat, kernel, sigma, sigma)
