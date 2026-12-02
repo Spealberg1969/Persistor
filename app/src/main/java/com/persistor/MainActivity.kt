@@ -1,10 +1,14 @@
 package com.persistor
 
 import android.Manifest
+import android.app.TimePickerDialog
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
+import android.text.format.DateFormat
 import android.util.Patterns
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -40,6 +44,7 @@ import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.Lifecycle
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -66,6 +71,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        ScheduledProcessingAlarm.restoreIfPending(this)
         vm.refreshImages()   // подхватываем снимки, сделанные камерой
     }
 
@@ -109,6 +115,10 @@ fun MainScreen(vm: MainViewModel) {
     var subjectEdit by remember { mutableStateOf<String?>(null) }
     var formatMenuExpanded by remember { mutableStateOf(false) }
     var previewIndex by rememberSaveable { mutableIntStateOf(-1) }
+    var timerSnapshot by remember { mutableStateOf(ScheduledProcessingAlarm.snapshot(ctx)) }
+    var timerNotificationsAvailable by remember { mutableStateOf(ScheduledProcessingAlarm.notificationsAvailable(ctx)) }
+    var exactAlarmAllowed by remember { mutableStateOf(ScheduledProcessingAlarm.canScheduleExactAlarms(ctx)) }
+    val timerDateFormat = remember { SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault()) }
 
     BackHandler(enabled = showStats) { showStats = false }
     BackHandler(enabled = previewIndex >= 0 && !showStats) { previewIndex = -1 }
@@ -120,23 +130,72 @@ fun MainScreen(vm: MainViewModel) {
         ) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
-    // Быстрый режим: отсчёт 5 секунд, затем обработка всех файлов
-    var quickHandled by rememberSaveable { mutableStateOf(false) }
-    var countdown by remember { mutableStateOf<Int?>(null) }
-    val ready = s.output != null && s.archive != null && s.images.isNotEmpty() && !running
+    LaunchedEffect(Unit) {
+        while (true) {
+            timerSnapshot = ScheduledProcessingAlarm.snapshot(ctx)
+            timerNotificationsAvailable = ScheduledProcessingAlarm.notificationsAvailable(ctx)
+            exactAlarmAllowed = ScheduledProcessingAlarm.canScheduleExactAlarms(ctx)
+            delay(1000)
+        }
+    }
+
+    fun requestTimerPermissions() {
+        if (!ScheduledProcessingAlarm.notificationsAvailable(ctx)) {
+            if (Build.VERSION.SDK_INT >= 33 &&
+                ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+            ) {
+                notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                val intent = if (Build.VERSION.SDK_INT >= 26) {
+                    Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)
+                } else {
+                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}"))
+                }
+                runCatching { activity.startActivity(intent) }
+            }
+            return
+        }
+        if (!ScheduledProcessingAlarm.canScheduleExactAlarms(ctx) && Build.VERSION.SDK_INT >= 31) {
+            val intent = Intent(
+                Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                Uri.parse("package:${ctx.packageName}"),
+            )
+            runCatching { activity.startActivity(intent) }
+        }
+    }
+
+    fun openProcessingTimePicker() {
+        if (!ScheduledProcessingAlarm.notificationsAvailable(ctx) ||
+            !ScheduledProcessingAlarm.canScheduleExactAlarms(ctx)
+        ) {
+            requestTimerPermissions()
+            return
+        }
+        val now = Calendar.getInstance()
+        TimePickerDialog(
+            ctx,
+            { _, hour, minute ->
+                try {
+                    val at = ScheduledProcessingAlarm.schedule(ctx, hour, minute)
+                    timerSnapshot = ScheduledProcessingAlarm.snapshot(ctx)
+                    Toast.makeText(
+                        ctx,
+                        "Обработка назначена на ${timerDateFormat.format(Date(at))}",
+                        Toast.LENGTH_LONG,
+                    ).show()
+                } catch (failure: Exception) {
+                    Toast.makeText(ctx, failure.message ?: "Не удалось назначить обработку", Toast.LENGTH_LONG).show()
+                }
+            },
+            now.get(Calendar.HOUR_OF_DAY),
+            now.get(Calendar.MINUTE),
+            DateFormat.is24HourFormat(ctx),
+        ).show()
+    }
+
     LaunchedEffect(s.images.size) {
         if (previewIndex >= s.images.size) previewIndex = -1
-    }
-    LaunchedEffect(s.quickMode, ready, quickHandled) {
-        if (s.quickMode && ready && !quickHandled) {
-            try {
-                for (i in 5 downTo 1) { countdown = i; delay(1000) }
-                quickHandled = true
-                vm.process(all = true)
-            } finally {
-                countdown = null
-            }
-        }
     }
 
     // Автоматически открыть Gmail, когда обработка закончилась и приложение на экране
@@ -283,7 +342,62 @@ fun MainScreen(vm: MainViewModel) {
                     }
                     SwitchRow("Удалять папку со сжатыми файлами после архивации", s.settings.deleteTempFolder, vm::setDeleteTemp)
                     SwitchRow("Удалять исходные фото и PDF после успешной архивации", s.settings.deleteOriginals, vm::setDeleteOriginals)
-                    SwitchRow("Быстрый режим: при запуске обработать все файлы (отсчёт 5 с)", s.quickMode, vm::setQuickMode)
+
+                    HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                    PText("Запуск обработки по таймеру", style = MaterialTheme.typography.titleSmall)
+                    Text(
+                        "Одноразовый запуск по местному времени. В момент срабатывания появится отменяемый 10-секундный отсчёт, затем будут обработаны все доступные файлы и создан ZIP.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    when (timerSnapshot.phase) {
+                        ProcessingTimerPhase.NONE -> PText("Таймер не назначен", style = MaterialTheme.typography.bodySmall)
+                        ProcessingTimerPhase.SCHEDULED -> PText(
+                            "Назначено: ${timerSnapshot.scheduledAtMillis?.let { timerDateFormat.format(Date(it)) } ?: "—"}",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                        ProcessingTimerPhase.COUNTDOWN -> {
+                            val remaining = (((timerSnapshot.countdownEndsAtMillis ?: 0L) - System.currentTimeMillis() + 999L) / 1000L).coerceAtLeast(0L)
+                            PText("Идёт отсчёт: обработка начнётся через $remaining с", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        POutlinedButton(
+                            onClick = ::openProcessingTimePicker,
+                            enabled = !running && s.output != null && s.archive != null,
+                            modifier = Modifier.weight(1f),
+                        ) { Text(if (timerSnapshot.phase == ProcessingTimerPhase.NONE) "Выбрать время" else "Изменить время") }
+                        if (timerSnapshot.phase != ProcessingTimerPhase.NONE) {
+                            PButton(onClick = {
+                                ScheduledProcessingAlarm.cancel(ctx)
+                                timerSnapshot = ScheduledProcessingAlarm.snapshot(ctx)
+                            }) { Text("Отмена") }
+                        }
+                    }
+                    Text(
+                        "Уведомления: ${if (timerNotificationsAvailable) "разрешены" else "не разрешены"} · точный будильник: ${if (exactAlarmAllowed) "разрешён" else "не разрешён"}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (!timerNotificationsAvailable || !exactAlarmAllowed) {
+                        POutlinedButton(onClick = ::requestTimerPermissions) {
+                            Text("Запросить недостающие разрешения")
+                        }
+                    }
+                    Text(
+                        "На экране блокировки отображаются отсчёт и кнопка «Отмена». Их видимость зависит от системных настроек Android.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        if (s.settings.deleteOriginals) {
+                            "Сейчас удаление оригиналов включено: при таймерном запуске исходники будут удалены только после успешной проверки архива."
+                        } else {
+                            "Удаление оригиналов сейчас выключено; таймер применит текущую настройку на момент запуска."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (s.settings.deleteOriginals) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
 
                     Spacer(Modifier.height(8.dp))
                     PText("Тема", style = MaterialTheme.typography.titleSmall)
@@ -460,15 +574,6 @@ fun MainScreen(vm: MainViewModel) {
             text = { Text("После создания и проверки архива исходные изображения и PDF будут удалены безвозвратно.") },
             confirmButton = { PButton(onClick = { confirmDelete = false; vm.process() }) { Text("Продолжить") } },
             dismissButton = { PButton(onClick = { confirmDelete = false }) { Text("Отмена") } },
-        )
-    }
-
-    countdown?.let { c ->
-        AlertDialog(
-            onDismissRequest = {},
-            title = { Text("Быстрый режим") },
-            text = { Text("Обработка всех ${s.images.size} файлов начнётся через $c с") },
-            confirmButton = { PButton(onClick = { quickHandled = true }) { Text("Отмена") } },
         )
     }
 

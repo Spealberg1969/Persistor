@@ -80,6 +80,14 @@ import java.io.File
 private const val MAX_PDF_SESSION_PAGES = 100
 private const val MAX_PDF_SESSION_BYTES = 256L * 1024L * 1024L
 
+internal fun cleanPortraitThumbnailSize(
+    screenWidthDp: Dp,
+    desiredThumbnailSize: Dp = 132.dp,
+): Dp {
+    val availableWidth = (screenWidthDp.value - 32f - 160f).coerceAtLeast(0f)
+    return minOf(desiredThumbnailSize.value, availableWidth).dp
+}
+
 /**
  * Камера Persistor. Экран вращается вместе с телефоном по датчику положения,
  * независимо от системной настройки автоповорота (screenOrientation = fullSensor).
@@ -170,7 +178,8 @@ fun CameraScreen(angleState: MutableIntState) {
     val config = LocalConfiguration.current
     val landscape = config.screenWidthDp > config.screenHeightDp
     val cleanControlBarHeight = 132.dp
-    val cleanThumbnailSize = 112.dp
+    val cleanThumbnailSize = 132.dp
+    val cleanLandscapeThumbnailSize = 112.dp
     val cleanLandscapeRailWidth = 230.dp
     val rotation = displayRotation(activity)
     var orientationLocked by remember { mutableStateOf(false) }
@@ -850,17 +859,21 @@ fun CameraScreen(angleState: MutableIntState) {
     }
 
     val cleanBottomBar: @Composable () -> Unit = {
-        Row(
+        BoxWithConstraints(
             Modifier.fillMaxWidth().height(cleanControlBarHeight)
-                .background(Color.Black.copy(alpha = 0.62f))
-                .padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
+                .background(Color.Black.copy(alpha = 0.62f)),
         ) {
-            if (shots.isNotEmpty()) thumb(cleanThumbnailSize)
-            Spacer(Modifier.weight(1f))
-            orientationLockBtn()
-            Spacer(Modifier.width(8.dp))
-            shutter()
+            val thumbnailSize = cleanPortraitThumbnailSize(maxWidth, cleanThumbnailSize)
+            Row(
+                Modifier.fillMaxSize().padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (shots.isNotEmpty()) thumb(thumbnailSize)
+                Spacer(Modifier.weight(1f))
+                orientationLockBtn()
+                Spacer(Modifier.width(8.dp))
+                shutter()
+            }
         }
     }
 
@@ -1128,7 +1141,7 @@ fun CameraScreen(angleState: MutableIntState) {
                         settingsVisibilityBtn()
                         Spacer(Modifier.weight(1f))
                         if (shots.isNotEmpty()) {
-                            thumb(cleanThumbnailSize)
+                            thumb(cleanLandscapeThumbnailSize)
                             Spacer(Modifier.height(12.dp))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {

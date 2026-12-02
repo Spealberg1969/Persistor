@@ -19,10 +19,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.io.File
 
-/** Фоновая обработка: работает с уведомлением, не прерывается при сворачивании приложения. */
+/** Background processing runs under a visible dataSync foreground-service notification. */
 class ProcessingService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     @Volatile private var running = false
@@ -33,44 +34,69 @@ class ProcessingService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         createChannels()
-        val job = ProcessingState.job
-        // startForeground нужно вызвать сразу, иначе система завершит приложение
-        ServiceCompat.startForeground(
-            this, ID_PROGRESS, progressNotification("Запуск…", 0, job?.images?.size ?: 0), fgsType()
-        )
-        if (job == null) {
-            stopForeground(STOP_FOREGROUND_REMOVE)
-            stopSelf()
+        if (running) return START_NOT_STICKY
+
+        val scheduled = intent?.action == ACTION_RUN_SCHEDULED
+        val initialJob = ProcessingState.job
+        if (initialJob == null && !scheduled) {
+            stopSelf(startId)
             return START_NOT_STICKY
         }
-        if (running) return START_NOT_STICKY
-        running = true
 
-        val wl = (getSystemService(Context.POWER_SERVICE) as PowerManager)
+        running = true
+        if (scheduled) {
+            ProcessingState.result.value = null
+            ProcessingState.progress.value = ProcessProgress(true, "Подготовка таймерной обработки…", 0, 0)
+        }
+        // startForeground must be called immediately; scheduled jobs are rebuilt asynchronously below.
+        ServiceCompat.startForeground(
+            this,
+            ID_PROGRESS,
+            progressNotification(
+                if (scheduled) "Подготовка таймерной обработки…" else "Запуск…",
+                0,
+                initialJob?.images?.size ?: 0,
+            ),
+            fgsType(),
+        )
+
+        val wakeLock = (getSystemService(Context.POWER_SERVICE) as PowerManager)
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "persistor:process")
-        wl.acquire(30 * 60 * 1000L)
+        wakeLock.acquire(30 * 60 * 1000L)
 
         scope.launch {
+            var activeJob: ProcessJob? = initialJob
             val finalResult: ProcessResult = try {
-                val res = Processor(applicationContext).run(
-                    job.images, job.outputTree, job.archiveTree, job.settings
-                ) { msg, cur, tot ->
-                    ProcessingState.progress.value = ProcessProgress(true, msg, cur, tot)
-                    nm.notify(ID_PROGRESS, progressNotification(msg, cur, tot))
+                val job = activeJob ?: buildScheduledJob().also {
+                    activeJob = it
+                    ProcessingState.job = it
+                    ProcessingState.progress.value = ProcessProgress(true, "Запуск…", 0, it.images.size)
+                    nm.notify(ID_PROGRESS, progressNotification("Запуск…", 0, it.images.size))
                 }
-                if (res is ProcessResult.Success) {
-                    val share = try { prepareShareUri(res) } catch (e: Exception) { null }
-                    res.copy(shareUri = share)
-                } else res
-            } catch (e: Throwable) {
-                ProcessResult.Failure("Ошибка: ${e.message ?: e.javaClass.simpleName}")
+                Processor(applicationContext).run(
+                    job.images,
+                    job.outputTree,
+                    job.archiveTree,
+                    job.settings,
+                ) { message, current, total ->
+                    ProcessingState.progress.value = ProcessProgress(true, message, current, total)
+                    nm.notify(ID_PROGRESS, progressNotification(message, current, total))
+                }.let { result ->
+                    if (result is ProcessResult.Success) {
+                        val share = try { prepareShareUri(result) } catch (_: Exception) { null }
+                        result.copy(shareUri = share)
+                    } else result
+                }
+            } catch (failure: Throwable) {
+                ProcessResult.Failure("Ошибка: ${failure.message ?: failure.javaClass.simpleName}")
             } finally {
-                if (wl.isHeld) wl.release()
+                if (wakeLock.isHeld) wakeLock.release()
             }
 
-            if (finalResult is ProcessResult.Success) {
+            val completedJob = activeJob
+            if (finalResult is ProcessResult.Success && completedJob != null) {
                 ProcessingState.lastSuccess = finalResult
-                ProcessingState.lastPlan = job.mail
+                ProcessingState.lastPlan = completedJob.mail
                 try {
                     FolderStore(applicationContext).addHistory(
                         HistoryEntry(
@@ -78,12 +104,12 @@ class ProcessingService : Service() {
                             zipName = finalResult.zipName,
                             sizeBytes = finalResult.zipSize,
                             files = finalResult.files,
-                            to = job.mail?.to.orEmpty(),
+                            to = completedJob.mail?.to.orEmpty(),
                             gmailOpenedAt = null,
-                        )
+                        ),
                     )
-                } catch (e: Exception) {
-                    // статистика не должна ломать основной процесс
+                } catch (_: Exception) {
+                    // Statistics must not break the archive workflow.
                 }
             }
 
@@ -103,15 +129,33 @@ class ProcessingService : Service() {
         super.onDestroy()
     }
 
-    /** Копия архива в кэше приложения: через FileProvider её надёжно принимает Gmail. */
-    private fun prepareShareUri(r: ProcessResult.Success): Uri? {
-        val dir = File(cacheDir, "share")
-        dir.deleteRecursively()
-        dir.mkdirs()
-        val f = File(dir, r.zipName)
-        val input = contentResolver.openInputStream(r.zipUri) ?: return null
-        input.use { inp -> f.outputStream().use { inp.copyTo(it) } }
-        return FileProvider.getUriForFile(this, "$packageName.fileprovider", f)
+    /** Read durable SAF folders and the latest deletion/compression settings at run time. */
+    private suspend fun buildScheduledJob(): ProcessJob {
+        val store = FolderStore(applicationContext)
+        val sourceTrees = store.sources.first() + listOfNotNull(
+            store.cameraJpgFolder.first(),
+            store.cameraPdfFolder.first(),
+        )
+        val images = ImageRepository(applicationContext).list(sourceTrees)
+        check(images.isNotEmpty()) { "В выбранных папках нет поддерживаемых файлов" }
+        val output = store.output.first() ?: error("Не выбрана папка для сжатых файлов")
+        val archive = store.archive.first() ?: error("Не выбрана папка для ZIP-архивов")
+        val settings = store.settings.first()
+        val mailSettings = store.mail.first()
+        val mailPlan = mailSettings.selected.takeIf { it.isNotEmpty() }
+            ?.let { MailPlan(it.sorted(), mailSettings.subject) }
+        return ProcessJob(images, output, archive, settings, mailPlan)
+    }
+
+    /** Copy the archive into app cache so Gmail can reliably consume its URI. */
+    private fun prepareShareUri(result: ProcessResult.Success): Uri? {
+        val directory = File(cacheDir, "share")
+        directory.deleteRecursively()
+        directory.mkdirs()
+        val file = File(directory, result.zipName)
+        val input = contentResolver.openInputStream(result.zipUri) ?: return null
+        input.use { source -> file.outputStream().use { source.copyTo(it) } }
+        return FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
     }
 
     private fun fgsType(): Int =
@@ -120,10 +164,10 @@ class ProcessingService : Service() {
     private fun createChannels() {
         if (Build.VERSION.SDK_INT >= 26) {
             nm.createNotificationChannel(
-                NotificationChannel(CH_PROGRESS, "Обработка", NotificationManager.IMPORTANCE_LOW)
+                NotificationChannel(CH_PROGRESS, "Обработка", NotificationManager.IMPORTANCE_LOW),
             )
             nm.createNotificationChannel(
-                NotificationChannel(CH_DONE, "Результат", NotificationManager.IMPORTANCE_DEFAULT)
+                NotificationChannel(CH_DONE, "Результат", NotificationManager.IMPORTANCE_DEFAULT),
             )
         }
     }
@@ -133,43 +177,48 @@ class ProcessingService : Service() {
             .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         if (send) intent.putExtra(MainActivity.EXTRA_SEND, true)
         return PendingIntent.getActivity(
-            this, requestCode, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            this,
+            requestCode,
+            intent,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
     }
 
-    private fun progressNotification(text: String, cur: Int, total: Int): Notification =
+    private fun progressNotification(text: String, current: Int, total: Int): Notification =
         NotificationCompat.Builder(this, CH_PROGRESS)
             .setSmallIcon(android.R.drawable.stat_sys_upload)
             .setContentTitle("Persistor: обработка")
             .setContentText(text)
-            .setProgress(total, cur, total == 0)
+            .setProgress(total, current, total == 0)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setContentIntent(appIntent(0, false))
             .build()
 
-    private fun postFinalNotification(r: ProcessResult) {
-        val b = NotificationCompat.Builder(this, CH_DONE)
+    private fun postFinalNotification(result: ProcessResult) {
+        val builder = NotificationCompat.Builder(this, CH_DONE)
             .setSmallIcon(android.R.drawable.stat_sys_upload_done)
             .setContentIntent(appIntent(0, false))
             .setAutoCancel(true)
-        when (r) {
+        when (result) {
             is ProcessResult.Success -> {
-                b.setContentTitle("Готово: ${r.zipName}")
-                b.setContentText("${mb(r.zipSize)}, файлов: ${r.files}")
-                // Кнопка открывает приложение, а оно уже запускает Gmail и записывает это в статистику
-                if (r.shareUri != null) b.addAction(0, "Отправить в Gmail", appIntent(1, true))
+                builder.setContentTitle("Готово: ${result.zipName}")
+                builder.setContentText("${mb(result.zipSize)}, файлов: ${result.files}")
+                if (result.shareUri != null) {
+                    builder.addAction(0, "Отправить в Gmail", appIntent(1, true))
+                }
             }
             is ProcessResult.Failure -> {
-                b.setContentTitle("Ошибка обработки")
-                b.setContentText(r.reason)
-                b.setStyle(NotificationCompat.BigTextStyle().bigText(r.reason))
+                builder.setContentTitle("Ошибка обработки")
+                builder.setContentText(result.reason)
+                builder.setStyle(NotificationCompat.BigTextStyle().bigText(result.reason))
             }
         }
-        nm.notify(ID_RESULT, b.build())
+        nm.notify(ID_RESULT, builder.build())
     }
 
     companion object {
+        const val ACTION_RUN_SCHEDULED = "com.persistor.action.RUN_SCHEDULED_PROCESSING"
         private const val CH_PROGRESS = "persistor_progress"
         private const val CH_DONE = "persistor_done"
         private const val ID_PROGRESS = 1

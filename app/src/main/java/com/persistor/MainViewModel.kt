@@ -20,7 +20,6 @@ data class UiState(
     val selected: Set<Uri> = emptySet(),
     val settings: ProcessSettings = ProcessSettings(),
     val mail: MailSettings = MailSettings(),
-    val quickMode: Boolean = false,
     val progress: ProcessProgress = ProcessProgress(),
     val result: ProcessResult? = null,
     val history: List<HistoryEntry> = emptyList(),
@@ -30,7 +29,6 @@ data class UiState(
 private data class Prefs(
     val settings: ProcessSettings,
     val mail: MailSettings,
-    val quick: Boolean,
     val history: List<HistoryEntry>,
     val theme: ThemeMode,
 )
@@ -58,8 +56,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         sources + listOfNotNull(jpg, pdf)
     }
     private val items = combine(images, selected) { i, s -> i to s }
-    private val prefs = combine(store.settings, store.mail, store.quickMode, store.history, store.theme) { a, b, c, d, e ->
-        Prefs(a, b, c, d, e)
+    private val prefs = combine(store.settings, store.mail, store.history, store.theme) { a, b, c, d ->
+        Prefs(a, b, c, d)
     }
 
     val state: StateFlow<UiState> = combine(
@@ -75,7 +73,6 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             selected = im.second,
             settings = p.settings,
             mail = p.mail,
-            quickMode = p.quick,
             progress = pr,
             result = r,
             history = p.history,
@@ -119,7 +116,6 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun setDeleteTemp(v: Boolean) = viewModelScope.launch { store.setDeleteTemp(v) }
     fun setDeleteOriginals(v: Boolean) = viewModelScope.launch { store.setDeleteOriginals(v) }
     fun setCompressionMethod(v: CompressionMethod) = viewModelScope.launch { store.setCompressionMethod(v) }
-    fun setQuickMode(v: Boolean) = viewModelScope.launch { store.setQuickMode(v) }
 
     fun addRecipient(email: String) = viewModelScope.launch { store.addRecipient(email) }
     fun removeRecipient(email: String) = viewModelScope.launch { store.removeRecipient(email) }
@@ -176,7 +172,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         return true
     }
 
-    /** all = true: обработать все изображения (быстрый режим), иначе только выбранные. */
+    /** all = true: обработать все изображения, иначе только выбранные. */
     fun process(all: Boolean = false) {
         val s = state.value
         val out = s.output ?: return

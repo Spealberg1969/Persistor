@@ -47,7 +47,7 @@ private fun serializeHistory(list: List<HistoryEntry>): String {
     return a.toString()
 }
 
-/** Хранит папки (SAF tree URI), настройки, почту, быстрый режим и статистику. */
+/** Хранит папки (SAF tree URI), настройки, почту и статистику. */
 class FolderStore(private val context: Context) {
     private val SOURCES = stringSetPreferencesKey("sources")
     private val CAMERA_JPG_FOLDER = stringPreferencesKey("camera_jpg_folder")
@@ -63,7 +63,6 @@ class FolderStore(private val context: Context) {
     private val SELECTED = stringSetPreferencesKey("recipients_selected")
     private val SUBJECT = stringPreferencesKey("mail_subject")
     private val AUTO_MAIL = booleanPreferencesKey("mail_auto")
-    private val QUICK = booleanPreferencesKey("quick_mode")
     private val HISTORY = stringPreferencesKey("history")
     private val THEME = stringPreferencesKey("theme")
     private val CAM_RES = stringPreferencesKey("camera_res")
@@ -138,8 +137,6 @@ class FolderStore(private val context: Context) {
         )
     }
 
-    val quickMode: Flow<Boolean> = context.dataStore.data.map { p -> p[QUICK] ?: false }
-
     val history: Flow<List<HistoryEntry>> = context.dataStore.data.map { p -> parseHistory(p[HISTORY].orEmpty()) }
 
     suspend fun addSource(uri: Uri) = context.dataStore.edit {
@@ -179,7 +176,6 @@ class FolderStore(private val context: Context) {
 
     suspend fun setSubject(v: String) = context.dataStore.edit { it[SUBJECT] = v }
     suspend fun setAutoMail(v: Boolean) = context.dataStore.edit { it[AUTO_MAIL] = v }
-    suspend fun setQuickMode(v: Boolean) = context.dataStore.edit { it[QUICK] = v }
     suspend fun setTheme(v: ThemeMode) = context.dataStore.edit { it[THEME] = v.key }
     suspend fun setCameraRes(v: String) = context.dataStore.edit { it[CAM_RES] = v }
     suspend fun setCameraPhotoFormat(v: CompressionMethod) =
