@@ -59,6 +59,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -168,6 +169,11 @@ fun CameraScreen(angleState: MutableIntState) {
 
     val config = LocalConfiguration.current
     val landscape = config.screenWidthDp > config.screenHeightDp
+    val cleanPreviewThumbnailSize = minOf(
+        320.dp,
+        config.screenHeightDp.dp * (if (landscape) 0.70f else 0.34f),
+        config.screenWidthDp.dp * (if (landscape) 0.40f else 0.62f),
+    ).coerceAtLeast(96.dp)
     val rotation = displayRotation(activity)
     var orientationLocked by remember { mutableStateOf(false) }
     var lockedCaptureAngle by remember { mutableIntStateOf(angleState.intValue) }
@@ -218,7 +224,7 @@ fun CameraScreen(angleState: MutableIntState) {
     var reviewIdx by remember { mutableStateOf<Int?>(null) }
     var torch by remember { mutableStateOf(false) }
     var clean by remember { mutableStateOf(true) }
-    var cameraSettingsVisible by remember { mutableStateOf(true) }
+    var cameraSettingsVisible by remember { mutableStateOf(false) }
     var showDiag by remember { mutableStateOf(false) }
     var showResDialog by remember { mutableStateOf(false) }
     var showCustomDialog by remember { mutableStateOf(false) }
@@ -828,10 +834,10 @@ fun CameraScreen(angleState: MutableIntState) {
             }
         }
     }
-    val thumb: @Composable () -> Unit = {
+    val thumb: @Composable (Dp) -> Unit = { thumbnailSize ->
         val last = shots.firstOrNull()
         Box(
-            Modifier.size(56.dp).clip(RoundedCornerShape(8.dp)).background(Color.DarkGray)
+            Modifier.size(thumbnailSize).clip(RoundedCornerShape(8.dp)).background(Color.DarkGray)
                 .framed(RoundedCornerShape(8.dp))
                 .clickable(enabled = last != null) { reviewIdx = 0 }
         ) {
@@ -1087,7 +1093,7 @@ fun CameraScreen(angleState: MutableIntState) {
                         }
                         Spacer(Modifier.height(8.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            thumb()
+                            thumb(56.dp)
                             Spacer(Modifier.width(2.dp))
                             orientationLockBtn()
                             Spacer(Modifier.width(2.dp))
@@ -1109,8 +1115,6 @@ fun CameraScreen(angleState: MutableIntState) {
                             .padding(6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        thumb()
-                        Spacer(Modifier.width(8.dp))
                         orientationLockBtn()
                         Spacer(Modifier.width(8.dp))
                         shutter()
@@ -1156,7 +1160,7 @@ fun CameraScreen(angleState: MutableIntState) {
                         Spacer(Modifier.height(8.dp))
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.weight(1f)) { cleanSw() }
-                            thumb()
+                            thumb(56.dp)
                             Spacer(Modifier.width(14.dp))
                             orientationLockBtn()
                             Spacer(Modifier.width(8.dp))
@@ -1176,12 +1180,20 @@ fun CameraScreen(angleState: MutableIntState) {
                             .padding(6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        thumb()
-                        Spacer(Modifier.width(8.dp))
                         orientationLockBtn()
                         Spacer(Modifier.width(8.dp))
                         shutter()
                     }
+                }
+            }
+            if (!cameraSettingsVisible && shots.isNotEmpty()) {
+                Box(
+                    Modifier.align(Alignment.BottomStart)
+                        .padding(start = 8.dp, bottom = if (landscape) 8.dp else 120.dp)
+                        .background(Color.Black.copy(alpha = 0.34f), RoundedCornerShape(14.dp))
+                        .padding(6.dp),
+                ) {
+                    thumb(cleanPreviewThumbnailSize)
                 }
             }
         }

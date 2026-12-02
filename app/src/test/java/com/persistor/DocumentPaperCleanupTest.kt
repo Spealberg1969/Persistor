@@ -87,4 +87,29 @@ class DocumentPaperCleanupTest {
         assertNotSame("Pure helper must allocate a new result", pixels, cleaned)
         assertTrue("A flat-white page should remain pixel-identical", pixels.contentEquals(cleaned))
     }
+
+    @Test
+    fun globalThresholdMaskWhitesNearWhiteNeutralPixelsOnly() {
+        val paperArtifact = 0xfff2f2f2.toInt()
+        assertEquals(
+            "Near-white neutral paper becomes pure white",
+            0xffffffff.toInt(),
+            DocumentPaperCleanup.whitenThresholdedNearWhitePixel(paperArtifact, aboveThreshold = true),
+        )
+        assertEquals(
+            "Pixels outside the global threshold mask remain unchanged",
+            0xffe0e0e0.toInt(),
+            DocumentPaperCleanup.whitenThresholdedNearWhitePixel(0xffe0e0e0.toInt(), aboveThreshold = false),
+        )
+        assertEquals(
+            "A strongly colored stamp remains colored",
+            0xfff5d89c.toInt(),
+            DocumentPaperCleanup.whitenThresholdedNearWhitePixel(0xfff5d89c.toInt(), aboveThreshold = true),
+        )
+        assertEquals(
+            "Alpha is preserved when neutral paper is whitened",
+            0x80ffffff.toInt(),
+            DocumentPaperCleanup.whitenThresholdedNearWhitePixel(0x80f2f2f2.toInt(), aboveThreshold = true),
+        )
+    }
 }

@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -101,7 +102,7 @@ fun MainScreen(vm: MainViewModel) {
     val pickArchive = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { it?.let(vm::setArchive) }
     val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
-    var expanded by remember { mutableStateOf(true) }
+    var expanded by remember { mutableStateOf(false) }
     var showStats by rememberSaveable { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
     var newEmail by remember { mutableStateOf("") }
@@ -160,9 +161,13 @@ fun MainScreen(vm: MainViewModel) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 PText("Persistor", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                 val pad = PaddingValues(horizontal = 8.dp)
-                PButton(onClick = { showStats = true }, contentPadding = pad) { Text("Статистика") }
-                Spacer(Modifier.width(4.dp))
-                PButton(onClick = { expanded = !expanded }, contentPadding = pad) { Text(if (expanded) "Настройки ▴" else "Настройки ▾") }
+                if (expanded) {
+                    PButton(onClick = { showStats = true }, contentPadding = pad) { Text("Статистика") }
+                    Spacer(Modifier.width(4.dp))
+                }
+                PButton(onClick = { expanded = !expanded }, contentPadding = pad) {
+                    Text(if (expanded) "Скрыть настройки" else "Настройки")
+                }
             }
 
             if (expanded) {
@@ -335,28 +340,30 @@ fun MainScreen(vm: MainViewModel) {
                 }
             }
 
-            Spacer(Modifier.height(8.dp))
-            PText("Файлов (изображения и PDF): ${s.images.size}, выбрано: ${s.selected.size}")
-            val jpegCount = s.images.count { it.isJpeg }
-            val pdfCount = s.images.count { it.isPdf }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                POutlinedButton(
-                    onClick = { vm.selectCategory(pdf = false) },
-                    enabled = !running && jpegCount > 0,
-                    modifier = Modifier.weight(1f),
-                ) { Text("Только JPEG ($jpegCount)", maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                POutlinedButton(
-                    onClick = { vm.selectCategory(pdf = true) },
-                    enabled = !running && pdfCount > 0,
-                    modifier = Modifier.weight(1f),
-                ) { Text("Только PDF ($pdfCount)", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            if (expanded) {
+                Spacer(Modifier.height(8.dp))
+                PText("Файлов (изображения и PDF): ${s.images.size}, выбрано: ${s.selected.size}")
+                val jpegCount = s.images.count { it.isJpeg }
+                val pdfCount = s.images.count { it.isPdf }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    POutlinedButton(
+                        onClick = { vm.selectCategory(pdf = false) },
+                        enabled = !running && jpegCount > 0,
+                        modifier = Modifier.weight(1f),
+                    ) { Text("Только JPEG ($jpegCount)", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                    POutlinedButton(
+                        onClick = { vm.selectCategory(pdf = true) },
+                        enabled = !running && pdfCount > 0,
+                        modifier = Modifier.weight(1f),
+                    ) { Text("Только PDF ($pdfCount)", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                }
+                Text(
+                    "Кнопка JPEG выделяет файлы .jpg/.jpeg; другие изображения можно отметить отдельно или выбрать вместе со всеми файлами.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(4.dp))
             }
-            Text(
-                "Кнопка JPEG выделяет файлы .jpg/.jpeg; другие изображения можно отметить отдельно или выбрать вместе со всеми файлами.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(4.dp))
 
             // Сетка миниатюр, поверх неё в правом нижнем углу круглая кнопка камеры
             Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -373,11 +380,13 @@ fun MainScreen(vm: MainViewModel) {
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier.fillMaxSize(),
                             )
-                            Checkbox(
-                                checked = img.uri in s.selected,
-                                onCheckedChange = { vm.toggle(img.uri) },
-                                modifier = Modifier.align(Alignment.TopEnd),
-                            )
+                            if (expanded) {
+                                Checkbox(
+                                    checked = img.uri in s.selected,
+                                    onCheckedChange = { vm.toggle(img.uri) },
+                                    modifier = Modifier.align(Alignment.TopEnd),
+                                )
+                            }
                         }
                     }
                 }
@@ -386,6 +395,14 @@ fun MainScreen(vm: MainViewModel) {
                     modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp).size(84.dp).framedCircle(),
                     shape = androidx.compose.foundation.shape.CircleShape,
                 ) { Text("📷", fontSize = 24.sp) }
+                if (s.images.isEmpty()) {
+                    Text(
+                        "Нет файлов. Откройте «Настройки», чтобы выбрать папки.",
+                        modifier = Modifier.align(Alignment.Center).fillMaxWidth().padding(24.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
+                }
             }
 
             if (running) {
@@ -398,16 +415,18 @@ fun MainScreen(vm: MainViewModel) {
                 PText("Можно свернуть приложение: обработка идёт в фоне", style = MaterialTheme.typography.bodySmall)
             }
 
-            Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                val allSelected = s.images.isNotEmpty() && s.selected.size == s.images.size
-                POutlinedButton(onClick = { if (allSelected) vm.clearSelection() else vm.selectAll() }, enabled = !running) {
-                    Text(if (allSelected) "Снять всё" else "Выбрать все")
+            if (expanded) {
+                Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val allSelected = s.images.isNotEmpty() && s.selected.size == s.images.size
+                    POutlinedButton(onClick = { if (allSelected) vm.clearSelection() else vm.selectAll() }, enabled = !running) {
+                        Text(if (allSelected) "Снять всё" else "Выбрать все")
+                    }
+                    PFilledButton(
+                        onClick = { if (s.settings.deleteOriginals) confirmDelete = true else vm.process() },
+                        enabled = !running && s.selected.isNotEmpty() && s.output != null && s.archive != null,
+                        modifier = Modifier.weight(1f),
+                    ) { Text("Обработать (${s.selected.size})") }
                 }
-                PFilledButton(
-                    onClick = { if (s.settings.deleteOriginals) confirmDelete = true else vm.process() },
-                    enabled = !running && s.selected.isNotEmpty() && s.output != null && s.archive != null,
-                    modifier = Modifier.weight(1f),
-                ) { Text("Обработать (${s.selected.size})") }
             }
         }
     }

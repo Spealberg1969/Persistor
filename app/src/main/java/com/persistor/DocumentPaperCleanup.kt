@@ -10,12 +10,15 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * Flattens broad paper illumination and gently whitens neutral paper without locating or
- * transforming the page. Native loading is delegated to the shared [OpenCvRuntime].
+ * Flattens broad paper illumination and clips near-white neutral pixels to pure white without
+ * locating or transforming the page. Native loading is delegated to [OpenCvRuntime].
  */
 object DocumentPaperCleanup {
     private const val MAX_BACKGROUND_EDGE = 640
     private const val PAPER_WHITE = 248f
+    private const val PAPER_THRESHOLD = 240
+    private const val MAX_THRESHOLD_CHROMA = 26
+    private const val THRESHOLD_BATCH_ROWS = 32
     private const val MIN_NEUTRAL_LUMA = 100f
     private const val MAX_BACKGROUND_CHROMA = 26
     private const val FULL_PROTECTION_CHROMA = 14
@@ -43,23 +46,67 @@ object DocumentPaperCleanup {
             val background = estimateBackground(backgroundBitmap) ?: return copyBitmap(bitmap)
 
             val output = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
+            var grayMat: Mat? = null
+            var thresholdMaskMat: Mat? = null
             try {
-                val sourceRow = IntArray(bitmap.width)
-                val outputRow = IntArray(bitmap.width)
-                for (y in 0 until bitmap.height) {
-                    bitmap.getPixels(sourceRow, 0, bitmap.width, 0, y, bitmap.width, 1)
-                    val by = backgroundCoordinate(y, bitmap.height, background.height)
-                    for (x in 0 until bitmap.width) {
-                        val bx = backgroundCoordinate(x, bitmap.width, background.width)
-                        val localPaper = sampleBackground(background.values, background.width, background.height, bx, by)
-                        outputRow[x] = normalizeArgbPixel(sourceRow[x], localPaper)
+                val batchCapacity = bitmap.width * min(THRESHOLD_BATCH_ROWS, bitmap.height)
+                val sourcePixels = IntArray(batchCapacity)
+                val outputPixels = IntArray(batchCapacity)
+                val grayValues = ByteArray(batchCapacity)
+                val maskValues = ByteArray(batchCapacity)
+                val gray = Mat().also { grayMat = it }
+                val thresholdMask = Mat().also { thresholdMaskMat = it }
+                var top = 0
+                while (top < bitmap.height) {
+                    val rows = min(THRESHOLD_BATCH_ROWS, bitmap.height - top)
+                    val pixelCount = bitmap.width * rows
+                    bitmap.getPixels(sourcePixels, 0, bitmap.width, 0, top, bitmap.width, rows)
+
+                    for (y in 0 until rows) {
+                        val sourceY = top + y
+                        val by = backgroundCoordinate(sourceY, bitmap.height, background.height)
+                        val rowOffset = y * bitmap.width
+                        for (x in 0 until bitmap.width) {
+                            val index = rowOffset + x
+                            val bx = backgroundCoordinate(x, bitmap.width, background.width)
+                            val localPaper = sampleBackground(background.values, background.width, background.height, bx, by)
+                            val normalized = normalizeArgbPixel(sourcePixels[index], localPaper)
+                            outputPixels[index] = normalized
+                            val red = (normalized ushr 16) and 0xff
+                            val green = (normalized ushr 8) and 0xff
+                            val blue = normalized and 0xff
+                            grayValues[index] = luminance(red, green, blue).roundToInt().coerceIn(0, 255).toByte()
+                        }
                     }
-                    output.setPixels(outputRow, 0, bitmap.width, 0, y, bitmap.width, 1)
+
+                    gray.create(rows, bitmap.width, CvType.CV_8UC1)
+                    thresholdMask.create(rows, bitmap.width, CvType.CV_8UC1)
+                    val grayBatch = if (pixelCount == batchCapacity) grayValues else grayValues.copyOf(pixelCount)
+                    val maskBatch = if (pixelCount == batchCapacity) maskValues else ByteArray(pixelCount)
+                    check(gray.put(0, 0, grayBatch) > 0) { "OpenCV rejected grayscale paper samples" }
+                    Imgproc.threshold(
+                        gray,
+                        thresholdMask,
+                        PAPER_THRESHOLD.toDouble(),
+                        255.0,
+                        Imgproc.THRESH_BINARY,
+                    )
+                    check(thresholdMask.get(0, 0, maskBatch) > 0) { "OpenCV returned no paper threshold mask" }
+                    for (index in 0 until pixelCount) {
+                        if ((maskBatch[index].toInt() and 0xff) != 0) {
+                            outputPixels[index] = whitenThresholdedNearWhitePixel(outputPixels[index], true)
+                        }
+                    }
+                    output.setPixels(outputPixels, 0, bitmap.width, 0, top, bitmap.width, rows)
+                    top += rows
                 }
                 return output
             } catch (failure: Throwable) {
                 output.recycle()
                 throw failure
+            } finally {
+                grayMat?.release()
+                thresholdMaskMat?.release()
             }
         } finally {
             if (reduced != null && reduced !== bitmap && !reduced!!.isRecycled) reduced!!.recycle()
@@ -192,6 +239,19 @@ object DocumentPaperCleanup {
 
         fun adjusted(channel: Int): Int = (channel + shift).roundToInt().coerceIn(0, 255)
         return (alpha shl 24) or (adjusted(red) shl 16) or (adjusted(green) shl 8) or adjusted(blue)
+    }
+
+    /** Apply the OpenCV global-threshold mask without flattening darker detail or colored marks. */
+    internal fun whitenThresholdedNearWhitePixel(argb: Int, aboveThreshold: Boolean): Int {
+        if (!aboveThreshold) return argb
+        val alpha = (argb ushr 24) and 0xff
+        if (alpha == 0) return argb
+        val red = (argb ushr 16) and 0xff
+        val green = (argb ushr 8) and 0xff
+        val blue = argb and 0xff
+        val chroma = max(red, max(green, blue)) - min(red, min(green, blue))
+        if (chroma > MAX_THRESHOLD_CHROMA) return argb
+        return (alpha shl 24) or 0x00ffffff
     }
 
     /**
