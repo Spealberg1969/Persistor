@@ -171,6 +171,7 @@ fun CameraScreen(angleState: MutableIntState) {
     val landscape = config.screenWidthDp > config.screenHeightDp
     val cleanControlBarHeight = 132.dp
     val cleanThumbnailSize = 112.dp
+    val cleanLandscapeRailWidth = 230.dp
     val rotation = displayRotation(activity)
     var orientationLocked by remember { mutableStateOf(false) }
     var lockedCaptureAngle by remember { mutableIntStateOf(angleState.intValue) }
@@ -1073,7 +1074,11 @@ fun CameraScreen(angleState: MutableIntState) {
         Box(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
             Box(
                 Modifier.fillMaxSize().then(
-                    if (cameraSettingsVisible) Modifier else Modifier.padding(bottom = cleanControlBarHeight),
+                    when {
+                        cameraSettingsVisible -> Modifier
+                        landscape -> Modifier.padding(end = cleanLandscapeRailWidth)
+                        else -> Modifier.padding(bottom = cleanControlBarHeight)
+                    },
                 ),
                 contentAlignment = if (landscape) Alignment.CenterStart else Alignment.Center,
             ) { preview() }
@@ -1116,14 +1121,23 @@ fun CameraScreen(angleState: MutableIntState) {
                     }
                 } else {
                     Column(
-                        Modifier.align(Alignment.TopEnd).padding(4.dp)
-                            .background(Color.Black.copy(alpha = 0.3f), RoundedCornerShape(24.dp))
-                            .padding(4.dp),
+                        Modifier.align(Alignment.CenterEnd).width(cleanLandscapeRailWidth).fillMaxHeight()
+                            .background(Color.Black.copy(alpha = 0.24f)).padding(8.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         settingsVisibilityBtn()
+                        Spacer(Modifier.weight(1f))
+                        if (shots.isNotEmpty()) {
+                            thumb(cleanThumbnailSize)
+                            Spacer(Modifier.height(12.dp))
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            orientationLockBtn()
+                            Spacer(Modifier.width(8.dp))
+                            shutter()
+                        }
+                        Spacer(Modifier.height(8.dp))
                     }
-                    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) { cleanBottomBar() }
                 }
             } else {
                 if (cameraSettingsVisible) {
