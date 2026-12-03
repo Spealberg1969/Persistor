@@ -54,4 +54,12 @@ class ProcessingTimerScheduleTest {
             nextProcessingTimerMillis(12, 60, now, utc)
         }
     }
+
+    @Test
+    fun countdownSecondsRoundUpAndNeverGoBelowZero() {
+        assertEquals(10L, countdownSecondsRemaining(10_000L, 0L))
+        assertEquals(1L, countdownSecondsRemaining(10_000L, 9_001L))
+        assertEquals(0L, countdownSecondsRemaining(10_000L, 10_000L))
+        assertEquals(0L, countdownSecondsRemaining(10_000L, 10_500L))
+    }
 }

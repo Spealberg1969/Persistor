@@ -26,3 +26,6 @@ internal fun nextProcessingTimerMillis(
     }
     return candidate.toInstant().toEpochMilli()
 }
+
+internal fun countdownSecondsRemaining(endAtMillis: Long, nowMillis: Long): Long =
+    ((endAtMillis - nowMillis).coerceAtLeast(0L) + 999L) / 1000L

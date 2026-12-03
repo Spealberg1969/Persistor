@@ -38,6 +38,7 @@ internal object ScheduledProcessingAlarm {
     private const val REQUEST_COUNTDOWN = 4202
     private const val REQUEST_CANCEL = 4203
     private const val REQUEST_SHOW = 4204
+    private const val REQUEST_COUNTDOWN_SCREEN = 4205
     private const val PHASE_NONE = "NONE"
     private const val PHASE_SCHEDULED = "SCHEDULED"
     private const val PHASE_COUNTDOWN = "COUNTDOWN"
@@ -68,6 +69,11 @@ internal object ScheduledProcessingAlarm {
             if (channel?.importance == NotificationManager.IMPORTANCE_NONE) return false
         }
         return true
+    }
+
+    fun canUseFullScreenIntent(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < 34) return true
+        return context.getSystemService(NotificationManager::class.java)?.canUseFullScreenIntent() == true
     }
 
     fun canScheduleExactAlarms(context: Context): Boolean {
@@ -281,6 +287,15 @@ internal object ScheduledProcessingAlarm {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
+    private fun countdownActivityPendingIntent(context: Context, endAt: Long) = PendingIntent.getActivity(
+        context,
+        REQUEST_COUNTDOWN_SCREEN,
+        Intent(context, ProcessingCountdownActivity::class.java)
+            .putExtra(EXTRA_COUNTDOWN_END, endAt)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+
     private fun ensureChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= 26) {
             val manager = context.getSystemService(NotificationManager::class.java) ?: return
@@ -301,10 +316,12 @@ internal object ScheduledProcessingAlarm {
 
     private fun showCountdown(context: Context, endAt: Long) {
         ensureChannel(context)
-        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+        val countdownIntent = countdownActivityPendingIntent(context, endAt)
+        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
             .setContentTitle("Persistor · обработка через")
             .setContentText("Будут обработаны все доступные файлы. Нажмите «Отмена», чтобы остановить таймер.")
             .setWhen(endAt)
@@ -314,10 +331,12 @@ internal object ScheduledProcessingAlarm {
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setAutoCancel(false)
-            .setContentIntent(showIntent(context))
+            .setContentIntent(countdownIntent)
             .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Отмена", cancelAction(context))
-            .build()
-        NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
+        if (canUseFullScreenIntent(context)) {
+            builder.setFullScreenIntent(countdownIntent, true)
+        }
+        NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, builder.build())
     }
 
     private fun showFailure(context: Context, text: String) {
@@ -346,7 +365,7 @@ internal object ScheduledProcessingAlarm {
     }
 
     private const val EXTRA_SCHEDULED_AT = "scheduled_at_millis"
-    private const val EXTRA_COUNTDOWN_END = "countdown_end_millis"
+    internal const val EXTRA_COUNTDOWN_END = "countdown_end_millis"
     private const val ACTION_ALARM = "com.persistor.action.PROCESSING_ALARM"
     private const val ACTION_COUNTDOWN_FINISHED = "com.persistor.action.PROCESSING_COUNTDOWN_FINISHED"
     private const val ACTION_CANCEL = "com.persistor.action.CANCEL_PROCESSING_TIMER"

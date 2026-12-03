@@ -118,6 +118,7 @@ fun MainScreen(vm: MainViewModel) {
     var timerSnapshot by remember { mutableStateOf(ScheduledProcessingAlarm.snapshot(ctx)) }
     var timerNotificationsAvailable by remember { mutableStateOf(ScheduledProcessingAlarm.notificationsAvailable(ctx)) }
     var exactAlarmAllowed by remember { mutableStateOf(ScheduledProcessingAlarm.canScheduleExactAlarms(ctx)) }
+    var fullScreenIntentAllowed by remember { mutableStateOf(ScheduledProcessingAlarm.canUseFullScreenIntent(ctx)) }
     val timerDateFormat = remember { SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault()) }
 
     BackHandler(enabled = showStats) { showStats = false }
@@ -135,6 +136,7 @@ fun MainScreen(vm: MainViewModel) {
             timerSnapshot = ScheduledProcessingAlarm.snapshot(ctx)
             timerNotificationsAvailable = ScheduledProcessingAlarm.notificationsAvailable(ctx)
             exactAlarmAllowed = ScheduledProcessingAlarm.canScheduleExactAlarms(ctx)
+            fullScreenIntentAllowed = ScheduledProcessingAlarm.canUseFullScreenIntent(ctx)
             delay(1000)
         }
     }
@@ -159,6 +161,14 @@ fun MainScreen(vm: MainViewModel) {
         if (!ScheduledProcessingAlarm.canScheduleExactAlarms(ctx) && Build.VERSION.SDK_INT >= 31) {
             val intent = Intent(
                 Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                Uri.parse("package:${ctx.packageName}"),
+            )
+            runCatching { activity.startActivity(intent) }
+            return
+        }
+        if (Build.VERSION.SDK_INT >= 34 && !ScheduledProcessingAlarm.canUseFullScreenIntent(ctx)) {
+            val intent = Intent(
+                Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
                 Uri.parse("package:${ctx.packageName}"),
             )
             runCatching { activity.startActivity(intent) }
@@ -375,17 +385,17 @@ fun MainScreen(vm: MainViewModel) {
                         }
                     }
                     Text(
-                        "Уведомления: ${if (timerNotificationsAvailable) "разрешены" else "не разрешены"} · точный будильник: ${if (exactAlarmAllowed) "разрешён" else "не разрешён"}",
+                        "Уведомления: ${if (timerNotificationsAvailable) "разрешены" else "не разрешены"} · точный будильник: ${if (exactAlarmAllowed) "разрешён" else "не разрешён"} · окно на блокировке: ${if (fullScreenIntentAllowed) "разрешено" else "не разрешено"}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    if (!timerNotificationsAvailable || !exactAlarmAllowed) {
+                    if (!timerNotificationsAvailable || !exactAlarmAllowed || !fullScreenIntentAllowed) {
                         POutlinedButton(onClick = ::requestTimerPermissions) {
-                            Text("Запросить недостающие разрешения")
+                            Text(if (!fullScreenIntentAllowed) "Разрешить окно на экране блокировки" else "Запросить недостающие разрешения")
                         }
                     }
                     Text(
-                        "На экране блокировки отображаются отсчёт и кнопка «Отмена». Их видимость зависит от системных настроек Android.",
+                        "При разрешённом полноэкранном доступе отсчёт откроется поверх блокировки и разбудит экран. Если Android или магазин запрещает этот доступ, останется обычное уведомление; видимость уведомлений также зависит от настроек блокировки.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
