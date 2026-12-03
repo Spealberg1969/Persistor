@@ -886,7 +886,7 @@ fun CameraScreen(angleState: MutableIntState) {
         }
     }
 
-    val cleanBottomBar: @Composable (CleanPortraitThumbnailBounds) -> Unit = { thumbnailBounds ->
+    val cleanBottomBar: @Composable (A4ThumbnailBounds) -> Unit = { thumbnailBounds ->
         val overlayHeight = if (shots.isNotEmpty()) maxOf(cleanControlBarHeight, thumbnailBounds.height) else cleanControlBarHeight
         Box(Modifier.fillMaxWidth().height(overlayHeight)) {
             Box(
