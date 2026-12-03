@@ -80,20 +80,36 @@ import java.io.File
 private const val MAX_PDF_SESSION_PAGES = 100
 private const val MAX_PDF_SESSION_BYTES = 256L * 1024L * 1024L
 
-internal data class CleanPortraitThumbnailBounds(val width: Dp, val height: Dp)
+internal data class A4ThumbnailBounds(val width: Dp, val height: Dp)
+
+internal fun fitA4ThumbnailBounds(
+    availableWidth: Dp,
+    availableHeight: Dp,
+    landscape: Boolean,
+): A4ThumbnailBounds {
+    val aspect = if (landscape) 297f / 210f else 210f / 297f
+    val width = minOf(availableWidth.value.coerceAtLeast(0f), availableHeight.value.coerceAtLeast(0f) * aspect)
+    return A4ThumbnailBounds(width.dp, (width / aspect).dp)
+}
 
 internal fun cleanPortraitThumbnailBounds(
     screenWidthDp: Dp,
     contentHeightDp: Dp,
     previewAspect: Float,
     controlBarHeight: Dp = 132.dp,
-): CleanPortraitThumbnailBounds {
+): A4ThumbnailBounds {
     val availableWidth = (screenWidthDp.value - 32f - 160f - 8f).coerceAtLeast(0f)
     val viewportHeight = (contentHeightDp - controlBarHeight).value.coerceAtLeast(0f)
     val safeAspect = previewAspect.takeIf { it.isFinite() && it > 0f } ?: 0.75f
     val previewHeight = minOf(viewportHeight, screenWidthDp.value / safeAspect)
     val lowerBlackSpace = (viewportHeight - previewHeight).coerceAtLeast(0f) / 2f
-    return CleanPortraitThumbnailBounds(availableWidth.dp, (lowerBlackSpace + controlBarHeight.value).dp)
+    return fitA4ThumbnailBounds(availableWidth.dp, (lowerBlackSpace + controlBarHeight.value).dp, landscape = false)
+}
+
+internal fun landscapeCameraRailWidth(screenWidthDp: Dp): Dp {
+    val preferred = minOf(360.dp, maxOf(280.dp, screenWidthDp * 0.38f))
+    val maximumWhileKeepingViewfinder = (screenWidthDp - 180.dp).coerceAtLeast(0.dp)
+    return minOf(preferred, maximumWhileKeepingViewfinder)
 }
 
 /**
@@ -186,8 +202,6 @@ fun CameraScreen(angleState: MutableIntState) {
     val config = LocalConfiguration.current
     val landscape = config.screenWidthDp > config.screenHeightDp
     val cleanControlBarHeight = 132.dp
-    val cleanLandscapeThumbnailSize = 112.dp
-    val cleanLandscapeRailWidth = 230.dp
     val rotation = displayRotation(activity)
     var orientationLocked by remember { mutableStateOf(false) }
     var lockedCaptureAngle by remember { mutableIntStateOf(angleState.intValue) }
@@ -1103,6 +1117,7 @@ fun CameraScreen(angleState: MutableIntState) {
 
     Box(Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
+            val cleanLandscapeRailWidth = landscapeCameraRailWidth(maxWidth)
             val portraitThumbnailBounds = cleanPortraitThumbnailBounds(
                 screenWidthDp = maxWidth,
                 contentHeightDp = maxHeight,
@@ -1157,23 +1172,57 @@ fun CameraScreen(angleState: MutableIntState) {
                         }
                     }
                 } else {
-                    Column(
+                    BoxWithConstraints(
                         Modifier.align(Alignment.CenterEnd).width(cleanLandscapeRailWidth).fillMaxHeight()
                             .background(Color.Black.copy(alpha = 0.24f)).padding(8.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        settingsVisibilityBtn()
-                        Spacer(Modifier.weight(1f))
-                        if (shots.isNotEmpty()) {
-                            thumb(cleanLandscapeThumbnailSize, cleanLandscapeThumbnailSize)
-                            Spacer(Modifier.height(12.dp))
+                        val controlsInOneRow = maxWidth >= 248.dp
+                        val shutterRowFits = maxWidth >= 168.dp
+                        val controlHeight = when {
+                            controlsInOneRow -> 104.dp
+                            shutterRowFits -> 152.dp
+                            else -> 208.dp
                         }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            orientationLockBtn()
-                            Spacer(Modifier.width(8.dp))
-                            shutter()
+                        val thumbnailReservedHeight = controlHeight + 8.dp + if (shots.isNotEmpty()) 12.dp else 0.dp
+                        val thumbnailBounds = fitA4ThumbnailBounds(
+                            availableWidth = maxWidth,
+                            availableHeight = (maxHeight - thumbnailReservedHeight).coerceAtLeast(0.dp),
+                            landscape = true,
+                        )
+                        Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Spacer(Modifier.weight(1f))
+                            if (shots.isNotEmpty()) {
+                                thumb(thumbnailBounds.width, thumbnailBounds.height)
+                                Spacer(Modifier.height(12.dp))
+                            }
+                            when {
+                                controlsInOneRow -> Row(
+                                    Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    orientationLockBtn()
+                                    shutter()
+                                    settingsVisibilityBtn()
+                                }
+                                shutterRowFits -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        orientationLockBtn()
+                                        shutter()
+                                    }
+                                    Spacer(Modifier.height(4.dp))
+                                    settingsVisibilityBtn()
+                                }
+                                else -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    shutter()
+                                    Spacer(Modifier.height(4.dp))
+                                    orientationLockBtn()
+                                    Spacer(Modifier.height(4.dp))
+                                    settingsVisibilityBtn()
+                                }
+                            }
+                            Spacer(Modifier.height(8.dp))
                         }
-                        Spacer(Modifier.height(8.dp))
                     }
                 }
             } else {
