@@ -61,6 +61,25 @@ class DocumentScannerTest {
     }
 
     @Test
+    fun paperCleanupKeepsScreenProfileCaptureAtOrAbove2400PixelsWhenAvailable() {
+        val sizes = listOf(
+            DocumentCaptureSize(1600, 1200),
+            DocumentCaptureSize(1920, 1440),
+            DocumentCaptureSize(2400, 1800),
+            DocumentCaptureSize(2688, 2016),
+        )
+
+        assertEquals(
+            DocumentCaptureSize(2400, 1800),
+            DocumentCaptureProfile.SCREEN.selectCaptureSize(sizes, paperCleanupEnabled = true),
+        )
+        assertEquals(
+            DocumentCaptureSize(1600, 1200),
+            DocumentCaptureProfile.SCREEN.selectCaptureSize(sizes, paperCleanupEnabled = false),
+        )
+    }
+
+    @Test
     fun captureProfileFallsBackToLargestAvailableCameraSize() {
         val selected = DocumentCaptureProfile.PRINT.selectCaptureSize(
             listOf(DocumentCaptureSize(1280, 720), DocumentCaptureSize(1920, 1080)),

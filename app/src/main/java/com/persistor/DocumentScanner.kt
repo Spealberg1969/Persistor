@@ -195,6 +195,8 @@ enum class DocumentCaptureProfile(
     }
 }
 
+private const val MIN_PAPER_CLEANUP_CAPTURE_EDGE = 2400
+
 data class DocumentCaptureSettings(
     val enabled: Boolean = true,
     val profile: DocumentCaptureProfile = DocumentCaptureProfile.STANDARD,
@@ -208,9 +210,15 @@ data class DocumentCaptureSize(val width: Int, val height: Int) {
     val landscapeAspect: Float get() = max(width, height).toFloat() / min(width, height).coerceAtLeast(1)
 }
 
-internal fun DocumentCaptureProfile.selectCaptureSize(sizes: List<DocumentCaptureSize>): DocumentCaptureSize? {
+internal fun DocumentCaptureProfile.selectCaptureSize(
+    sizes: List<DocumentCaptureSize>,
+    paperCleanupEnabled: Boolean = true,
+): DocumentCaptureSize? {
     val valid = sizes.filter { it.width > 0 && it.height > 0 }
-    val minimumCaptureEdge = (maxLongEdge * 1.5f).roundToInt()
+    val profileMinimum = (maxLongEdge * 1.5f).roundToInt()
+    val minimumCaptureEdge = if (paperCleanupEnabled) {
+        max(MIN_PAPER_CLEANUP_CAPTURE_EDGE, profileMinimum)
+    } else profileMinimum
     val adequate = valid.filter { it.longEdge >= minimumCaptureEdge }
     if (adequate.isEmpty()) return valid.maxByOrNull { it.area }
     val nearFourByThree = adequate.filter { it.landscapeAspect in 1.18f..1.55f }
@@ -278,8 +286,8 @@ object DocumentImageProcessor {
     private const val MIN_LONG_EDGE = 720
 
     /**
-     * Applies EXIF orientation, crops the provided normalized viewport frame (or an A4 default),
-     * then applies the existing overlay, size policy, and JPEG byte-target search.
+     * Applies EXIF orientation and crops the provided normalized viewport frame (or an A4 default).
+     * Each target-size attempt is resized first, then paper-cleaned, stamped, and encoded.
      */
     fun processJpeg(
         jpeg: ByteArray,
@@ -314,24 +322,22 @@ object DocumentImageProcessor {
             )
             val cropRect = documentFrameToPixelRect(sourceFrame, oriented.width, oriented.height)
             val cropped = Bitmap.createBitmap(oriented, cropRect.left, cropRect.top, cropRect.width, cropRect.height)
-            val enhanced = if (cleanupPaper) {
-                try {
-                    DocumentPaperCleanup.clean(cropped)
-                } catch (failure: OutOfMemoryError) {
-                    throw failure
-                } catch (_: Exception) {
-                    null
-                } catch (_: LinkageError) {
-                    null
-                }
-            } else null
-            val source = enhanced ?: cropped
             try {
-                var edge = min(profile.maxLongEdge, max(source.width, source.height))
+                var edge = min(profile.maxLongEdge, max(cropped.width, cropped.height))
                 var final: EncodedAtEdge? = null
                 var attemptNumber = 0
                 while (attemptNumber++ < 5) {
-                    val attempt = encodeAtEdge(source, edge, profile, stamp, timestampMillis, fitByteTarget, outputFormat, cacheDir)
+                    val attempt = encodeAtEdge(
+                        cropped,
+                        edge,
+                        profile,
+                        stamp,
+                        timestampMillis,
+                        fitByteTarget,
+                        cleanupPaper,
+                        outputFormat,
+                        cacheDir,
+                    )
                     final = attempt
                     if (attempt.targetReached != false || edge <= MIN_LONG_EDGE) break
                     val minSize = attempt.minQualitySize.coerceAtLeast(1)
@@ -344,14 +350,13 @@ object DocumentImageProcessor {
                 return DocumentImageResult(
                     bytes = result.bytes,
                     cropped = true,
-                    cleanupApplied = enhanced != null,
+                    cleanupApplied = result.cleanupApplied,
                     targetReached = if (fitByteTarget) result.targetReached else null,
                     quality = result.quality,
                     width = result.width,
                     height = result.height,
                 )
             } finally {
-                if (enhanced != null && enhanced !== cropped) enhanced.recycle()
                 if (cropped !== oriented) cropped.recycle()
             }
         } finally {
@@ -366,6 +371,7 @@ object DocumentImageProcessor {
         val minQualitySize: Int,
         val width: Int,
         val height: Int,
+        val cleanupApplied: Boolean,
     )
 
     private fun encodeAtEdge(
@@ -375,28 +381,45 @@ object DocumentImageProcessor {
         stamp: CameraOverlaySettings,
         timestampMillis: Long,
         fitByteTarget: Boolean,
+        cleanupPaper: Boolean,
         outputFormat: CompressionMethod,
         cacheDir: File,
     ): EncodedAtEdge {
         val scaled = scaledCopy(source, edge)
+        var cleaned: Bitmap? = null
         try {
-            CameraOverlayRenderer.drawOnBitmap(scaled, stamp, timestampMillis)
+            val outputBitmap = if (cleanupPaper) {
+                try {
+                    DocumentPaperCleanup.clean(scaled).also { cleaned = it }
+                } catch (failure: OutOfMemoryError) {
+                    throw failure
+                } catch (_: Exception) {
+                    scaled
+                } catch (_: LinkageError) {
+                    scaled
+                }
+            } else scaled
+            CameraOverlayRenderer.drawOnBitmap(outputBitmap, stamp, timestampMillis)
             if (!fitByteTarget) {
-                val bytes = CameraPhotoEncoder.encode(scaled, outputFormat, 95, cacheDir)
-                return EncodedAtEdge(bytes, 95, null, bytes.size, scaled.width, scaled.height)
+                val bytes = CameraPhotoEncoder.encode(outputBitmap, outputFormat, 95, cacheDir)
+                return EncodedAtEdge(
+                    bytes, 95, null, bytes.size, outputBitmap.width, outputBitmap.height, cleaned != null,
+                )
             }
             val fit = JpegByteTargetSearch.choose(profile.maxBytes) { quality ->
-                CameraPhotoEncoder.encode(scaled, outputFormat, quality, cacheDir)
+                CameraPhotoEncoder.encode(outputBitmap, outputFormat, quality, cacheDir)
             }
             return EncodedAtEdge(
                 fit.bytes,
                 fit.quality,
                 fit.targetReached,
                 fit.minQualityBytes.size,
-                scaled.width,
-                scaled.height,
+                outputBitmap.width,
+                outputBitmap.height,
+                cleaned != null,
             )
         } finally {
+            cleaned?.let { if (it !== scaled && !it.isRecycled) it.recycle() }
             scaled.recycle()
         }
     }

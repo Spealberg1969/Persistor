@@ -80,12 +80,20 @@ import java.io.File
 private const val MAX_PDF_SESSION_PAGES = 100
 private const val MAX_PDF_SESSION_BYTES = 256L * 1024L * 1024L
 
-internal fun cleanPortraitThumbnailSize(
+internal data class CleanPortraitThumbnailBounds(val width: Dp, val height: Dp)
+
+internal fun cleanPortraitThumbnailBounds(
     screenWidthDp: Dp,
-    desiredThumbnailSize: Dp = 132.dp,
-): Dp {
-    val availableWidth = (screenWidthDp.value - 32f - 160f).coerceAtLeast(0f)
-    return minOf(desiredThumbnailSize.value, availableWidth).dp
+    contentHeightDp: Dp,
+    previewAspect: Float,
+    controlBarHeight: Dp = 132.dp,
+): CleanPortraitThumbnailBounds {
+    val availableWidth = (screenWidthDp.value - 32f - 160f - 8f).coerceAtLeast(0f)
+    val viewportHeight = (contentHeightDp - controlBarHeight).value.coerceAtLeast(0f)
+    val safeAspect = previewAspect.takeIf { it.isFinite() && it > 0f } ?: 0.75f
+    val previewHeight = minOf(viewportHeight, screenWidthDp.value / safeAspect)
+    val lowerBlackSpace = (viewportHeight - previewHeight).coerceAtLeast(0f) / 2f
+    return CleanPortraitThumbnailBounds(availableWidth.dp, (lowerBlackSpace + controlBarHeight.value).dp)
 }
 
 /**
@@ -178,7 +186,6 @@ fun CameraScreen(angleState: MutableIntState) {
     val config = LocalConfiguration.current
     val landscape = config.screenWidthDp > config.screenHeightDp
     val cleanControlBarHeight = 132.dp
-    val cleanThumbnailSize = 132.dp
     val cleanLandscapeThumbnailSize = 112.dp
     val cleanLandscapeRailWidth = 230.dp
     val rotation = displayRotation(activity)
@@ -394,10 +401,17 @@ fun CameraScreen(angleState: MutableIntState) {
             ?: if (nativeSizes.any { it.width == 1600 && it.height == 1200 }) Resolution.Native(1600, 1200)
             else Resolution.Custom(1600, 1200)
     }
-    val resolution: Resolution = remember(preferredResolution, nativeSizes, documentSettings.enabled, activeDocumentProfile) {
+    val resolution: Resolution = remember(
+        preferredResolution,
+        nativeSizes,
+        documentSettings.enabled,
+        documentSettings.cleanupPaper,
+        activeDocumentProfile,
+    ) {
         if (!documentSettings.enabled) preferredResolution
         else activeDocumentProfile.selectCaptureSize(
             nativeSizes.map { DocumentCaptureSize(it.width, it.height) },
+            paperCleanupEnabled = documentSettings.cleanupPaper,
         )?.let { Resolution.Native(it.width, it.height) } ?: preferredResolution
     }
 
@@ -841,35 +855,39 @@ fun CameraScreen(angleState: MutableIntState) {
             }
         }
     }
-    val thumb: @Composable (Dp) -> Unit = { thumbnailSize ->
+    val thumb: @Composable (Dp, Dp) -> Unit = { thumbnailWidth, thumbnailHeight ->
         val last = shots.firstOrNull()
         Box(
-            Modifier.size(thumbnailSize).clip(RoundedCornerShape(8.dp)).background(Color.DarkGray)
+            Modifier.size(width = thumbnailWidth, height = thumbnailHeight).clip(RoundedCornerShape(8.dp)).background(Color.DarkGray)
                 .framed(RoundedCornerShape(8.dp))
                 .clickable(enabled = last != null) { reviewIdx = 0 }
         ) {
             if (last != null) {
                 FileThumbnail(
                     item = last,
-                    contentScale = ContentScale.Crop,
+                    contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize(),
                 )
             }
         }
     }
 
-    val cleanBottomBar: @Composable () -> Unit = {
-        BoxWithConstraints(
-            Modifier.fillMaxWidth().height(cleanControlBarHeight)
-                .background(Color.Black.copy(alpha = 0.62f)),
-        ) {
-            val thumbnailSize = cleanPortraitThumbnailSize(maxWidth, cleanThumbnailSize)
+    val cleanBottomBar: @Composable (CleanPortraitThumbnailBounds) -> Unit = { thumbnailBounds ->
+        val overlayHeight = if (shots.isNotEmpty()) maxOf(cleanControlBarHeight, thumbnailBounds.height) else cleanControlBarHeight
+        Box(Modifier.fillMaxWidth().height(overlayHeight)) {
+            Box(
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(cleanControlBarHeight)
+                    .background(Color.Black.copy(alpha = 0.62f)),
+            )
+            if (shots.isNotEmpty()) {
+                Box(Modifier.align(Alignment.BottomStart).padding(start = 16.dp)) {
+                    thumb(thumbnailBounds.width, thumbnailBounds.height)
+                }
+            }
             Row(
-                Modifier.fillMaxSize().padding(horizontal = 16.dp),
+                Modifier.align(Alignment.BottomEnd).height(cleanControlBarHeight).padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (shots.isNotEmpty()) thumb(thumbnailSize)
-                Spacer(Modifier.weight(1f))
                 orientationLockBtn()
                 Spacer(Modifier.width(8.dp))
                 shutter()
@@ -1084,7 +1102,13 @@ fun CameraScreen(angleState: MutableIntState) {
     }
 
     Box(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
+        BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
+            val portraitThumbnailBounds = cleanPortraitThumbnailBounds(
+                screenWidthDp = maxWidth,
+                contentHeightDp = maxHeight,
+                previewAspect = documentViewportAspect ?: 0.75f,
+                controlBarHeight = cleanControlBarHeight,
+            )
             Box(
                 Modifier.fillMaxSize().then(
                     when {
@@ -1125,7 +1149,7 @@ fun CameraScreen(angleState: MutableIntState) {
                         }
                         Spacer(Modifier.height(8.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            thumb(56.dp)
+                            thumb(56.dp, 56.dp)
                             Spacer(Modifier.width(2.dp))
                             orientationLockBtn()
                             Spacer(Modifier.width(2.dp))
@@ -1141,7 +1165,7 @@ fun CameraScreen(angleState: MutableIntState) {
                         settingsVisibilityBtn()
                         Spacer(Modifier.weight(1f))
                         if (shots.isNotEmpty()) {
-                            thumb(cleanLandscapeThumbnailSize)
+                            thumb(cleanLandscapeThumbnailSize, cleanLandscapeThumbnailSize)
                             Spacer(Modifier.height(12.dp))
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1192,7 +1216,7 @@ fun CameraScreen(angleState: MutableIntState) {
                         Spacer(Modifier.height(8.dp))
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.weight(1f)) { cleanSw() }
-                            thumb(56.dp)
+                            thumb(56.dp, 56.dp)
                             Spacer(Modifier.width(14.dp))
                             orientationLockBtn()
                             Spacer(Modifier.width(8.dp))
@@ -1206,7 +1230,7 @@ fun CameraScreen(angleState: MutableIntState) {
                     ) {
                         settingsVisibilityBtn()
                     }
-                    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) { cleanBottomBar() }
+                    Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) { cleanBottomBar(portraitThumbnailBounds) }
                 }
             }
         }
