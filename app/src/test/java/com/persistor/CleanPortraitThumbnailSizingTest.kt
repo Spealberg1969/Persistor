@@ -10,8 +10,8 @@ class CleanPortraitThumbnailSizingTest {
     fun fillsLowerBlackSpaceToViewfinderWhileLeavingRoomForControls() {
         val bounds = cleanPortraitThumbnailBounds(360.dp, 800.dp, 0.75f)
 
-        assertEquals(159.798f, bounds.width.value, 0.01f)
-        assertEquals(226f, bounds.height.value, 0.01f)
+        assertEquals(160f, bounds.width.value, 0.01f)
+        assertEquals(226.2857f, bounds.height.value, 0.01f)
         assertEquals(210f / 297f, bounds.width.value / bounds.height.value, 0.0001f)
     }
 
@@ -27,8 +27,30 @@ class CleanPortraitThumbnailSizingTest {
     fun thumbnailStopsAtViewfinderWhenThereIsNoLetterboxSpaceBelowIt() {
         val bounds = cleanPortraitThumbnailBounds(360.dp, 600.dp, 0.75f)
 
-        assertEquals(132.dp, bounds.height)
+        assertEquals(160f, bounds.height.value, 0.01f)
         assertEquals(210f / 297f, bounds.width.value / bounds.height.value, 0.0001f)
+    }
+
+    @Test
+    fun portraitPreviewRemainsInsideSafeBoundsAcrossCommonPhoneWidths() {
+        val devices = listOf(
+            320.dp to 640.dp,
+            360.dp to 800.dp,
+            393.dp to 873.dp,
+            412.dp to 915.dp,
+            480.dp to 960.dp,
+        )
+
+        devices.forEach { (width, height) ->
+            val bounds = cleanPortraitThumbnailBounds(width, height, 0.75f)
+            val safeWidth = (width - 200.dp).coerceAtLeast(0.dp)
+
+            assertTrue("thumbnail width exceeds safe width on ${width.value}dp phone", bounds.width <= safeWidth)
+            assertTrue("thumbnail height exceeds screen on ${width.value}dp phone", bounds.height <= height)
+            if (bounds.width > 0.dp && bounds.height > 0.dp) {
+                assertEquals(210f / 297f, bounds.width.value / bounds.height.value, 0.0001f)
+            }
+        }
     }
 
     @Test

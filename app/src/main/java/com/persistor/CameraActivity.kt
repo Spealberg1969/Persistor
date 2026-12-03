@@ -96,7 +96,7 @@ internal fun cleanPortraitThumbnailBounds(
     screenWidthDp: Dp,
     contentHeightDp: Dp,
     previewAspect: Float,
-    controlBarHeight: Dp = 132.dp,
+    controlBarHeight: Dp = 160.dp,
 ): A4ThumbnailBounds {
     val availableWidth = (screenWidthDp.value - 32f - 160f - 8f).coerceAtLeast(0f)
     val viewportHeight = (contentHeightDp - controlBarHeight).value.coerceAtLeast(0f)
@@ -201,7 +201,7 @@ fun CameraScreen(angleState: MutableIntState) {
 
     val config = LocalConfiguration.current
     val landscape = config.screenWidthDp > config.screenHeightDp
-    val cleanControlBarHeight = 132.dp
+    val cleanControlBarHeight = 160.dp
     val rotation = displayRotation(activity)
     var orientationLocked by remember { mutableStateOf(false) }
     var lockedCaptureAngle by remember { mutableIntStateOf(angleState.intValue) }
@@ -904,7 +904,11 @@ fun CameraScreen(angleState: MutableIntState) {
             ) {
                 orientationLockBtn()
                 Spacer(Modifier.width(8.dp))
-                shutter()
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    settingsVisibilityBtn()
+                    Spacer(Modifier.height(4.dp))
+                    shutter()
+                }
             }
         }
     }
@@ -1273,12 +1277,6 @@ fun CameraScreen(angleState: MutableIntState) {
                         }
                     }
                 } else {
-                    Row(
-                        Modifier.align(Alignment.TopEnd).padding(horizontal = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        settingsVisibilityBtn()
-                    }
                     Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) { cleanBottomBar(portraitThumbnailBounds) }
                 }
             }
