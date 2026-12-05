@@ -143,10 +143,16 @@ internal fun clampDocumentFrame(frame: DocumentFrame, minSize: Float = MIN_DOCUM
 }
 
 private fun requireValidFrame(frame: DocumentFrame) {
+    require(
+        frame.left.isFinite() && frame.top.isFinite() && frame.right.isFinite() && frame.bottom.isFinite(),
+    ) { "Document frame coordinates must be finite" }
     require(frame.left >= 0f && frame.top >= 0f && frame.right <= 1f && frame.bottom <= 1f)
+    require(frame.left < frame.right && frame.top < frame.bottom) { "Document frame edges are inverted" }
     require(frame.right - frame.left >= MIN_DOCUMENT_FRAME_SIZE)
     require(frame.bottom - frame.top >= MIN_DOCUMENT_FRAME_SIZE)
 }
+
+internal fun validateDocumentFrame(frame: DocumentFrame) = requireValidFrame(frame)
 
 /** Map viewport coordinates through center-fill into the oriented source image. */
 internal fun mapViewportFrameToSource(
@@ -301,14 +307,15 @@ object DocumentImageProcessor {
         outputFormat: CompressionMethod = CompressionMethod.ANDROID,
         cacheDir: File,
     ): DocumentImageResult {
+        frame?.let(::validateDocumentFrame)
         val exifOrientation = ExifInterface(ByteArrayInputStream(jpeg)).getAttributeInt(
             ExifInterface.TAG_ORIENTATION,
             ExifInterface.ORIENTATION_NORMAL,
         )
-        val decoded = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size)
-            ?: error("Не удалось декодировать снимок камеры")
-        val oriented = decoded.applyExifOrientation(exifOrientation)
+        val decoded = decodeSampledBitmap(jpeg)
+        var oriented = decoded
         try {
+            oriented = decoded.applyExifOrientation(exifOrientation)
             val viewportAspect = manualViewportAspect?.takeIf { it > 0f }
                 ?: oriented.width.toFloat() / oriented.height
             val viewportFrame = frame ?: defaultDocumentFrame(
@@ -360,7 +367,8 @@ object DocumentImageProcessor {
                 if (cropped !== oriented) cropped.recycle()
             }
         } finally {
-            oriented.recycle()
+            if (oriented !== decoded && !oriented.isRecycled) oriented.recycle()
+            if (!decoded.isRecycled) decoded.recycle()
         }
     }
 
@@ -430,6 +438,7 @@ object DocumentImageProcessor {
         val h = max(1, (source.height * scale).roundToInt())
         val scaled = if (w == source.width && h == source.height) source else Bitmap.createScaledBitmap(source, w, h, true)
         if (scaled === source) return source.copy(Bitmap.Config.ARGB_8888, true)
+            ?: error("Не удалось подготовить bitmap для кодирования")
         if (scaled.isMutable) return scaled
         val mutable = scaled.copy(Bitmap.Config.ARGB_8888, true)
         scaled.recycle()

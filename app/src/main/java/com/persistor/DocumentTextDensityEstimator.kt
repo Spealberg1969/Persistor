@@ -1,6 +1,7 @@
 package com.persistor
 
 import android.graphics.Bitmap
+import android.graphics.Matrix
 import org.opencv.android.Utils
 import org.opencv.core.Core
 import org.opencv.core.CvType
@@ -33,26 +34,21 @@ object DocumentTextDensityEstimator {
         val t = (frame.top * bitmap.height).roundToInt().coerceIn(0, bitmap.height - 1)
         val r = (frame.right * bitmap.width).roundToInt().coerceIn(l + 1, bitmap.width)
         val b = (frame.bottom * bitmap.height).roundToInt().coerceIn(t + 1, bitmap.height)
-        val crop = Bitmap.createBitmap(bitmap, l, t, r - l, b - t)
-        val scale = min(1f, MAX_ANALYSIS_EDGE.toFloat() / max(crop.width, crop.height))
-        val analysis = if (scale < 1f) {
-            Bitmap.createScaledBitmap(
-                crop,
-                (crop.width * scale).roundToInt().coerceAtLeast(1),
-                (crop.height * scale).roundToInt().coerceAtLeast(1),
-                true,
-            )
-        } else crop
-        if (analysis !== crop) crop.recycle()
-
-        val rgba = Mat()
-        val gray = Mat()
-        val softened = Mat()
-        val binary = Mat()
-        val labels = Mat()
-        val stats = Mat()
-        val centroids = Mat()
+        val cropWidth = r - l
+        val cropHeight = b - t
+        val scale = min(1f, MAX_ANALYSIS_EDGE.toFloat() / max(cropWidth, cropHeight))
+        val transform = if (scale < 1f) Matrix().apply { setScale(scale, scale) } else null
+        val analysis = Bitmap.createBitmap(bitmap, l, t, cropWidth, cropHeight, transform, true)
+        val mats = ArrayList<Mat>(7)
         try {
+            fun createMat() = Mat().also(mats::add)
+            val rgba = createMat()
+            val gray = createMat()
+            val softened = createMat()
+            val binary = createMat()
+            val labels = createMat()
+            val stats = createMat()
+            val centroids = createMat()
             Utils.bitmapToMat(analysis, rgba)
             Imgproc.cvtColor(rgba, gray, Imgproc.COLOR_RGBA2GRAY)
             Imgproc.GaussianBlur(gray, softened, Size(3.0, 3.0), 0.0)
@@ -93,14 +89,8 @@ object DocumentTextDensityEstimator {
                 recommendedProfile = recommendProfile(max(analysis.width, analysis.height), median),
             )
         } finally {
-            analysis.recycle()
-            rgba.release()
-            gray.release()
-            softened.release()
-            binary.release()
-            labels.release()
-            stats.release()
-            centroids.release()
+            if (analysis !== bitmap && !analysis.isRecycled) analysis.recycle()
+            mats.forEach(Mat::release)
         }
     }
 

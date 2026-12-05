@@ -66,7 +66,7 @@ internal object ScheduledProcessingAlarm {
         if (Build.VERSION.SDK_INT >= 26) {
             val channel = context.getSystemService(NotificationManager::class.java)
                 ?.getNotificationChannel(CHANNEL_ID)
-            if (channel?.importance == NotificationManager.IMPORTANCE_NONE) return false
+            if (channel != null && channel.importance < NotificationManager.IMPORTANCE_HIGH) return false
         }
         return true
     }
@@ -82,7 +82,9 @@ internal object ScheduledProcessingAlarm {
     }
 
     /** Replaces any existing timer and schedules the next occurrence of the chosen local time. */
+    @Synchronized
     fun schedule(context: Context, hour: Int, minute: Int, nowMillis: Long = System.currentTimeMillis()): Long {
+        ensureChannel(context)
         check(notificationsAvailable(context)) { "Разрешите уведомления Persistor для отменяемого отсчёта на экране блокировки." }
         check(canScheduleExactAlarms(context)) { "Разрешите точные будильники для запуска обработки по расписанию." }
         val triggerAt = nextProcessingTimerMillis(hour, minute, nowMillis)
@@ -104,6 +106,7 @@ internal object ScheduledProcessingAlarm {
         return triggerAt
     }
 
+    @Synchronized
     fun cancel(context: Context) {
         cancelPendingAlarms(context)
         clearState(context)
@@ -111,9 +114,14 @@ internal object ScheduledProcessingAlarm {
     }
 
     /** Re-arm a pending timer after the user restores exact-alarm access or returns to the app. */
+    @Synchronized
     fun restoreIfPending(context: Context) {
-        if (!canScheduleExactAlarms(context)) return
         val state = snapshot(context)
+        if (state.phase != ProcessingTimerPhase.NONE && !canScheduleExactAlarms(context)) {
+            cancel(context)
+            showFailure(context, "Таймер остановлен: Android отозвал доступ к точным будильникам. Разрешите доступ и назначьте его снова.")
+            return
+        }
         when (state.phase) {
             ProcessingTimerPhase.NONE -> Unit
             ProcessingTimerPhase.SCHEDULED -> {
@@ -145,16 +153,19 @@ internal object ScheduledProcessingAlarm {
     internal val actionCountdownFinished: String get() = ACTION_COUNTDOWN_FINISHED
     internal val actionCancel: String get() = ACTION_CANCEL
 
+    @Synchronized
     internal fun onAlarm(context: Context, intent: Intent?) {
         val expectedAt = intent?.getLongExtra(EXTRA_SCHEDULED_AT, -1L)?.takeIf { it > 0L }
         beginCountdown(context, expectedAt)
     }
 
+    @Synchronized
     internal fun onCountdownFinished(context: Context, intent: Intent?) {
         val expectedEnd = intent?.getLongExtra(EXTRA_COUNTDOWN_END, -1L)?.takeIf { it > 0L }
         finishCountdown(context, expectedEnd)
     }
 
+    @Synchronized
     internal fun restoreAfterSystemEvent(context: Context, action: String?) {
         if (action == Intent.ACTION_TIME_CHANGED || action == Intent.ACTION_TIMEZONE_CHANGED) {
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -181,6 +192,7 @@ internal object ScheduledProcessingAlarm {
         }
         if (!notificationsAvailable(context) || !canScheduleExactAlarms(context)) {
             cancel(context)
+            showFailure(context, "Отсчёт не запущен: отсутствует разрешение на уведомления или точный будильник.")
             return
         }
         val end = System.currentTimeMillis() + COUNTDOWN_MILLIS
@@ -206,12 +218,17 @@ internal object ScheduledProcessingAlarm {
             runCatching { setCountdownAlarm(context, end) }.onFailure { cancel(context) }
             return
         }
-        if (!notificationsAvailable(context)) {
+        if (!notificationsAvailable(context) || !canScheduleExactAlarms(context)) {
             cancel(context)
+            showFailure(context, "Обработка не запущена: разрешение на уведомления или точный будильник отозвано во время отсчёта.")
             return
         }
         cancelPendingAlarms(context)
-        clearState(context)
+        if (!clearState(context)) {
+            cancel(context)
+            showFailure(context, "Не удалось сохранить завершение отсчёта. Обработка не запущена.")
+            return
+        }
         NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
         if (ProcessingState.progress.value.running) {
             showFailure(context, "Обработка уже выполняется; таймерный запуск отменён.")
@@ -223,7 +240,7 @@ internal object ScheduledProcessingAlarm {
                 Intent(context, ProcessingService::class.java).setAction(ProcessingService.ACTION_RUN_SCHEDULED),
             )
         } catch (failure: Exception) {
-            showFailure(context, "Не удалось запустить обработку. Откройте Persistor и проверьте папки.")
+            showFailure(context, "Не удалось запустить фоновый сервис: ${failure.message ?: failure.javaClass.simpleName}. Откройте Persistor и проверьте папки.")
         }
     }
 
@@ -360,9 +377,8 @@ internal object ScheduledProcessingAlarm {
             .putLong(KEY_COUNTDOWN_END, endAt)
             .commit()
 
-    private fun clearState(context: Context) {
+    private fun clearState(context: Context): Boolean =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().commit()
-    }
 
     private const val EXTRA_SCHEDULED_AT = "scheduled_at_millis"
     internal const val EXTRA_COUNTDOWN_END = "countdown_end_millis"

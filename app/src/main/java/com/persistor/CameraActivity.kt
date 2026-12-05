@@ -55,6 +55,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
@@ -82,6 +84,26 @@ private const val MAX_PDF_SESSION_BYTES = 256L * 1024L * 1024L
 
 internal data class A4ThumbnailBounds(val width: Dp, val height: Dp)
 
+internal data class PortraitSettingsLayoutBounds(
+    val topPanelHeight: Dp,
+    val bottomPanelHeight: Dp,
+    val shutterDiameter: Dp,
+)
+
+internal fun portraitSettingsLayoutBounds(availableHeight: Dp): PortraitSettingsLayoutBounds {
+    val height = availableHeight.value.coerceAtLeast(0f)
+    val shutterDiameter = minOf(
+        if (height >= 480f) 104.dp else 72.dp,
+        maxOf(48.dp, (height * 0.35f).dp),
+    )
+    val topPanelHeight = height * 0.24f
+    return PortraitSettingsLayoutBounds(
+        topPanelHeight = topPanelHeight.dp,
+        bottomPanelHeight = minOf(height - topPanelHeight, maxOf(56f, height * 0.44f)).dp,
+        shutterDiameter = shutterDiameter,
+    )
+}
+
 internal fun fitA4ThumbnailBounds(
     availableWidth: Dp,
     availableHeight: Dp,
@@ -98,7 +120,8 @@ internal fun cleanPortraitThumbnailBounds(
     previewAspect: Float,
     controlBarHeight: Dp = 160.dp,
 ): A4ThumbnailBounds {
-    val availableWidth = (screenWidthDp.value - 32f - 160f - 8f).coerceAtLeast(0f)
+    // Keep a compact, tappable last-shot target even when the normal left-side slot cannot fit.
+    val availableWidth = maxOf(48f, (screenWidthDp.value - 32f - 160f - 8f).coerceAtLeast(0f))
     val viewportHeight = (contentHeightDp - controlBarHeight).value.coerceAtLeast(0f)
     val safeAspect = previewAspect.takeIf { it.isFinite() && it > 0f } ?: 0.75f
     val previewHeight = minOf(viewportHeight, screenWidthDp.value / safeAspect)
@@ -246,6 +269,8 @@ fun CameraScreen(angleState: MutableIntState) {
     LaunchedEffect(Unit) { if (!hasPermission) permLauncher.launch(Manifest.permission.CAMERA) }
 
     var errorText by remember { mutableStateOf<String?>(null) }
+    var cameraRetryToken by remember { mutableIntStateOf(0) }
+    var cameraRetryUsed by remember { mutableStateOf(false) }
     var savedCount by remember { mutableIntStateOf(0) }
     var lastSaved by remember { mutableStateOf<String?>(null) }
     val shots = remember { mutableStateListOf<ImageItem>() }
@@ -300,6 +325,15 @@ fun CameraScreen(angleState: MutableIntState) {
         CameraController(
             appCtx,
             onError = { msg -> activity.runOnUiThread { errorText = msg } },
+            onCameraFailure = { msg ->
+                activity.runOnUiThread {
+                    errorText = msg
+                    if (!cameraRetryUsed) {
+                        cameraRetryUsed = true
+                        cameraRetryToken++
+                    }
+                }
+            },
             onSaved = { name, uri ->
                 activity.runOnUiThread {
                     savedCount++
@@ -313,7 +347,7 @@ fun CameraScreen(angleState: MutableIntState) {
                     }
                 }
             },
-            onPdfCaptured = { bytes, mode, complete ->
+            onPdfCaptured = { bytes, mode, isCaptureCurrent, complete ->
                 val folder = latestTarget.value
                 val selectedCodec = latestPdfCodec.value
                 val selectedQuality = latestPdfQuality.value
@@ -328,14 +362,22 @@ fun CameraScreen(angleState: MutableIntState) {
                         val page = withContext(Dispatchers.IO) {
                             PdfPageCompressor.encode(bytes, pageFile, selectedCodec, selectedQuality)
                         }
+                        check(isCaptureCurrent()) { "Съёмка отменена" }
                         when (mode) {
                             CameraOutputMode.PDF_SINGLE_PAGE -> {
                                 val outputPdf = File(pdfSessionDir, "single-${System.nanoTime()}.pdf")
                                 temporaryPdf = outputPdf
                                 val saved = withContext(Dispatchers.IO) {
                                     PdfDocumentWriter.write(listOf(page), outputPdf)
-                                    savePdfToTree(appCtx, outputFolder, outputPdf)
+                                    check(isCaptureCurrent()) { "Съёмка отменена" }
+                                    savePdfToTree(appCtx, outputFolder, outputPdf).also { result ->
+                                        if (!isCaptureCurrent()) {
+                                            androidx.documentfile.provider.DocumentFile.fromSingleUri(appCtx, result.second)?.delete()
+                                            error("Съёмка отменена")
+                                        }
+                                    }
                                 }
+                                if (!isCaptureCurrent()) return@launch
                                 repo.item(saved.second)?.let { item ->
                                     shots.removeAll { it.uri == item.uri }
                                     shots.add(0, item)
@@ -347,6 +389,7 @@ fun CameraScreen(angleState: MutableIntState) {
                                 frameResetToken++
                             }
                             CameraOutputMode.PDF_MULTI_PAGE -> {
+                                if (!isCaptureCurrent()) return@launch
                                 val existingBytes = pdfPages.sumOf { it.file.length() }
                                 require(pdfPages.size < MAX_PDF_SESSION_PAGES) {
                                     "Достигнут лимит $MAX_PDF_SESSION_PAGES страниц в одном PDF"
@@ -364,9 +407,9 @@ fun CameraScreen(angleState: MutableIntState) {
                             CameraOutputMode.PHOTO -> error("Неизвестный режим съёмки PDF")
                         }
                     } catch (failure: OutOfMemoryError) {
-                        errorText = "Не хватило памяти для сжатия страницы PDF."
+                        if (isCaptureCurrent()) errorText = "Не хватило памяти для сжатия страницы PDF."
                     } catch (failure: Exception) {
-                        errorText = "Не удалось сохранить страницу PDF: ${failure.message ?: failure.javaClass.simpleName}"
+                        if (isCaptureCurrent()) errorText = "Не удалось сохранить страницу PDF: ${failure.message ?: failure.javaClass.simpleName}"
                     } finally {
                         if (!retainPage) temporaryPage?.delete()
                         temporaryPdf?.delete()
@@ -516,8 +559,18 @@ fun CameraScreen(angleState: MutableIntState) {
         }
     })
     LaunchedEffect(lens, plan, hasPermission) {
+        cameraRetryUsed = false
         controller.close()
         openCamera.value()
+    }
+    LaunchedEffect(controller.cameraReady) {
+        if (controller.cameraReady) cameraRetryUsed = false
+    }
+    LaunchedEffect(cameraRetryToken) {
+        if (cameraRetryToken > 0 && hasPermission) {
+            delay(700)
+            if (!controller.cameraReady) openCamera.value()
+        }
     }
     DisposableEffect(Unit) {
         val obs = LifecycleEventObserver { _, e ->
@@ -733,6 +786,7 @@ fun CameraScreen(angleState: MutableIntState) {
             onClick = { cameraSettingsVisible = !cameraSettingsVisible },
             modifier = Modifier.semantics {
                 contentDescription = if (cameraSettingsVisible) "Скрыть настройки камеры" else "Показать настройки камеры"
+                role = Role.Button
             },
             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
         ) {
@@ -794,7 +848,12 @@ fun CameraScreen(angleState: MutableIntState) {
                     "Снимок: ${width}×${height} (${"%.1f".format(mp)} Мп$crop) ▾",
                     color = Color.White,
                     style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.clickable { showResDialog = true },
+                    modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                        .clickable(role = Role.Button) { showResDialog = true }
+                        .semantics {
+                            contentDescription = "Выбрать разрешение снимка: ${width} на ${height}"
+                            role = Role.Button
+                        },
                 )
             }
             if (documentSettings.enabled) {
@@ -835,9 +894,9 @@ fun CameraScreen(angleState: MutableIntState) {
             errorText?.let { PText(it, color = Color(0xFFFF8A80), style = MaterialTheme.typography.bodySmall) }
         }
     }
-    val shutter: @Composable () -> Unit = {
+    val shutter: @Composable (Dp) -> Unit = { diameter ->
         Box(
-            Modifier.size(104.dp).clip(CircleShape)
+            Modifier.size(diameter).clip(CircleShape)
                 .background(if (ready) Color.White else Color.Gray)
                 .framedCircle()
                 .clickable(enabled = ready) {
@@ -850,6 +909,10 @@ fun CameraScreen(angleState: MutableIntState) {
                             }
                         },
                     )
+                }
+                .semantics {
+                    contentDescription = "Сделать снимок"
+                    role = Role.Button
                 }
         )
     }
@@ -874,7 +937,11 @@ fun CameraScreen(angleState: MutableIntState) {
         Box(
             Modifier.size(width = thumbnailWidth, height = thumbnailHeight).clip(RoundedCornerShape(8.dp)).background(Color.DarkGray)
                 .framed(RoundedCornerShape(8.dp))
-                .clickable(enabled = last != null) { reviewIdx = 0 }
+                .clickable(enabled = last != null, role = Role.Button) { reviewIdx = 0 }
+                .semantics {
+                    contentDescription = if (last != null) "Открыть последний снимок" else "Последних снимков пока нет"
+                    role = Role.Button
+                }
         ) {
             if (last != null) {
                 FileThumbnail(
@@ -888,26 +955,51 @@ fun CameraScreen(angleState: MutableIntState) {
 
     val cleanBottomBar: @Composable (A4ThumbnailBounds) -> Unit = { thumbnailBounds ->
         val overlayHeight = if (shots.isNotEmpty()) maxOf(cleanControlBarHeight, thumbnailBounds.height) else cleanControlBarHeight
-        Box(Modifier.fillMaxWidth().height(overlayHeight)) {
+        BoxWithConstraints(Modifier.fillMaxWidth().height(overlayHeight)) {
+            val controlBarWidth = maxWidth
             Box(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(cleanControlBarHeight)
                     .background(Color.Black.copy(alpha = 0.62f)),
             )
             if (shots.isNotEmpty()) {
-                Box(Modifier.align(Alignment.BottomStart).padding(start = 16.dp)) {
-                    thumb(thumbnailBounds.width, thumbnailBounds.height)
+                Box(Modifier.align(Alignment.BottomStart).padding(start = if (controlBarWidth < 240.dp) 4.dp else 16.dp)) {
+                    val compactThumbnailWidth = if (controlBarWidth < 240.dp) minOf(48.dp, thumbnailBounds.width) else thumbnailBounds.width
+                    val compactThumbnailHeight = if (controlBarWidth < 240.dp) compactThumbnailWidth * (297f / 210f) else thumbnailBounds.height
+                    thumb(compactThumbnailWidth, compactThumbnailHeight)
                 }
             }
-            Row(
-                Modifier.align(Alignment.BottomEnd).height(cleanControlBarHeight).padding(horizontal = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                orientationLockBtn()
-                Spacer(Modifier.width(8.dp))
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    settingsVisibilityBtn()
+            if (controlBarWidth < 240.dp) {
+                val compactSettingsButton: @Composable () -> Unit = {
+                    PButton(
+                        onClick = { cameraSettingsVisible = !cameraSettingsVisible },
+                        modifier = Modifier.size(48.dp).semantics {
+                            contentDescription = if (cameraSettingsVisible) "Скрыть настройки камеры" else "Показать настройки камеры"
+                            role = Role.Button
+                        },
+                        contentPadding = PaddingValues(0.dp),
+                    ) { Text("⚙", color = Color.White, style = MaterialTheme.typography.titleMedium) }
+                }
+                Column(
+                    Modifier.align(Alignment.BottomEnd).height(cleanControlBarHeight).padding(end = 4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    if (controlBarWidth < 160.dp) compactSettingsButton() else settingsVisibilityBtn()
                     Spacer(Modifier.height(4.dp))
-                    shutter()
+                    shutter(if (controlBarWidth < 176.dp) 48.dp else 72.dp)
+                }
+            } else {
+                Row(
+                    Modifier.align(Alignment.BottomEnd).height(cleanControlBarHeight).padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    orientationLockBtn()
+                    Spacer(Modifier.width(8.dp))
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        settingsVisibilityBtn()
+                        Spacer(Modifier.height(4.dp))
+                        shutter(104.dp)
+                    }
                 }
             }
         }
@@ -1119,11 +1211,13 @@ fun CameraScreen(angleState: MutableIntState) {
         }
     }
 
-    Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
-            val cleanLandscapeRailWidth = landscapeCameraRailWidth(maxWidth)
+            val availableCameraWidth = maxWidth
+            val cleanLandscapeRailWidth = landscapeCameraRailWidth(availableCameraWidth)
+            val portraitSettingsBounds = portraitSettingsLayoutBounds(maxHeight)
             val portraitThumbnailBounds = cleanPortraitThumbnailBounds(
-                screenWidthDp = maxWidth,
+                screenWidthDp = availableCameraWidth,
                 contentHeightDp = maxHeight,
                 previewAspect = documentViewportAspect ?: 0.75f,
                 controlBarHeight = cleanControlBarHeight,
@@ -1131,7 +1225,11 @@ fun CameraScreen(angleState: MutableIntState) {
             Box(
                 Modifier.fillMaxSize().then(
                     when {
-                        cameraSettingsVisible -> Modifier
+                        cameraSettingsVisible && landscape -> Modifier
+                        cameraSettingsVisible -> Modifier.padding(
+                            top = portraitSettingsBounds.topPanelHeight,
+                            bottom = portraitSettingsBounds.bottomPanelHeight,
+                        )
                         landscape -> Modifier.padding(end = cleanLandscapeRailWidth)
                         else -> Modifier.padding(bottom = cleanControlBarHeight)
                     },
@@ -1172,7 +1270,7 @@ fun CameraScreen(angleState: MutableIntState) {
                             Spacer(Modifier.width(2.dp))
                             orientationLockBtn()
                             Spacer(Modifier.width(2.dp))
-                            shutter()
+                            shutter(104.dp)
                         }
                     }
                 } else {
@@ -1206,19 +1304,19 @@ fun CameraScreen(angleState: MutableIntState) {
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     orientationLockBtn()
-                                    shutter()
+                                    shutter(104.dp)
                                     settingsVisibilityBtn()
                                 }
                                 shutterRowFits -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                                         orientationLockBtn()
-                                        shutter()
+                                        shutter(104.dp)
                                     }
                                     Spacer(Modifier.height(4.dp))
                                     settingsVisibilityBtn()
                                 }
                                 else -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    shutter()
+                                    shutter(104.dp)
                                     Spacer(Modifier.height(4.dp))
                                     orientationLockBtn()
                                     Spacer(Modifier.height(4.dp))
@@ -1231,7 +1329,12 @@ fun CameraScreen(angleState: MutableIntState) {
                 }
             } else {
                 if (cameraSettingsVisible) {
-                    Column(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.5f))) {
+                    Column(
+                        Modifier.align(Alignment.TopCenter).fillMaxWidth()
+                            .heightIn(max = portraitSettingsBounds.topPanelHeight)
+                            .background(Color.Black.copy(alpha = 0.5f))
+                            .verticalScroll(rememberScrollState()),
+                    ) {
                         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                             closeBtn()
                             Spacer(Modifier.weight(1f))
@@ -1250,30 +1353,43 @@ fun CameraScreen(angleState: MutableIntState) {
                     }
                     Column(
                         Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-                            .background(Color.Black.copy(alpha = 0.5f)).padding(12.dp),
+                            .heightIn(max = portraitSettingsBounds.bottomPanelHeight)
+                            .background(Color.Black.copy(alpha = 0.5f)).padding(4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        infoTexts()
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.weight(1f)) { captureModeBtn() }
-                            if (captureMode == CameraOutputMode.PHOTO) {
-                                Spacer(Modifier.width(6.dp))
-                                photoFormatBtn()
-                            } else {
-                                Spacer(Modifier.width(6.dp))
-                                pdfSettingsBtn()
+                        val compactShutter = portraitSettingsBounds.shutterDiameter
+                        val footerHeight = maxOf(compactShutter, 48.dp)
+                        Column(
+                            Modifier.fillMaxWidth()
+                                .heightIn(max = (portraitSettingsBounds.bottomPanelHeight - footerHeight - 8.dp).coerceAtLeast(0.dp))
+                                .verticalScroll(rememberScrollState()),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            cleanSw()
+                            infoTexts()
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                Box(Modifier.weight(1f)) { captureModeBtn() }
+                                if (captureMode == CameraOutputMode.PHOTO) {
+                                    Spacer(Modifier.width(6.dp))
+                                    photoFormatBtn()
+                                } else {
+                                    Spacer(Modifier.width(6.dp))
+                                    pdfSettingsBtn()
+                                }
                             }
+                            documentControls()
+                            pdfSessionControls()
+                            if (availableCameraWidth < 240.dp) orientationLockBtn()
                         }
-                        documentControls()
-                        pdfSessionControls()
-                        Spacer(Modifier.height(8.dp))
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.weight(1f)) { cleanSw() }
-                            thumb(56.dp, 56.dp)
-                            Spacer(Modifier.width(14.dp))
-                            orientationLockBtn()
+                            thumb(48.dp, 48.dp)
                             Spacer(Modifier.width(8.dp))
-                            shutter()
+                            if (availableCameraWidth >= 240.dp) {
+                                orientationLockBtn()
+                                Spacer(Modifier.width(8.dp))
+                            }
+                            Spacer(Modifier.weight(1f))
+                            shutter(compactShutter)
                         }
                     }
                 } else {

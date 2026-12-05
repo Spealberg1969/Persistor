@@ -109,6 +109,10 @@ class ProcessingCountdownActivity : Activity() {
             return
         }
         val remaining = countdownSecondsRemaining(endAt, System.currentTimeMillis())
+        if (remaining == 0L) {
+            finish()
+            return
+        }
         countdownText.text = remaining.toString()
         handler.removeCallbacks(ticker)
         handler.postDelayed(ticker, 250L)

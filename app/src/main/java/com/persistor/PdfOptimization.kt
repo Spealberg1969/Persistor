@@ -10,6 +10,8 @@ import android.os.ParcelFileDescriptor
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
@@ -75,6 +77,7 @@ internal object PdfOptimizer {
     private const val MAX_RENDER_SIDE = 3_000
     private const val MAX_RENDER_PIXELS = 4_000_000L
     private const val MAX_PAGES = 500
+    private const val MAX_TOTAL_RENDER_PIXELS = 200_000_000L
 
     suspend fun compress(
         context: Context,
@@ -88,9 +91,12 @@ internal object PdfOptimizer {
         val activeContext = currentCoroutineContext()
         val tempDir = File(context.cacheDir, "pdf-opt-${System.nanoTime()}")
         check(tempDir.mkdirs()) { "Не удалось создать временную папку PDF" }
+        var stagedDestination: File? = null
         val pages = mutableListOf<PdfJpegPage>()
-        var outputComplete = false
         try {
+            val outputParent = destination.absoluteFile.parentFile ?: context.cacheDir
+            val staged = File.createTempFile("${destination.name}.", ".partial", outputParent)
+            stagedDestination = staged
             val descriptor = context.contentResolver.openFileDescriptor(sourceUri, "r")
                 ?: error("Не удалось открыть PDF ${sourceUri.lastPathSegment ?: ""}")
             try {
@@ -101,12 +107,18 @@ internal object PdfOptimizer {
                         "PDF содержит $pageCount страниц; поддерживается не более $MAX_PAGES за одну обработку"
                     }
                     var pagesBelowTarget = 0
+                    var totalRenderPixels = 0L
                     for (index in 0 until pageCount) {
                         activeContext.ensureActive()
                         onPageProgress(index + 1, pageCount)
                         val page = renderer.openPage(index)
                         try {
                             val (bitmapWidth, bitmapHeight) = renderSize(page.width, page.height)
+                            val pagePixels = bitmapWidth.toLong() * bitmapHeight
+                            require(totalRenderPixels <= MAX_TOTAL_RENDER_PIXELS - pagePixels) {
+                                "Общий объём страниц PDF превышает безопасный лимит обработки"
+                            }
+                            totalRenderPixels += pagePixels
                             val reference = Bitmap.createBitmap(bitmapWidth, bitmapHeight, Bitmap.Config.ARGB_8888)
                             try {
                                 reference.eraseColor(Color.WHITE)
@@ -141,8 +153,12 @@ internal object PdfOptimizer {
                             page.close()
                         }
                     }
-                    PdfDocumentWriter.write(pages, destination)
-                    outputComplete = true
+                    PdfDocumentWriter.write(pages, staged)
+                    Files.move(
+                        staged.toPath(),
+                        destination.toPath(),
+                        StandardCopyOption.REPLACE_EXISTING,
+                    )
                     return PdfOptimizationReport(pageCount, pagesBelowTarget)
                 } finally {
                     renderer.close()
@@ -153,7 +169,7 @@ internal object PdfOptimizer {
         } finally {
             pages.forEach { it.file.delete() }
             tempDir.deleteRecursively()
-            if (!outputComplete) destination.delete()
+            stagedDestination?.delete()
         }
     }
 

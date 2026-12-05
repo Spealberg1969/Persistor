@@ -12,6 +12,13 @@ import org.junit.Test
 
 class ArchiveVerifierTest {
     @Test
+    fun sourceCopyMustMatchKnownOriginalSize() {
+        assertNull(copiedSourceSizeError(copiedBytes = 100L, expectedBytes = 100L))
+        assertNotNull(copiedSourceSizeError(copiedBytes = 99L, expectedBytes = 100L))
+        assertNotNull(copiedSourceSizeError(copiedBytes = 0L, expectedBytes = 0L))
+    }
+
+    @Test
     fun validArchivePassesSizeAndCrcChecks() {
         withTempZip { zip ->
             val payload = "invoice: 12345\namount: 42.00\n".toByteArray()

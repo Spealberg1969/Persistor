@@ -54,10 +54,30 @@ class CleanPortraitThumbnailSizingTest {
     }
 
     @Test
-    fun veryNarrowScreenNeverProducesNegativeThumbnailWidth() {
+    fun veryNarrowScreenKeepsCompactAccessibleLastShotBounds() {
         val bounds = cleanPortraitThumbnailBounds(180.dp, 800.dp, 0.75f)
-        assertEquals(0.dp, bounds.width)
-        assertEquals(0.dp, bounds.height)
+        assertEquals(48.dp, bounds.width)
+        assertEquals(67.8857f, bounds.height.value, 0.01f)
+        assertEquals(210f / 297f, bounds.width.value / bounds.height.value, 0.0001f)
+    }
+
+    @Test
+    fun portraitSettingsPanelsStayInsideWindowAndKeepAUsableShutterTarget() {
+        listOf(160.dp, 240.dp, 360.dp, 640.dp, 800.dp).forEach { height ->
+            val bounds = portraitSettingsLayoutBounds(height)
+
+            assertTrue("panel bounds exceed ${height.value}dp window", bounds.topPanelHeight + bounds.bottomPanelHeight <= height)
+            assertTrue("shutter target is too small at ${height.value}dp", bounds.shutterDiameter >= 48.dp)
+            assertTrue("shutter target is too large at ${height.value}dp", bounds.shutterDiameter <= 104.dp)
+        }
+    }
+
+    @Test
+    fun splitScreenSettingsRetainRoomForFixedShutterFooter() {
+        val bounds = portraitSettingsLayoutBounds(180.dp)
+        val fixedFooterHeight = maxOf(bounds.shutterDiameter, 48.dp) + 8.dp
+
+        assertTrue("fixed shutter footer must fit inside bottom panel", fixedFooterHeight <= bounds.bottomPanelHeight)
     }
 
     @Test

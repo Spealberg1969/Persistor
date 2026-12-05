@@ -47,6 +47,24 @@ class DocumentScannerTest {
     }
 
     @Test
+    fun bitmapSamplingKeepsDecodedPixelCountWithinConfiguredBudget() {
+        val sample = bitmapSampleSize(12_000, 9_000, maxPixels = 24_000_000)
+
+        assertTrue(sample > 1 && sample and (sample - 1) == 0)
+        assertTrue((12_000L / sample) * (9_000L / sample) <= 24_000_000L)
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun rejectsNaNFrameCoordinates() {
+        validateDocumentFrame(DocumentFrame(Float.NaN, 0.1f, 0.9f, 0.9f))
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun rejectsInvertedFrameCoordinates() {
+        validateDocumentFrame(DocumentFrame(0.8f, 0.1f, 0.2f, 0.9f))
+    }
+
+    @Test
     fun captureProfileSelectsSmallestAdequateFourByThreeCameraSize() {
         val selected = DocumentCaptureProfile.STANDARD.selectCaptureSize(
             listOf(

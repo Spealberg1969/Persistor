@@ -15,6 +15,7 @@ import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.FileProvider
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -26,6 +27,8 @@ import java.io.File
 /** Background processing runs under a visible dataSync foreground-service notification. */
 class ProcessingService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val wakeLockGuard = Any()
+    @Volatile private var serviceWakeLock: PowerManager.WakeLock? = null
     @Volatile private var running = false
 
     private val nm get() = getSystemService(NotificationManager::class.java)
@@ -43,26 +46,38 @@ class ProcessingService : Service() {
             return START_NOT_STICKY
         }
 
-        running = true
         if (scheduled) {
             ProcessingState.result.value = null
             ProcessingState.progress.value = ProcessProgress(true, "Подготовка таймерной обработки…", 0, 0)
         }
         // startForeground must be called immediately; scheduled jobs are rebuilt asynchronously below.
-        ServiceCompat.startForeground(
-            this,
-            ID_PROGRESS,
-            progressNotification(
-                if (scheduled) "Подготовка таймерной обработки…" else "Запуск…",
-                0,
-                initialJob?.images?.size ?: 0,
-            ),
-            fgsType(),
-        )
+        try {
+            ServiceCompat.startForeground(
+                this,
+                ID_PROGRESS,
+                progressNotification(
+                    if (scheduled) "Подготовка таймерной обработки…" else "Запуск…",
+                    0,
+                    initialJob?.images?.size ?: 0,
+                ),
+                fgsType(),
+            )
+        } catch (failure: Exception) {
+            failStart(startId, "Не удалось запустить службу фоновой обработки: ${failure.message ?: failure.javaClass.simpleName}")
+            return START_NOT_STICKY
+        }
 
-        val wakeLock = (getSystemService(Context.POWER_SERVICE) as PowerManager)
-            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "persistor:process")
-        wakeLock.acquire(30 * 60 * 1000L)
+        val wakeLock = try {
+            val created = (getSystemService(Context.POWER_SERVICE) as PowerManager)
+                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "persistor:process")
+            created.acquire(30 * 60 * 1000L)
+            synchronized(wakeLockGuard) { serviceWakeLock = created }
+            created
+        } catch (failure: Exception) {
+            failStart(startId, "Не удалось подготовить фоновую обработку: ${failure.message ?: failure.javaClass.simpleName}")
+            return START_NOT_STICKY
+        }
+        running = true
 
         scope.launch {
             var activeJob: ProcessJob? = initialJob
@@ -87,10 +102,12 @@ class ProcessingService : Service() {
                         result.copy(shareUri = share)
                     } else result
                 }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (failure: Throwable) {
                 ProcessResult.Failure("Ошибка: ${failure.message ?: failure.javaClass.simpleName}")
             } finally {
-                if (wakeLock.isHeld) wakeLock.release()
+                releaseWakeLock(wakeLock)
             }
 
             val completedJob = activeJob
@@ -126,7 +143,32 @@ class ProcessingService : Service() {
 
     override fun onDestroy() {
         scope.cancel()
+        releaseWakeLock()
+        if (running) {
+            ProcessingState.progress.value = ProcessProgress()
+            ProcessingState.job = null
+        }
+        running = false
         super.onDestroy()
+    }
+
+    private fun releaseWakeLock(expected: PowerManager.WakeLock? = null) {
+        synchronized(wakeLockGuard) {
+            val held = serviceWakeLock ?: return
+            if (expected != null && expected !== held) return
+            runCatching { if (held.isHeld) held.release() }
+            serviceWakeLock = null
+        }
+    }
+
+    private fun failStart(startId: Int, reason: String) {
+        ProcessingState.job = null
+        ProcessingState.progress.value = ProcessProgress()
+        ProcessingState.result.value = ProcessResult.Failure(reason)
+        runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
+        runCatching { postFinalNotification(ProcessResult.Failure(reason)) }
+        running = false
+        stopSelf(startId)
     }
 
     /** Read durable SAF folders and the latest deletion/compression settings at run time. */
