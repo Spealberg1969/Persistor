@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spealberg1969.github.io/Persistor/sitemap.xml

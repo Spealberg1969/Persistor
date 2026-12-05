@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persistor — Android app to compress document photos, build a ZIP and email it</title>
+<meta name="description" content="Persistor is a free open-source Android app: compress document photos to a target SSIM (JPEG, JPEGli, MozJPEG, WebP, AVIF), pack them into a verified ZIP and open it in Gmail. Built-in A4 document camera.">
+<link rel="canonical" href="https://spealberg1969.github.io/Persistor/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Persistor — compress document photos, ZIP them, email them">
+<meta property="og:description" content="Open-source Android app for office document archives. Local processing, verified ZIP, A4 camera frame.">
+<meta property="og:url" content="https://spealberg1969.github.io/Persistor/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Persistor",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Android 9+",
+  "softwareVersion": "0.5.1",
+  "description": "Android app that compresses document photos to a target SSIM, builds a verified ZIP archive and opens it in an email app. Includes an A4 document camera.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/Spealberg1969/Persistor",
+  "downloadUrl": "https://github.com/Spealberg1969/Persistor/releases/latest",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root{--bg:#f3f5f4;--ink:#16211c;--muted:#52605a;--line:#cfd8d3;--frame:#1f9d55;--panel:#fff;--code:#e6ece9}
+@media (prefers-color-scheme:dark){:root{--bg:#121816;--ink:#e8efeb;--muted:#9aa9a1;--line:#2c3834;--frame:#3ecf7a;--panel:#1a2320;--code:#232e2a}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+.hero{position:relative;margin:1rem 0 3rem;padding:3rem 1.75rem 2.5rem;aspect-ratio:210/260;max-height:34rem;display:flex;flex-direction:column;justify-content:center}
+.hero i{position:absolute;width:1.75rem;height:1.75rem;border:0 solid var(--frame)}
+.hero i:nth-child(1){top:0;left:0;border-width:4px 0 0 4px}
+.hero i:nth-child(2){top:0;right:0;border-width:4px 4px 0 0}
+.hero i:nth-child(3){bottom:0;left:0;border-width:0 0 4px 4px}
+.hero i:nth-child(4){bottom:0;right:0;border-width:0 4px 4px 0}
+h1{font-size:clamp(3rem,13vw,5.5rem);font-weight:700;letter-spacing:-.02em}
+.lead{font-size:1.25rem;margin:1rem 0 1.75rem;max-width:30rem}
+.btn{display:inline-block;background:var(--frame);color:#07140d;font-weight:600;text-decoration:none;padding:.8rem 1.4rem;border-radius:.4rem;margin:0 .6rem .6rem 0}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--frame);outline-offset:3px}
+.meta{color:var(--muted);font-size:.95rem;margin:0}
+section{margin:3rem 0}
+h2{font-size:2rem;font-weight:700;margin-bottom:1rem}
+ul{padding-left:1.2rem}li{margin:.5rem 0}
+.flow{list-style:none;padding:0;border-left:3px solid var(--frame)}
+.flow li{padding:.15rem 0 .15rem 1rem;margin:.6rem 0}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:.4rem;padding:1rem 1.25rem}
+code{background:var(--code);padding:.1rem .35rem;border-radius:.25rem;font-size:.95em}
+a{color:inherit;text-decoration-color:var(--frame);text-underline-offset:3px}
+footer{color:var(--muted);font-size:.95rem;border-top:1px solid var(--line);padding-top:1.25rem}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <i></i><i></i><i></i><i></i>
+  <h1>Persistor</h1>
+  <p class="lead">Photograph documents, shrink them to a size Gmail accepts, and get a verified ZIP ready to send. Android, free, open source.</p>
+  <p>
+    <a class="btn" href="https://github.com/Spealberg1969/Persistor/releases/latest">Download latest release</a>
+    <a class="btn alt" href="https://github.com/Spealberg1969/Persistor">Source on GitHub</a>
+  </p>
+  <p class="meta">Version 0.5.1 · Android 9 or newer · MIT license</p>
+</header>
+
+<section>
+  <h2>What it does</h2>
+  <ol class="flow">
+    <li>Pick source folders and tick the photos or PDFs you need.</li>
+    <li>Compress them to a target SSIM (presets 0.92, 0.95, 0.98) or to a size limit.</li>
+    <li>Save results into a folder named with the date and pack them into a ZIP.</li>
+    <li>The app checks the ZIP structure and CRC32 before it deletes anything.</li>
+    <li>Gmail or another mail app opens with the ZIP attached. You press Send yourself.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Features</h2>
+  <ul>
+    <li><strong>Seven image formats:</strong> Android JPEG, JPEGli, MozJPEG, WebP, JPEG XL, HEIF/HEIC and AVIF. HEIF needs Android 10+, AVIF needs Android 14+.</li>
+    <li><strong>A4 document camera:</strong> a green A4 frame you can resize, crop exactly to the frame, automatic resolution profile by text size, optional paper-background cleanup.</li>
+    <li><strong>Date, time and name stamp</strong> printed onto camera shots, nine positions, adjustable font size.</li>
+    <li><strong>PDF support:</strong> single and multi-page PDFs, per-page JPEG compression with an SSIM target.</li>
+    <li><strong>Background processing</strong> with a progress notification, archive history, light and dark themes.</li>
+    <li><strong>Private by design:</strong> folders are chosen through the Android system picker, and all processing happens on the device.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Install</h2>
+  <p>Download the APK from the <a href="https://github.com/Spealberg1969/Persistor/releases/latest">Releases page</a> and open it on your phone. Android will ask you to allow installs from your browser or file manager.</p>
+  <p class="note">The APKs are debug builds signed with a debug key. There is no production signature yet. Deleting source photos is off by default, so check that setting before you turn it on.</p>
+</section>
+
+<section lang="ru">
+  <h2>Persistor по-русски</h2>
+  <p>Persistor — бесплатное Android-приложение с открытым кодом для тех, кто фотографирует рабочие документы. Оно сжимает фотографии и PDF до заданного SSIM, собирает ZIP с датой в названии, проверяет архив и открывает письмо с вложением в Gmail. Встроенная камера с рамкой формата A4, штамп даты и времени, форматы JPEG, JPEGli, MozJPEG, WebP, JPEG XL, HEIF и AVIF. Обработка выполняется на устройстве. Нужен Android 9 или новее.</p>
+  <p><a href="https://github.com/Spealberg1969/Persistor/releases/latest">Скачать последний релиз</a> · <a href="https://github.com/Spealberg1969/Persistor#readme">Подробная инструкция в README</a></p>
+</section>
+
+<footer>
+  Persistor is released under the <a href="https://github.com/Spealberg1969/Persistor/blob/main/LICENSE">MIT license</a>. Changes are listed in the <a href="https://github.com/Spealberg1969/Persistor/blob/main/CHANGELOG.md">changelog</a>.
+</footer>
+</main>
+</body>
+</html>
