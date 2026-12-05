@@ -27,7 +27,7 @@ class CleanPortraitThumbnailSizingTest {
     fun thumbnailStopsAtViewfinderWhenThereIsNoLetterboxSpaceBelowIt() {
         val bounds = cleanPortraitThumbnailBounds(360.dp, 600.dp, 0.75f)
 
-        assertEquals(160f, bounds.height.value, 0.01f)
+        assertEquals(CLEAN_CAMERA_CONTROL_BAR_HEIGHT.value, bounds.height.value, 0.01f)
         assertEquals(210f / 297f, bounds.width.value / bounds.height.value, 0.0001f)
     }
 
@@ -91,5 +91,34 @@ class CleanPortraitThumbnailSizingTest {
         assertEquals(landscapeCameraRailWidth(600.dp), 280.dp)
         assertEquals(landscapeCameraRailWidth(400.dp), 220.dp)
         assertEquals(180.dp, 400.dp - landscapeCameraRailWidth(400.dp))
+    }
+
+    @Test
+    fun cleanPortraitControlsFitWithClearSpacingAndOrientationAlignedToShutter() {
+        assertEquals(112.dp, CLEAN_CAMERA_SHUTTER_DIAMETER)
+        assertEquals(12.dp, CLEAN_CAMERA_CONTROL_GAP)
+        assertTrue(
+            CLEAN_CAMERA_CONTROL_BAR_HEIGHT >=
+                CLEAN_SETTINGS_TOUCH_TARGET + CLEAN_CAMERA_CONTROL_GAP + CLEAN_CAMERA_SHUTTER_DIAMETER,
+        )
+        assertEquals(
+            32.dp,
+            (CLEAN_CAMERA_SHUTTER_DIAMETER - CLEAN_ORIENTATION_LOCK_SIZE) / 2,
+        )
+    }
+
+    @Test
+    fun landscapeControlLayoutSpreadsButtonsAndAdaptsToNarrowRails() {
+        val singleRow = cleanLandscapeControlsLayout(320.dp)
+        assertEquals(CleanLandscapeControlsMode.SINGLE_ROW, singleRow.mode)
+        assertEquals(CLEAN_CAMERA_SHUTTER_DIAMETER, singleRow.controlsHeight)
+
+        val shutterRow = cleanLandscapeControlsLayout(172.dp)
+        assertEquals(CleanLandscapeControlsMode.LOCK_AND_SHUTTER_ROW, shutterRow.mode)
+        assertEquals(172.dp, shutterRow.controlsHeight)
+
+        val stacked = cleanLandscapeControlsLayout(171.dp)
+        assertEquals(CleanLandscapeControlsMode.VERTICAL_STACK, stacked.mode)
+        assertEquals(232.dp, stacked.controlsHeight)
     }
 }

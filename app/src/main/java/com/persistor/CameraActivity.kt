@@ -118,7 +118,7 @@ internal fun cleanPortraitThumbnailBounds(
     screenWidthDp: Dp,
     contentHeightDp: Dp,
     previewAspect: Float,
-    controlBarHeight: Dp = 160.dp,
+    controlBarHeight: Dp = CLEAN_CAMERA_CONTROL_BAR_HEIGHT,
 ): A4ThumbnailBounds {
     // Keep a compact, tappable last-shot target even when the normal left-side slot cannot fit.
     val availableWidth = maxOf(48f, (screenWidthDp.value - 32f - 160f - 8f).coerceAtLeast(0f))
@@ -133,6 +133,44 @@ internal fun landscapeCameraRailWidth(screenWidthDp: Dp): Dp {
     val preferred = minOf(360.dp, maxOf(280.dp, screenWidthDp * 0.38f))
     val maximumWhileKeepingViewfinder = (screenWidthDp - 180.dp).coerceAtLeast(0.dp)
     return minOf(preferred, maximumWhileKeepingViewfinder)
+}
+
+internal val CLEAN_CAMERA_CONTROL_BAR_HEIGHT = 176.dp
+internal val CLEAN_CAMERA_SHUTTER_DIAMETER = 112.dp
+internal val CLEAN_CAMERA_CONTROL_GAP = 12.dp
+internal val CLEAN_ORIENTATION_LOCK_SIZE = 48.dp
+internal val CLEAN_SETTINGS_TOUCH_TARGET = 48.dp
+
+internal enum class CleanLandscapeControlsMode { SINGLE_ROW, LOCK_AND_SHUTTER_ROW, VERTICAL_STACK }
+
+internal data class CleanLandscapeControlsLayout(
+    val mode: CleanLandscapeControlsMode,
+    val controlsHeight: Dp,
+)
+
+internal fun cleanLandscapeControlsLayout(
+    availableWidth: Dp,
+    shutterDiameter: Dp = CLEAN_CAMERA_SHUTTER_DIAMETER,
+): CleanLandscapeControlsLayout {
+    val mode = when {
+        availableWidth >= 272.dp -> CleanLandscapeControlsMode.SINGLE_ROW
+        availableWidth >= shutterDiameter + CLEAN_ORIENTATION_LOCK_SIZE + CLEAN_CAMERA_CONTROL_GAP ->
+            CleanLandscapeControlsMode.LOCK_AND_SHUTTER_ROW
+        else -> CleanLandscapeControlsMode.VERTICAL_STACK
+    }
+    val controlsHeight = when (mode) {
+        CleanLandscapeControlsMode.SINGLE_ROW -> maxOf(
+            shutterDiameter,
+            CLEAN_ORIENTATION_LOCK_SIZE,
+            CLEAN_SETTINGS_TOUCH_TARGET,
+        )
+        CleanLandscapeControlsMode.LOCK_AND_SHUTTER_ROW ->
+            maxOf(shutterDiameter, CLEAN_ORIENTATION_LOCK_SIZE) + CLEAN_CAMERA_CONTROL_GAP + CLEAN_SETTINGS_TOUCH_TARGET
+        CleanLandscapeControlsMode.VERTICAL_STACK ->
+            shutterDiameter + CLEAN_CAMERA_CONTROL_GAP + CLEAN_ORIENTATION_LOCK_SIZE +
+                CLEAN_CAMERA_CONTROL_GAP + CLEAN_SETTINGS_TOUCH_TARGET
+    }
+    return CleanLandscapeControlsLayout(mode, controlsHeight)
 }
 
 /**
@@ -224,7 +262,8 @@ fun CameraScreen(angleState: MutableIntState) {
 
     val config = LocalConfiguration.current
     val landscape = config.screenWidthDp > config.screenHeightDp
-    val cleanControlBarHeight = 160.dp
+    val cleanControlBarHeight = CLEAN_CAMERA_CONTROL_BAR_HEIGHT
+    val cleanShutterDiameter = CLEAN_CAMERA_SHUTTER_DIAMETER
     val rotation = displayRotation(activity)
     var orientationLocked by remember { mutableStateOf(false) }
     var lockedCaptureAngle by remember { mutableIntStateOf(angleState.intValue) }
@@ -920,7 +959,7 @@ fun CameraScreen(angleState: MutableIntState) {
         Surface(
             onClick = { if (orientationLocked) unlockCameraOrientation() else lockCameraOrientation() },
             enabled = !controller.busy && !isFinalizingPdf,
-            modifier = Modifier.size(48.dp).semantics {
+            modifier = Modifier.size(CLEAN_ORIENTATION_LOCK_SIZE).semantics {
                 contentDescription = if (orientationLocked) "Фиксация ориентации включена" else "Фиксация ориентации выключена"
             },
             shape = CircleShape,
@@ -982,23 +1021,32 @@ fun CameraScreen(angleState: MutableIntState) {
                 Column(
                     Modifier.align(Alignment.BottomEnd).height(cleanControlBarHeight).padding(end = 4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
+                    verticalArrangement = Arrangement.spacedBy(CLEAN_CAMERA_CONTROL_GAP, Alignment.CenterVertically),
                 ) {
                     if (controlBarWidth < 160.dp) compactSettingsButton() else settingsVisibilityBtn()
-                    Spacer(Modifier.height(4.dp))
-                    shutter(if (controlBarWidth < 176.dp) 48.dp else 72.dp)
+                    shutter(when {
+                        controlBarWidth < 160.dp -> 56.dp
+                        controlBarWidth < 176.dp -> 72.dp
+                        else -> 80.dp
+                    })
                 }
             } else {
                 Row(
                     Modifier.align(Alignment.BottomEnd).height(cleanControlBarHeight).padding(horizontal = 16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.Bottom,
                 ) {
-                    orientationLockBtn()
-                    Spacer(Modifier.width(8.dp))
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(
+                        Modifier.fillMaxHeight().width(CLEAN_ORIENTATION_LOCK_SIZE)
+                            .padding(bottom = (cleanShutterDiameter - CLEAN_ORIENTATION_LOCK_SIZE) / 2),
+                        contentAlignment = Alignment.BottomCenter,
+                    ) { orientationLockBtn() }
+                    Spacer(Modifier.width(16.dp))
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(CLEAN_CAMERA_CONTROL_GAP),
+                    ) {
                         settingsVisibilityBtn()
-                        Spacer(Modifier.height(4.dp))
-                        shutter(104.dp)
+                        shutter(cleanShutterDiameter)
                     }
                 }
             }
@@ -1278,13 +1326,12 @@ fun CameraScreen(angleState: MutableIntState) {
                         Modifier.align(Alignment.CenterEnd).width(cleanLandscapeRailWidth).fillMaxHeight()
                             .background(Color.Black.copy(alpha = 0.24f)).padding(8.dp),
                     ) {
-                        val controlsInOneRow = maxWidth >= 248.dp
-                        val shutterRowFits = maxWidth >= 168.dp
-                        val controlHeight = when {
-                            controlsInOneRow -> 104.dp
-                            shutterRowFits -> 152.dp
-                            else -> 208.dp
-                        }
+                        val landscapeShutterDiameter = minOf(
+                            CLEAN_CAMERA_SHUTTER_DIAMETER,
+                            maxOf(CLEAN_ORIENTATION_LOCK_SIZE, maxWidth),
+                        )
+                        val landscapeControls = cleanLandscapeControlsLayout(maxWidth, landscapeShutterDiameter)
+                        val controlHeight = landscapeControls.controlsHeight
                         val thumbnailReservedHeight = controlHeight + 8.dp + if (shots.isNotEmpty()) 12.dp else 0.dp
                         val thumbnailBounds = fitA4ThumbnailBounds(
                             availableWidth = maxWidth,
@@ -1297,29 +1344,32 @@ fun CameraScreen(angleState: MutableIntState) {
                                 thumb(thumbnailBounds.width, thumbnailBounds.height)
                                 Spacer(Modifier.height(12.dp))
                             }
-                            when {
-                                controlsInOneRow -> Row(
+                            when (landscapeControls.mode) {
+                                CleanLandscapeControlsMode.SINGLE_ROW -> Row(
                                     Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                                    horizontalArrangement = Arrangement.SpaceEvenly,
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     orientationLockBtn()
-                                    shutter(104.dp)
+                                    shutter(landscapeShutterDiameter)
                                     settingsVisibilityBtn()
                                 }
-                                shutterRowFits -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                CleanLandscapeControlsMode.LOCK_AND_SHUTTER_ROW -> Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(CLEAN_CAMERA_CONTROL_GAP),
+                                ) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(CLEAN_CAMERA_CONTROL_GAP), verticalAlignment = Alignment.CenterVertically) {
                                         orientationLockBtn()
-                                        shutter(104.dp)
+                                        shutter(landscapeShutterDiameter)
                                     }
-                                    Spacer(Modifier.height(4.dp))
                                     settingsVisibilityBtn()
                                 }
-                                else -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    shutter(104.dp)
-                                    Spacer(Modifier.height(4.dp))
+                                CleanLandscapeControlsMode.VERTICAL_STACK -> Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(CLEAN_CAMERA_CONTROL_GAP),
+                                ) {
+                                    shutter(landscapeShutterDiameter)
                                     orientationLockBtn()
-                                    Spacer(Modifier.height(4.dp))
                                     settingsVisibilityBtn()
                                 }
                             }
