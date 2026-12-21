@@ -1,5 +1,5 @@
 # Persistor
-[![Android CI](https://github.com/Spealberg1969/Persistor/actions/workflows/android-ci.yml/badge.svg)](https://github.com/Spealberg1969/Persistor/actions/workflows/android-ci.yml)
+[![Android CI](https://github.com/Spealberg1969/Persistor/actions/workflows/android-ci.yml/badge.svg)
 
 <p align="center">
   <img src="icon.png" alt="Persistor" width="180"/>
