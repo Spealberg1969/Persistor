@@ -16,7 +16,7 @@
 - **Выбор камеры (lens index), фонарик (torch), видимость UI** — сохраняются в DataStore.
 
 ### 🖼 Режим фото (JPEG)
-- **Семь форматов:** Android JPEG, JPEGli, MozJPEG, WebP, JPEG XL, HEIF/HEIC и AVIF.
+- **Шесть форматов:** Android JPEG, MozJPEG, WebP, JPEG XL, HEIF/HEIC и AVIF.
 - **Разрешение:** автоматический выбор по размеру текста — «Экран», «Обычный» или «Печать»; доступен и ручной выбор.
 - **Обработка:** очистка фона бумаги и подбор качества кодека с учётом лимита размера файла.
 - **Дата, время и имя:** можно впечатывать в снимок, настраивая одно из 9 положений и размер шрифта. Доступно только для новых снимков, сделанных камерой.
@@ -69,7 +69,7 @@
 - **Camera selection (lens index), torch, UI visibility** — persisted in DataStore.
 
 ### 🖼 Photo (JPEG) Mode
-- **Seven formats:** Android JPEG, JPEGli, MozJPEG, WebP, JPEG XL, HEIF/HEIC, and AVIF.
+- **Six formats:** Android JPEG, MozJPEG, WebP, JPEG XL, HEIF/HEIC, and AVIF.
 - **Resolution:** automatically selected based on text size — Screen, Normal, or Print — or set manually.
 - **Processing:** paper background cleanup and codec quality selection to meet a file-size limit.
 - **Date, time, and name:** optionally stamped onto the image, with 9 position choices and adjustable font size. Available only for new photos taken with the camera.
