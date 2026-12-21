@@ -1,6 +1,13 @@
 # Persistor
 [![Android CI](https://github.com/Spealberg1969/Persistor/actions/workflows/android-ci.yml/badge.svg)](https://github.com/Spealberg1969/Persistor/actions/workflows/android-ci.yml)
 
+<p align="center">
+  <img src="icon.png" alt="Persistor" width="180"/>
+</p>
+
+<h1 align="center">Persistor</h1>
+<p align="center"><b>Document Scanner · CCITT G4 PDF · Matrix Log</b></p>
+
 ---
 
 **Persistor** — Android-приложение для съёмки и обработки документов, превращающее камеру смартфона в компактный сканер. Основная фишка — **чёрно-белые PDF в формате CCITT Group 4 (Otsu + OpenCV)** весом ~21 КБ на страницу, быстрая архивация без пережатия PDF и визуальный **Matrix-лог** на заблокированном экране.
