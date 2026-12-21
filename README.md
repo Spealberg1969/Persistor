@@ -40,14 +40,14 @@
 ### 🟢 Matrix-лог на заблокированном экране
 - По истечении таймера бездействия экран не гаснет, а показывает **лог постобработки/архивации в реальном времени** — зелёный текст на чёрном фоне в стиле «Матрицы».
 - Лог идёт до полного завершения процесса (включая ZIP, CRC, очистку и «Готово»), после чего экран снова блокируется.
-- Реализовано через `ProcessingCountdownActivity` (`showWhenLocked`, `turnScreenOn`, `singleInstance`), `ProcessingService` и `ScheduledProcessingReceiver`.
+- Реализовано через `ProcessingCountdownActivity` с флагами `showWhenLocked`, `turnScreenOn`, `singleInstance` и `WAKE_LOCK` для удержания экрана во время обработки.
 
 ### ⚙️ Технические детали
 - **Kotlin 2.2.20**, Android SDK 34, JDK 17, OpenCV 5.1.0 (`arm64-v8a`, `armeabi-v7a`, `x86_64`).
 - **NDK 27.2**, CMake 3.22.1.
 - **MozJPEG** (JNI) — оставлен для постобработки/совместимости; **CCITT G4** — чистый Kotlin-энкодер.
 - **Sauvola / Otsu** — рабочий вариант для Ч/Б: Otsu.
-- **DataStore** для настроек, **Foreground Service** для фоновой обработки.
+- **DataStore** для настроек, **Activity** (`ProcessingCountdownActivity`) + `WAKE_LOCK` для Matrix-лога и удержания экрана во время обработки (без Foreground Service).
 - Сборка: `bash ./gradlew assembleDebug --no-daemon`.
 
 ### 📦 Версия
@@ -87,14 +87,14 @@
 ### 🟢 Matrix Log on Lock Screen
 - When the idle timer expires, the screen does not turn off — instead it shows a **real-time processing/archiving log** in green text on black, Matrix-style.
 - The log runs until the process fully completes (ZIP, CRC, cleanup, "Done"), then the screen locks again.
-- Implemented via `ProcessingCountdownActivity` (`showWhenLocked`, `turnScreenOn`, `singleInstance`), `ProcessingService`, and `ScheduledProcessingReceiver`.
+- Implemented via `ProcessingCountdownActivity` with `showWhenLocked`, `turnScreenOn`, `singleInstance`, and `WAKE_LOCK` to keep the screen on during processing.
 
 ### ⚙️ Technical Details
 - **Kotlin 2.2.20**, Android SDK 34, JDK 17, OpenCV 5.1.0 (`arm64-v8a`, `armeabi-v7a`, `x86_64`).
 - **NDK 27.2**, CMake 3.22.1.
 - **MozJPEG** (JNI) — kept for post-processing/compatibility; **CCITT G4** — pure Kotlin encoder.
 - **Sauvola / Otsu** — working B/W option: Otsu.
-- **DataStore** for settings, **Foreground Service** for background processing.
+- **DataStore** for settings, **Activity** (`ProcessingCountdownActivity`) + `WAKE_LOCK` for the Matrix log and keeping the screen on during processing (no Foreground Service).
 - Build: `bash ./gradlew assembleDebug --no-daemon`.
 
 ### 📦 Version
