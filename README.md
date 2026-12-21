@@ -1,5 +1,3 @@
-
-
 <p align="center">
   <img src="icon.png" alt="Persistor" width="180"/>
 </p>
