@@ -3,8 +3,6 @@
 
 ---
 
-## 🇷🇺 Русский
-
 **Persistor** — Android-приложение для съёмки и обработки документов, превращающее камеру смартфона в компактный сканер. Основная фишка — **чёрно-белые PDF в формате CCITT Group 4 (Otsu + OpenCV)** весом ~21 КБ на страницу, быстрая архивация без пережатия PDF и визуальный **Matrix-лог** на заблокированном экране.
 
 ### 📷 Съёмка документов
@@ -51,8 +49,6 @@
 - Релиз: `v0.6.3`.
 
 ---
-
-## 🇬🇧 English
 
 **Persistor** is an Android document scanner app that turns your phone camera into a compact, efficient scanner. Its core feature is **black-and-white PDFs using CCITT Group 4 compression (Otsu + OpenCV)** at ~21 KB per page, fast PDF archiving without recompression, and a real-time **Matrix-style log** on the lock screen.
 
