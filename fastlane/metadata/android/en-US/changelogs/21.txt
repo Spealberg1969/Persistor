@@ -1,0 +1,5 @@
+Persistor 0.6.3
+
+- Scan single-page and multi-page documents.
+- Create compact black-and-white PDFs using Otsu thresholding and CCITT Group 4.
+- Verify ZIP archives with CRC checks.

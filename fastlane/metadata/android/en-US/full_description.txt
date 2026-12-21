@@ -1,0 +1,15 @@
+Persistor turns your Android phone into a practical document scanner. Capture documents as JPEG images or create compact PDFs, then organize and archive your files on your device.
+
+DOCUMENT SCANNING
+- Capture single-page or multi-page documents.
+- Frame the document before taking a photo.
+- Create black-and-white PDFs with Otsu thresholding and CCITT Group 4 compression.
+- Adjust the resolution and image processing to suit your documents.
+
+FILE MANAGEMENT
+- Browse and review JPEG images and PDF documents.
+- Archive files in ZIP archives with CRC verification.
+- Keep camera and processing logs available in the app.
+- Choose light, dark, or AMOLED themes.
+
+Persistor works offline for its core scanning and archiving features. Camera capabilities and some image formats depend on your Android version and device.

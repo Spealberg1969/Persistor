@@ -1,0 +1,31 @@
+Categories:
+  - Office
+License: MIT
+AuthorName: Spealberg1969
+WebSite: https://github.com/Spealberg1969/Persistor
+SourceCode: https://github.com/Spealberg1969/Persistor
+IssueTracker: https://github.com/Spealberg1969/Persistor/issues
+CurrentVersion: 0.6.3
+CurrentVersionCode: 21
+UpdateCheckMode: Tags
+
+Name: Persistor
+Summary: Document scanner with compact PDFs and ZIP archiving
+Description: |-
+  Persistor turns your Android phone into a practical document scanner.
+  Capture documents as JPEG images or create compact black-and-white PDFs
+  using Otsu thresholding and CCITT Group 4 compression.
+
+  Browse and review documents, archive files in ZIP files with CRC
+  verification, and keep camera and processing logs available in the app.
+  Core scanning and archiving features work offline.
+
+RepoType: git
+Repo: https://github.com/Spealberg1969/Persistor.git
+
+Builds:
+  - versionName: 0.6.3
+    versionCode: 21
+    commit: v0.6.3
+    gradle:
+      - yes
