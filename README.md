@@ -13,9 +13,15 @@
 - **Режимы:** фото (JPEG) и PDF (одна страница / много страниц).
 - **Ч/Б PDF (CCITT G4):** 1200 px по длинной стороне, бинаризация OpenCV-Otsu (fallback — Kotlin-Otsu), кодирование CCITT Group 4, ~21 КБ/стр, время обработки ~1–1,5 сек.
 - **Автоопределение документа** (режим «Скан»), перспективная коррекция, обрезка по рамке.
-- **Очистка фона бумаги** (выравнивание фона перед бинаризацией).
-- **Автоподбор разрешения** — можно отключить для максимального качества.
 - **Выбор камеры (lens index), фонарик (torch), видимость UI** — сохраняются в DataStore.
+
+### 🖼 Режим фото (JPEG)
+- **Семь форматов:** Android JPEG, JPEGli, MozJPEG, WebP, JPEG XL, HEIF/HEIC и AVIF.
+- **Разрешение:** автоматический выбор по размеру текста — «Экран», «Обычный» или «Печать»; доступен и ручной выбор.
+- **Обработка:** очистка фона бумаги и подбор качества кодека с учётом лимита размера файла.
+- **Дата, время и имя:** можно впечатывать в снимок, настраивая одно из 9 положений и размер шрифта. Доступно только для новых снимков, сделанных камерой.
+- **Просмотр:** полноэкранный просмотр с перелистыванием свайпом и удалением снимков.
+- **Пакетная обработка:** перекодирование снимков, упаковка в ZIP и проверка CRC.
 
 ### 📄 PDF-настройки
 - Стиль PDF для съёмки: **Ч/Б документ (CCITT G4)** — единственный (цветной MozJPEG убран из-за тормозов).
@@ -60,9 +66,15 @@
 - **Modes:** photo (JPEG) and PDF (single page / multi-page).
 - **B/W PDF (CCITT G4):** 1200 px on the long edge, OpenCV-Otsu binarization (Kotlin-Otsu fallback), CCITT Group 4 encoding, ~21 KB/page, processing time ~1–1.5 s.
 - **Document auto-detection** ("Scan" mode), perspective correction, frame cropping.
-- **Paper background cleanup** (background leveling before binarization).
-- **Auto-resolution selection** — can be disabled for maximum quality.
 - **Camera selection (lens index), torch, UI visibility** — persisted in DataStore.
+
+### 🖼 Photo (JPEG) Mode
+- **Seven formats:** Android JPEG, JPEGli, MozJPEG, WebP, JPEG XL, HEIF/HEIC, and AVIF.
+- **Resolution:** automatically selected based on text size — Screen, Normal, or Print — or set manually.
+- **Processing:** paper background cleanup and codec quality selection to meet a file-size limit.
+- **Date, time, and name:** optionally stamped onto the image, with 9 position choices and adjustable font size. Available only for new photos taken with the camera.
+- **Viewing:** full-screen photo viewer with swipe navigation and deletion.
+- **Batch processing:** photo re-encoding, ZIP packaging, and CRC verification.
 
 ### 📄 PDF Settings
 - PDF style for capture: **B/W document (CCITT G4)** only (color MozJPEG removed from capture due to performance issues).
