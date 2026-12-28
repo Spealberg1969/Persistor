@@ -1,6 +1,5 @@
 package com.persistor
 
-import android.app.Activity
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
@@ -11,10 +10,11 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 
 /** Short-lived alarm-style screen shown above the keyguard while the scheduled countdown is active. */
-class ProcessingCountdownActivity : Activity() {
+class ProcessingCountdownActivity : AppCompatActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var countdownText: TextView
 
@@ -56,14 +56,14 @@ class ProcessingCountdownActivity : Activity() {
             setPadding(dp(28), dp(36), dp(28), dp(36))
         }
         val title = TextView(this).apply {
-            text = "Автоматическая обработка"
+            text = getString(R.string.countdown_title)
             textSize = 24f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
         }
         val description = TextView(this).apply {
-            text = "Начнётся через"
+            text = getString(R.string.countdown_starts_in)
             textSize = 18f
             setTextColor(Color.LTGRAY)
             gravity = Gravity.CENTER
@@ -76,13 +76,13 @@ class ProcessingCountdownActivity : Activity() {
             gravity = Gravity.CENTER
         }
         val seconds = TextView(this).apply {
-            text = "секунд"
+            text = getString(R.string.countdown_seconds)
             textSize = 18f
             setTextColor(Color.LTGRAY)
             gravity = Gravity.CENTER
         }
         val cancelButton = Button(this).apply {
-            text = "Отменить запуск"
+            text = getString(R.string.countdown_cancel)
             isAllCaps = false
             setTextColor(Color.WHITE)
             backgroundTintList = ContextCompat.getColorStateList(this@ProcessingCountdownActivity, android.R.color.holo_red_dark)

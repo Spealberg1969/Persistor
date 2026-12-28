@@ -48,7 +48,7 @@ class ProcessingService : Service() {
 
         if (scheduled) {
             ProcessingState.result.value = null
-            ProcessingState.progress.value = ProcessProgress(true, "Подготовка таймерной обработки…", 0, 0)
+            ProcessingState.progress.value = ProcessProgress(true, getString(R.string.processing_scheduled_preparing), 0, 0)
         }
         // startForeground must be called immediately; scheduled jobs are rebuilt asynchronously below.
         try {
@@ -56,14 +56,14 @@ class ProcessingService : Service() {
                 this,
                 ID_PROGRESS,
                 progressNotification(
-                    if (scheduled) "Подготовка таймерной обработки…" else "Запуск…",
+                    getString(if (scheduled) R.string.processing_scheduled_preparing else R.string.processing_starting),
                     0,
                     initialJob?.images?.size ?: 0,
                 ),
                 fgsType(),
             )
-        } catch (failure: Exception) {
-            failStart(startId, "Не удалось запустить службу фоновой обработки: ${failure.message ?: failure.javaClass.simpleName}")
+        } catch (_: Exception) {
+            failStart(startId, getString(R.string.processing_failed_start))
             return START_NOT_STICKY
         }
 
@@ -73,8 +73,8 @@ class ProcessingService : Service() {
             created.acquire(30 * 60 * 1000L)
             synchronized(wakeLockGuard) { serviceWakeLock = created }
             created
-        } catch (failure: Exception) {
-            failStart(startId, "Не удалось подготовить фоновую обработку: ${failure.message ?: failure.javaClass.simpleName}")
+        } catch (_: Exception) {
+            failStart(startId, getString(R.string.processing_failed_start))
             return START_NOT_STICKY
         }
         running = true
@@ -85,8 +85,9 @@ class ProcessingService : Service() {
                 val job = activeJob ?: buildScheduledJob().also {
                     activeJob = it
                     ProcessingState.job = it
-                    ProcessingState.progress.value = ProcessProgress(true, "Запуск…", 0, it.images.size)
-                    nm.notify(ID_PROGRESS, progressNotification("Запуск…", 0, it.images.size))
+                    val starting = getString(R.string.processing_starting)
+                    ProcessingState.progress.value = ProcessProgress(true, starting, 0, it.images.size)
+                    nm.notify(ID_PROGRESS, progressNotification(starting, 0, it.images.size))
                 }
                 Processor(applicationContext).run(
                     job.images,
@@ -104,8 +105,8 @@ class ProcessingService : Service() {
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
-            } catch (failure: Throwable) {
-                ProcessResult.Failure("Ошибка: ${failure.message ?: failure.javaClass.simpleName}")
+            } catch (_: Throwable) {
+                ProcessResult.Failure(getString(R.string.processing_failed_generic))
             } finally {
                 releaseWakeLock(wakeLock)
             }
@@ -179,9 +180,9 @@ class ProcessingService : Service() {
             store.cameraPdfFolder.first(),
         )
         val images = ImageRepository(applicationContext).list(sourceTrees)
-        check(images.isNotEmpty()) { "В выбранных папках нет поддерживаемых файлов" }
-        val output = store.output.first() ?: error("Не выбрана папка для сжатых файлов")
-        val archive = store.archive.first() ?: error("Не выбрана папка для ZIP-архивов")
+        check(images.isNotEmpty()) { getString(R.string.processing_no_files) }
+        val output = store.output.first() ?: error(getString(R.string.processing_output_folder_missing))
+        val archive = store.archive.first() ?: error(getString(R.string.processing_archive_folder_missing))
         val settings = store.settings.first()
         val mailSettings = store.mail.first()
         val mailPlan = mailSettings.selected.takeIf { it.isNotEmpty() }
@@ -206,10 +207,10 @@ class ProcessingService : Service() {
     private fun createChannels() {
         if (Build.VERSION.SDK_INT >= 26) {
             nm.createNotificationChannel(
-                NotificationChannel(CH_PROGRESS, "Обработка", NotificationManager.IMPORTANCE_LOW),
+                NotificationChannel(CH_PROGRESS, getString(R.string.processing_channel_progress), NotificationManager.IMPORTANCE_LOW),
             )
             nm.createNotificationChannel(
-                NotificationChannel(CH_DONE, "Результат", NotificationManager.IMPORTANCE_DEFAULT),
+                NotificationChannel(CH_DONE, getString(R.string.processing_channel_result), NotificationManager.IMPORTANCE_DEFAULT),
             )
         }
     }
@@ -229,7 +230,7 @@ class ProcessingService : Service() {
     private fun progressNotification(text: String, current: Int, total: Int): Notification =
         NotificationCompat.Builder(this, CH_PROGRESS)
             .setSmallIcon(android.R.drawable.stat_sys_upload)
-            .setContentTitle("Persistor: обработка")
+            .setContentTitle(getString(R.string.notification_processing_title))
             .setContentText(text)
             .setProgress(total, current, total == 0)
             .setOngoing(true)
@@ -244,14 +245,14 @@ class ProcessingService : Service() {
             .setAutoCancel(true)
         when (result) {
             is ProcessResult.Success -> {
-                builder.setContentTitle("Готово: ${result.zipName}")
-                builder.setContentText("${mb(result.zipSize)}, файлов: ${result.files}")
+                builder.setContentTitle(getString(R.string.notification_ready_title, result.zipName))
+                builder.setContentText(getString(R.string.notification_ready_text, mb(result.zipSize), result.files))
                 if (result.shareUri != null) {
-                    builder.addAction(0, "Отправить в Gmail", appIntent(1, true))
+                    builder.addAction(0, getString(R.string.notification_send_gmail), appIntent(1, true))
                 }
             }
             is ProcessResult.Failure -> {
-                builder.setContentTitle("Ошибка обработки")
+                builder.setContentTitle(getString(R.string.notification_error_title))
                 builder.setContentText(result.reason)
                 builder.setStyle(NotificationCompat.BigTextStyle().bigText(result.reason))
             }

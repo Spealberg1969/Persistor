@@ -54,9 +54,11 @@
 - Сборка: `bash ./gradlew assembleDebug --no-daemon`.
 
 ### 📦 Версия
-- **0.6.3** (`versionCode 21`).
-- Debug APK ~188 МБ; архив исходников ~1,23 МБ.
-- Релиз: `v0.6.3`.
+- **0.6.3-intl** (`versionCode 21`).
+- Международная сборка **intl** (`v0.6.3-intl`) включает русский, украинский, английский, немецкий, французский, испанский, итальянский, португальский и китайский языки. При первом запуске приложение предлагает выбрать язык; его можно изменить в настройках.
+- Release APK: `Persistor-0.6.3-intl.apk`; архив исходников: `Persistor-0.6.3-intl.zip`.
+- ZIP содержит исходный код и документацию, без локальных ключей подписи и паролей.
+- Релиз: `v0.6.3-intl`.
 
 ---
 
@@ -107,6 +109,8 @@
 - Build: `bash ./gradlew assembleDebug --no-daemon`.
 
 ### 📦 Version
-- **0.6.3** (`versionCode 21`).
-- Debug APK ~188 MB; source archive ~1.23 MB.
-- Release: `v0.6.3`.
+- **0.6.3-intl** (`versionCode 21`).
+- The **intl** build (`v0.6.3-intl`) includes Russian, Ukrainian, English, German, French, Spanish, Italian, Portuguese, and Chinese. Choose a language on first launch or change it in Settings.
+- Release APK: `Persistor-0.6.3-intl.apk`; source archive: `Persistor-0.6.3-intl.zip`.
+- The ZIP contains source code and documentation, without local signing keys or passwords.
+- Release: `v0.6.3-intl`.

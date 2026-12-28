@@ -14,19 +14,18 @@ import java.util.Locale
 /** Координаты расположения штампа в кадре: от 0 (лево/верх) до 1 (право/низ). */
 enum class CameraOverlayPosition(
     val key: String,
-    val title: String,
     val x: Float,
     val y: Float,
 ) {
-    TOP_LEFT("top_left", "Слева сверху", 0f, 0f),
-    TOP_CENTER("top_center", "По центру сверху", 0.5f, 0f),
-    TOP_RIGHT("top_right", "Справа сверху", 1f, 0f),
-    CENTER_LEFT("center_left", "Слева по центру", 0f, 0.5f),
-    CENTER("center", "По центру", 0.5f, 0.5f),
-    CENTER_RIGHT("center_right", "Справа по центру", 1f, 0.5f),
-    BOTTOM_LEFT("bottom_left", "Слева снизу", 0f, 1f),
-    BOTTOM_CENTER("bottom_center", "По центру снизу", 0.5f, 1f),
-    BOTTOM_RIGHT("bottom_right", "Справа снизу", 1f, 1f);
+    TOP_LEFT("top_left", 0f, 0f),
+    TOP_CENTER("top_center", 0.5f, 0f),
+    TOP_RIGHT("top_right", 1f, 0f),
+    CENTER_LEFT("center_left", 0f, 0.5f),
+    CENTER("center", 0.5f, 0.5f),
+    CENTER_RIGHT("center_right", 1f, 0.5f),
+    BOTTOM_LEFT("bottom_left", 0f, 1f),
+    BOTTOM_CENTER("bottom_center", 0.5f, 1f),
+    BOTTOM_RIGHT("bottom_right", 1f, 1f);
 
     companion object {
         fun fromKey(key: String?): CameraOverlayPosition = entries.firstOrNull { it.key == key } ?: BOTTOM_RIGHT
@@ -74,19 +73,19 @@ object CameraOverlayRenderer {
             bytes.size,
             BitmapFactory.Options().apply { inMutable = true },
         )
-            ?: error("Не удалось декодировать снимок для нанесения надписи")
+            ?: error("STAMP_IMAGE_DECODE_FAILED")
         var output = decoded.applyExifOrientation(orientation)
         if (!output.isMutable) {
             val mutable = output.copy(Bitmap.Config.ARGB_8888, true)
             output.recycle()
-            output = mutable ?: error("Не удалось подготовить снимок для нанесения надписи")
+            output = mutable ?: error("STAMP_BITMAP_COPY_FAILED")
         }
 
         try {
             drawOnBitmap(output, settings, timestampMillis)
             val stream = ByteArrayOutputStream(bytes.size)
             check(output.compress(Bitmap.CompressFormat.JPEG, 100, stream)) {
-                "Не удалось сохранить снимок с надписью"
+                "STAMP_IMAGE_ENCODE_FAILED"
             }
             return stream.toByteArray()
         } finally {

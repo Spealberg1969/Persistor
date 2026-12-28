@@ -3,6 +3,7 @@ package com.persistor
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.ImageFormat
 import android.graphics.SurfaceTexture
 import android.hardware.camera2.CameraCaptureSession
@@ -29,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.documentfile.provider.DocumentFile
 import androidx.exifinterface.media.ExifInterface
 import java.io.ByteArrayInputStream
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -93,8 +95,7 @@ class CameraController(
     private val context: Context,
     private val onError: (String) -> Unit,
     private val onSaved: (String, Uri) -> Unit,
-    private val onPdfCaptured: (ByteArray, CameraOutputMode, () -> Boolean, () -> Unit) -> Unit,
-    private val onCameraFailure: (String) -> Unit,
+    private val onPdfBitmapCaptured: (Bitmap, CameraOutputMode, File?, () -> Unit) -> Unit,
 ) {
     private val manager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
     private val thread = HandlerThread("persistor-camera").apply { start() }
@@ -124,12 +125,11 @@ class CameraController(
     private var lensInUse: Lens? = null
     private var textureInUse: SurfaceTexture? = null
     private var active = false
-    @Volatile private var gen = 0
-    @Volatile private var activeCapture: CaptureSnapshot? = null
-    private var openTimeout: Runnable? = null
+    private var gen = 0
 
     @Volatile var outputMode: CameraOutputMode = CameraOutputMode.PHOTO
     @Volatile var documentSettings: DocumentCaptureSettings = DocumentCaptureSettings()
+    @Volatile var pdfCaptureSettings: PdfCaptureSettings = PdfCaptureSettings()
     @Volatile var documentFrame: DocumentFrame? = null
     @Volatile var documentViewportAspect: Float? = null
     @Volatile var photoFormat: CompressionMethod = CompressionMethod.ANDROID
@@ -139,7 +139,14 @@ class CameraController(
     @Volatile private var pendingAngle = 0
     @Volatile private var pendingAngleLocked = false
     @Volatile private var pendingOutputDimensions: Pair<Int, Int>? = null
+    @Volatile private var pendingOutputMode: CameraOutputMode = CameraOutputMode.PHOTO
+    @Volatile private var pendingPdfCaptureSettings: PdfCaptureSettings = PdfCaptureSettings()
+    @Volatile private var pendingDocumentFrame: DocumentFrame? = null
+    @Volatile private var pendingPhotoFormat: CompressionMethod = CompressionMethod.ANDROID
     @Volatile var overlaySettings: CameraOverlaySettings = CameraOverlaySettings()
+    @Volatile private var pendingOverlaySettings = CameraOverlaySettings()
+    @Volatile private var pendingCaptureTime = 0L
+    @Volatile private var activeCaptureLogFile: File? = null
     @Volatile private var pendingOrientationUnlock: (() -> Unit)? = null
     @Volatile private var waitingLock = false
     @Volatile private var focusRect: MeteringRectangle? = null
@@ -147,24 +154,6 @@ class CameraController(
     // ---------- Список объективов ----------
 
     private data class Cand(val lens: Lens, val sensor: String)
-    private data class CaptureSnapshot(
-        val generation: Int,
-        val plan: CameraPlan?,
-        val outputMode: CameraOutputMode,
-        val documentSettings: DocumentCaptureSettings,
-        val documentFrame: DocumentFrame?,
-        val viewportAspect: Float?,
-        val photoFormat: CompressionMethod,
-        val angle: Int,
-        val outputDimensions: Pair<Int, Int>?,
-        val overlay: CameraOverlaySettings,
-        val captureTime: Long,
-        val cameraCharacteristics: CameraCharacteristics?,
-        val torchEnabled: Boolean,
-        val cleanMode: Boolean,
-        val manualFocus: Boolean,
-        val focusRect: MeteringRectangle?,
-    )
 
     /**
      * Задние объективы: перечисленные системой и «скрытые» ID 2..9, которые Motorola не показывает в списке,
@@ -174,10 +163,15 @@ class CameraController(
         val cands = mutableListOf<Cand>()
         val listed = manager.cameraIdList.toSet()
 
-        fun add(id: String, physical: String?, c: CameraCharacteristics, suffix: String = "") {
+        fun add(id: String, physical: String?, c: CameraCharacteristics, logical: Boolean = false) {
             val eq = eqMm(c)
             val sz = c.get(CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE)
-            val label = "ID ${physical ?: id} · ${mmText(eq)}$suffix"
+            val label = context.getString(
+                R.string.camera_lens_label,
+                physical ?: id,
+                mmText(eq),
+                if (logical) context.getString(R.string.camera_lens_logical_suffix) else "",
+            )
             cands += Cand(Lens(label, id, physical, eq), "${eq?.roundToInt()}|${sz?.width}|${sz?.height}")
         }
 
@@ -185,7 +179,7 @@ class CameraController(
             val c = manager.getCameraCharacteristics(id)
             if (c.get(CameraCharacteristics.LENS_FACING) != CameraMetadata.LENS_FACING_BACK) continue
             val phys = c.physicalCameraIds
-            add(id, null, c, if (phys.isNotEmpty()) " (логическая)" else "")
+            add(id, null, c, logical = phys.isNotEmpty())
             for (p in phys.sorted()) {
                 val pc = runCatching { manager.getCameraCharacteristics(p) }.getOrNull() ?: continue
                 add(id, p, pc)
@@ -211,13 +205,13 @@ class CameraController(
     }
 
     private fun mmText(eq: Double?): String {
-        if (eq == null) return "?"
-        val hint = when {
-            eq < 20 -> "ультраширокий"
-            eq < 40 -> "основной"
-            else -> "теле"
+        if (eq == null) return context.getString(R.string.camera_lens_focal_length_unknown)
+        val type = when {
+            eq < 20 -> R.string.camera_lens_type_ultrawide
+            eq < 40 -> R.string.camera_lens_type_main
+            else -> R.string.camera_lens_type_tele
         }
-        return "≈${eq.roundToInt()} мм, $hint"
+        return context.getString(R.string.camera_lens_focal_length, eq.roundToInt(), context.getString(type))
     }
 
     // ---------- Размеры и план съёмки ----------
@@ -234,11 +228,11 @@ class CameraController(
         val sizeChars = manager.getCameraCharacteristics(lens.physicalId ?: lens.openId)
         val openChars = manager.getCameraCharacteristics(lens.openId)
         val map = sizeChars.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
-            ?: error("Камера не сообщила список размеров")
+            ?: error(context.getString(R.string.camera_error_size_list_unavailable))
         fun area(s: Size) = s.width.toLong() * s.height
 
         val jpeg = map.getOutputSizes(ImageFormat.JPEG)?.toList().orEmpty()
-        require(jpeg.isNotEmpty()) { "Нет доступных размеров JPEG" }
+        require(jpeg.isNotEmpty()) { context.getString(R.string.camera_error_jpeg_sizes_unavailable) }
         val base43 = jpeg.filter { abs(it.width.toFloat() / it.height - 4f / 3f) < 0.02f }
             .maxByOrNull(::area) ?: jpeg.maxByOrNull(::area)!!
 
@@ -266,7 +260,7 @@ class CameraController(
         // Превью подбираем под пропорции снимка, чтобы кадр на экране совпадал с кадром на фото
         val ratio = capture.width.toFloat() / capture.height
         val previews = map.getOutputSizes(SurfaceTexture::class.java)?.toList().orEmpty()
-        require(previews.isNotEmpty()) { "Нет доступных размеров превью" }
+        require(previews.isNotEmpty()) { context.getString(R.string.camera_error_preview_sizes_unavailable) }
         val preview = previews.filter { it.width <= 1920 }
             .sortedWith(
                 compareBy<Size> { (abs(it.width.toFloat() / it.height - ratio) * 100).roundToInt() }
@@ -287,58 +281,48 @@ class CameraController(
     // ---------- Открытие и закрытие ----------
 
     @SuppressLint("MissingPermission")
-    @Synchronized
     fun open(lens: Lens, plan: CameraPlan, texture: SurfaceTexture) {
-        if (active && textureInUse === texture && lensInUse == lens && planInUse == plan) return
+        // Skip only when the same surface is already streaming. After lock/unlock
+        // cameraReady may be false while the guard fields still match — reopen then.
+        if (active && cameraReady && textureInUse === texture && lensInUse == lens && planInUse == plan) return
         close()
         active = true
         val g = ++gen
         planInUse = plan
         lensInUse = lens
         textureInUse = texture
-        val timeout = Runnable {
-            if (g == gen && active && !cameraReady) {
-                failCamera(g, "Камера не завершила запуск за отведённое время. Закройте и снова откройте её.")
-            }
-        }
-        openTimeout = timeout
-        handler.postDelayed(timeout, CAMERA_OPEN_TIMEOUT_MILLIS)
         try {
             chars = manager.getCameraCharacteristics(lens.openId)
             manager.openCamera(lens.openId, object : CameraDevice.StateCallback() {
                 override fun onOpened(device: CameraDevice) {
-                    val accepted = synchronized(this@CameraController) {
-                        if (g != gen || !active) false
-                        else {
-                            camera = device
-                            true
-                        }
-                    }
-                    if (!accepted) { device.close(); return }
+                    if (g != gen) { device.close(); return }
+                    camera = device
                     startSession(device, lens, plan, texture, g)
                 }
 
                 override fun onDisconnected(device: CameraDevice) {
                     device.close()
-                    failCamera(g, "Камера отключилась. Закройте и снова откройте экран камеры.")
+                    if (g == gen) {
+                        camera = null
+                        cameraReady = false
+                    }
                 }
 
                 override fun onError(device: CameraDevice, error: Int) {
                     device.close()
-                    failCamera(g, "Ошибка камеры (код $error). Закройте и снова откройте экран камеры.")
+                    if (g == gen) {
+                        camera = null
+                        cameraReady = false
+                        onError(context.getString(R.string.camera_error_camera_code, error))
+                    }
                 }
             }, handler)
         } catch (e: Exception) {
-            failCamera(g, "Не удалось открыть камеру: ${e.message}")
+            onError(context.getString(R.string.camera_error_open_camera, e.message ?: e.javaClass.simpleName))
         }
     }
 
-    @Synchronized
     private fun startSession(device: CameraDevice, lens: Lens, plan: CameraPlan, texture: SurfaceTexture, g: Int) {
-        if (g != gen || !active) {
-            device.close()
-            return
-        }
         try {
             texture.setDefaultBufferSize(plan.previewSize.width, plan.previewSize.height)
             val surface = Surface(texture)
@@ -354,47 +338,29 @@ class CameraController(
                 SessionConfiguration.SESSION_REGULAR, outs, executor,
                 object : CameraCaptureSession.StateCallback() {
                     override fun onConfigured(s: CameraCaptureSession) {
-                        synchronized(this@CameraController) {
-                            if (g != gen || !active) {
-                                s.close()
-                                return@synchronized
-                            }
-                            session = s
-                            try {
-                                startPreview(device, surface)
-                                cameraReady = true
-                                openTimeout?.let(handler::removeCallbacks)
-                                openTimeout = null
-                            } catch (e: Exception) {
-                                failCamera(g, "Не удалось запустить превью: ${e.message}")
-                            }
+                        if (g != gen) { s.close(); return }
+                        session = s
+                        try {
+                            startPreview(device, surface)
+                            cameraReady = true
+                        } catch (e: Exception) {
+                            cameraReady = false
+                            onError(context.getString(R.string.camera_error_start_preview, e.message ?: e.javaClass.simpleName))
                         }
                     }
 
                     override fun onConfigureFailed(s: CameraCaptureSession) {
-                        synchronized(this@CameraController) {
-                            s.close()
-                            if (g == gen && active) {
-                                failCamera(g,
-                                    "Не удалось настроить камеру: эта связка объектива и размера, возможно, " +
-                                        "не поддерживается. Выберите другой размер."
-                                )
-                            }
+                        if (g == gen) {
+                            cameraReady = false
+                            onError(context.getString(R.string.camera_error_configure_camera))
                         }
                     }
                 }
             )
             device.createCaptureSession(cfg)
         } catch (e: Exception) {
-            failCamera(g, "Не удалось создать сессию камеры: ${e.message}")
+            onError(context.getString(R.string.camera_error_create_session, e.message ?: e.javaClass.simpleName))
         }
-    }
-
-    @Synchronized
-    private fun failCamera(expectedGeneration: Int, message: String) {
-        if (expectedGeneration != gen) return
-        close()
-        onCameraFailure(message)
     }
 
     private fun startPreview(device: CameraDevice, surface: Surface) {
@@ -405,18 +371,13 @@ class CameraController(
         session?.setRepeatingRequest(b.build(), previewCallback, handler)
     }
 
-    @Synchronized
     fun close() {
         active = false
         cameraReady = false
         gen++
-        openTimeout?.let(handler::removeCallbacks)
-        openTimeout = null
         handler.removeCallbacks(afTimeout)
-        cancelStillTimeout()
         waitingLock = false
         busy = false
-        activeCapture = null
         completePendingOrientationLock()
         manualFocus = false
         focusRect = null
@@ -455,7 +416,7 @@ class CameraController(
             applyCommon(b)
             s.setRepeatingRequest(b.build(), previewCallback, handler)
         } catch (e: Exception) {
-            if (active) failCamera(gen, "Не удалось обновить параметры камеры: ${e.message}")
+            // сессия могла закрыться — игнорируем
         }
     }
 
@@ -463,12 +424,11 @@ class CameraController(
         get(key)?.contains(v) == true
 
     /** Общие параметры для превью и снимка. «Чистая» обработка просит у камеры минимум шумодава и резкости. */
-    private fun applyCommon(b: CaptureRequest.Builder, capture: CaptureSnapshot? = null) {
-        val c = capture?.cameraCharacteristics ?: chars ?: return
+    private fun applyCommon(b: CaptureRequest.Builder) {
+        val c = chars ?: return
         val afModes = CameraCharacteristics.CONTROL_AF_AVAILABLE_MODES
-        val rect = capture?.focusRect ?: focusRect
-        val useManualFocus = capture?.manualFocus ?: manualFocus
-        if (useManualFocus && rect != null && c.has(afModes, CameraMetadata.CONTROL_AF_MODE_AUTO)) {
+        val rect = focusRect
+        if (manualFocus && rect != null && c.has(afModes, CameraMetadata.CONTROL_AF_MODE_AUTO)) {
             b.set(CaptureRequest.CONTROL_AF_MODE, CameraMetadata.CONTROL_AF_MODE_AUTO)
             if ((c.get(CameraCharacteristics.CONTROL_MAX_REGIONS_AF) ?: 0) > 0) {
                 b.set(CaptureRequest.CONTROL_AF_REGIONS, arrayOf(rect))
@@ -484,13 +444,12 @@ class CameraController(
         b.set(CaptureRequest.CONTROL_EFFECT_MODE, CameraMetadata.CONTROL_EFFECT_MODE_OFF)
         b.set(
             CaptureRequest.FLASH_MODE,
-            if ((capture?.torchEnabled ?: torch) && (capture?.plan ?: planInUse)?.flashAvailable == true)
-                CameraMetadata.FLASH_MODE_TORCH else CameraMetadata.FLASH_MODE_OFF
+            if (torch && planInUse?.flashAvailable == true) CameraMetadata.FLASH_MODE_TORCH else CameraMetadata.FLASH_MODE_OFF
         )
         if (c.has(CameraCharacteristics.LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION, CameraMetadata.LENS_OPTICAL_STABILIZATION_MODE_ON)) {
             b.set(CaptureRequest.LENS_OPTICAL_STABILIZATION_MODE, CameraMetadata.LENS_OPTICAL_STABILIZATION_MODE_ON)
         }
-        if (capture?.cleanMode ?: clean) {
+        if (clean) {
             val nr = CameraCharacteristics.NOISE_REDUCTION_AVAILABLE_NOISE_REDUCTION_MODES
             when {
                 c.has(nr, CameraMetadata.NOISE_REDUCTION_MODE_MINIMAL) ->
@@ -558,7 +517,7 @@ class CameraController(
             b.set(CaptureRequest.CONTROL_AF_TRIGGER, CameraMetadata.CONTROL_AF_TRIGGER_IDLE)
             s.setRepeatingRequest(b.build(), previewCallback, handler)
         } catch (e: Exception) {
-            onError("Не удалось навести фокус: ${e.message}")
+            onError(context.getString(R.string.camera_error_focus, e.message ?: e.javaClass.simpleName))
         }
     }
 
@@ -583,7 +542,6 @@ class CameraController(
             captureStill()
         }
     }
-    private var stillTimeout: Runnable? = null
 
     private val previewCallback = object : CameraCaptureSession.CaptureCallback() {
         override fun onCaptureCompleted(s: CameraCaptureSession, request: CaptureRequest, result: TotalCaptureResult) {
@@ -614,104 +572,85 @@ class CameraController(
             return
         }
         busy = true
-        val capturePlan = planInUse
-        val captureMode = outputMode
-        val captureDocumentSettings = documentSettings
-        val captureDocumentFrame = documentFrame
-        val captureViewportAspect = documentViewportAspect
-        val capturePhotoFormat = photoFormat
-        val captureOverlay = overlaySettings
-        val captureTime = System.currentTimeMillis()
+        pendingOutputMode = outputMode
+        pendingPdfCaptureSettings = pdfCaptureSettings
+        pendingDocumentFrame = documentFrame
+        pendingPhotoFormat = photoFormat
+        val captureLogFile = AppLogStore.create(context, AppLogType.CAMERA, context.getString(R.string.camera_log_capture_started))
+        activeCaptureLogFile = captureLogFile
+        AppLogStore.append(
+            captureLogFile,
+            "INFO",
+            context.getString(
+                R.string.camera_log_capture_metadata,
+                pendingOutputMode.name,
+                pendingPdfCaptureSettings.style.name,
+                OpenCvRuntime.ensureLoaded(),
+                "${planInUse?.captureSize?.width}x${planInUse?.captureSize?.height}",
+            ),
+        )
         updateDeviceAngle(deviceAngle)
         synchronized(this) {
             pendingAngleLocked = lockedAngle != null
             pendingAngle = captureAngle(latestDeviceAngle, lockedAngle)
             pendingOrientationUnlock = onLockConsumed.takeIf { lockedAngle != null }
         }
-        pendingOutputDimensions = capturePlan?.outputDimensionsForDeviceAngle(pendingAngle)
-        activeCapture = CaptureSnapshot(
-            generation = gen,
-            plan = capturePlan,
-            outputMode = captureMode,
-            documentSettings = captureDocumentSettings,
-            documentFrame = captureDocumentFrame,
-            viewportAspect = captureViewportAspect,
-            photoFormat = capturePhotoFormat,
-            angle = pendingAngle,
-            outputDimensions = pendingOutputDimensions,
-            overlay = captureOverlay,
-            captureTime = captureTime,
-            cameraCharacteristics = chars,
-            torchEnabled = torch,
-            cleanMode = clean,
-            manualFocus = manualFocus,
-            focusRect = focusRect,
-        )
+        pendingOutputDimensions = planInUse?.outputDimensionsForDeviceAngle(pendingAngle)
+        pendingOverlaySettings = overlaySettings
+        pendingCaptureTime = System.currentTimeMillis()
         waitingLock = true
+        AppLogStore.append(captureLogFile, "INFO", context.getString(R.string.camera_log_focus_started, pendingAngle))
         try {
             b.set(CaptureRequest.CONTROL_AF_TRIGGER, CameraMetadata.CONTROL_AF_TRIGGER_START)
             s.capture(b.build(), previewCallback, handler)
             b.set(CaptureRequest.CONTROL_AF_TRIGGER, CameraMetadata.CONTROL_AF_TRIGGER_IDLE)
             handler.postDelayed(afTimeout, 2000)
         } catch (e: Exception) {
-            activeCapture = null
+            AppLogStore.append(captureLogFile, "ERROR", context.getString(R.string.camera_log_focus_failed, e.message ?: e.javaClass.simpleName))
             busy = false
             waitingLock = false
             completePendingOrientationLock()
-            onError("Не удалось сфокусироваться: ${e.message}")
+            onError(context.getString(R.string.camera_error_focus, e.message ?: e.javaClass.simpleName))
         }
     }
 
     private fun captureStill() {
-        val originalCapture = activeCapture?.takeIf { it.generation == gen }
-        if (originalCapture == null) {
-            busy = false
-            completePendingOrientationLock()
-            return
-        }
-        var capture = originalCapture
         val dev = camera
         val s = session
         val r = reader
         if (dev == null || s == null || r == null) {
-            failCamera(originalCapture.generation, "Сессия съёмки уже закрыта. Повторно откройте камеру.")
+            AppLogStore.append(activeCaptureLogFile, "ERROR", context.getString(R.string.camera_log_camera_unavailable))
+            busy = false
+            completePendingOrientationLock()
             return
         }
         try {
-            // Freeze the final angle and dimensions in this shot's snapshot after autofocus.
+            // Keep a locked one-shot angle throughout autofocus; otherwise use the latest sensor angle.
             if (!pendingAngleLocked) pendingAngle = latestDeviceAngle
-            pendingOutputDimensions = capture.plan?.outputDimensionsForDeviceAngle(pendingAngle)
-            capture = capture.copy(angle = pendingAngle, outputDimensions = pendingOutputDimensions)
-            activeCapture = capture
-            val captureForCallback = capture
+            pendingOutputDimensions = planInUse?.outputDimensionsForDeviceAngle(pendingAngle)
             val b = dev.createCaptureRequest(CameraDevice.TEMPLATE_STILL_CAPTURE)
             b.addTarget(r.surface)
-            applyCommon(b, capture)
+            applyCommon(b)
             b.set(CaptureRequest.JPEG_QUALITY, 100.toByte())
-            b.set(CaptureRequest.JPEG_ORIENTATION, jpegOrientationDegrees(captureForCallback.plan?.sensorOrientation ?: 90, captureForCallback.angle))
-            cancelStillTimeout()
-            val timeout = Runnable {
-                if (activeCapture === captureForCallback) {
-                    failCamera(captureForCallback.generation, "Камера не вернула JPEG за отведённое время. Повторно откройте камеру и попробуйте ещё раз.")
-                }
-            }
-            stillTimeout = timeout
-            handler.postDelayed(timeout, STILL_CALLBACK_TIMEOUT_MILLIS)
+            b.set(CaptureRequest.JPEG_ORIENTATION, jpegOrientationDegrees(planInUse?.sensorOrientation ?: 90, pendingAngle))
             s.capture(b.build(), object : CameraCaptureSession.CaptureCallback() {
                 override fun onCaptureCompleted(session: CameraCaptureSession, request: CaptureRequest, result: TotalCaptureResult) {
-                    if (activeCapture !== captureForCallback) return
                     unlockFocus()
                 }
 
                 override fun onCaptureFailed(session: CameraCaptureSession, request: CaptureRequest, failure: CaptureFailure) {
-                    if (activeCapture !== captureForCallback) return
-                    cancelStillTimeout()
-                    failCamera(captureForCallback.generation, "Снимок не удался (код ${failure.reason}). Повторно откройте камеру.")
+                    AppLogStore.append(activeCaptureLogFile, "ERROR", context.getString(R.string.camera_log_capture_failed, failure.reason))
+                    busy = false
+                    completePendingOrientationLock()
+                    onError(context.getString(R.string.camera_error_capture_code, failure.reason))
+                    unlockFocus()
                 }
             }, handler)
         } catch (e: Exception) {
-            cancelStillTimeout()
-            failCamera(capture.generation, "Не удалось сделать снимок: ${e.message}")
+            AppLogStore.append(activeCaptureLogFile, "ERROR", context.getString(R.string.camera_log_take_photo_failed, e.message ?: e.javaClass.simpleName))
+            busy = false
+            completePendingOrientationLock()
+            onError(context.getString(R.string.camera_error_take_photo, e.message ?: e.javaClass.simpleName))
         }
     }
 
@@ -731,128 +670,306 @@ class CameraController(
     private fun onImage(r: ImageReader) {
         val image = try { r.acquireNextImage() } catch (e: Exception) { null }
         if (image == null) {
-            if (r !== reader) return
-            val capture = activeCapture
-            if (capture != null && capture.generation == gen) {
-                failCamera(capture.generation, "Камера не смогла вернуть JPEG-кадр. Повторно откройте камеру.")
-            }
+            AppLogStore.append(activeCaptureLogFile, "ERROR", context.getString(R.string.camera_log_frame_unavailable))
+            busy = false
+            completePendingOrientationLock()
             return
         }
-        val capture = activeCapture
-        if (r !== reader || !active || capture == null || capture.generation != gen) {
-            image.close()
-            return
-        }
-        cancelStillTimeout()
         val bytes = try {
             val buf = image.planes[0].buffer
             ByteArray(buf.remaining()).also { buf.get(it) }
         } catch (failure: Throwable) {
-            failCamera(capture.generation, "Не удалось прочитать кадр камеры: ${failure.message ?: failure.javaClass.simpleName}")
+            AppLogStore.append(activeCaptureLogFile, "ERROR", context.getString(R.string.camera_log_read_frame_failed, failure.message ?: failure.javaClass.simpleName))
+            busy = false
+            completePendingOrientationLock()
+            onError(context.getString(R.string.camera_error_read_frame, failure.message ?: failure.javaClass.simpleName))
             return
         } finally {
             image.close()
         }
+        AppLogStore.append(activeCaptureLogFile, "INFO", context.getString(R.string.camera_log_frame_received, bytes.size))
+        val captureLogFile = activeCaptureLogFile
         try {
-            imageProcessingExecutor.execute { processCapturedImage(bytes, capture) }
+            imageProcessingExecutor.execute { processCapturedImage(bytes, captureLogFile) }
         } catch (failure: Exception) {
-            failCamera(capture.generation, "Не удалось запустить обработку снимка: ${failure.message ?: failure.javaClass.simpleName}")
+            AppLogStore.append(captureLogFile, "ERROR", context.getString(R.string.camera_log_processing_start_failed, failure.message ?: failure.javaClass.simpleName))
+            busy = false
+            completePendingOrientationLock()
+            onError(context.getString(R.string.camera_error_start_processing, failure.message ?: failure.javaClass.simpleName))
         }
     }
 
-    private fun processCapturedImage(bytes: ByteArray, capture: CaptureSnapshot) {
+    private fun processCapturedImage(bytes: ByteArray, captureLogFile: File?) {
         var deferredBusyReset = false
+        val startedAt = android.os.SystemClock.elapsedRealtime()
         try {
-            if (!isCaptureCurrent(capture)) return
-            val plan = capture.plan
-            val scanSettings = capture.documentSettings
-            val outputFormat = if (capture.outputMode.isPdf) CompressionMethod.ANDROID else capture.photoFormat
-            val output = if (scanSettings.enabled) {
-                try {
-                    val result = DocumentImageProcessor.processJpeg(
-                        jpeg = bytes,
-                        profile = scanSettings.profile,
-                        stamp = capture.overlay,
-                        timestampMillis = capture.captureTime,
-                        fitByteTarget = !capture.outputMode.isPdf,
-                        frame = capture.documentFrame,
-                        manualViewportAspect = capture.viewportAspect,
-                        cleanupPaper = scanSettings.cleanupPaper,
-                        outputFormat = outputFormat,
-                        cacheDir = context.cacheDir,
-                    )
-                    val cleanupMessage = if (scanSettings.cleanupPaper && !result.cleanupApplied) " · фон не очищен" else ""
-                    documentStatus = if (capture.outputMode.isPdf) {
-                        "Страница PDF ${result.width}×${result.height} px${if (result.cleanupApplied) " · фон выровнен" else cleanupMessage} · JPEG сжатие задаётся настройкой PDF"
-                    } else {
-                        val targetMessage = if (result.targetReached == false) "цель размера не достигнута · " else ""
-                        "${result.width}×${result.height} · ${result.bytes.size / 1024} КБ · ${outputFormat.label}$cleanupMessage $targetMessage".trim()
-                    }
-                    result.bytes
-                } catch (failure: OutOfMemoryError) {
-                    documentStatus = "Не хватило памяти для сканирования · сохранён исходный кадр без crop"
-                    if (outputFormat == CompressionMethod.ANDROID) {
-                        CameraOverlayRenderer.applyToJpeg(bytes, capture.overlay, capture.captureTime)
-                    } else {
-                        processOrdinaryPhoto(bytes, plan, outputFormat, capture)
-                    }
-                } catch (failure: Exception) {
-                    documentStatus = "Сканирование не удалось · сохранён исходный кадр без crop"
-                    onError("Не удалось обработать документ: ${failure.message ?: failure.javaClass.simpleName}")
-                    processOrdinaryPhoto(bytes, plan, outputFormat, capture)
-                }
-            } else {
-                processOrdinaryPhoto(bytes, plan, outputFormat, capture)
-            }
-            if (!isCaptureCurrent(capture)) return
-            if (capture.outputMode.isPdf) {
+            val plan = planInUse
+            if (pendingOutputMode.isPdf) {
+                AppLogStore.append(captureLogFile, "INFO", context.getString(R.string.camera_log_pdf_bitmap_start))
+                val bitmap = preparePdfBitmap(bytes, plan, documentSettings, captureLogFile)
+                AppLogStore.append(captureLogFile, "INFO", context.getString(R.string.camera_log_pdf_bitmap_ready, bitmap.width, bitmap.height))
                 deferredBusyReset = true
                 try {
-                    onPdfCaptured(output, capture.outputMode, { isCaptureCurrent(capture) }) { releaseCapture(capture) }
+                    onPdfBitmapCaptured(bitmap, pendingOutputMode, captureLogFile) {
+                        AppLogStore.append(
+                            captureLogFile,
+                            "INFO",
+                            context.getString(R.string.camera_log_capture_completed, android.os.SystemClock.elapsedRealtime() - startedAt),
+                        )
+                        busy = false
+                    }
                 } catch (failure: Throwable) {
+                    if (!bitmap.isRecycled) bitmap.recycle()
                     deferredBusyReset = false
                     throw failure
                 }
             } else {
-                save(output, outputFormat, capture)
+                AppLogStore.append(captureLogFile, "INFO", context.getString(R.string.camera_log_photo_processing_started))
+                val outputFormat = pendingPhotoFormat
+                val output = if (documentSettings.enabled) {
+                    try {
+                        val result = DocumentImageProcessor.processJpeg(
+                            jpeg = bytes,
+                            profile = documentSettings.profile,
+                            stamp = pendingOverlaySettings,
+                            timestampMillis = pendingCaptureTime,
+                            fitByteTarget = true,
+                            frame = pendingDocumentFrame,
+                            manualViewportAspect = documentViewportAspect,
+                            cleanupPaper = documentSettings.cleanupPaper,
+                            outputFormat = outputFormat,
+                            cacheDir = context.cacheDir,
+                        )
+                        val cleanupMessage = if (documentSettings.cleanupPaper && !result.cleanupApplied) {
+                            context.getString(R.string.camera_status_paper_not_cleaned)
+                        } else ""
+                        val targetMessage = if (result.targetReached == false) {
+                            context.getString(R.string.camera_status_size_target_missed)
+                        } else ""
+                        documentStatus = context.getString(
+                            R.string.camera_status_document,
+                            result.width,
+                            result.height,
+                            result.bytes.size / 1024,
+                            context.getString(outputFormat.labelRes),
+                            cleanupMessage,
+                            targetMessage,
+                        )
+                        result.bytes
+                    } catch (failure: OutOfMemoryError) {
+                        documentStatus = context.getString(R.string.camera_status_memory_fallback)
+                        if (outputFormat == CompressionMethod.ANDROID) {
+                            CameraOverlayRenderer.applyToJpeg(bytes, pendingOverlaySettings, pendingCaptureTime)
+                        } else {
+                            processOrdinaryPhoto(bytes, plan, outputFormat)
+                        }
+                    } catch (failure: Exception) {
+                        documentStatus = context.getString(R.string.camera_status_scan_failed)
+                        onError(context.getString(R.string.camera_error_process_document, failure.message ?: failure.javaClass.simpleName))
+                        processOrdinaryPhoto(bytes, plan, outputFormat)
+                    }
+                } else {
+                    processOrdinaryPhoto(bytes, plan, outputFormat)
+                }
+                if (!save(output, outputFormat)) return
+                AppLogStore.append(
+                    captureLogFile,
+                    "INFO",
+                    context.getString(R.string.camera_log_photo_saved, output.size, android.os.SystemClock.elapsedRealtime() - startedAt),
+                )
             }
         } catch (e: OutOfMemoryError) {
-            if (isCaptureCurrent(capture)) onError("Не хватило памяти для обработки снимка. Файл не сохранён.")
+            AppLogStore.append(captureLogFile, "ERROR", context.getString(R.string.camera_log_memory_error, e.message ?: e.javaClass.simpleName))
+            onError(
+                context.getString(
+                    if (pendingOutputMode.isPdf) R.string.camera_pdf_memory_encoding else R.string.camera_error_memory_photo,
+                ),
+            )
         } catch (e: Exception) {
-            if (isCaptureCurrent(capture)) onError("Не удалось обработать снимок: ${e.message ?: e.javaClass.simpleName}")
+            AppLogStore.append(captureLogFile, "ERROR", context.getString(R.string.camera_log_processing_error, e.message ?: e.javaClass.simpleName))
+            onError(
+                context.getString(
+                    if (pendingOutputMode.isPdf) R.string.camera_pdf_save_failed else R.string.camera_error_process_photo,
+                    e.message ?: e.javaClass.simpleName,
+                ),
+            )
         } finally {
-            if (!deferredBusyReset) releaseCapture(capture)
+            if (!deferredBusyReset) busy = false
+            completePendingOrientationLock()
         }
     }
 
-    private fun processOrdinaryPhoto(bytes: ByteArray, plan: CameraPlan?, format: CompressionMethod, capture: CaptureSnapshot): ByteArray {
+    private fun preparePdfBitmap(
+        jpeg: ByteArray,
+        plan: CameraPlan?,
+        scanSettings: DocumentCaptureSettings,
+        captureLogFile: File?,
+    ): Bitmap {
+        val pdfSettings = pendingPdfCaptureSettings.takeIf { pendingOutputMode.isPdf }
+        val bwPdfMode = pdfSettings != null
+        val pdfMaxLongEdge = BW_PDF_LONG_EDGE.takeIf { bwPdfMode }
+        val orientation = ExifInterface(ByteArrayInputStream(jpeg)).getAttributeInt(
+            ExifInterface.TAG_ORIENTATION,
+            ExifInterface.ORIENTATION_NORMAL,
+        )
+        var bitmap: Bitmap? = BitmapFactory.decodeByteArray(
+            jpeg,
+            0,
+            jpeg.size,
+            BitmapFactory.Options().apply { inMutable = true },
+        )         ?: error(context.getString(R.string.camera_pdf_decode_failed))
+
+        fun replaceBitmap(next: Bitmap) {
+            val previous = requireNotNull(bitmap)
+            bitmap = next
+            if (previous !== next && !previous.isRecycled) previous.recycle()
+        }
+
+        try {
+            replaceBitmap(requireNotNull(bitmap).applyExifOrientation(orientation))
+            if (scanSettings.enabled) {
+                val source = requireNotNull(bitmap)
+                val viewportAspect = documentViewportAspect
+                    ?.takeIf { it.isFinite() && it > 0f }
+                    ?: source.width.toFloat() / source.height
+                val viewportFrame = pendingDocumentFrame ?: defaultDocumentFrame(
+                    viewportWidth = (viewportAspect * 10_000f).roundToInt().coerceAtLeast(1),
+                    viewportHeight = 10_000,
+                )
+                val sourceFrame = mapViewportFrameToSource(
+                    viewportFrame,
+                    sourceAspect = source.width.toFloat() / source.height,
+                    viewportAspect = viewportAspect,
+                )
+                val crop = documentFrameToPixelRect(sourceFrame, source.width, source.height)
+                replaceBitmap(Bitmap.createBitmap(source, crop.left, crop.top, crop.width, crop.height))
+                val maxLongEdge = pdfMaxLongEdge ?: scanSettings.profile.maxLongEdge
+                val beforeScale = requireNotNull(bitmap)
+                val beforeWidth = beforeScale.width
+                val beforeHeight = beforeScale.height
+                val downscaleStartedAt = android.os.SystemClock.elapsedRealtime()
+                replaceBitmap(scaleToLongEdge(beforeScale, maxLongEdge))
+                if (pdfMaxLongEdge != null) {
+                    AppLogStore.append(
+                        captureLogFile,
+                        "INFO",
+                        "downscale=${android.os.SystemClock.elapsedRealtime() - downscaleStartedAt}ms " +
+                            "${beforeWidth}x$beforeHeight→${requireNotNull(bitmap).width}x${requireNotNull(bitmap).height}",
+                    )
+                }
+                if (scanSettings.cleanupPaper && !bwPdfMode) {
+                    replaceBitmap(DocumentPaperCleanup.clean(requireNotNull(bitmap)))
+                }
+            } else if (pdfMaxLongEdge != null) {
+                val beforeScale = requireNotNull(bitmap)
+                val beforeWidth = beforeScale.width
+                val beforeHeight = beforeScale.height
+                val downscaleStartedAt = android.os.SystemClock.elapsedRealtime()
+                replaceBitmap(scaleToLongEdge(beforeScale, pdfMaxLongEdge))
+                AppLogStore.append(
+                    captureLogFile,
+                    "INFO",
+                    "downscale=${android.os.SystemClock.elapsedRealtime() - downscaleStartedAt}ms " +
+                        "${beforeWidth}x$beforeHeight→${requireNotNull(bitmap).width}x${requireNotNull(bitmap).height}",
+                )
+            } else if (plan?.resolution is Resolution.Custom) {
+                val dimensions = pendingOutputDimensions ?: (plan.outputSize.width to plan.outputSize.height)
+                replaceBitmap(cropResizeBitmap(requireNotNull(bitmap), dimensions.first, dimensions.second))
+            }
+
+            var prepared = requireNotNull(bitmap)
+            if (pendingOverlaySettings.enabled && CameraOverlayRenderer.lines(
+                    pendingOverlaySettings,
+                    pendingCaptureTime,
+                ).isNotEmpty()
+            ) {
+                if (!prepared.isMutable) {
+                    val mutable = prepared.copy(Bitmap.Config.ARGB_8888, true)
+                        ?: error(context.getString(R.string.camera_pdf_bitmap_failed))
+                    replaceBitmap(mutable)
+                    prepared = mutable
+                }
+                CameraOverlayRenderer.drawOnBitmap(prepared, pendingOverlaySettings, pendingCaptureTime)
+            }
+            val cleanupMessage = if (scanSettings.enabled && scanSettings.cleanupPaper) {
+                context.getString(R.string.camera_status_paper_cleaned)
+            } else ""
+            documentStatus = context.getString(
+                R.string.camera_status_pdf_page,
+                prepared.width,
+                prepared.height,
+                cleanupMessage,
+            )
+            bitmap = null
+            return prepared
+        } finally {
+            bitmap?.takeIf { !it.isRecycled }?.recycle()
+        }
+    }
+
+    private fun scaleToLongEdge(source: Bitmap, maxLongEdge: Int): Bitmap {
+        val scale = minOf(1f, maxLongEdge.toFloat() / maxOf(source.width, source.height))
+        val width = (source.width * scale).roundToInt().coerceAtLeast(1)
+        val height = (source.height * scale).roundToInt().coerceAtLeast(1)
+        if (width == source.width && height == source.height) return source
+        return Bitmap.createScaledBitmap(source, width, height, true)
+    }
+
+    private fun cropResizeBitmap(source: Bitmap, targetWidth: Int, targetHeight: Int): Bitmap {
+        require(targetWidth > 0 && targetHeight > 0) { context.getString(R.string.camera_error_custom_pdf_size) }
+        val targetAspect = targetWidth.toFloat() / targetHeight
+        var cropWidth = source.width
+        var cropHeight = (cropWidth / targetAspect).roundToInt()
+        if (cropHeight > source.height) {
+            cropHeight = source.height
+            cropWidth = (cropHeight * targetAspect).roundToInt()
+        }
+        cropWidth = cropWidth.coerceIn(1, source.width)
+        cropHeight = cropHeight.coerceIn(1, source.height)
+        val left = (source.width - cropWidth) / 2
+        val top = (source.height - cropHeight) / 2
+        val cropped = Bitmap.createBitmap(source, left, top, cropWidth, cropHeight)
+        if (cropped !== source) source.recycle()
+
+        var outputWidth = targetWidth
+        var outputHeight = targetHeight
+        if (outputWidth > cropWidth || outputHeight > cropHeight) {
+            val factor = minOf(cropWidth.toFloat() / outputWidth, cropHeight.toFloat() / outputHeight)
+            outputWidth = (outputWidth * factor).roundToInt().coerceAtLeast(1)
+            outputHeight = (outputHeight * factor).roundToInt().coerceAtLeast(1)
+        }
+        if (outputWidth == cropped.width && outputHeight == cropped.height) return cropped
+        return Bitmap.createScaledBitmap(cropped, outputWidth, outputHeight, true).also {
+            if (it !== cropped) cropped.recycle()
+        }
+    }
+
+    private fun processOrdinaryPhoto(bytes: ByteArray, plan: CameraPlan?, format: CompressionMethod): ByteArray {
         val sourceBytes = if (plan != null && plan.resolution is Resolution.Custom) {
-            val (targetWidth, targetHeight) = capture.outputDimensions ?: (plan.outputSize.width to plan.outputSize.height)
+            val (targetWidth, targetHeight) = pendingOutputDimensions ?: (plan.outputSize.width to plan.outputSize.height)
             PhotoProcessor.cropResize(bytes, targetWidth, targetHeight, quality = 100)
         } else bytes
         if (format == CompressionMethod.ANDROID) {
-            return CameraOverlayRenderer.applyToJpeg(sourceBytes, capture.overlay, capture.captureTime)
+            return CameraOverlayRenderer.applyToJpeg(sourceBytes, pendingOverlaySettings, pendingCaptureTime)
         }
 
         val exifOrientation = ExifInterface(ByteArrayInputStream(sourceBytes)).getAttributeInt(
             ExifInterface.TAG_ORIENTATION,
             ExifInterface.ORIENTATION_NORMAL,
         )
-        val decoded = decodeSampledBitmap(sourceBytes)
-        var oriented: Bitmap? = null
-        var working: Bitmap? = null
+        val decoded = BitmapFactory.decodeByteArray(sourceBytes, 0, sourceBytes.size)
+            ?: error(context.getString(R.string.camera_error_decode_format, context.getString(format.labelRes)))
+        val oriented = decoded.applyExifOrientation(exifOrientation)
+        val mutable = if (oriented.isMutable) oriented else
+            oriented.copy(Bitmap.Config.ARGB_8888, true)
+                ?: error(context.getString(R.string.camera_error_prepare_format, context.getString(format.labelRes)))
         try {
-            val transformed = decoded.applyExifOrientation(exifOrientation)
-            oriented = transformed
-            val mutable = if (transformed.isMutable) transformed else
-                transformed.copy(Bitmap.Config.ARGB_8888, true) ?: error("Не удалось подготовить изображение для ${format.label}")
-            working = mutable
-            CameraOverlayRenderer.drawOnBitmap(mutable, capture.overlay, capture.captureTime)
+            CameraOverlayRenderer.drawOnBitmap(mutable, pendingOverlaySettings, pendingCaptureTime)
             return CameraPhotoEncoder.encode(mutable, format, quality = 95, cacheDir = context.cacheDir)
         } finally {
-            working?.let { if (it !== oriented && !it.isRecycled) it.recycle() }
-            oriented?.let { if (!it.isRecycled) it.recycle() }
-            if (oriented !== decoded && !decoded.isRecycled) decoded.recycle()
+            if (mutable !== oriented && !mutable.isRecycled) mutable.recycle()
+            if (!oriented.isRecycled) oriented.recycle()
+            if (!decoded.isRecycled) decoded.recycle()
         }
     }
 
@@ -864,47 +981,33 @@ class CameraController(
         callback?.invoke()
     }
 
-    private fun isCaptureCurrent(capture: CaptureSnapshot): Boolean =
-        activeCapture === capture && capture.generation == gen
-
-    private fun releaseCapture(capture: CaptureSnapshot) {
-        if (!isCaptureCurrent(capture)) return
-        activeCapture = null
-        cancelStillTimeout()
-        busy = false
-        completePendingOrientationLock()
-    }
-
-    private fun cancelStillTimeout() {
-        stillTimeout?.let(handler::removeCallbacks)
-        stillTimeout = null
-    }
-
-    private fun save(bytes: ByteArray, format: CompressionMethod, capture: CaptureSnapshot) {
-        if (!isCaptureCurrent(capture)) return
-        val dirUri = saveDir ?: return onError("Папка для снимков не выбрана")
-        val dir = DocumentFile.fromTreeUri(context, dirUri) ?: return onError("Не удалось открыть папку $dirUri. Выберите папку заново.")
+    private fun save(bytes: ByteArray, format: CompressionMethod): Boolean {
+        val dirUri = saveDir ?: run {
+            AppLogStore.append(activeCaptureLogFile, "ERROR", context.getString(R.string.camera_log_photo_folder_missing))
+            onError(context.getString(R.string.camera_photo_folder_not_selected))
+            return false
+        }
+        val dir = DocumentFile.fromTreeUri(context, dirUri) ?: run {
+            AppLogStore.append(activeCaptureLogFile, "ERROR", context.getString(R.string.camera_log_photo_folder_open_failed))
+            onError(context.getString(R.string.camera_error_open_photo_folder))
+            return false
+        }
         val base = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
         var name = "$base.${format.extension}"
         var i = 2
         while (dir.findFile(name) != null) { name = "${base}_$i.${format.extension}"; i++ }
-        val file = dir.createFile(format.mimeType, name) ?: return onError("Не удалось создать файл в папке")
-        try {
-            val out = context.contentResolver.openOutputStream(file.uri) ?: error("Не удалось открыть файл на запись")
-            out.use { it.write(bytes) }
-            if (!isCaptureCurrent(capture)) {
-                file.delete()
-                return
-            }
-        } catch (failure: Exception) {
-            file.delete()
-            throw failure
+        val file = dir.createFile(format.mimeType, name) ?: run {
+            AppLogStore.append(activeCaptureLogFile, "ERROR", context.getString(R.string.camera_log_photo_file_create_failed, name))
+            onError(context.getString(R.string.camera_error_create_photo_file, name))
+            return false
         }
+        val out = context.contentResolver.openOutputStream(file.uri) ?: run {
+            AppLogStore.append(activeCaptureLogFile, "ERROR", context.getString(R.string.camera_log_photo_file_open_failed, name))
+            onError(context.getString(R.string.camera_error_write_photo_file, name))
+            return false
+        }
+        out.use { it.write(bytes) }
         onSaved(file.name ?: name, file.uri)
-    }
-
-    companion object {
-        private const val CAMERA_OPEN_TIMEOUT_MILLIS = 12_000L
-        private const val STILL_CALLBACK_TIMEOUT_MILLIS = 6_000L
+        return true
     }
 }

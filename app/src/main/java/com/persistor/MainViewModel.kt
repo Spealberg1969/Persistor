@@ -112,7 +112,6 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun setArchive(uri: Uri) { persist(uri); viewModelScope.launch { store.setArchive(uri) } }
 
     fun setSsim(v: Double) = viewModelScope.launch { store.setSsim(v) }
-    fun setCompressPdf(v: Boolean) = viewModelScope.launch { store.setCompressPdf(v) }
     fun setDeleteTemp(v: Boolean) = viewModelScope.launch { store.setDeleteTemp(v) }
     fun setDeleteOriginals(v: Boolean) = viewModelScope.launch { store.setDeleteOriginals(v) }
     fun setCompressionMethod(v: CompressionMethod) = viewModelScope.launch { store.setCompressionMethod(v) }
@@ -184,15 +183,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val plan = s.mail.selected.takeIf { it.isNotEmpty() }?.let { MailPlan(it.sorted(), s.mail.subject) }
         ProcessingState.job = ProcessJob(chosen, out, arc, s.settings, plan)
         ProcessingState.result.value = null
-        ProcessingState.progress.value = ProcessProgress(true, "Запуск…", 0, chosen.size)
-
         val app = getApplication<Application>()
+        ProcessingState.progress.value = ProcessProgress(true, app.getString(R.string.processing_starting), 0, chosen.size)
         try {
             ContextCompat.startForegroundService(app, Intent(app, ProcessingService::class.java))
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             ProcessingState.job = null
             ProcessingState.progress.value = ProcessProgress()
-            ProcessingState.result.value = ProcessResult.Failure("Не удалось запустить обработку: ${e.message}")
+            ProcessingState.result.value = ProcessResult.Failure(app.getString(R.string.processing_failed_start))
         }
     }
 }

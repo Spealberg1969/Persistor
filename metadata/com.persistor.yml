@@ -12,12 +12,14 @@ UpdateCheckMode: Tags
 Name: Persistor
 Summary: Document scanner with compact PDFs and ZIP archiving
 Description: |-
-  Persistor turns your Android phone into a practical document scanner.
-  Capture documents as JPEG images or create compact black-and-white PDFs
-  using Otsu thresholding and CCITT Group 4 compression.
+  Persistor is an international Android document scanner available in nine
+  languages: Russian, Ukrainian, English, German, French, Spanish, Italian,
+  Portuguese, and Chinese. Choose the app language on first launch or change
+  it at any time in Settings.
 
-  Browse and review documents, archive files in ZIP files with CRC
-  verification, and keep camera and processing logs available in the app.
+  Capture JPEG photos or create compact black-and-white PDFs using Otsu
+  thresholding and CCITT Group 4 compression. Review documents, archive files
+  in ZIP files with CRC verification, and view camera and processing logs.
   Core scanning and archiving features work offline.
 
 RepoType: git

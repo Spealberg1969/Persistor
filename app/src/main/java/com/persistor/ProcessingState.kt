@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 data class MailSettings(
     val recipients: List<String> = emptyList(),
     val selected: Set<String> = emptySet(),
-    val subject: String = "Документы {date}",
+    val subject: String = "",
     val autoOpen: Boolean = true,
 )
 

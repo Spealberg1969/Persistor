@@ -188,13 +188,12 @@ internal fun documentFrameToPixelRect(frame: DocumentFrame, sourceWidth: Int, so
 
 enum class DocumentCaptureProfile(
     val key: String,
-    val title: String,
     val maxLongEdge: Int,
     val maxBytes: Int,
 ) {
-    SCREEN("screen", "Экран · 1000 px / 200 КБ", 1000, 200 * 1024),
-    STANDARD("standard", "Обычный · 1600 px / 450 КБ", 1600, 450 * 1024),
-    PRINT("print", "Печать · 2400 px / 1,2 МБ", 2400, 1200 * 1024);
+    SCREEN("screen", 1000, 200 * 1024),
+    STANDARD("standard", 1600, 450 * 1024),
+    PRINT("print", 2400, 1200 * 1024);
 
     companion object {
         fun fromKey(key: String?): DocumentCaptureProfile = entries.firstOrNull { it.key == key } ?: STANDARD
@@ -215,6 +214,9 @@ data class DocumentCaptureSize(val width: Int, val height: Int) {
     val area: Long get() = width.toLong() * height
     val landscapeAspect: Float get() = max(width, height).toFloat() / min(width, height).coerceAtLeast(1)
 }
+
+internal fun maximumAvailableCaptureSize(sizes: List<DocumentCaptureSize>): DocumentCaptureSize? =
+    sizes.filter { it.width > 0 && it.height > 0 }.maxByOrNull { it.area }
 
 internal fun DocumentCaptureProfile.selectCaptureSize(
     sizes: List<DocumentCaptureSize>,
@@ -353,7 +355,7 @@ object DocumentImageProcessor {
                     if (next >= edge) break
                     edge = next
                 }
-                val result = final ?: error("Не удалось сформировать файл изображения")
+                val result = final ?: error("IMAGE_OUTPUT_MISSING")
                 return DocumentImageResult(
                     bytes = result.bytes,
                     cropped = true,
@@ -438,11 +440,11 @@ object DocumentImageProcessor {
         val h = max(1, (source.height * scale).roundToInt())
         val scaled = if (w == source.width && h == source.height) source else Bitmap.createScaledBitmap(source, w, h, true)
         if (scaled === source) return source.copy(Bitmap.Config.ARGB_8888, true)
-            ?: error("Не удалось подготовить bitmap для кодирования")
+            ?: error("BITMAP_COPY_FAILED")
         if (scaled.isMutable) return scaled
         val mutable = scaled.copy(Bitmap.Config.ARGB_8888, true)
         scaled.recycle()
-        return mutable ?: error("Не удалось подготовить bitmap для кодирования")
+        return mutable ?: error("BITMAP_COPY_FAILED")
     }
 
 }

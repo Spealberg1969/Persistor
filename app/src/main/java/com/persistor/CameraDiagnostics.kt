@@ -13,21 +13,21 @@ object CameraDiagnostics {
     fun report(context: Context): String {
         val m = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
         val sb = StringBuilder()
-        sb.appendLine("Устройство: ${Build.MANUFACTURER} ${Build.MODEL}")
-        sb.appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
+        sb.appendLine(context.getString(R.string.diag_device, Build.MANUFACTURER, Build.MODEL))
+        sb.appendLine(context.getString(R.string.diag_android_version, Build.VERSION.RELEASE, Build.VERSION.SDK_INT))
         val ids = runCatching { m.cameraIdList.toList() }.getOrDefault(emptyList())
-        sb.appendLine("Камеры (cameraIdList): ${ids.joinToString()}")
+        sb.appendLine(context.getString(R.string.diag_camera_ids, ids.joinToString()))
         for (id in ids) {
             sb.appendLine()
-            describe(m, id, "ID $id", sb)
+            describe(m, id, context.getString(R.string.diag_camera_id, id), sb, context)
             val c = runCatching { m.getCameraCharacteristics(id) }.getOrNull()
             c?.physicalCameraIds?.sorted()?.forEach { p ->
                 sb.appendLine()
-                describe(m, p, "  └ физическая камера $p (внутри ID $id)", sb)
+                describe(m, p, context.getString(R.string.diag_physical_camera, p, id), sb, context)
             }
         }
         sb.appendLine()
-        sb.appendLine("--- Проверка скрытых ID 2..9 ---")
+        sb.appendLine(context.getString(R.string.diag_hidden_check))
         var hidden = 0
         for (n in 2..9) {
             val id = n.toString()
@@ -35,9 +35,9 @@ object CameraDiagnostics {
             val c = (try { m.getCameraCharacteristics(id) } catch (e: Exception) { null }) ?: continue
             hidden++
             sb.appendLine()
-            describe(m, id, "СКРЫТЫЙ ID $id", sb)
+            describe(m, id, context.getString(R.string.diag_hidden_id, id), sb, context)
         }
-        if (hidden == 0) sb.appendLine("Скрытых камер не найдено.")
+        if (hidden == 0) sb.appendLine(context.getString(R.string.diag_no_hidden_cameras))
         return sb.toString()
     }
 
@@ -51,66 +51,74 @@ object CameraDiagnostics {
     private val oisNames = mapOf(0 to "OFF", 1 to "ON")
     private val aberNames = mapOf(0 to "OFF", 1 to "FAST", 2 to "HIGH_QUALITY")
 
-    private fun modes(c: CameraCharacteristics, key: CameraCharacteristics.Key<IntArray>, names: Map<Int, String>): String =
-        c.get(key)?.joinToString { names[it] ?: it.toString() } ?: "нет данных"
+    private fun modes(
+        c: CameraCharacteristics,
+        key: CameraCharacteristics.Key<IntArray>,
+        names: Map<Int, String>,
+        context: Context,
+    ): String = c.get(key)?.joinToString { names[it] ?: it.toString() } ?: context.getString(R.string.diag_no_data)
 
-    private fun describe(m: CameraManager, id: String, title: String, sb: StringBuilder) {
+    private fun describe(m: CameraManager, id: String, title: String, sb: StringBuilder, context: Context) {
         val c = try {
             m.getCameraCharacteristics(id)
         } catch (e: Exception) {
-            sb.appendLine("$title: недоступна (${e.message})")
+            sb.appendLine(context.getString(R.string.diag_unavailable, title, e.message ?: e.javaClass.simpleName))
             return
         }
-        sb.appendLine("=== $title ===")
+        sb.appendLine(context.getString(R.string.diag_section_title, title))
+        val facing = when (c.get(CameraCharacteristics.LENS_FACING)) {
+            0 -> context.getString(R.string.diag_facing_front)
+            1 -> context.getString(R.string.diag_facing_rear)
+            2 -> context.getString(R.string.diag_facing_external)
+            else -> "?"
+        }
+        sb.appendLine(context.getString(R.string.diag_lens_facing, facing))
         sb.appendLine(
-            "Сторона: " + when (c.get(CameraCharacteristics.LENS_FACING)) {
-                0 -> "передняя"; 1 -> "задняя"; 2 -> "внешняя"; else -> "?"
-            }
-        )
-        sb.appendLine(
-            "Уровень HW: " + when (c.get(CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL)) {
+            context.getString(R.string.diag_hardware_level, when (c.get(CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL)) {
                 0 -> "LIMITED"; 1 -> "FULL"; 2 -> "LEGACY"; 3 -> "LEVEL_3"; 4 -> "EXTERNAL"; else -> "?"
-            }
+            })
         )
         sb.appendLine(
-            "Возможности: " + (c.get(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES)
+            context.getString(R.string.diag_capabilities, c.get(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES)
                 ?.joinToString { capNames[it] ?: it.toString() } ?: "?")
         )
         val focal = c.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)
         val size = c.get(CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE)
-        sb.appendLine("Фокусное, мм: " + (focal?.joinToString { "%.2f".format(it) } ?: "?"))
+        sb.appendLine(context.getString(R.string.diag_focal_length, focal?.joinToString { "%.2f".format(it) } ?: "?"))
         if (size != null) {
-            sb.append("Сенсор, мм: %.2f×%.2f".format(size.width, size.height))
+            sb.append(context.getString(R.string.diag_sensor_size, size.width, size.height))
             val f = focal?.firstOrNull()
             if (f != null) {
                 val eq = f.toDouble() * 43.27 / hypot(size.width.toDouble(), size.height.toDouble())
-                sb.append(" (экв. ≈%.0f мм)".format(eq))
+                sb.append(context.getString(R.string.diag_equivalent_focal_length, eq))
             }
             sb.appendLine()
         }
         c.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE)?.let {
-            sb.appendLine("Активная область: ${it.width()}×${it.height()}")
+            sb.appendLine(context.getString(R.string.diag_active_array, it.width(), it.height()))
         }
-        c.get(CameraCharacteristics.SENSOR_ORIENTATION)?.let { sb.appendLine("Ориентация сенсора: $it°") }
-        sb.appendLine("Вспышка: " + (c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) ?: "?"))
+        c.get(CameraCharacteristics.SENSOR_ORIENTATION)?.let {
+            sb.appendLine(context.getString(R.string.diag_sensor_orientation, it))
+        }
+        sb.appendLine(context.getString(R.string.diag_flash, c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) ?: "?"))
 
         val map = c.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
         val jpeg = map?.getOutputSizes(ImageFormat.JPEG)
             ?.sortedByDescending { it.width.toLong() * it.height }?.take(5)
             ?.joinToString { "${it.width}×${it.height}" }
-        sb.appendLine("JPEG, крупнейшие: " + (jpeg ?: "нет данных"))
+        sb.appendLine(context.getString(R.string.diag_jpeg_largest, jpeg ?: context.getString(R.string.diag_no_data)))
         if (Build.VERSION.SDK_INT >= 31) {
             val mm = c.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP_MAXIMUM_RESOLUTION)
             val big = mm?.getOutputSizes(ImageFormat.JPEG)
                 ?.sortedByDescending { it.width.toLong() * it.height }?.take(3)
                 ?.joinToString { "${it.width}×${it.height}" }
-            sb.appendLine("JPEG, режим максимального разрешения: " + (big ?: "нет"))
+            sb.appendLine(context.getString(R.string.diag_jpeg_max_resolution, big ?: context.getString(R.string.diag_no_data)))
         }
 
-        sb.appendLine("Шумоподавление: " + modes(c, CameraCharacteristics.NOISE_REDUCTION_AVAILABLE_NOISE_REDUCTION_MODES, nrNames))
-        sb.appendLine("Резкость (edge): " + modes(c, CameraCharacteristics.EDGE_AVAILABLE_EDGE_MODES, edgeNames))
-        sb.appendLine("Хром. аберрации: " + modes(c, CameraCharacteristics.COLOR_CORRECTION_AVAILABLE_ABERRATION_MODES, aberNames))
-        sb.appendLine("Автофокус: " + modes(c, CameraCharacteristics.CONTROL_AF_AVAILABLE_MODES, afNames))
-        sb.appendLine("Стабилизация (OIS): " + modes(c, CameraCharacteristics.LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION, oisNames))
+        sb.appendLine(context.getString(R.string.diag_noise_reduction, modes(c, CameraCharacteristics.NOISE_REDUCTION_AVAILABLE_NOISE_REDUCTION_MODES, nrNames, context)))
+        sb.appendLine(context.getString(R.string.diag_sharpness, modes(c, CameraCharacteristics.EDGE_AVAILABLE_EDGE_MODES, edgeNames, context)))
+        sb.appendLine(context.getString(R.string.diag_chromatic_aberration, modes(c, CameraCharacteristics.COLOR_CORRECTION_AVAILABLE_ABERRATION_MODES, aberNames, context)))
+        sb.appendLine(context.getString(R.string.diag_autofocus, modes(c, CameraCharacteristics.CONTROL_AF_AVAILABLE_MODES, afNames, context)))
+        sb.appendLine(context.getString(R.string.diag_stabilization, modes(c, CameraCharacteristics.LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION, oisNames, context)))
     }
 }

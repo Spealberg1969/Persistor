@@ -6,7 +6,7 @@ import java.nio.charset.StandardCharsets
 import java.util.Locale
 import kotlin.math.min
 
-internal data class PdfJpegPage(
+internal data class PdfCcittPage(
     val file: File,
     val width: Int,
     val height: Int,
@@ -15,41 +15,64 @@ internal data class PdfJpegPage(
     val marginPoints: Float? = null,
 )
 
-/** Minimal standards-based PDF writer; JPEG page bytes remain JPEG image XObjects. */
+/** Minimal standards-based writer for one-bit CCITT Group 4 PDF pages. */
 internal object PdfDocumentWriter {
     private const val A4_PORTRAIT_WIDTH = 595.276f
     private const val A4_PORTRAIT_HEIGHT = 841.890f
     private const val PAGE_MARGIN = 18f
 
-    fun write(pages: List<PdfJpegPage>, destination: File) {
+    private data class PageSpec(
+        val file: File,
+        val width: Int,
+        val height: Int,
+        val pageWidthPoints: Float?,
+        val pageHeightPoints: Float?,
+        val marginPoints: Float?,
+    )
+
+    fun write(pages: List<PdfCcittPage>, destination: File) {
         require(pages.isNotEmpty()) { "PDF must contain at least one page" }
-        pages.forEach { page ->
-            require(page.width > 0 && page.height > 0) { "Invalid image page dimensions" }
-            require((page.pageWidthPoints == null) == (page.pageHeightPoints == null)) {
+        val pageSpecs = pages.map { page ->
+            val spec = PageSpec(
+                page.file,
+                page.width,
+                page.height,
+                page.pageWidthPoints,
+                page.pageHeightPoints,
+                page.marginPoints,
+            )
+            require(spec.width > 0 && spec.height > 0) { "Invalid image page dimensions" }
+            require((spec.pageWidthPoints == null) == (spec.pageHeightPoints == null)) {
                 "Both PDF page dimensions must be specified together"
             }
-            require(page.pageWidthPoints == null || page.pageWidthPoints.isFinite() && page.pageWidthPoints > 0f) {
+            require(spec.pageWidthPoints == null || spec.pageWidthPoints.isFinite() && spec.pageWidthPoints > 0f) {
                 "Invalid PDF page width"
             }
-            require(page.pageHeightPoints == null || page.pageHeightPoints.isFinite() && page.pageHeightPoints > 0f) {
+            require(spec.pageHeightPoints == null || spec.pageHeightPoints.isFinite() && spec.pageHeightPoints > 0f) {
                 "Invalid PDF page height"
             }
-            require(page.marginPoints == null || page.marginPoints.isFinite() && page.marginPoints >= 0f) {
+            require(spec.marginPoints == null || spec.marginPoints.isFinite() && spec.marginPoints >= 0f) {
                 "Invalid PDF page margin"
             }
-            require(page.file.isFile && page.file.length() >= 4L) { "JPEG page file is missing or empty" }
-            RandomAccessFile(page.file, "r").use { jpeg ->
-                require(jpeg.readUnsignedByte() == 0xFF && jpeg.readUnsignedByte() == 0xD8) {
-                    "Page data is not a JPEG image"
+            require(spec.file.isFile && spec.file.length() >= 3L) {
+                "CCITT page file is missing or empty"
+            }
+            RandomAccessFile(spec.file, "r").use { input ->
+                val tail = ByteArray(min(4L, input.length()).toInt())
+                input.seek(input.length() - tail.size)
+                input.readFully(tail)
+                require(CcittGroup4Encoder.hasEndOfFacsimileBlock(tail)) {
+                    "CCITT page data is missing its end-of-facsimile-block marker"
                 }
             }
+            spec
         }
 
         destination.parentFile?.mkdirs()
         RandomAccessFile(destination, "rw").use { output ->
             output.setLength(0L)
             writeBytes(output, "%PDF-1.4\n%\u00E2\u00E3\u00CF\u00D3\n".toByteArray(StandardCharsets.ISO_8859_1))
-            val objectCount = 2 + pages.size * 3
+            val objectCount = 2 + pageSpecs.size * 3
             val offsets = LongArray(objectCount + 1)
 
             fun beginObject(id: Int) {
@@ -62,12 +85,12 @@ internal object PdfDocumentWriter {
             writeAscii(output, "<< /Type /Catalog /Pages 2 0 R >>\n")
             endObject()
 
-            val pageRefs = pages.indices.joinToString(" ") { "${3 + it * 3} 0 R" }
+            val pageRefs = pageSpecs.indices.joinToString(" ") { "${3 + it * 3} 0 R" }
             beginObject(2)
-            writeAscii(output, "<< /Type /Pages /Kids [$pageRefs] /Count ${pages.size} >>\n")
+            writeAscii(output, "<< /Type /Pages /Kids [$pageRefs] /Count ${pageSpecs.size} >>\n")
             endObject()
 
-            pages.forEachIndexed { index, page ->
+            pageSpecs.forEachIndexed { index, page ->
                 val pageObject = 3 + index * 3
                 val contentObject = pageObject + 1
                 val imageObject = pageObject + 2
@@ -108,11 +131,12 @@ internal object PdfDocumentWriter {
                 endObject()
 
                 beginObject(imageObject)
-                writeAscii(
-                    output,
+                val imageDictionary =
                     "<< /Type /XObject /Subtype /Image /Width ${page.width} /Height ${page.height} " +
-                        "/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${page.file.length()} >>\nstream\n",
-                )
+                        "/ColorSpace /DeviceGray /BitsPerComponent 1 /Filter /CCITTFaxDecode " +
+                        "/DecodeParms << /K -1 /Columns ${page.width} /Rows ${page.height} /BlackIs1 false >> " +
+                        "/Length ${page.file.length()} >>\nstream\n"
+                writeAscii(output, imageDictionary)
                 page.file.inputStream().buffered().use { input -> input.copyTo(RandomAccessFileOutputStream(output)) }
                 writeAscii(output, "\nendstream\n")
                 endObject()

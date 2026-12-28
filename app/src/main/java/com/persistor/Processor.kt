@@ -25,17 +25,17 @@ import java.util.zip.ZipOutputStream
 
 enum class CompressionMethod(
     val key: String,
-    val label: String,
+    val labelRes: Int,
     val extension: String,
     val mimeType: String,
 ) {
-    ANDROID("android", "JPEG (Android)", "jpg", "image/jpeg"),
-    JPEGLI("jpegli", "JPEGli (JPEG)", "jpg", "image/jpeg"),
-    MOZJPEG("mozjpeg", "MozJPEG (JPEG)", "jpg", "image/jpeg"),
-    WEBP("webp", "WebP lossy", "webp", "image/webp"),
-    JPEG_XL("jpeg_xl", "JPEG XL", "jxl", "image/jxl"),
-    HEIF("heif", "HEIF / HEIC", "heic", "image/heic"),
-    AVIF("avif", "AVIF", "avif", "image/avif");
+    ANDROID("android", R.string.camera_format_android, "jpg", "image/jpeg"),
+    JPEGLI("jpegli", R.string.camera_format_jpegli, "jpg", "image/jpeg"),
+    MOZJPEG("mozjpeg", R.string.camera_format_mozjpeg, "jpg", "image/jpeg"),
+    WEBP("webp", R.string.camera_format_webp, "webp", "image/webp"),
+    JPEG_XL("jpeg_xl", R.string.camera_format_jpeg_xl, "jxl", "image/jxl"),
+    HEIF("heif", R.string.camera_format_heif, "heic", "image/heic"),
+    AVIF("avif", R.string.camera_format_avif, "avif", "image/avif");
 
     companion object {
         fun fromKey(key: String?): CompressionMethod = entries.firstOrNull { it.key == key } ?: ANDROID
@@ -45,7 +45,6 @@ enum class CompressionMethod(
 data class ProcessSettings(
     val ssimTarget: Double = 0.95,
     val minQuality: Int = 40,              // нижняя граница Q: защита от нечитаемого текста
-    val compressPdf: Boolean = true,
     val deleteTempFolder: Boolean = true,  // удалить папку со сжатыми файлами после архивации
     val deleteOriginals: Boolean = false,  // удалить исходные фото после успешной архивации
     val compressionMethod: CompressionMethod = CompressionMethod.ANDROID,
@@ -83,9 +82,9 @@ sealed interface ProcessResult {
 }
 
 internal fun copiedSourceSizeError(copiedBytes: Long, expectedBytes: Long): String? = when {
-    copiedBytes <= 0L -> "Исходный документ пуст"
+    copiedBytes <= 0L -> "SOURCE_EMPTY"
     expectedBytes > 0L && copiedBytes != expectedBytes ->
-        "Размер исходного документа изменился или поток был усечён: ожидалось $expectedBytes байт, получено $copiedBytes"
+        "SOURCE_SIZE_MISMATCH"
     else -> null
 }
 
@@ -104,9 +103,9 @@ class Processor(private val context: Context) {
         } catch (e: CancellationException) {
             throw e
         } catch (e: OutOfMemoryError) {
-            ProcessResult.Failure("Не хватило памяти на обработку файла. Исходные файлы не тронуты.")
+            ProcessResult.Failure(context.getString(R.string.processing_failed_memory))
         } catch (e: Exception) {
-            ProcessResult.Failure("Ошибка: ${e.message ?: e.javaClass.simpleName}. Исходные файлы не тронуты.")
+            ProcessResult.Failure(context.getString(R.string.processing_failed_generic))
         }
     }
 
@@ -117,7 +116,7 @@ class Processor(private val context: Context) {
         st: ProcessSettings,
         onProgress: (String, Int, Int) -> Unit,
     ): ProcessResult {
-        if (images.isEmpty()) return ProcessResult.Failure("Не выбрано ни одного файла")
+        if (images.isEmpty()) return ProcessResult.Failure(context.getString(R.string.processing_no_files))
 
         val outRoot = runCatching { DocumentFile.fromTreeUri(context, outputTree) }.getOrNull()
         val arcRoot = runCatching { DocumentFile.fromTreeUri(context, archiveTree) }.getOrNull()
@@ -127,8 +126,7 @@ class Processor(private val context: Context) {
             !outRoot.isDirectory || !arcRoot.isDirectory || !outRoot.canWrite() || !arcRoot.canWrite()
         ) {
             return ProcessResult.Failure(
-                "Нет устойчивого доступа на запись в папки результатов или архива. " +
-                    "Android может отозвать SAF-доступ; повторно выберите обе папки в настройках (результаты: $outputTree; ZIP: $archiveTree)."
+                context.getString(R.string.processing_folder_access_failed)
             )
         }
 
@@ -142,7 +140,7 @@ class Processor(private val context: Context) {
         val folderName = nameFor(n)
 
         val folder = outRoot.createDirectory(folderName)
-            ?: return ProcessResult.Failure("Не удалось создать папку $folderName")
+            ?: return ProcessResult.Failure(context.getString(R.string.processing_create_folder_failed))
 
         var committed = false
         try {
@@ -152,14 +150,10 @@ class Processor(private val context: Context) {
         var originalBytes = 0L
         for ((index, img) in images.withIndex()) {
             currentCoroutineContext().ensureActive()
-            onProgress("${if (img.isPdf) "Сжатие PDF" else "Сжатие"} ${index + 1}/${images.size}: ${img.name}", index, images.size)
+            onProgress("${if (img.isPdf) context.getString(R.string.processing_copy_pdf) else context.getString(R.string.processing_compress)} ${index + 1}/${images.size}: ${img.name}", index, images.size)
 
             if (img.isPdf) {
-                val (pdfName, pdfBytes) = if (st.compressPdf) {
-                    compressPdfIntoOutput(img, folder, st, warnings) { page, total ->
-                        onProgress("${img.name}: страница $page/$total", index, images.size)
-                    }
-                } else copyPdfIntoOutput(img, folder)
+                val (pdfName, pdfBytes) = copyPdfIntoOutput(img, folder)
                 written += pdfName to pdfBytes
                 originalBytes += img.size
                 continue
@@ -173,17 +167,17 @@ class Processor(private val context: Context) {
             val copyOriginal = jpegOutput && isJpegInput && encoded.bytes.size.toLong() >= img.size && img.size > 0
             if (copyOriginal) {
                 // Пережатие не помогло — копируем исходный JPEG потоково, не создавая ещё один большой массив.
-                warnings += "${img.name}: уже оптимален, скопирован без изменений"
+                warnings += context.getString(R.string.processing_warning_unchanged, img.name)
             }
 
             val fileName = uniqueName(folder, img.name.substringBeforeLast('.') + ".${encoded.extension}")
             val doc = folder.createFile(encoded.mimeType, fileName)
-                ?: return ProcessResult.Failure("Не удалось создать файл $fileName в папке $folderName")
+                ?: return ProcessResult.Failure(context.getString(R.string.processing_create_file_failed))
             val outputBytes = if (copyOriginal) {
                 copyUriToDocument(img.uri, doc.uri, img.size, img.name)
             } else {
                 val out = resolver.openOutputStream(doc.uri)
-                    ?: error("Не удалось записать $fileName")
+                    ?: error("OUTPUT_STREAM_OPEN_FAILED")
                 out.use { it.write(encoded.bytes) }
                 encoded.bytes.size.toLong()
             }
@@ -192,14 +186,14 @@ class Processor(private val context: Context) {
         }
 
         // 2. ZIP
-        onProgress("Создание архива…", images.size, images.size)
+        onProgress(context.getString(R.string.processing_create_archive), images.size, images.size)
         val zipName = archiveZipName(folderName)
         val zipDoc = arcRoot.createFile("application/zip", zipName)
-            ?: return ProcessResult.Failure("Не удалось создать архив $zipName")
+            ?: return ProcessResult.Failure(context.getString(R.string.processing_create_zip_failed))
         var archiveVerified = false
         try {
             val zipStream = resolver.openOutputStream(zipDoc.uri)
-                ?: error("Не удалось записать архив $zipName")
+                ?: error("ARCHIVE_OUTPUT_STREAM_OPEN_FAILED")
             ZipOutputStream(BufferedOutputStream(zipStream)).use { zip ->
                 zip.setLevel(Deflater.NO_COMPRESSION) // JPEG всё равно не сжимается
                 val files = folder.listFiles().filter { it.isFile }.sortedBy { it.name }
@@ -207,7 +201,7 @@ class Processor(private val context: Context) {
                     currentCoroutineContext().ensureActive()
                     zip.putNextEntry(ZipEntry("$folderName/${f.name}"))
                     val source = resolver.openInputStream(f.uri)
-                        ?: error("Не удалось прочитать ${f.name} из SAF-папки $folderName")
+                        ?: error("OUTPUT_FILE_READ_FAILED")
                     source.use { it.copyTo(zip) }
                     zip.closeEntry()
                 }
@@ -215,12 +209,12 @@ class Processor(private val context: Context) {
 
             // 3. Проверка архива через ZipFile: наличие, размер и CRC каждого файла.
             // Архив SAF-каталога временно копируется в cache, а содержимое читается потоково.
-            onProgress("Проверка архива…", images.size, images.size)
+            onProgress(context.getString(R.string.processing_verify_archive), images.size, images.size)
             val activeContext = currentCoroutineContext()
             val verifyFile = File.createTempFile("persistor-verify-", ".zip", context.cacheDir)
             val verificationError = try {
                 val zipIn = resolver.openInputStream(zipDoc.uri)
-                    ?: error("Не удалось открыть архив для проверки")
+                    ?: error("ARCHIVE_VERIFY_STREAM_OPEN_FAILED")
                 zipIn.use { input ->
                     verifyFile.outputStream().buffered().use { output ->
                         val buffer = ByteArray(64 * 1024)
@@ -238,15 +232,12 @@ class Processor(private val context: Context) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                "ошибка чтения ZIP/CRC: ${e.message ?: e.javaClass.simpleName}"
+                "ARCHIVE_VERIFY_FAILED:${e.javaClass.simpleName}"
             } finally {
                 verifyFile.delete()
             }
             if (verificationError != null) {
-                return ProcessResult.Failure(
-                    "Проверка архива не прошла: $verificationError. Исходные файлы не тронуты, " +
-                        "выполнена попытка удалить частичные файлы папки $folderName."
-                )
+                return ProcessResult.Failure(context.getString(R.string.processing_archive_verification_failed))
             }
             archiveVerified = true
         } finally {
@@ -256,14 +247,14 @@ class Processor(private val context: Context) {
 
         // 4. Очистка — только после успешной проверки
         if (st.deleteTempFolder && !folder.delete()) {
-            warnings += "Не удалось удалить временную папку $folderName с обработанными файлами"
+            warnings += context.getString(R.string.processing_warning_temp_folder, folderName)
         }
         var deleted = 0
         if (st.deleteOriginals) {
             for (img in images) {
                 val ok2 = runCatching { DocumentFile.fromSingleUri(context, img.uri)?.delete() == true }
                     .getOrDefault(false)
-                if (ok2) deleted++ else warnings += "Не удалось удалить ${img.name}"
+                if (ok2) deleted++ else warnings += context.getString(R.string.processing_warning_delete_original, img.name)
             }
         }
 
@@ -279,13 +270,13 @@ class Processor(private val context: Context) {
         val requestedName = if (item.name.endsWith(".pdf", ignoreCase = true)) item.name else "${item.name}.pdf"
         val fileName = uniqueName(outputFolder, requestedName)
         val destination = outputFolder.createFile("application/pdf", fileName)
-            ?: error("Не удалось создать файл $fileName")
+            ?: error("OUTPUT_FILE_CREATE_FAILED")
         try {
             var copied = 0L
             val input = resolver.openInputStream(item.uri)
-                ?: error("Не удалось открыть ${item.name} (${item.uri}). Проверьте разрешение SAF или выберите папку-источник заново.")
+                ?: error("SOURCE_STREAM_OPEN_FAILED:${item.uri}")
             input.use { source ->
-                val output = resolver.openOutputStream(destination.uri) ?: error("Не удалось записать $fileName")
+                val output = resolver.openOutputStream(destination.uri) ?: error("OUTPUT_STREAM_OPEN_FAILED")
                 output.use { sink ->
                     val buffer = ByteArray(64 * 1024)
                     while (true) {
@@ -309,11 +300,11 @@ class Processor(private val context: Context) {
     private fun copyUriToDocument(sourceUri: Uri, destinationUri: Uri, expectedBytes: Long, name: String): Long {
         try {
             val input = resolver.openInputStream(sourceUri)
-                ?: error("Не удалось открыть $name ($sourceUri). Проверьте разрешение SAF или выберите папку-источник заново.")
+                ?: error("SOURCE_STREAM_OPEN_FAILED:$sourceUri")
             var copied = 0L
             input.use { source ->
                 val output = resolver.openOutputStream(destinationUri)
-                    ?: error("Не удалось открыть результат для записи")
+                    ?: error("OUTPUT_STREAM_OPEN_FAILED")
                 output.use { sink ->
                     val buffer = ByteArray(64 * 1024)
                     while (true) {
@@ -334,64 +325,6 @@ class Processor(private val context: Context) {
         }
     }
 
-    private suspend fun compressPdfIntoOutput(
-        item: ImageItem,
-        outputFolder: DocumentFile,
-        settings: ProcessSettings,
-        warnings: MutableList<String>,
-        onPageProgress: (Int, Int) -> Unit,
-    ): Pair<String, Long> {
-        val tempPdf = File.createTempFile("persistor-pdf-optimized-", ".pdf", context.cacheDir)
-        try {
-            val codec = pdfJpegCodecFor(settings.compressionMethod)
-            val report = PdfOptimizer.compress(context, item.uri, tempPdf, settings.ssimTarget, codec, onPageProgress)
-            if (item.size > 0L && tempPdf.length() >= item.size) {
-                warnings += "${item.name}: сжатие не уменьшило размер, исходный PDF сохранён без изменений"
-                return copyPdfIntoOutput(item, outputFolder)
-            }
-
-            if (!settings.compressionMethod.supportsDirectPdfJpeg()) {
-                warnings += "${item.name}: для страниц PDF применён Android JPEG; выбранный формат подходит только для отдельных изображений"
-            }
-            if (report.pagesBelowTarget > 0) {
-                warnings += "${item.name}: цель SSIM ${"%.2f".format(settings.ssimTarget)} не достигнута для ${report.pagesBelowTarget} стр.; использовано JPEG quality 95"
-            }
-            warnings += "${item.name}: страницы пересобраны как JPEG (рендер максимум 200 dpi / 4 Мп); текстовый слой, вектор, ссылки, формы и метаданные исходного PDF не сохраняются"
-            return copyFileIntoPdfOutput(item, tempPdf, outputFolder)
-        } finally {
-            tempPdf.delete()
-        }
-    }
-
-    private fun copyFileIntoPdfOutput(item: ImageItem, source: File, outputFolder: DocumentFile): Pair<String, Long> {
-        val requestedName = if (item.name.endsWith(".pdf", ignoreCase = true)) item.name else "${item.name}.pdf"
-        val fileName = uniqueName(outputFolder, requestedName)
-        val destination = outputFolder.createFile("application/pdf", fileName)
-            ?: error("Не удалось создать файл $fileName")
-        try {
-            var copied = 0L
-            val output = resolver.openOutputStream(destination.uri) ?: error("Не удалось записать $fileName")
-            source.inputStream().buffered().use { input ->
-                output.buffered().use { sink ->
-                    val buffer = ByteArray(64 * 1024)
-                    while (true) {
-                        val count = input.read(buffer)
-                        if (count < 0) break
-                        if (count > 0) {
-                            sink.write(buffer, 0, count)
-                            copied += count
-                        }
-                    }
-                }
-            }
-            check(copied == source.length()) { "PDF был записан не полностью: ожидалось ${source.length()} байт, получено $copied" }
-            return (destination.name ?: fileName) to copied
-        } catch (failure: Throwable) {
-            destination.delete()
-            throw failure
-        }
-    }
-
     private data class EncodedImage(val bytes: ByteArray, val extension: String, val mimeType: String)
 
     /** Подбирает минимальное качество кодека, при котором изображение достигает заданной цели SSIM. */
@@ -400,7 +333,7 @@ class Processor(private val context: Context) {
             decodeSampledBitmap(resolver, uri)
         } catch (failure: Exception) {
             throw IllegalStateException(
-                "Не удалось прочитать $name ($uri). Проверьте разрешение SAF или выберите папку-источник заново.",
+                "SOURCE_IMAGE_READ_FAILED:$uri",
                 failure,
             )
         }
@@ -424,7 +357,7 @@ class Processor(private val context: Context) {
                 }
             }
             if (best == null) {
-                warnings += "$name: цель SSIM не достигнута, использовано качество 95"
+                warnings += context.getString(R.string.processing_warning_ssim, name)
                 best = encode(bmp, 95, st.compressionMethod)
             }
             return EncodedImage(best, st.compressionMethod.extension, st.compressionMethod.mimeType)

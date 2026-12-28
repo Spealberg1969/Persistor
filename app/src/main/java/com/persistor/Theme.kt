@@ -28,10 +28,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
-enum class ThemeMode(val key: String, val title: String) {
-    LIGHT("light", "Светлая"),
-    DARK("dark", "Тёмная"),
-    AMOLED("amoled", "AMOLED");
+enum class ThemeMode(val key: String) {
+    LIGHT("light"),
+    DARK("dark"),
+    AMOLED("amoled");
 
     companion object {
         fun fromKey(k: String?): ThemeMode = entries.firstOrNull { it.key == k } ?: LIGHT

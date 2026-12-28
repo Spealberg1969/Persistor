@@ -32,6 +32,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -242,14 +243,18 @@ fun FullScreenMediaViewer(
                 .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.58f)).padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            PButton(onClick = onClose) { Text("← Назад", color = androidx.compose.ui.graphics.Color.White) }
+            PButton(onClick = onClose) { Text(stringResource(R.string.back), color = androidx.compose.ui.graphics.Color.White) }
             Spacer(Modifier.width(4.dp))
             Column(Modifier.weight(1f)) {
                 Text(item.name, color = androidx.compose.ui.graphics.Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("${index + 1}/${items.size} · ${item.size / 1024} КБ", color = androidx.compose.ui.graphics.Color.LightGray, style = MaterialTheme.typography.bodySmall)
+                Text(
+                    stringResource(R.string.camera_photo_viewer_details, index + 1, items.size, item.size / 1024),
+                    color = androidx.compose.ui.graphics.Color.LightGray,
+                    style = MaterialTheme.typography.bodySmall,
+                )
             }
             if (onDelete != null) PButton(onClick = { confirmDelete = true }) {
-                Text("Удалить", color = androidx.compose.ui.graphics.Color(0xFFFF8A80))
+                Text(stringResource(R.string.delete), color = androidx.compose.ui.graphics.Color(0xFFFF8A80))
             }
         }
 
@@ -261,20 +266,20 @@ fun FullScreenMediaViewer(
             if (item.isPdf) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     PButton(onClick = { pdfPageIndex = (pdfPageIndex - 1).coerceAtLeast(0) }, enabled = pdfPageIndex > 0) {
-                        Text("Стр. ◀", color = androidx.compose.ui.graphics.Color.White)
+                        Text(stringResource(R.string.ui_page), color = androidx.compose.ui.graphics.Color.White)
                     }
                     Spacer(Modifier.weight(1f))
-                    Text("Страница ${pdfPageIndex + 1} / $pdfPageCount", color = androidx.compose.ui.graphics.Color.White, style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.preview_pdf_page, pdfPageIndex + 1, pdfPageCount), color = androidx.compose.ui.graphics.Color.White, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.weight(1f))
                     PButton(onClick = { pdfPageIndex = (pdfPageIndex + 1).coerceAtMost(pdfPageCount - 1) }, enabled = pdfPageIndex < pdfPageCount - 1) {
-                        Text("▶ Стр.", color = androidx.compose.ui.graphics.Color.White)
+                        Text(stringResource(R.string.ui_page_2), color = androidx.compose.ui.graphics.Color.White)
                     }
                 }
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 PreviewFileArrow(isPrevious = true, enabled = index > 0) { onIndex(index - 1) }
                 Spacer(Modifier.weight(1f))
-                Text("Свайп: листать файлы · двойное касание: увеличить", color = androidx.compose.ui.graphics.Color.LightGray, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.ui_swipe_scroll_through_files_double), color = androidx.compose.ui.graphics.Color.LightGray, style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.weight(1f))
                 PreviewFileArrow(isPrevious = false, enabled = index < items.lastIndex) { onIndex(index + 1) }
             }
@@ -284,10 +289,10 @@ fun FullScreenMediaViewer(
     if (confirmDelete && onDelete != null) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Удалить файл?") },
-            text = { Text("${item.name} будет удалён из папки.") },
-            confirmButton = { PButton(onClick = { confirmDelete = false; onDelete(item) }) { Text("Удалить") } },
-            dismissButton = { PButton(onClick = { confirmDelete = false }) { Text("Отмена") } },
+            title = { Text(stringResource(R.string.delete_file_title)) },
+            text = { Text(stringResource(R.string.delete_file_message, item.name)) },
+            confirmButton = { PButton(onClick = { confirmDelete = false; onDelete(item) }) { Text(stringResource(R.string.delete)) } },
+            dismissButton = { PButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -298,10 +303,11 @@ private fun PreviewFileArrow(
     enabled: Boolean,
     onClick: () -> Unit,
 ) {
+    val context = LocalContext.current
     PButton(
         onClick = onClick,
         modifier = Modifier.size(48.dp).semantics {
-            contentDescription = if (isPrevious) "Предыдущий файл" else "Следующий файл"
+            contentDescription = context.getString(if (isPrevious) R.string.preview_previous_file else R.string.preview_next_file)
         },
         enabled = enabled,
         contentPadding = PaddingValues(0.dp),
@@ -361,9 +367,9 @@ private fun PdfPagePreview(
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (memory: OutOfMemoryError) {
-            value = PdfPreviewState(error = "Недостаточно памяти для предпросмотра этой страницы")
-        } catch (failure: Exception) {
-            value = PdfPreviewState(error = failure.message ?: "Не удалось открыть PDF")
+            value = PdfPreviewState(error = context.getString(R.string.preview_pdf_low_memory))
+        } catch (_: Exception) {
+            value = PdfPreviewState(error = context.getString(R.string.preview_pdf_open_failed))
         } finally {
             bitmapOwner.getAndSet(null)?.let { if (!it.isRecycled) it.recycle() }
         }
@@ -379,8 +385,12 @@ private fun PdfPagePreview(
     Box(modifier.background(androidx.compose.ui.graphics.Color.White), contentAlignment = Alignment.Center) {
         val bitmap = state?.bitmap
         when {
-            bitmap != null -> Image(bitmap.asImageBitmap(), contentDescription = "Страница PDF", contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
-            state?.error != null -> Text("PDF\n${state?.error}", color = androidx.compose.ui.graphics.Color.DarkGray, modifier = Modifier.padding(12.dp))
+            bitmap != null -> Image(bitmap.asImageBitmap(), contentDescription = context.getString(R.string.preview_pdf_page_content), contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+            state?.error != null -> Text(
+                "${stringResource(R.string.preview_pdf_label)}\n${state?.error}",
+                color = androidx.compose.ui.graphics.Color.DarkGray,
+                modifier = Modifier.padding(12.dp),
+            )
             else -> CircularProgressIndicator()
         }
     }
@@ -394,12 +404,12 @@ private fun renderPdfPage(
     onBitmapCreated: (Bitmap) -> Unit,
 ): PdfPreviewState {
     val descriptor = context.contentResolver.openFileDescriptor(uri, "r")
-        ?: error("Не удалось открыть PDF")
+        ?: error("PDF_OPEN_FAILED")
     descriptor.use { pfd ->
         val renderer = PdfRenderer(pfd)
         try {
             val count = renderer.pageCount
-            require(count > 0) { "PDF не содержит страниц" }
+            require(count > 0) { "PDF_EMPTY" }
             val safeIndex = pageIndex.coerceIn(0, count - 1)
             val page = renderer.openPage(safeIndex)
             try {

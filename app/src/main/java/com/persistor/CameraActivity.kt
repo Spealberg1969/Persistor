@@ -54,9 +54,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
@@ -65,12 +64,15 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -82,6 +84,8 @@ import java.io.File
 private const val MAX_PDF_SESSION_PAGES = 100
 private const val MAX_PDF_SESSION_BYTES = 256L * 1024L * 1024L
 
+private fun pdfPageFile(page: PdfCcittPage): File = page.file
+
 internal data class A4ThumbnailBounds(val width: Dp, val height: Dp)
 
 internal data class PortraitSettingsLayoutBounds(
@@ -91,17 +95,17 @@ internal data class PortraitSettingsLayoutBounds(
 )
 
 internal fun portraitSettingsLayoutBounds(availableHeight: Dp): PortraitSettingsLayoutBounds {
-    val height = availableHeight.value.coerceAtLeast(0f)
-    val shutterDiameter = minOf(
-        if (height >= 480f) 104.dp else 72.dp,
-        maxOf(48.dp, (height * 0.35f).dp),
+    val safeHeight = availableHeight.coerceAtLeast(0.dp)
+    val shutterDiameter = (safeHeight.value * 0.16f).coerceIn(48f, 104f).dp
+    val bottomPanelHeight = minOf(
+        safeHeight,
+        maxOf(shutterDiameter, CLEAN_SETTINGS_TOUCH_TARGET) + 8.dp,
     )
-    val topPanelHeight = height * 0.24f
-    return PortraitSettingsLayoutBounds(
-        topPanelHeight = topPanelHeight.dp,
-        bottomPanelHeight = minOf(height - topPanelHeight, maxOf(56f, height * 0.44f)).dp,
-        shutterDiameter = shutterDiameter,
+    val topPanelHeight = minOf(
+        (safeHeight - bottomPanelHeight).coerceAtLeast(0.dp),
+        safeHeight * 0.45f,
     )
+    return PortraitSettingsLayoutBounds(topPanelHeight, bottomPanelHeight, shutterDiameter)
 }
 
 internal fun fitA4ThumbnailBounds(
@@ -120,8 +124,10 @@ internal fun cleanPortraitThumbnailBounds(
     previewAspect: Float,
     controlBarHeight: Dp = CLEAN_CAMERA_CONTROL_BAR_HEIGHT,
 ): A4ThumbnailBounds {
-    // Keep a compact, tappable last-shot target even when the normal left-side slot cannot fit.
-    val availableWidth = maxOf(48f, (screenWidthDp.value - 32f - 160f - 8f).coerceAtLeast(0f))
+    val availableWidth = minOf(
+        screenWidthDp.value.coerceAtLeast(0f),
+        maxOf(48f, screenWidthDp.value - 200f),
+    )
     val viewportHeight = (contentHeightDp - controlBarHeight).value.coerceAtLeast(0f)
     val safeAspect = previewAspect.takeIf { it.isFinite() && it > 0f } ?: 0.75f
     val previewHeight = minOf(viewportHeight, screenWidthDp.value / safeAspect)
@@ -173,12 +179,18 @@ internal fun cleanLandscapeControlsLayout(
     return CleanLandscapeControlsLayout(mode, controlsHeight)
 }
 
+internal fun cleanPortraitCompactShutterDiameter(controlBarWidth: Dp): Dp = when {
+    controlBarWidth < 160.dp -> 56.dp
+    controlBarWidth < 176.dp -> 72.dp
+    else -> 80.dp
+}
+
 /**
  * Камера Persistor. Экран вращается вместе с телефоном по датчику положения,
  * независимо от системной настройки автоповорота (screenOrientation = fullSensor).
  * Угол по датчику используется ещё и для ориентации самого снимка.
  */
-class CameraActivity : ComponentActivity() {
+class CameraActivity : AppCompatActivity() {
     private val angle = mutableIntStateOf(0)
     private var listener: OrientationEventListener? = null
 
@@ -298,7 +310,12 @@ fun CameraScreen(angleState: MutableIntState) {
     val overlaySettings by store.cameraOverlay.collectAsState(initial = CameraOverlaySettings())
     val documentSettings by store.documentCapture.collectAsState(initial = DocumentCaptureSettings())
     val cameraPhotoFormat by store.cameraPhotoFormat.collectAsState(initial = CompressionMethod.ANDROID)
-    var captureMode by remember { mutableStateOf(CameraOutputMode.PHOTO) }
+    val captureMode by store.cameraOutputMode.collectAsState(initial = CameraOutputMode.PHOTO)
+    val torch by store.cameraTorch.collectAsState(initial = false)
+    val clean by store.cameraClean.collectAsState(initial = true)
+    val cameraSettingsVisible by store.cameraSettingsVisible.collectAsState(initial = false)
+    val storedLensIdx by store.cameraLensIndex.collectAsState(initial = -1)
+    val bwPdfMode = captureMode.isPdf
     val target: Uri? = if (captureMode.isPdf) cameraPdfFolder else cameraJpgFolder
 
     var hasPermission by remember {
@@ -308,16 +325,13 @@ fun CameraScreen(angleState: MutableIntState) {
     LaunchedEffect(Unit) { if (!hasPermission) permLauncher.launch(Manifest.permission.CAMERA) }
 
     var errorText by remember { mutableStateOf<String?>(null) }
-    var cameraRetryToken by remember { mutableIntStateOf(0) }
-    var cameraRetryUsed by remember { mutableStateOf(false) }
     var savedCount by remember { mutableIntStateOf(0) }
     var lastSaved by remember { mutableStateOf<String?>(null) }
     val shots = remember { mutableStateListOf<ImageItem>() }
     var reviewIdx by remember { mutableStateOf<Int?>(null) }
-    var torch by remember { mutableStateOf(false) }
-    var clean by remember { mutableStateOf(true) }
-    var cameraSettingsVisible by remember { mutableStateOf(false) }
     var showDiag by remember { mutableStateOf(false) }
+    var showCameraLogs by remember { mutableStateOf(false) }
+    var openCvAvailable by remember { mutableStateOf<Boolean?>(null) }
     var showResDialog by remember { mutableStateOf(false) }
     var showCustomDialog by remember { mutableStateOf(false) }
     var showOverlayDialog by remember { mutableStateOf(false) }
@@ -325,9 +339,8 @@ fun CameraScreen(angleState: MutableIntState) {
     var showPhotoFormatMenu by remember { mutableStateOf(false) }
     var showPdfSettings by remember { mutableStateOf(false) }
     var showDocumentProfileMenu by remember { mutableStateOf(false) }
-    var pdfCodec by remember { mutableStateOf(PdfJpegCodec.ANDROID_JPEG) }
-    var pdfQuality by remember { mutableIntStateOf(90) }
-    val pdfPages = remember { mutableStateListOf<PdfJpegPage>() }
+    val pdfPages = remember { mutableStateListOf<PdfCcittPage>() }
+    var multiPageLogFile by remember { mutableStateOf<File?>(null) }
     var isFinalizingPdf by remember { mutableStateOf(false) }
     var showExitPdfPrompt by remember { mutableStateOf(false) }
     var showDiscardPdfPrompt by remember { mutableStateOf(false) }
@@ -335,10 +348,15 @@ fun CameraScreen(angleState: MutableIntState) {
         File(appCtx.cacheDir, "persistor-pdf-${System.nanoTime()}").apply { mkdirs() }
     }
     val latestTarget = rememberUpdatedState(target)
-    val latestPdfCodec = rememberUpdatedState(pdfCodec)
-    val latestPdfQuality = rememberUpdatedState(pdfQuality)
+    val latestPdfSettings = rememberUpdatedState(
+        PdfCaptureSettings(
+            cleanupPaper = documentSettings.cleanupPaper,
+        )
+    )
+    LaunchedEffect(Unit) {
+        openCvAvailable = withContext(Dispatchers.IO) { OpenCvRuntime.ensureLoaded() }
+    }
     var overlayPreviewTime by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    var lensIdx by remember { mutableIntStateOf(-1) }
     var lensMenu by remember { mutableStateOf(false) }
     var focusMark by remember { mutableStateOf<Offset?>(null) }
     var documentFrame by remember { mutableStateOf<DocumentFrame?>(null) }
@@ -364,15 +382,6 @@ fun CameraScreen(angleState: MutableIntState) {
         CameraController(
             appCtx,
             onError = { msg -> activity.runOnUiThread { errorText = msg } },
-            onCameraFailure = { msg ->
-                activity.runOnUiThread {
-                    errorText = msg
-                    if (!cameraRetryUsed) {
-                        cameraRetryUsed = true
-                        cameraRetryToken++
-                    }
-                }
-            },
             onSaved = { name, uri ->
                 activity.runOnUiThread {
                     savedCount++
@@ -386,79 +395,118 @@ fun CameraScreen(angleState: MutableIntState) {
                     }
                 }
             },
-            onPdfCaptured = { bytes, mode, isCaptureCurrent, complete ->
+            onPdfBitmapCaptured = { bitmap, mode, captureLogFile, complete ->
                 val folder = latestTarget.value
-                val selectedCodec = latestPdfCodec.value
-                val selectedQuality = latestPdfQuality.value
-                scope.launch {
+                val selectedSettings = latestPdfSettings.value
+                scope.launch(start = CoroutineStart.UNDISPATCHED) {
                     var temporaryPage: File? = null
                     var retainPage = false
                     var temporaryPdf: File? = null
                     try {
-                        val outputFolder = folder ?: error("Папка для PDF не выбрана")
-                        val pageFile = File(pdfSessionDir, "page-${System.nanoTime()}.jpg")
+                        withContext(Dispatchers.Main.immediate) { }
+                        val outputFolder = folder ?: error(appCtx.getString(R.string.camera_pdf_folder_not_selected))
+                        val extension = "g4"
+                        val pageFile = File(pdfSessionDir, "page-${System.nanoTime()}.$extension")
                         temporaryPage = pageFile
+                        AppLogStore.append(
+                            captureLogFile,
+                            "INFO",
+                            appCtx.getString(R.string.camera_log_pdf_page_encoding_started, extension),
+                        )
+                        val pageEncodingStartedAt = android.os.SystemClock.elapsedRealtime()
                         val page = withContext(Dispatchers.IO) {
-                            PdfPageCompressor.encode(bytes, pageFile, selectedCodec, selectedQuality)
+                            PdfPageEncoder.encodeBwPage(appCtx, bitmap, selectedSettings, pageFile, captureLogFile)
                         }
-                        check(isCaptureCurrent()) { "Съёмка отменена" }
+                        AppLogStore.append(
+                            captureLogFile,
+                            "INFO",
+                            appCtx.getString(
+                                R.string.camera_log_pdf_page_encoded,
+                                pageFile.length(),
+                                android.os.SystemClock.elapsedRealtime() - pageEncodingStartedAt,
+                            ),
+                        )
                         when (mode) {
                             CameraOutputMode.PDF_SINGLE_PAGE -> {
                                 val outputPdf = File(pdfSessionDir, "single-${System.nanoTime()}.pdf")
                                 temporaryPdf = outputPdf
+                                AppLogStore.append(captureLogFile, "INFO", appCtx.getString(R.string.camera_log_single_pdf_assembly_started))
+                                val pdfWriteStartedAt = android.os.SystemClock.elapsedRealtime()
                                 val saved = withContext(Dispatchers.IO) {
                                     PdfDocumentWriter.write(listOf(page), outputPdf)
-                                    check(isCaptureCurrent()) { "Съёмка отменена" }
-                                    savePdfToTree(appCtx, outputFolder, outputPdf).also { result ->
-                                        if (!isCaptureCurrent()) {
-                                            androidx.documentfile.provider.DocumentFile.fromSingleUri(appCtx, result.second)?.delete()
-                                            error("Съёмка отменена")
-                                        }
-                                    }
+                                    savePdfToTree(appCtx, outputFolder, outputPdf)
                                 }
-                                if (!isCaptureCurrent()) return@launch
+                                AppLogStore.append(
+                                    captureLogFile,
+                                    "INFO",
+                                    appCtx.getString(
+                                        R.string.camera_log_pdf_saved,
+                                        saved.first,
+                                        outputPdf.length(),
+                                        android.os.SystemClock.elapsedRealtime() - pdfWriteStartedAt,
+                                    ),
+                                )
                                 repo.item(saved.second)?.let { item ->
                                     shots.removeAll { it.uri == item.uri }
                                     shots.add(0, item)
                                 }
-                                lastSaved = "PDF: ${saved.first}"
+                                lastSaved = appCtx.getString(R.string.camera_pdf_saved, saved.first)
                                 errorText = null
                                 savedCount++
                                 documentFrame = null
                                 frameResetToken++
                             }
                             CameraOutputMode.PDF_MULTI_PAGE -> {
-                                if (!isCaptureCurrent()) return@launch
-                                val existingBytes = pdfPages.sumOf { it.file.length() }
+                                val existingBytes = pdfPages.sumOf { pdfPageFile(it).length() }
                                 require(pdfPages.size < MAX_PDF_SESSION_PAGES) {
-                                    "Достигнут лимит $MAX_PDF_SESSION_PAGES страниц в одном PDF"
+                                    appCtx.getString(R.string.camera_pdf_page_limit, MAX_PDF_SESSION_PAGES)
                                 }
-                                require(existingBytes + page.file.length() <= MAX_PDF_SESSION_BYTES) {
-                                    "Добавление этой страницы превысит ограничение PDF-сессии в 256 МБ"
+                                require(existingBytes + pdfPageFile(page).length() <= MAX_PDF_SESSION_BYTES) {
+                                    appCtx.getString(R.string.camera_pdf_size_limit)
                                 }
                                 pdfPages.add(page)
+                                if (multiPageLogFile == null) multiPageLogFile = captureLogFile
+                                AppLogStore.append(
+                                    captureLogFile,
+                                    "INFO",
+                                    appCtx.getString(R.string.camera_log_pdf_page_added, pdfPages.size),
+                                )
                                 retainPage = true
-                                lastSaved = "Страница добавлена в PDF · ${pdfPages.size}"
+                                lastSaved = appCtx.getString(R.string.camera_pdf_page_added, pdfPages.size)
                                 errorText = null
                                 documentFrame = null
                                 frameResetToken++
                             }
-                            CameraOutputMode.PHOTO -> error("Неизвестный режим съёмки PDF")
+                            CameraOutputMode.PHOTO -> error(appCtx.getString(R.string.camera_error_invalid_pdf_mode))
                         }
                     } catch (failure: OutOfMemoryError) {
-                        if (isCaptureCurrent()) errorText = "Не хватило памяти для сжатия страницы PDF."
+                        AppLogStore.append(captureLogFile, "ERROR", appCtx.getString(R.string.camera_log_pdf_memory_encoding))
+                        errorText = appCtx.getString(R.string.camera_pdf_memory_encoding)
                     } catch (failure: Exception) {
-                        if (isCaptureCurrent()) errorText = "Не удалось сохранить страницу PDF: ${failure.message ?: failure.javaClass.simpleName}"
+                        AppLogStore.append(
+                            captureLogFile,
+                            "ERROR",
+                            appCtx.getString(
+                                R.string.camera_log_pdf_page_save_failed,
+                                failure.message ?: failure.javaClass.simpleName,
+                            ),
+                        )
+                        errorText = appCtx.getString(R.string.camera_pdf_save_failed, failure.message ?: failure.javaClass.simpleName)
                     } finally {
                         if (!retainPage) temporaryPage?.delete()
                         temporaryPdf?.delete()
+                        if (!bitmap.isRecycled) bitmap.recycle()
                         complete()
                     }
                 }
             },
         )
     }
-    val activeDocumentProfile = if (documentSettings.autoResolution) autoDocumentProfile else documentSettings.profile
+    val activeDocumentProfile = when {
+        captureMode.isPdf -> DocumentCaptureProfile.PRINT
+        documentSettings.autoResolution -> autoDocumentProfile
+        else -> documentSettings.profile
+    }
     val activeDocumentSettings = remember(documentSettings, activeDocumentProfile) {
         documentSettings.copy(profile = activeDocumentProfile)
     }
@@ -466,6 +514,7 @@ fun CameraScreen(angleState: MutableIntState) {
         controller.saveDir = target
         controller.overlaySettings = overlaySettings
         controller.documentSettings = activeDocumentSettings
+        controller.pdfCaptureSettings = latestPdfSettings.value
         controller.documentFrame = documentFrame
         controller.photoFormat = cameraPhotoFormat
         controller.updateDeviceAngle(angleState.intValue)
@@ -482,6 +531,8 @@ fun CameraScreen(angleState: MutableIntState) {
 
     // Объективы: по умолчанию основной (около 23 мм)
     val lenses = remember { runCatching { controller.lenses() }.getOrDefault(emptyList()) }
+    val cameraListIndices = remember(lenses) { lenses.indices.toSet() }
+    val lensIdx = storedLensIdx.takeIf { it in cameraListIndices } ?: -1
     val mainIdx = remember(lenses) {
         lenses.indexOfFirst { (it.eq ?: 0.0) in 20.0..40.0 }.let { if (it < 0) 0 else it }
     }
@@ -503,8 +554,13 @@ fun CameraScreen(angleState: MutableIntState) {
         documentSettings.enabled,
         documentSettings.cleanupPaper,
         activeDocumentProfile,
+        bwPdfMode,
     ) {
-        if (!documentSettings.enabled) preferredResolution
+        if (bwPdfMode) {
+            maximumAvailableCaptureSize(nativeSizes.map { DocumentCaptureSize(it.width, it.height) })
+                ?.let { Resolution.Native(it.width, it.height) }
+                ?: preferredResolution
+        } else if (!documentSettings.enabled) preferredResolution
         else activeDocumentProfile.selectCaptureSize(
             nativeSizes.map { DocumentCaptureSize(it.width, it.height) },
             paperCleanupEnabled = documentSettings.cleanupPaper,
@@ -526,7 +582,9 @@ fun CameraScreen(angleState: MutableIntState) {
     }
     SideEffect { controller.documentViewportAspect = documentViewportAspect }
 
-    LaunchedEffect(torch) { controller.setTorch(torch) }
+    LaunchedEffect(controller.cameraReady, torch) {
+        if (controller.cameraReady) controller.setTorch(torch)
+    }
     LaunchedEffect(clean) { controller.setClean(clean) }
     LaunchedEffect(overlaySettings.enabled, overlaySettings.showDateTime) {
         if (overlaySettings.enabled && overlaySettings.showDateTime) {
@@ -548,10 +606,12 @@ fun CameraScreen(angleState: MutableIntState) {
     val planHolder = rememberUpdatedState(plan)
     val rotationHolder = rememberUpdatedState(rotation)
     val currentFrame = rememberUpdatedState(documentFrame)
-    LaunchedEffect(documentSettings.enabled, documentSettings.autoResolution, hasPermission, plan) {
+    LaunchedEffect(documentSettings.enabled, documentSettings.autoResolution, bwPdfMode, hasPermission, plan) {
         densityCandidateProfile = null
         densityCandidateFrames = 0
-        if (!documentSettings.enabled || !documentSettings.autoResolution || !hasPermission || plan == null) return@LaunchedEffect
+        if (!documentSettings.enabled || !documentSettings.autoResolution || bwPdfMode || !hasPermission || plan == null) {
+            return@LaunchedEffect
+        }
         while (true) {
             val textureView = tvRef.value
             val frame = currentFrame.value
@@ -598,49 +658,70 @@ fun CameraScreen(angleState: MutableIntState) {
         }
     })
     LaunchedEffect(lens, plan, hasPermission) {
-        cameraRetryUsed = false
         controller.close()
         openCamera.value()
     }
-    LaunchedEffect(controller.cameraReady) {
-        if (controller.cameraReady) cameraRetryUsed = false
-    }
-    LaunchedEffect(cameraRetryToken) {
-        if (cameraRetryToken > 0 && hasPermission) {
-            delay(700)
-            if (!controller.cameraReady) openCamera.value()
-        }
-    }
+    // After lock/unlock ON_RESUME often arrives before SurfaceTexture is available again.
+    // Retry a few times so preview does not stay frozen on a stale frame.
     DisposableEffect(Unit) {
+        val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
+        val resumeAttempts = ArrayList<Runnable>(4)
+        fun cancelResumeAttempts() {
+            resumeAttempts.forEach { mainHandler.removeCallbacks(it) }
+            resumeAttempts.clear()
+        }
+        fun scheduleResumeAttempts() {
+            cancelResumeAttempts()
+            for (delayMs in longArrayOf(0L, 80L, 250L, 600L)) {
+                val r = Runnable { openCamera.value() }
+                resumeAttempts.add(r)
+                mainHandler.postDelayed(r, delayMs)
+            }
+        }
         val obs = LifecycleEventObserver { _, e ->
-            if (e == Lifecycle.Event.ON_PAUSE) controller.close()
-            if (e == Lifecycle.Event.ON_RESUME) openCamera.value()
+            if (e == Lifecycle.Event.ON_PAUSE) {
+                cancelResumeAttempts()
+                controller.close()
+            }
+            if (e == Lifecycle.Event.ON_RESUME) {
+                scheduleResumeAttempts()
+            }
         }
         activity.lifecycle.addObserver(obs)
-        onDispose { activity.lifecycle.removeObserver(obs) }
+        onDispose {
+            cancelResumeAttempts()
+            activity.lifecycle.removeObserver(obs)
+        }
     }
 
     BackHandler(enabled = showDiag) { showDiag = false }
+    BackHandler(enabled = showCameraLogs) { showCameraLogs = false }
     BackHandler(enabled = reviewIdx != null) { reviewIdx = null }
     BackHandler(enabled = showExitPdfPrompt) { showExitPdfPrompt = false }
     BackHandler(enabled = showDiscardPdfPrompt) { showDiscardPdfPrompt = false }
     BackHandler(enabled = pdfPages.isNotEmpty() && reviewIdx == null && !showExitPdfPrompt && !showDiscardPdfPrompt && !isFinalizingPdf) {
-        if (controller.busy) errorText = "Дождитесь завершения обработки текущей страницы PDF."
+        if (controller.busy) errorText = appCtx.getString(R.string.camera_wait_page_processing)
         else showExitPdfPrompt = true
     }
     BackHandler(enabled = controller.busy || isFinalizingPdf) {
-        errorText = "Дождитесь завершения сохранения текущего кадра."
+        errorText = appCtx.getString(R.string.camera_wait_capture_processing)
     }
 
     if (showDiag) {
         DiagScreen(onBack = { showDiag = false })
         return
     }
+    if (showCameraLogs) {
+        AppLogScreen(AppLogType.CAMERA) { showCameraLogs = false }
+        return
+    }
 
     fun discardPdfSession() {
-        pdfPages.forEach { it.file.delete() }
+        AppLogStore.append(multiPageLogFile, "WARN", appCtx.getString(R.string.camera_log_pdf_draft_discarded, pdfPages.size))
+        pdfPages.forEach { pdfPageFile(it).delete() }
         pdfPages.clear()
-        if (lastSaved?.startsWith("Страница добавлена в PDF") == true) lastSaved = null
+        multiPageLogFile = null
+        if (lastSaved?.startsWith(appCtx.getString(R.string.camera_pdf_page_added_prefix)) == true) lastSaved = null
         showExitPdfPrompt = false
         showDiscardPdfPrompt = false
     }
@@ -649,11 +730,18 @@ fun CameraScreen(angleState: MutableIntState) {
         if (pdfPages.isEmpty() || isFinalizingPdf) return
         val outputFolder = target
         if (outputFolder == null) {
-            errorText = "Выберите папку для сохранения PDF."
+            errorText = appCtx.getString(R.string.camera_pdf_folder_not_selected)
             return
         }
         val pagesToWrite = pdfPages.toList()
+        val sessionLogFile = multiPageLogFile
+        AppLogStore.append(
+            sessionLogFile,
+            "INFO",
+            appCtx.getString(R.string.camera_log_multipage_assembly_started, pagesToWrite.size),
+        )
         val temporaryPdf = File(pdfSessionDir, "multipage-${System.nanoTime()}.pdf")
+        val pdfWriteStartedAt = android.os.SystemClock.elapsedRealtime()
         isFinalizingPdf = true
         scope.launch {
             try {
@@ -661,21 +749,41 @@ fun CameraScreen(angleState: MutableIntState) {
                     PdfDocumentWriter.write(pagesToWrite, temporaryPdf)
                     savePdfToTree(appCtx, outputFolder, temporaryPdf)
                 }
+                AppLogStore.append(
+                    sessionLogFile,
+                    "INFO",
+                    appCtx.getString(
+                        R.string.camera_log_multipage_pdf_saved,
+                        saved.first,
+                        temporaryPdf.length(),
+                        android.os.SystemClock.elapsedRealtime() - pdfWriteStartedAt,
+                    ),
+                )
                 repo.item(saved.second)?.let { item ->
                     shots.removeAll { it.uri == item.uri }
                     shots.add(0, item)
                 }
-                lastSaved = "PDF: ${saved.first}"
+                lastSaved = appCtx.getString(R.string.camera_pdf_saved, saved.first)
                 errorText = null
                 savedCount++
-                pagesToWrite.forEach { it.file.delete() }
+                pagesToWrite.forEach { pdfPageFile(it).delete() }
                 pdfPages.clear()
+                multiPageLogFile = null
                 showExitPdfPrompt = false
                 if (exitAfterSave) activity.finish()
             } catch (failure: OutOfMemoryError) {
-                errorText = "Не хватило памяти для сборки PDF. Страницы сохранены как черновик."
+                AppLogStore.append(sessionLogFile, "ERROR", appCtx.getString(R.string.camera_log_pdf_memory_assembly))
+                errorText = appCtx.getString(R.string.camera_pdf_build_memory)
             } catch (failure: Exception) {
-                errorText = "Не удалось сохранить PDF: ${failure.message ?: failure.javaClass.simpleName}"
+                AppLogStore.append(
+                    sessionLogFile,
+                    "ERROR",
+                    appCtx.getString(
+                        R.string.camera_log_multipage_pdf_save_failed,
+                        failure.message ?: failure.javaClass.simpleName,
+                    ),
+                )
+                errorText = appCtx.getString(R.string.camera_pdf_save_failed, failure.message ?: failure.javaClass.simpleName)
             } finally {
                 temporaryPdf.delete()
                 isFinalizingPdf = false
@@ -684,7 +792,7 @@ fun CameraScreen(angleState: MutableIntState) {
     }
 
     val pdfSessionLimitReached = captureMode == CameraOutputMode.PDF_MULTI_PAGE &&
-        (pdfPages.size >= MAX_PDF_SESSION_PAGES || pdfPages.sumOf { it.file.length() } >= MAX_PDF_SESSION_BYTES)
+        (pdfPages.size >= MAX_PDF_SESSION_PAGES || pdfPages.sumOf { pdfPageFile(it).length() } >= MAX_PDF_SESSION_BYTES)
     val ready = target != null && plan != null && hasPermission && controller.cameraReady &&
         !controller.busy && !isFinalizingPdf && !pdfSessionLimitReached
 
@@ -693,19 +801,22 @@ fun CameraScreen(angleState: MutableIntState) {
         PButton(
             onClick = { if (pdfPages.isNotEmpty()) showExitPdfPrompt = true else activity.finish() },
             enabled = !controller.busy && !isFinalizingPdf,
-        ) { Text("✕ Закрыть", color = Color.White) }
+        ) { Text("✕ ${stringResource(R.string.close)}", color = Color.White) }
     }
     val captureModeBtn: @Composable () -> Unit = {
         Box {
             PButton(onClick = { showCaptureModeMenu = true }, enabled = !controller.busy && !isFinalizingPdf) {
-                Text("Режим: ${captureMode.title}", color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.camera_mode_label, captureMode.localizedTitle()), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             DropdownMenu(expanded = showCaptureModeMenu, onDismissRequest = { showCaptureModeMenu = false }) {
                 CameraOutputMode.entries.forEach { mode ->
                     DropdownMenuItem(
-                        text = { Text(mode.title) },
+                        text = { Text(mode.localizedTitle()) },
                         enabled = (pdfPages.isEmpty() && !isFinalizingPdf) || mode == captureMode,
-                        onClick = { captureMode = mode; showCaptureModeMenu = false },
+                        onClick = {
+                            scope.launch { store.setCameraOutputMode(mode) }
+                            showCaptureModeMenu = false
+                        },
                     )
                 }
             }
@@ -718,12 +829,12 @@ fun CameraScreen(angleState: MutableIntState) {
                     onClick = { scope.launch { store.setDocumentScanEnabled(!documentSettings.enabled) } },
                     enabled = !controller.busy && !isFinalizingPdf,
                 ) {
-                    Text(if (documentSettings.enabled) "Скан: вкл" else "Скан: выкл", color = Color.White)
+                    Text(stringResource(if (documentSettings.enabled) R.string.camera_scan_enabled else R.string.camera_scan_disabled), color = Color.White)
                 }
-                if (documentSettings.enabled && !documentSettings.autoResolution) {
+                if (documentSettings.enabled && !documentSettings.autoResolution && !bwPdfMode) {
                     Box {
                         PButton(onClick = { showDocumentProfileMenu = true }) {
-                            Text("Профиль: ${documentSettings.profile.title.substringBefore("·").trim()}", color = Color.White)
+                            Text(stringResource(R.string.camera_profile_label, documentSettings.profile.localizedShortTitle()), color = Color.White)
                         }
                         DropdownMenu(
                             expanded = showDocumentProfileMenu,
@@ -731,7 +842,7 @@ fun CameraScreen(angleState: MutableIntState) {
                         ) {
                             DocumentCaptureProfile.entries.forEach { profile ->
                                 DropdownMenuItem(
-                                    text = { Text(profile.title) },
+                                    text = { Text(profile.localizedTitle()) },
                                     onClick = {
                                         scope.launch { store.setDocumentCaptureProfile(profile) }
                                         showDocumentProfileMenu = false
@@ -743,18 +854,22 @@ fun CameraScreen(angleState: MutableIntState) {
                 }
             }
             if (documentSettings.enabled) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Switch(
-                        checked = documentSettings.autoResolution,
-                        onCheckedChange = { enabled ->
-                            densityCandidateProfile = null
-                            densityCandidateFrames = 0
-                            if (enabled) autoDocumentProfile = DocumentCaptureProfile.STANDARD
-                            scope.launch { store.setDocumentAutoResolution(enabled) }
-                        },
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    PText("Автоподбор разрешения", color = Color.White)
+                if (bwPdfMode) {
+                    PText(stringResource(R.string.camera_bw_auto_disabled), color = Color.LightGray)
+                } else {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Switch(
+                            checked = documentSettings.autoResolution,
+                            onCheckedChange = { enabled ->
+                                densityCandidateProfile = null
+                                densityCandidateFrames = 0
+                                if (enabled) autoDocumentProfile = DocumentCaptureProfile.STANDARD
+                                scope.launch { store.setDocumentAutoResolution(enabled) }
+                            },
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        PText(stringResource(R.string.ui_automatic_resolution_selection), color = Color.White)
+                    }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Switch(
@@ -762,7 +877,7 @@ fun CameraScreen(angleState: MutableIntState) {
                         onCheckedChange = { enabled -> scope.launch { store.setPaperCleanup(enabled) } },
                     )
                     Spacer(Modifier.width(6.dp))
-                    PText("Очистка фона бумаги", color = Color.White)
+                    PText(stringResource(R.string.ui_cleaning_paper_background), color = Color.White)
                 }
             }
         }
@@ -771,7 +886,7 @@ fun CameraScreen(angleState: MutableIntState) {
         if (captureMode == CameraOutputMode.PHOTO) {
             Box {
                 PButton(onClick = { showPhotoFormatMenu = true }, enabled = !controller.busy && !isFinalizingPdf) {
-                    Text("Формат: ${cameraPhotoFormat.label}", color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.camera_format_label, cameraPhotoFormat.localizedLabel()), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 DropdownMenu(expanded = showPhotoFormatMenu, onDismissRequest = { showPhotoFormatMenu = false }) {
                     CompressionMethod.entries.forEach { format ->
@@ -781,7 +896,7 @@ fun CameraScreen(angleState: MutableIntState) {
                             else -> true
                         }
                         DropdownMenuItem(
-                            text = { Text(format.label + if (supported) "" else " · Android старше нужен") },
+                            text = { Text(format.localizedLabel() + if (supported) "" else " · ${stringResource(R.string.camera_android_version_required)}") },
                             enabled = supported,
                             onClick = {
                                 scope.launch { store.setCameraPhotoFormat(format) }
@@ -798,39 +913,41 @@ fun CameraScreen(angleState: MutableIntState) {
             PButton(
                 onClick = { showPdfSettings = true },
                 enabled = !isFinalizingPdf && (captureMode != CameraOutputMode.PDF_MULTI_PAGE || pdfPages.isEmpty()),
-            ) { Text("Сжатие PDF: ${pdfCodec.title}", color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            ) { Text(stringResource(R.string.camera_pdf_g4), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         }
     }
     val pdfSessionControls: @Composable () -> Unit = {
         if (captureMode == CameraOutputMode.PDF_MULTI_PAGE) {
-            PText("Страниц в документе: ${pdfPages.size}", color = Color.White, style = MaterialTheme.typography.bodySmall)
+            PText(stringResource(R.string.camera_pdf_page_count, pdfPages.size), color = Color.White, style = MaterialTheme.typography.bodySmall)
             if (pdfSessionLimitReached) {
-                PText("Достигнут лимит PDF-сессии. Завершите документ или сбросьте черновик.", color = Color(0xFFFF8A80), style = MaterialTheme.typography.bodySmall)
+                PText(stringResource(R.string.ui_pdf_session_limit_reached_complete), color = Color(0xFFFF8A80), style = MaterialTheme.typography.bodySmall)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PButton(onClick = { finishPdfSession() }, enabled = pdfPages.isNotEmpty() && !isFinalizingPdf && !controller.busy) {
-                    Text(if (isFinalizingPdf) "Собираю PDF…" else "Завершить PDF", color = Color.White)
+                    Text(stringResource(if (isFinalizingPdf) R.string.camera_pdf_finalizing else R.string.camera_pdf_finish), color = Color.White)
                 }
                 PButton(onClick = { showDiscardPdfPrompt = true }, enabled = pdfPages.isNotEmpty() && !isFinalizingPdf && !controller.busy) {
-                    Text("Сбросить", color = Color(0xFFFF8A80))
+                    Text(stringResource(R.string.ui_reset), color = Color(0xFFFF8A80))
                 }
             }
         }
     }
     val diagBtn: @Composable () -> Unit = {
-        PButton(onClick = { showDiag = true }) { Text("Диагностика", color = Color.White) }
+        PButton(onClick = { showDiag = true }) { Text(stringResource(R.string.ui_diagnostics), color = Color.White) }
+    }
+    val cameraLogsBtn: @Composable () -> Unit = {
+        PButton(onClick = { showCameraLogs = true }) { Text(stringResource(R.string.camera_logs), color = Color.White) }
     }
     val settingsVisibilityBtn: @Composable () -> Unit = {
         PButton(
-            onClick = { cameraSettingsVisible = !cameraSettingsVisible },
+            onClick = { scope.launch { store.setCameraSettingsVisible(!cameraSettingsVisible) } },
             modifier = Modifier.semantics {
-                contentDescription = if (cameraSettingsVisible) "Скрыть настройки камеры" else "Показать настройки камеры"
-                role = Role.Button
+                contentDescription = ctx.getString(if (cameraSettingsVisible) R.string.camera_hide_settings else R.string.camera_show_settings)
             },
             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
         ) {
             Text(
-                if (cameraSettingsVisible) "Скрыть" else "Настройки",
+                stringResource(if (cameraSettingsVisible) R.string.hide_settings else R.string.settings),
                 color = Color.White,
                 style = MaterialTheme.typography.labelSmall,
                 maxLines = 1,
@@ -839,26 +956,32 @@ fun CameraScreen(angleState: MutableIntState) {
     }
     val overlayBtn: @Composable () -> Unit = {
         PButton(onClick = { showOverlayDialog = true }) {
-            Text(if (overlaySettings.enabled) "Надпись: вкл" else "Надпись: выкл", color = Color.White)
+            Text(stringResource(if (overlaySettings.enabled) R.string.camera_stamp_enabled else R.string.camera_stamp_disabled), color = Color.White)
         }
     }
     val lensBtn: @Composable () -> Unit = {
         Box {
             PButton(onClick = { lensMenu = true }) {
-                Text(lens?.label ?: "нет камер", color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(lens?.label ?: stringResource(R.string.camera_no_cameras), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             DropdownMenu(expanded = lensMenu, onDismissRequest = { lensMenu = false }) {
                 lenses.forEachIndexed { i, l ->
-                    DropdownMenuItem(text = { Text(l.label) }, onClick = { lensIdx = i; lensMenu = false })
+                    DropdownMenuItem(
+                        text = { Text(l.label) },
+                        onClick = {
+                            scope.launch { store.setCameraLensIndex(i) }
+                            lensMenu = false
+                        },
+                    )
                 }
             }
         }
     }
     val flashBtn: @Composable () -> Unit = {
         if (plan?.flashAvailable == true) {
-            PButton(onClick = { torch = !torch }) {
+            PButton(onClick = { scope.launch { store.setCameraTorch(!torch) } }) {
                 Text(
-                    if (torch) "Вспышка: вкл" else "Вспышка: выкл",
+                    stringResource(if (torch) R.string.camera_flash_enabled else R.string.camera_flash_disabled),
                     color = if (torch) Color(0xFFFFD54F) else Color.White,
                 )
             }
@@ -866,14 +989,16 @@ fun CameraScreen(angleState: MutableIntState) {
     }
     val focusBtn: @Composable () -> Unit = {
         if (controller.manualFocus) {
-            PButton(onClick = { controller.resetFocus() }) { Text("Фокус: ручной ✕", color = Color(0xFFFFD54F)) }
+            PButton(onClick = { controller.resetFocus() }) { Text(stringResource(R.string.ui_focus_manual), color = Color(0xFFFFD54F)) }
         }
     }
     val cleanSw: @Composable () -> Unit = {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Switch(checked = clean, onCheckedChange = { clean = it })
+            Switch(checked = clean, onCheckedChange = { enabled ->
+                scope.launch { store.setCameraClean(enabled) }
+            })
             Spacer(Modifier.width(6.dp))
-            PText("Качество камеры", color = Color.White)
+            PText(stringResource(R.string.ui_camera_quality), color = Color.White)
         }
     }
     val infoTexts: @Composable () -> Unit = {
@@ -881,38 +1006,54 @@ fun CameraScreen(angleState: MutableIntState) {
             if (plan != null && !documentSettings.enabled) {
                 val (width, height) = plan.outputDimensionsForDeviceAngle(angleState.intValue)
                 val mp = width.toLong() * height / 1_000_000.0
-                val crop = if (plan.cropAspect != null) ", кроп" else ""
-                // Нажатие на размер открывает список разрешений
+                val crop = if (plan.cropAspect != null) stringResource(R.string.camera_crop_label) else ""
                 PText(
-                    "Снимок: ${width}×${height} (${"%.1f".format(mp)} Мп$crop) ▾",
+                    if (bwPdfMode) {
+                        stringResource(R.string.camera_bw_photo_size, width, height, "%.1f".format(mp), crop)
+                    } else {
+                        stringResource(R.string.camera_photo_size, width, height, "%.1f".format(mp), crop)
+                    },
                     color = Color.White,
                     style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                        .clickable(role = Role.Button) { showResDialog = true }
-                        .semantics {
-                            contentDescription = "Выбрать разрешение снимка: ${width} на ${height}"
-                            role = Role.Button
-                        },
+                    modifier = if (bwPdfMode) Modifier else Modifier.clickable { showResDialog = true },
                 )
             }
             if (documentSettings.enabled) {
                 val profile = activeDocumentProfile
                 val captureSize = plan?.captureSize?.let { "${it.width}×${it.height}" } ?: "—"
+                val targetLongEdge = when {
+                    captureMode.isPdf -> BW_PDF_LONG_EDGE
+                    else -> profile.maxLongEdge
+                }
                 PText(
-                    "Снимок $captureSize → ${profile.maxLongEdge} px · ${if (captureMode.isPdf) "страница PDF" else "≤${profile.maxBytes / 1024} КБ"}",
+                    stringResource(
+                        R.string.camera_document_output,
+                        captureSize,
+                        targetLongEdge,
+                        if (captureMode.isPdf) stringResource(R.string.camera_pdf_page) else stringResource(R.string.camera_max_file_size, profile.maxBytes / 1024),
+                    ),
                     color = Color.White,
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 PText(
-                    if (documentSettings.autoResolution) {
-                        textEstimate?.let { "Авто: ${profile.title.substringBefore("·").trim()} · мелкий текст ${"%.1f".format(it.medianGlyphHeightPx)} px" }
-                            ?: "Авто: анализ текста в зелёной рамке · профиль по умолчанию Обычный"
-                    } else "Профиль: ${profile.title}",
-                    color = if (documentSettings.autoResolution) Color(0xFF9CCC65) else Color.LightGray,
+                    when {
+                        captureMode.isPdf -> stringResource(R.string.camera_bw_pdf_description)
+                        documentSettings.autoResolution -> {
+                            textEstimate?.let {
+                                stringResource(
+                                    R.string.camera_auto_profile_estimate,
+                                    profile.localizedShortTitle(),
+                                    "%.1f".format(it.medianGlyphHeightPx),
+                                )
+                            } ?: stringResource(R.string.camera_auto_profile_default)
+                        }
+                        else -> stringResource(R.string.camera_profile_label, profile.localizedTitle())
+                    },
+                    color = if (documentSettings.autoResolution && !bwPdfMode) Color(0xFF9CCC65) else Color.LightGray,
                     style = MaterialTheme.typography.bodySmall,
                 )
                 PText(
-                    "Внутри рамки — документ. Правый нижний угол меняет масштаб от центра; нижняя метка меняет высоту.",
+                    stringResource(R.string.ui_inside_the_frame_is_a_document_the),
                     color = Color.LightGray,
                     style = MaterialTheme.typography.bodySmall,
                 )
@@ -922,18 +1063,23 @@ fun CameraScreen(angleState: MutableIntState) {
             }
             PText(
                 if (target != null) {
-                    "Папка ${if (captureMode.isPdf) "PDF" else "фото"}: ${repo.folderName(target)}"
-                } else "Папка для ${if (captureMode.isPdf) "PDF" else "фото"} не выбрана: откройте Настройки Persistor",
+                    stringResource(if (captureMode.isPdf) R.string.camera_pdf_folder_label else R.string.camera_photo_folder_label, repo.folderName(target))
+                } else stringResource(if (captureMode.isPdf) R.string.camera_pdf_folder_not_selected else R.string.camera_photo_folder_not_selected),
+                color = Color.LightGray,
+                style = MaterialTheme.typography.bodySmall,
+            )
+            PText(
+                "OpenCV: ${openCvAvailable?.toString() ?: "…"}",
                 color = Color.LightGray,
                 style = MaterialTheme.typography.bodySmall,
             )
             lastSaved?.let {
-                PText("Сохранено: $it · всего: $savedCount", color = Color(0xFF9CCC65), style = MaterialTheme.typography.bodySmall)
+                PText(stringResource(R.string.camera_saved_count, it, savedCount), color = Color(0xFF9CCC65), style = MaterialTheme.typography.bodySmall)
             }
             errorText?.let { PText(it, color = Color(0xFFFF8A80), style = MaterialTheme.typography.bodySmall) }
         }
     }
-    val shutter: @Composable (Dp) -> Unit = { diameter ->
+    val shutterButton: @Composable (Dp) -> Unit = { diameter ->
         Box(
             Modifier.size(diameter).clip(CircleShape)
                 .background(if (ready) Color.White else Color.Gray)
@@ -949,25 +1095,25 @@ fun CameraScreen(angleState: MutableIntState) {
                         },
                     )
                 }
-                .semantics {
-                    contentDescription = "Сделать снимок"
-                    role = Role.Button
-                }
         )
     }
+    val shutter: @Composable () -> Unit = { shutterButton(104.dp) }
     val orientationLockBtn: @Composable () -> Unit = {
         Surface(
             onClick = { if (orientationLocked) unlockCameraOrientation() else lockCameraOrientation() },
             enabled = !controller.busy && !isFinalizingPdf,
             modifier = Modifier.size(CLEAN_ORIENTATION_LOCK_SIZE).semantics {
-                contentDescription = if (orientationLocked) "Фиксация ориентации включена" else "Фиксация ориентации выключена"
+                contentDescription = ctx.getString(if (orientationLocked) R.string.camera_orientation_lock_enabled else R.string.camera_orientation_lock_disabled)
             },
             shape = CircleShape,
             color = if (orientationLocked) Color(0xFF2E7D32) else Color(0xFFEF6C00),
             contentColor = Color.White,
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(if (orientationLocked) "ON" else "OFF", style = MaterialTheme.typography.labelSmall)
+                Text(
+                    stringResource(if (orientationLocked) R.string.camera_on else R.string.camera_off),
+                    style = MaterialTheme.typography.labelSmall,
+                )
             }
         }
     }
@@ -976,11 +1122,7 @@ fun CameraScreen(angleState: MutableIntState) {
         Box(
             Modifier.size(width = thumbnailWidth, height = thumbnailHeight).clip(RoundedCornerShape(8.dp)).background(Color.DarkGray)
                 .framed(RoundedCornerShape(8.dp))
-                .clickable(enabled = last != null, role = Role.Button) { reviewIdx = 0 }
-                .semantics {
-                    contentDescription = if (last != null) "Открыть последний снимок" else "Последних снимков пока нет"
-                    role = Role.Button
-                }
+                .clickable(enabled = last != null) { reviewIdx = 0 }
         ) {
             if (last != null) {
                 FileThumbnail(
@@ -1010,10 +1152,9 @@ fun CameraScreen(angleState: MutableIntState) {
             if (controlBarWidth < 240.dp) {
                 val compactSettingsButton: @Composable () -> Unit = {
                     PButton(
-                        onClick = { cameraSettingsVisible = !cameraSettingsVisible },
+                        onClick = { scope.launch { store.setCameraSettingsVisible(!cameraSettingsVisible) } },
                         modifier = Modifier.size(48.dp).semantics {
-                            contentDescription = if (cameraSettingsVisible) "Скрыть настройки камеры" else "Показать настройки камеры"
-                            role = Role.Button
+                            contentDescription = ctx.getString(if (cameraSettingsVisible) R.string.camera_hide_settings else R.string.camera_show_settings)
                         },
                         contentPadding = PaddingValues(0.dp),
                     ) { Text("⚙", color = Color.White, style = MaterialTheme.typography.titleMedium) }
@@ -1024,11 +1165,7 @@ fun CameraScreen(angleState: MutableIntState) {
                     verticalArrangement = Arrangement.spacedBy(CLEAN_CAMERA_CONTROL_GAP, Alignment.CenterVertically),
                 ) {
                     if (controlBarWidth < 160.dp) compactSettingsButton() else settingsVisibilityBtn()
-                    shutter(when {
-                        controlBarWidth < 160.dp -> 56.dp
-                        controlBarWidth < 176.dp -> 72.dp
-                        else -> 80.dp
-                    })
+                    shutterButton(cleanPortraitCompactShutterDiameter(controlBarWidth))
                 }
             } else {
                 Row(
@@ -1046,7 +1183,7 @@ fun CameraScreen(angleState: MutableIntState) {
                         verticalArrangement = Arrangement.spacedBy(CLEAN_CAMERA_CONTROL_GAP),
                     ) {
                         settingsVisibilityBtn()
-                        shutter(cleanShutterDiameter)
+                        shutterButton(cleanShutterDiameter)
                     }
                 }
             }
@@ -1056,8 +1193,8 @@ fun CameraScreen(angleState: MutableIntState) {
     // ---- Превью: всегда в одном месте дерева, поэтому при повороте не пересоздаётся ----
     val preview: @Composable () -> Unit = {
         when {
-            !hasPermission -> Text("Нужно разрешение на камеру", color = Color.White)
-            plan == null -> Text(planError ?: "Камеры не найдены", color = Color.White)
+            !hasPermission -> Text(stringResource(R.string.ui_camera_permission_required), color = Color.White)
+            plan == null -> Text(planError ?: stringResource(R.string.camera_no_cameras), color = Color.White)
             else -> {
                 val previewDeviceAngle = lockedCaptureAngle.takeIf { orientationLocked } ?: angleState.intValue
                 val outputDimensions = plan.outputDimensionsForDeviceAngle(previewDeviceAngle)
@@ -1259,13 +1396,11 @@ fun CameraScreen(angleState: MutableIntState) {
         }
     }
 
-        Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
-            val availableCameraWidth = maxWidth
-            val cleanLandscapeRailWidth = landscapeCameraRailWidth(availableCameraWidth)
-            val portraitSettingsBounds = portraitSettingsLayoutBounds(maxHeight)
+            val cleanLandscapeRailWidth = landscapeCameraRailWidth(maxWidth)
             val portraitThumbnailBounds = cleanPortraitThumbnailBounds(
-                screenWidthDp = availableCameraWidth,
+                screenWidthDp = maxWidth,
                 contentHeightDp = maxHeight,
                 previewAspect = documentViewportAspect ?: 0.75f,
                 controlBarHeight = cleanControlBarHeight,
@@ -1273,11 +1408,7 @@ fun CameraScreen(angleState: MutableIntState) {
             Box(
                 Modifier.fillMaxSize().then(
                     when {
-                        cameraSettingsVisible && landscape -> Modifier
-                        cameraSettingsVisible -> Modifier.padding(
-                            top = portraitSettingsBounds.topPanelHeight,
-                            bottom = portraitSettingsBounds.bottomPanelHeight,
-                        )
+                        cameraSettingsVisible -> Modifier
                         landscape -> Modifier.padding(end = cleanLandscapeRailWidth)
                         else -> Modifier.padding(bottom = cleanControlBarHeight)
                     },
@@ -1299,6 +1430,7 @@ fun CameraScreen(angleState: MutableIntState) {
                             closeBtn()
                             settingsVisibilityBtn()
                             diagBtn()
+                            cameraLogsBtn()
                             lensBtn()
                             flashBtn()
                             focusBtn()
@@ -1318,7 +1450,7 @@ fun CameraScreen(angleState: MutableIntState) {
                             Spacer(Modifier.width(2.dp))
                             orientationLockBtn()
                             Spacer(Modifier.width(2.dp))
-                            shutter(104.dp)
+                            shutter()
                         }
                     }
                 } else {
@@ -1351,7 +1483,7 @@ fun CameraScreen(angleState: MutableIntState) {
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     orientationLockBtn()
-                                    shutter(landscapeShutterDiameter)
+                                    shutterButton(landscapeShutterDiameter)
                                     settingsVisibilityBtn()
                                 }
                                 CleanLandscapeControlsMode.LOCK_AND_SHUTTER_ROW -> Column(
@@ -1360,7 +1492,7 @@ fun CameraScreen(angleState: MutableIntState) {
                                 ) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(CLEAN_CAMERA_CONTROL_GAP), verticalAlignment = Alignment.CenterVertically) {
                                         orientationLockBtn()
-                                        shutter(landscapeShutterDiameter)
+                                        shutterButton(landscapeShutterDiameter)
                                     }
                                     settingsVisibilityBtn()
                                 }
@@ -1368,7 +1500,7 @@ fun CameraScreen(angleState: MutableIntState) {
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.spacedBy(CLEAN_CAMERA_CONTROL_GAP),
                                 ) {
-                                    shutter(landscapeShutterDiameter)
+                                    shutterButton(landscapeShutterDiameter)
                                     orientationLockBtn()
                                     settingsVisibilityBtn()
                                 }
@@ -1379,17 +1511,13 @@ fun CameraScreen(angleState: MutableIntState) {
                 }
             } else {
                 if (cameraSettingsVisible) {
-                    Column(
-                        Modifier.align(Alignment.TopCenter).fillMaxWidth()
-                            .heightIn(max = portraitSettingsBounds.topPanelHeight)
-                            .background(Color.Black.copy(alpha = 0.5f))
-                            .verticalScroll(rememberScrollState()),
-                    ) {
+                    Column(Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.5f))) {
                         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                             closeBtn()
                             Spacer(Modifier.weight(1f))
                             settingsVisibilityBtn()
                             diagBtn()
+                            cameraLogsBtn()
                         }
                         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.weight(1f)) { lensBtn() }
@@ -1403,43 +1531,30 @@ fun CameraScreen(angleState: MutableIntState) {
                     }
                     Column(
                         Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-                            .heightIn(max = portraitSettingsBounds.bottomPanelHeight)
-                            .background(Color.Black.copy(alpha = 0.5f)).padding(4.dp),
+                            .background(Color.Black.copy(alpha = 0.5f)).padding(12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        val compactShutter = portraitSettingsBounds.shutterDiameter
-                        val footerHeight = maxOf(compactShutter, 48.dp)
-                        Column(
-                            Modifier.fillMaxWidth()
-                                .heightIn(max = (portraitSettingsBounds.bottomPanelHeight - footerHeight - 8.dp).coerceAtLeast(0.dp))
-                                .verticalScroll(rememberScrollState()),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            cleanSw()
-                            infoTexts()
-                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Box(Modifier.weight(1f)) { captureModeBtn() }
-                                if (captureMode == CameraOutputMode.PHOTO) {
-                                    Spacer(Modifier.width(6.dp))
-                                    photoFormatBtn()
-                                } else {
-                                    Spacer(Modifier.width(6.dp))
-                                    pdfSettingsBtn()
-                                }
-                            }
-                            documentControls()
-                            pdfSessionControls()
-                            if (availableCameraWidth < 240.dp) orientationLockBtn()
-                        }
+                        infoTexts()
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            thumb(48.dp, 48.dp)
-                            Spacer(Modifier.width(8.dp))
-                            if (availableCameraWidth >= 240.dp) {
-                                orientationLockBtn()
-                                Spacer(Modifier.width(8.dp))
+                            Box(Modifier.weight(1f)) { captureModeBtn() }
+                            if (captureMode == CameraOutputMode.PHOTO) {
+                                Spacer(Modifier.width(6.dp))
+                                photoFormatBtn()
+                            } else {
+                                Spacer(Modifier.width(6.dp))
+                                pdfSettingsBtn()
                             }
-                            Spacer(Modifier.weight(1f))
-                            shutter(compactShutter)
+                        }
+                        documentControls()
+                        pdfSessionControls()
+                        Spacer(Modifier.height(8.dp))
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Box(Modifier.weight(1f)) { cleanSw() }
+                            thumb(56.dp, 56.dp)
+                            Spacer(Modifier.width(14.dp))
+                            orientationLockBtn()
+                            Spacer(Modifier.width(8.dp))
+                            shutter()
                         }
                     }
                 } else {
@@ -1494,7 +1609,7 @@ fun CameraScreen(angleState: MutableIntState) {
             onEnabled = { scope.launch { store.setCameraOverlayEnabled(it) } },
             onDateTime = { scope.launch { store.setCameraOverlayDateTime(it) } },
             onNameEnabled = { scope.launch { store.setCameraOverlayNameEnabled(it) } },
-            onName = { scope.launch { store.setCameraOverlayName(it) } },
+            onName = { store.setCameraOverlayName(it) },
             onPosition = { scope.launch { store.setCameraOverlayPosition(it) } },
             onFontSize = { scope.launch { store.setCameraOverlayFontSize(it) } },
             onDismiss = { showOverlayDialog = false },
@@ -1502,40 +1617,36 @@ fun CameraScreen(angleState: MutableIntState) {
     }
     if (showPdfSettings) {
         PdfSettingsDialog(
-            codec = pdfCodec,
-            quality = pdfQuality,
             locked = (captureMode == CameraOutputMode.PDF_MULTI_PAGE && pdfPages.isNotEmpty()) || controller.busy || isFinalizingPdf,
-            onCodec = { pdfCodec = it },
-            onQuality = { pdfQuality = it },
             onDismiss = { showPdfSettings = false },
         )
     }
     if (showDiscardPdfPrompt) {
         AlertDialog(
             onDismissRequest = { showDiscardPdfPrompt = false },
-            title = { Text("Удалить черновик PDF?") },
-            text = { Text("Будут удалены все ${pdfPages.size} временных страниц. Файл PDF создан не будет.") },
+            title = { Text(stringResource(R.string.ui_delete_draft_pdf)) },
+            text = { Text(stringResource(R.string.camera_pdf_discard_message, pdfPages.size)) },
             confirmButton = {
-                PButton(onClick = { discardPdfSession() }) { Text("Удалить страницы", color = Color(0xFFFF8A80)) }
+                PButton(onClick = { discardPdfSession() }) { Text(stringResource(R.string.ui_delete_pages), color = Color(0xFFFF8A80)) }
             },
-            dismissButton = { PButton(onClick = { showDiscardPdfPrompt = false }) { Text("Продолжить") } },
+            dismissButton = { PButton(onClick = { showDiscardPdfPrompt = false }) { Text(stringResource(R.string.ui_continue)) } },
         )
     }
     if (showExitPdfPrompt) {
         AlertDialog(
             onDismissRequest = { showExitPdfPrompt = false },
-            title = { Text("PDF ещё не сохранён") },
-            text = { Text("В документе ${pdfPages.size} страниц. Перед выходом сохраните его или удалите черновик.") },
+            title = { Text(stringResource(R.string.ui_pdf_not_saved_yet)) },
+            text = { Text(stringResource(R.string.camera_pdf_exit_message, pdfPages.size)) },
             confirmButton = {
                 PButton(onClick = { showExitPdfPrompt = false; finishPdfSession(exitAfterSave = true) }) {
-                    Text("Сохранить и выйти")
+                    Text(stringResource(R.string.ui_save_and_exit))
                 }
             },
             dismissButton = {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    PButton(onClick = { showExitPdfPrompt = false }) { Text("Остаться") }
+                    PButton(onClick = { showExitPdfPrompt = false }) { Text(stringResource(R.string.cancel)) }
                     PButton(onClick = { discardPdfSession(); activity.finish() }) {
-                        Text("Удалить и выйти", color = Color(0xFFFF8A80))
+                        Text(stringResource(R.string.ui_delete_and_exit), color = Color(0xFFFF8A80))
                     }
                 }
             },
@@ -1545,51 +1656,25 @@ fun CameraScreen(angleState: MutableIntState) {
 
 @Composable
 private fun PdfSettingsDialog(
-    codec: PdfJpegCodec,
-    quality: Int,
     locked: Boolean,
-    onCodec: (PdfJpegCodec) -> Unit,
-    onQuality: (Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var codecMenu by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Сжатие страниц PDF") },
+        title = { Text(stringResource(R.string.camera_pdf_settings)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.camera_bw_g4_label), style = MaterialTheme.typography.bodyMedium)
                 Text(
-                    "Страницы сохраняются как стандартный JPEG внутри PDF. Выберите кодек и качество; это не меняет обычный режим фото.",
+                    stringResource(R.string.camera_bw_g4_description),
                     style = MaterialTheme.typography.bodySmall,
                 )
-                Box {
-                    PButton(onClick = { codecMenu = true }, enabled = !locked) {
-                        Text("Кодек: ${codec.title}", color = Color.White)
-                    }
-                    DropdownMenu(expanded = codecMenu, onDismissRequest = { codecMenu = false }) {
-                        PdfJpegCodec.entries.forEach { option ->
-                            DropdownMenuItem(
-                                text = { Text(option.title) },
-                                onClick = { onCodec(option); codecMenu = false },
-                                enabled = !locked,
-                            )
-                        }
-                    }
-                }
-                Text("Качество: $quality", style = MaterialTheme.typography.bodyMedium)
-                Slider(
-                    value = quality.toFloat(),
-                    onValueChange = { onQuality((it + 0.5f).toInt().coerceIn(60, 100)) },
-                    valueRange = 60f..100f,
-                    steps = 39,
-                    enabled = !locked,
-                )
                 if (locked) {
-                    Text("Параметры зафиксированы до завершения текущего многостраничного PDF.", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.ui_the_settings_are_frozen_until_the), style = MaterialTheme.typography.bodySmall)
                 }
             }
         },
-        confirmButton = { PButton(onClick = onDismiss) { Text("Готово") } },
+        confirmButton = { PButton(onClick = onDismiss) { Text(stringResource(R.string.ui_done)) } },
     )
 }
 
@@ -1611,66 +1696,100 @@ private fun CameraOverlayDialog(
     onEnabled: (Boolean) -> Unit,
     onDateTime: (Boolean) -> Unit,
     onNameEnabled: (Boolean) -> Unit,
-    onName: (String) -> Unit,
+    onName: suspend (String) -> Unit,
     onPosition: (CameraOverlayPosition) -> Unit,
     onFontSize: (Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var positionMenu by remember { mutableStateOf(false) }
     var fontSize by remember(settings.fontSizeSp) { mutableFloatStateOf(settings.fontSizeSp.toFloat()) }
+    // Local buffer: writing every keystroke to DataStore causes Flow recomposition and cursor jumps.
+    var nameText by remember { mutableStateOf(settings.name) }
+    var isEditing by remember { mutableStateOf(false) }
+    LaunchedEffect(settings.name) {
+        if (!isEditing && settings.name != nameText) nameText = settings.name
+    }
+    val nameSaveScope = rememberCoroutineScope()
+    var nameSaveJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+
+    fun saveAndDismiss() {
+        nameSaveJob?.cancel()
+        val textToSave = nameText
+        nameSaveScope.launch {
+            if (textToSave != settings.name) onName(textToSave)
+            onDismiss()
+        }
+    }
 
     AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("Надпись на снимке") },
+        onDismissRequest = { saveAndDismiss() },
+        title = { Text(stringResource(R.string.ui_caption_on_the_photo)) },
         text = {
             Column(
                 Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Впечатывать в фото", modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.ui_stamp_into_photo), modifier = Modifier.weight(1f))
                     Switch(checked = settings.enabled, onCheckedChange = onEnabled)
                 }
                 Text(
-                    "При включении текст становится частью изображения и останется на снимке после сжатия или отправки.",
+                    stringResource(R.string.ui_when_enabled_the_text_becomes_part),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 HorizontalDivider(Modifier.padding(vertical = 2.dp))
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Дата и время", modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.ui_date_and_time), modifier = Modifier.weight(1f))
                     Checkbox(checked = settings.showDateTime, onCheckedChange = onDateTime)
                 }
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Добавить имя и фамилию", modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.ui_add_first_and_last_name), modifier = Modifier.weight(1f))
                     Checkbox(checked = settings.showName, onCheckedChange = onNameEnabled)
                 }
                 if (settings.showName) {
                     OutlinedTextField(
-                        value = settings.name,
-                        onValueChange = onName,
-                        label = { Text("Имя и фамилия") },
+                        value = nameText,
+                        onValueChange = { next ->
+                            isEditing = true
+                            nameText = next
+                            nameSaveJob?.cancel()
+                            val job = nameSaveScope.launch {
+                                try {
+                                    delay(350)
+                                    onName(next)
+                                } finally {
+                                    withContext(kotlinx.coroutines.NonCancellable) {
+                                        if (nameSaveJob == coroutineContext[Job]) {
+                                            isEditing = false
+                                        }
+                                    }
+                                }
+                            }
+                            nameSaveJob = job
+                        },
+                        label = { Text(stringResource(R.string.ui_first_and_last_name)) },
                         singleLine = true,
-                        supportingText = { Text("Имя хранится локально; при включённой надписи оно будет видно на снимках.") },
+                        supportingText = { Text(stringResource(R.string.ui_the_name_is_stored_locally_when_th)) },
                         colors = themedFieldColors(),
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-                Text("Расположение", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.ui_location), style = MaterialTheme.typography.titleSmall)
                 Box {
                     OutlinedButton(onClick = { positionMenu = true }, modifier = Modifier.fillMaxWidth()) {
-                        Text(settings.position.title)
+                        Text(settings.position.localizedTitle())
                     }
                     DropdownMenu(expanded = positionMenu, onDismissRequest = { positionMenu = false }) {
                         CameraOverlayPosition.entries.forEach { position ->
                             DropdownMenuItem(
-                                text = { Text(position.title) },
+                                text = { Text(position.localizedTitle()) },
                                 onClick = { onPosition(position); positionMenu = false },
                             )
                         }
                     }
                 }
-                Text("Размер шрифта: ${fontSize.toInt()} sp", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.camera_caption_font_size, fontSize.toInt()), style = MaterialTheme.typography.titleSmall)
                 Slider(
                     value = fontSize,
                     onValueChange = { fontSize = it },
@@ -1678,10 +1797,10 @@ private fun CameraOverlayDialog(
                     valueRange = 12f..36f,
                     steps = 23,
                 )
-                Text("Эти настройки применяются к новым снимкам встроенной камеры.", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.ui_these_settings_apply_to_new_photos), style = MaterialTheme.typography.bodySmall)
             }
         },
-        confirmButton = { PButton(onClick = onDismiss) { Text("Готово") } },
+        confirmButton = { PButton(onClick = { saveAndDismiss() }) { Text(stringResource(R.string.ui_done)) } },
     )
 }
 
@@ -1695,13 +1814,13 @@ private fun ResolutionDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Разрешение снимка") },
+        title = { Text(stringResource(R.string.ui_image_resolution)) },
         text = {
             LazyColumn(Modifier.heightIn(max = 440.dp)) {
                 item {
                     Row(Modifier.fillMaxWidth().clickable(onClick = onCustom).padding(vertical = 14.dp)) {
                         Text(
-                            "Свой размер… (любые пропорции)" + if (current is Resolution.Custom) "  ✓ ${current.width}×${current.height}" else "",
+                            stringResource(R.string.ui_custom_size_any_proportions) + if (current is Resolution.Custom) "  ✓ ${current.width}×${current.height}" else "",
                             color = MaterialTheme.colorScheme.primary,
                         )
                     }
@@ -1721,7 +1840,7 @@ private fun ResolutionDialog(
                 }
             }
         },
-        confirmButton = { PButton(onClick = onDismiss) { Text("Закрыть") } },
+        confirmButton = { PButton(onClick = onDismiss) { Text(stringResource(R.string.close)) } },
     )
 }
 
@@ -1742,31 +1861,31 @@ private fun CustomResolutionDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Свой размер") },
+        title = { Text(stringResource(R.string.ui_custom_size)) },
         text = {
             Column {
                 Text(
-                    "Кадр обрезается по центру до нужных пропорций и уменьшается до размера. Больше, чем есть в кадре, не получится.",
+                    stringResource(R.string.ui_the_frame_is_cropped_in_the_center),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 Spacer(Modifier.height(8.dp))
                 Row {
                     OutlinedTextField(
                         value = w, onValueChange = { w = it.filter(Char::isDigit).take(4) },
-                        label = { Text("Ширина") }, singleLine = true,
+                        label = { Text(stringResource(R.string.ui_width)) }, singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         colors = themedFieldColors(), modifier = Modifier.weight(1f),
                     )
                     Spacer(Modifier.width(8.dp))
                     OutlinedTextField(
                         value = h, onValueChange = { h = it.filter(Char::isDigit).take(4) },
-                        label = { Text("Высота") }, singleLine = true,
+                        label = { Text(stringResource(R.string.ui_height)) }, singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         colors = themedFieldColors(), modifier = Modifier.weight(1f),
                     )
                 }
                 Spacer(Modifier.height(8.dp))
-                Text("Пропорции (длинная сторона сохраняется):", style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.ui_proportions_long_side_preserved), style = MaterialTheme.typography.bodySmall)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     ratios.forEach { (label, r) ->
                         POutlinedButton(
@@ -1787,9 +1906,9 @@ private fun CustomResolutionDialog(
             }
         },
         confirmButton = {
-            PButton(onClick = { onApply(wi!!, hi!!) }, enabled = valid) { Text("Применить") }
+            PButton(onClick = { onApply(wi!!, hi!!) }, enabled = valid) { Text(stringResource(R.string.ui_apply)) }
         },
-        dismissButton = { PButton(onClick = onDismiss) { Text("Отмена") } },
+        dismissButton = { PButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
@@ -1867,11 +1986,11 @@ private fun ReviewScreen(
             Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.5f)).padding(horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            PButton(onClick = onClose) { Text("← Назад", color = Color.White) }
+            PButton(onClick = onClose) { Text(stringResource(R.string.back), color = Color.White) }
             Spacer(Modifier.weight(1f))
-            PText("${index + 1}/${shots.size} · $sizeKb КБ", color = Color.White, style = MaterialTheme.typography.bodySmall)
+            PText(stringResource(R.string.camera_photo_viewer_details, index + 1, shots.size, sizeKb), color = Color.White, style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.weight(1f))
-            PButton(onClick = { confirm = true }) { Text("Удалить", color = Color(0xFFFF8A80)) }
+            PButton(onClick = { confirm = true }) { Text(stringResource(R.string.delete), color = Color(0xFFFF8A80)) }
         }
         Row(
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.5f)).padding(8.dp),
@@ -1879,7 +1998,7 @@ private fun ReviewScreen(
         ) {
             PButton(onClick = { onIndex(index - 1) }, enabled = index > 0) { Text("◀", color = Color.White) }
             Spacer(Modifier.weight(1f))
-            PText("Свайп: листать · двойное касание: увеличить", color = Color.LightGray, style = MaterialTheme.typography.bodySmall)
+            PText(stringResource(R.string.ui_swipe_scroll_double_tap_zoom), color = Color.LightGray, style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.weight(1f))
             PButton(onClick = { onIndex(index + 1) }, enabled = index < shots.lastIndex) { Text("▶", color = Color.White) }
         }
@@ -1888,13 +2007,60 @@ private fun ReviewScreen(
     if (confirm) {
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text("Удалить снимок?") },
-            text = { Text("Файл будет удалён из папки.") },
-            confirmButton = { PButton(onClick = { confirm = false; onDelete(uri) }) { Text("Удалить") } },
-            dismissButton = { PButton(onClick = { confirm = false }) { Text("Отмена") } },
+            title = { Text(stringResource(R.string.ui_delete_the_photo)) },
+            text = { Text(stringResource(R.string.ui_the_file_will_be_deleted_from_the)) },
+            confirmButton = { PButton(onClick = { confirm = false; onDelete(uri) }) { Text(stringResource(R.string.delete)) } },
+            dismissButton = { PButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
+
+@Composable
+internal fun CameraOutputMode.localizedTitle(): String = stringResource(
+    when (this) {
+        CameraOutputMode.PHOTO -> R.string.camera_mode_photo
+        CameraOutputMode.PDF_SINGLE_PAGE -> R.string.camera_mode_pdf_single
+        CameraOutputMode.PDF_MULTI_PAGE -> R.string.camera_mode_pdf_multi
+    },
+)
+
+@Composable
+internal fun DocumentCaptureProfile.localizedTitle(): String = stringResource(
+    when (this) {
+        DocumentCaptureProfile.SCREEN -> R.string.camera_profile_screen
+        DocumentCaptureProfile.STANDARD -> R.string.camera_profile_standard
+        DocumentCaptureProfile.PRINT -> R.string.camera_profile_print
+    },
+)
+
+@Composable
+internal fun DocumentCaptureProfile.localizedShortTitle(): String = stringResource(
+    when (this) {
+        DocumentCaptureProfile.SCREEN -> R.string.camera_profile_screen_short
+        DocumentCaptureProfile.STANDARD -> R.string.camera_profile_standard_short
+        DocumentCaptureProfile.PRINT -> R.string.camera_profile_print_short
+    },
+)
+
+@Composable
+internal fun CompressionMethod.localizedLabel(): String = stringResource(
+    labelRes,
+)
+
+@Composable
+private fun CameraOverlayPosition.localizedTitle(): String = stringResource(
+    when (this) {
+        CameraOverlayPosition.TOP_LEFT -> R.string.camera_position_top_left
+        CameraOverlayPosition.TOP_CENTER -> R.string.camera_position_top_center
+        CameraOverlayPosition.TOP_RIGHT -> R.string.camera_position_top_right
+        CameraOverlayPosition.CENTER_LEFT -> R.string.camera_position_center_left
+        CameraOverlayPosition.CENTER -> R.string.camera_position_center
+        CameraOverlayPosition.CENTER_RIGHT -> R.string.camera_position_center_right
+        CameraOverlayPosition.BOTTOM_LEFT -> R.string.camera_position_bottom_left
+        CameraOverlayPosition.BOTTOM_CENTER -> R.string.camera_position_bottom_center
+        CameraOverlayPosition.BOTTOM_RIGHT -> R.string.camera_position_bottom_right
+    },
+)
 
 @Composable
 private fun DiagScreen(onBack: () -> Unit) {
@@ -1902,15 +2068,15 @@ private fun DiagScreen(onBack: () -> Unit) {
     val report = remember { CameraDiagnostics.report(ctx) }
     Column(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding().padding(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            PButton(onClick = onBack) { Text("← Назад", color = Color.White) }
+            PButton(onClick = onBack) { Text(stringResource(R.string.back), color = Color.White) }
             Spacer(Modifier.weight(1f))
             PButton(onClick = {
                 val cm = ctx.getSystemService(ClipboardManager::class.java)
-                cm.setPrimaryClip(ClipData.newPlainText("camera report", report))
-                Toast.makeText(ctx, "Скопировано", Toast.LENGTH_SHORT).show()
-            }) { Text("Копировать", color = Color.White) }
+                cm.setPrimaryClip(ClipData.newPlainText(ctx.getString(R.string.camera_report_clip_label), report))
+                Toast.makeText(ctx, ctx.getString(R.string.camera_report_copied), Toast.LENGTH_SHORT).show()
+            }) { Text(stringResource(R.string.ui_copy), color = Color.White) }
         }
-        PText("Диагностика камер", style = MaterialTheme.typography.titleMedium, color = Color.White)
+        PText(stringResource(R.string.ui_camera_diagnostics), style = MaterialTheme.typography.titleMedium, color = Color.White)
         Spacer(Modifier.height(8.dp))
         Text(
             report,

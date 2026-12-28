@@ -26,13 +26,13 @@ internal fun bitmapSampleSize(width: Int, height: Int, maxPixels: Long = MAX_DEC
 internal fun decodeSampledBitmap(bytes: ByteArray, maxPixels: Long = MAX_DECODED_IMAGE_PIXELS): Bitmap {
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-    require(bounds.outWidth > 0 && bounds.outHeight > 0) { "Некорректные размеры изображения" }
+    require(bounds.outWidth > 0 && bounds.outHeight > 0) { "IMAGE_DIMENSIONS_INVALID" }
     val options = BitmapFactory.Options().apply {
         inSampleSize = bitmapSampleSize(bounds.outWidth, bounds.outHeight, maxPixels)
         inPreferredConfig = Bitmap.Config.ARGB_8888
     }
     return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
-        ?: error("Не удалось декодировать изображение")
+        ?: error("IMAGE_DECODE_FAILED")
 }
 
 internal fun decodeSampledBitmap(
@@ -42,14 +42,14 @@ internal fun decodeSampledBitmap(
 ): Bitmap {
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-        ?: error("Не удалось открыть изображение для чтения")
-    require(bounds.outWidth > 0 && bounds.outHeight > 0) { "Некорректные размеры изображения" }
+        ?: error("IMAGE_SOURCE_OPEN_FAILED")
+    require(bounds.outWidth > 0 && bounds.outHeight > 0) { "IMAGE_DIMENSIONS_INVALID" }
     val options = BitmapFactory.Options().apply {
         inSampleSize = bitmapSampleSize(bounds.outWidth, bounds.outHeight, maxPixels)
         inPreferredConfig = Bitmap.Config.ARGB_8888
     }
     return resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
-        ?: error("Не удалось декодировать изображение")
+        ?: error("IMAGE_DECODE_FAILED")
 }
 
 /** Поворот пикселей по EXIF (в результат EXIF не копируется). */
@@ -77,8 +77,8 @@ object PhotoProcessor {
      * и уменьшается до targetW×targetH (больше, чем есть в кадре, не получится, увеличения нет).
      */
     fun cropResize(bytes: ByteArray, targetW: Int, targetH: Int, quality: Int = 95): ByteArray {
-        require(targetW > 0 && targetH > 0) { "Размер результата должен быть положительным" }
-        require(quality in 1..100) { "JPEG quality должен быть в диапазоне 1..100" }
+        require(targetW > 0 && targetH > 0) { "OUTPUT_DIMENSIONS_INVALID" }
+        require(quality in 1..100) { "JPEG_QUALITY_OUT_OF_RANGE" }
         val orientation = ExifInterface(ByteArrayInputStream(bytes))
             .getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
         var current: Bitmap? = decodeSampledBitmap(bytes)

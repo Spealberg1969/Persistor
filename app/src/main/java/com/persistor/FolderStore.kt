@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -55,7 +56,6 @@ class FolderStore(private val context: Context) {
     private val OUTPUT = stringPreferencesKey("output")
     private val ARCHIVE = stringPreferencesKey("archive")
     private val SSIM = doublePreferencesKey("ssim")
-    private val COMPRESS_PDF = booleanPreferencesKey("compress_pdf")
     private val DEL_TEMP = booleanPreferencesKey("del_temp")
     private val DEL_ORIG = booleanPreferencesKey("del_orig")
     private val COMPRESSION_METHOD = stringPreferencesKey("compression_method")
@@ -65,6 +65,7 @@ class FolderStore(private val context: Context) {
     private val AUTO_MAIL = booleanPreferencesKey("mail_auto")
     private val HISTORY = stringPreferencesKey("history")
     private val THEME = stringPreferencesKey("theme")
+    private val APP_LANGUAGE = stringPreferencesKey("APP_LANGUAGE")
     private val CAM_RES = stringPreferencesKey("camera_res")
     private val CAMERA_PHOTO_FORMAT = stringPreferencesKey("camera_photo_format")
     private val CAM_OVERLAY_ENABLED = booleanPreferencesKey("camera_overlay_enabled")
@@ -77,6 +78,11 @@ class FolderStore(private val context: Context) {
     private val CAMERA_DOCUMENT_PROFILE = stringPreferencesKey("camera_document_profile")
     private val CAMERA_AUTO_RESOLUTION = booleanPreferencesKey("camera_auto_resolution")
     private val CAMERA_PAPER_CLEANUP = booleanPreferencesKey("camera_paper_cleanup")
+    private val CAM_OUTPUT_MODE = stringPreferencesKey("camera_output_mode")
+    private val CAM_TORCH = booleanPreferencesKey("camera_torch")
+    private val CAM_LENS_INDEX = intPreferencesKey("camera_lens_index")
+    private val CAM_SETTINGS_VISIBLE = booleanPreferencesKey("camera_settings_visible")
+    private val CAM_CLEAN = booleanPreferencesKey("camera_clean")
 
     val sources: Flow<Set<Uri>> = context.dataStore.data
         .map { p -> p[SOURCES].orEmpty().map(Uri::parse).toSet() }
@@ -95,7 +101,6 @@ class FolderStore(private val context: Context) {
     val settings: Flow<ProcessSettings> = context.dataStore.data.map { p ->
         ProcessSettings(
             ssimTarget = p[SSIM] ?: 0.95,
-            compressPdf = p[COMPRESS_PDF] ?: true,
             deleteTempFolder = p[DEL_TEMP] ?: true,
             deleteOriginals = p[DEL_ORIG] ?: false,
             compressionMethod = CompressionMethod.fromKey(p[COMPRESSION_METHOD]),
@@ -107,16 +112,25 @@ class FolderStore(private val context: Context) {
         MailSettings(
             recipients = rec,
             selected = p[SELECTED].orEmpty().intersect(rec.toSet()),
-            subject = p[SUBJECT] ?: "Документы {date}",
+            subject = p[SUBJECT] ?: context.getString(R.string.subject_default),
             autoOpen = p[AUTO_MAIL] ?: true,
         )
     }
 
     val theme: Flow<ThemeMode> = context.dataStore.data.map { p -> ThemeMode.fromKey(p[THEME]) }
+    val language: Flow<String?> = context.dataStore.data.map { p -> p[APP_LANGUAGE] }
     val cameraRes: Flow<String?> = context.dataStore.data.map { p -> p[CAM_RES] }
     val cameraPhotoFormat: Flow<CompressionMethod> = context.dataStore.data.map { p ->
         CompressionMethod.fromKey(p[CAMERA_PHOTO_FORMAT])
     }
+    val cameraOutputMode: Flow<CameraOutputMode> = context.dataStore.data.map { p ->
+        runCatching { p[CAM_OUTPUT_MODE]?.let(CameraOutputMode::valueOf) ?: CameraOutputMode.PHOTO }
+            .getOrDefault(CameraOutputMode.PHOTO)
+    }
+    val cameraTorch: Flow<Boolean> = context.dataStore.data.map { p -> p[CAM_TORCH] ?: false }
+    val cameraLensIndex: Flow<Int> = context.dataStore.data.map { p -> p[CAM_LENS_INDEX] ?: -1 }
+    val cameraSettingsVisible: Flow<Boolean> = context.dataStore.data.map { p -> p[CAM_SETTINGS_VISIBLE] ?: false }
+    val cameraClean: Flow<Boolean> = context.dataStore.data.map { p -> p[CAM_CLEAN] ?: true }
     val cameraOverlay: Flow<CameraOverlaySettings> = context.dataStore.data.map { p ->
         CameraOverlaySettings(
             enabled = p[CAM_OVERLAY_ENABLED] ?: false,
@@ -153,7 +167,6 @@ class FolderStore(private val context: Context) {
     suspend fun setOutput(uri: Uri) = context.dataStore.edit { it[OUTPUT] = uri.toString() }
     suspend fun setArchive(uri: Uri) = context.dataStore.edit { it[ARCHIVE] = uri.toString() }
     suspend fun setSsim(v: Double) = context.dataStore.edit { it[SSIM] = v }
-    suspend fun setCompressPdf(v: Boolean) = context.dataStore.edit { it[COMPRESS_PDF] = v }
     suspend fun setDeleteTemp(v: Boolean) = context.dataStore.edit { it[DEL_TEMP] = v }
     suspend fun setDeleteOriginals(v: Boolean) = context.dataStore.edit { it[DEL_ORIG] = v }
     suspend fun setCompressionMethod(v: CompressionMethod) =
@@ -177,9 +190,16 @@ class FolderStore(private val context: Context) {
     suspend fun setSubject(v: String) = context.dataStore.edit { it[SUBJECT] = v }
     suspend fun setAutoMail(v: Boolean) = context.dataStore.edit { it[AUTO_MAIL] = v }
     suspend fun setTheme(v: ThemeMode) = context.dataStore.edit { it[THEME] = v.key }
+    suspend fun setLanguage(v: String) = context.dataStore.edit { it[APP_LANGUAGE] = v }
     suspend fun setCameraRes(v: String) = context.dataStore.edit { it[CAM_RES] = v }
     suspend fun setCameraPhotoFormat(v: CompressionMethod) =
         context.dataStore.edit { it[CAMERA_PHOTO_FORMAT] = v.key }
+    suspend fun setCameraOutputMode(v: CameraOutputMode) =
+        context.dataStore.edit { it[CAM_OUTPUT_MODE] = v.name }
+    suspend fun setCameraTorch(v: Boolean) = context.dataStore.edit { it[CAM_TORCH] = v }
+    suspend fun setCameraLensIndex(v: Int) = context.dataStore.edit { it[CAM_LENS_INDEX] = v }
+    suspend fun setCameraSettingsVisible(v: Boolean) = context.dataStore.edit { it[CAM_SETTINGS_VISIBLE] = v }
+    suspend fun setCameraClean(v: Boolean) = context.dataStore.edit { it[CAM_CLEAN] = v }
     suspend fun setCameraOverlayEnabled(v: Boolean) = context.dataStore.edit { it[CAM_OVERLAY_ENABLED] = v }
     suspend fun setCameraOverlayDateTime(v: Boolean) = context.dataStore.edit { it[CAM_OVERLAY_DATE_TIME] = v }
     suspend fun setCameraOverlayNameEnabled(v: Boolean) = context.dataStore.edit { it[CAM_OVERLAY_NAME_ENABLED] = v }

@@ -2,6 +2,7 @@ package com.persistor
 
 import android.Manifest
 import android.app.TimePickerDialog
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -37,19 +38,24 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.Lifecycle
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import androidx.core.os.LocaleListCompat
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
     private val vm: MainViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -82,7 +88,7 @@ class MainActivity : ComponentActivity() {
             if (!vm.sendLast(this)) {
                 Toast.makeText(
                     this,
-                    "Архив уже недоступен для отправки из уведомления. Возьмите его из папки ZIP.",
+                    getString(R.string.archive_notification_unavailable),
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -100,6 +106,12 @@ fun MainScreen(vm: MainViewModel) {
     val running = s.progress.running
     val ctx = LocalContext.current
     val activity = ctx as ComponentActivity
+    val store = remember(ctx.applicationContext) { FolderStore(ctx.applicationContext) }
+    val savedLanguage by store.language.collectAsState(initial = "")
+    val languageReady = savedLanguage != ""
+    val scope = rememberCoroutineScope()
+    var showLanguagePicker by remember { mutableStateOf(false) }
+    val needsLanguageChoice = languageReady && savedLanguage == null
 
     val pickSource = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { it?.let(vm::addSource) }
     val pickCameraJpg = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { it?.let(vm::setCameraJpgFolder) }
@@ -125,7 +137,8 @@ fun MainScreen(vm: MainViewModel) {
     BackHandler(enabled = previewIndex >= 0 && !showStats) { previewIndex = -1 }
 
     // Разрешение на уведомления (Android 13+): нужно, чтобы видеть ход обработки
-    LaunchedEffect(Unit) {
+    LaunchedEffect(languageReady, needsLanguageChoice) {
+        if (!languageReady || needsLanguageChoice) return@LaunchedEffect
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -191,11 +204,11 @@ fun MainScreen(vm: MainViewModel) {
                     timerSnapshot = ScheduledProcessingAlarm.snapshot(ctx)
                     Toast.makeText(
                         ctx,
-                        "Обработка назначена на ${timerDateFormat.format(Date(at))}",
+                        ctx.getString(R.string.timer_scheduled, timerDateFormat.format(Date(at))),
                         Toast.LENGTH_LONG,
                     ).show()
                 } catch (failure: Exception) {
-                    Toast.makeText(ctx, failure.message ?: "Не удалось назначить обработку", Toast.LENGTH_LONG).show()
+                    Toast.makeText(ctx, ctx.getString(R.string.timer_schedule_failed), Toast.LENGTH_LONG).show()
                 }
             },
             now.get(Calendar.HOUR_OF_DAY),
@@ -206,6 +219,12 @@ fun MainScreen(vm: MainViewModel) {
 
     LaunchedEffect(s.images.size) {
         if (previewIndex >= s.images.size) previewIndex = -1
+    }
+
+    LaunchedEffect(savedLanguage) {
+        if (!savedLanguage.isNullOrBlank()) {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(savedLanguage))
+        }
     }
 
     // Автоматически открыть Gmail, когда обработка закончилась и приложение на экране
@@ -231,45 +250,45 @@ fun MainScreen(vm: MainViewModel) {
                 PText("Persistor", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                 val pad = PaddingValues(horizontal = 8.dp)
                 if (expanded) {
-                    PButton(onClick = { showStats = true }, contentPadding = pad) { Text("Статистика") }
+                    PButton(onClick = { showStats = true }, contentPadding = pad) { Text(stringResource(R.string.statistics)) }
                     Spacer(Modifier.width(4.dp))
                 }
                 PButton(onClick = { expanded = !expanded }, contentPadding = pad) {
-                    Text(if (expanded) "Скрыть настройки" else "Настройки")
+                    Text(stringResource(if (expanded) R.string.hide_settings else R.string.settings))
                 }
             }
 
             if (expanded) {
                 Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
-                    PText("Исходные папки", style = MaterialTheme.typography.titleSmall)
+                    PText(stringResource(R.string.source_folders), style = MaterialTheme.typography.titleSmall)
                     s.sources.forEach { uri ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             PText(vm.repo.folderName(uri), Modifier.weight(1f))
-                            PButton(onClick = { vm.removeSource(uri) }) { Text("Убрать") }
+                            PButton(onClick = { vm.removeSource(uri) }) { Text(stringResource(R.string.remove)) }
                         }
                     }
-                    POutlinedButton(onClick = { pickSource.launch(null) }) { Text("+ Добавить папку") }
+                    POutlinedButton(onClick = { pickSource.launch(null) }) { Text(stringResource(R.string.add_folder)) }
 
                     Spacer(Modifier.height(8.dp))
-                    PText("Папки съёмки", style = MaterialTheme.typography.titleSmall)
-                    FolderRow("Фото камеры (JPEG и другие форматы)", s.cameraJpgFolder?.let(vm.repo::folderName)) { pickCameraJpg.launch(null) }
-                    FolderRow("Снимки PDF камеры", s.cameraPdfFolder?.let(vm.repo::folderName)) { pickCameraPdf.launch(null) }
+                    PText(stringResource(R.string.capture_folders), style = MaterialTheme.typography.titleSmall)
+                    FolderRow(stringResource(R.string.camera_photo_folder), s.cameraJpgFolder?.let(vm.repo::folderName)) { pickCameraJpg.launch(null) }
+                    FolderRow(stringResource(R.string.camera_pdf_folder), s.cameraPdfFolder?.let(vm.repo::folderName)) { pickCameraPdf.launch(null) }
                     Text(
-                        "Эти папки автоматически добавляются в список файлов для просмотра и обработки.",
+                        stringResource(R.string.camera_folders_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
 
                     Spacer(Modifier.height(8.dp))
-                    FolderRow("Сжатые файлы (папка с датой создаётся внутри)", s.output?.let(vm.repo::folderName)) { pickOutput.launch(null) }
+                    FolderRow(stringResource(R.string.compressed_folder), s.output?.let(vm.repo::folderName)) { pickOutput.launch(null) }
                     Spacer(Modifier.height(4.dp))
-                    FolderRow("Папка для ZIP", s.archive?.let(vm.repo::folderName)) { pickArchive.launch(null) }
+                    FolderRow(stringResource(R.string.zip_folder), s.archive?.let(vm.repo::folderName)) { pickArchive.launch(null) }
 
                     Spacer(Modifier.height(8.dp))
-                    PText("Формат изображения", style = MaterialTheme.typography.titleSmall)
+                    PText(stringResource(R.string.image_format), style = MaterialTheme.typography.titleSmall)
                     Box {
                         OutlinedButton(onClick = { formatMenuExpanded = true }, enabled = !running) {
-                            Text(s.settings.compressionMethod.label)
+                            Text(s.settings.compressionMethod.localizedLabel())
                         }
                         DropdownMenu(
                             expanded = formatMenuExpanded,
@@ -277,7 +296,7 @@ fun MainScreen(vm: MainViewModel) {
                         ) {
                             CompressionMethod.entries.forEach { method ->
                                 DropdownMenuItem(
-                                    text = { Text(method.label) },
+                                    text = { Text(method.localizedLabel()) },
                                     onClick = {
                                         vm.setCompressionMethod(method)
                                         formatMenuExpanded = false
@@ -287,30 +306,20 @@ fun MainScreen(vm: MainViewModel) {
                         }
                     }
                     val formatHint = when (s.settings.compressionMethod) {
-                        CompressionMethod.HEIF -> "Требуется Android 10+ и доступный HEVC-кодек телефона."
-                        CompressionMethod.AVIF -> "Требуется Android 14+ и доступный AV1-кодек телефона."
-                        CompressionMethod.JPEG_XL -> "Выход .jxl; приложение проверяет его собственной библиотекой, но галереи и старые просмотрщики могут не открыть файл."
-                        else -> "Для цветных форматов качество подбирается по SSIM; результат зависит от выбранного кодека."
-                    }
-                    val pdfCodecHint = when (s.settings.compressionMethod) {
-                        CompressionMethod.JPEGLI -> "JPEGli"
-                        CompressionMethod.MOZJPEG -> "MozJPEG"
-                        else -> "Android JPEG"
-                    }
-                    val pdfHint = if (!s.images.any { it.isPdf }) "" else if (s.settings.compressPdf) {
-                        " PDF-страницы будут сжиматься в $pdfCodecHint; WebP/JXL/HEIF/AVIF автоматически заменяются на стандартный JPEG."
-                    } else {
-                        " Сжатие PDF выключено: оригинальные PDF попадут в архив без изменений."
+                        CompressionMethod.HEIF -> stringResource(R.string.format_hint_heif)
+                        CompressionMethod.AVIF -> stringResource(R.string.format_hint_avif)
+                        CompressionMethod.JPEG_XL -> stringResource(R.string.format_hint_jpeg_xl)
+                        else -> stringResource(R.string.format_hint_ssim)
                     }
                     Text(
-                        formatHint + pdfHint,
+                        formatHint,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
 
                     Spacer(Modifier.height(8.dp))
                     var sl by remember(s.settings.ssimTarget) { mutableFloatStateOf(s.settings.ssimTarget.toFloat()) }
-                    PText("Целевое качество SSIM для фото и PDF: ${"%.2f".format(sl)}", style = MaterialTheme.typography.titleSmall)
+                    PText(stringResource(R.string.target_ssim, sl), style = MaterialTheme.typography.titleSmall)
                     Slider(
                         value = sl,
                         onValueChange = { sl = it },
@@ -318,7 +327,7 @@ fun MainScreen(vm: MainViewModel) {
                         valueRange = 0.90f..0.99f,
                         steps = 8,
                     )
-                    PText("Пресеты SSIM", style = MaterialTheme.typography.bodySmall)
+                    PText(stringResource(R.string.ui_ssim_presets), style = MaterialTheme.typography.bodySmall)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         listOf(0.92, 0.95, 0.98).forEach { preset ->
                             FilterChip(
@@ -331,44 +340,28 @@ fun MainScreen(vm: MainViewModel) {
                             )
                         }
                     }
-                    SwitchRow(
-                        "Сжимать PDF постранично по SSIM (с потерей структуры)",
-                        s.settings.compressPdf,
-                        vm::setCompressPdf,
-                    )
-                    Text(
-                        "Страницы рендерятся максимум в 200 dpi / 4 Мп; целевой SSIM — упрощённая оценка по яркости и может отличаться от внешних калькуляторов. Выключите сжатие, если важно сохранить выделяемый текст, вектор, ссылки, формы или метаданные PDF.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    if (s.images.any { it.isPdf }) {
-                        if (s.settings.compressPdf) {
-                            Text(
-                                "PDF-сжатие сравнивает каждую страницу с исходным рендером по SSIM. Если результат не меньше оригинала, сохраняется исходный PDF. Сжатый документ пересобирается из JPEG-страниц.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                    SwitchRow("Удалять папку со сжатыми файлами после архивации", s.settings.deleteTempFolder, vm::setDeleteTemp)
-                    SwitchRow("Удалять исходные фото и PDF после успешной архивации", s.settings.deleteOriginals, vm::setDeleteOriginals)
+                    SwitchRow(stringResource(R.string.ui_delete_the_folder_with_compressed), s.settings.deleteTempFolder, vm::setDeleteTemp)
+                    SwitchRow(stringResource(R.string.ui_delete_original_photos_and_pdfs_af), s.settings.deleteOriginals, vm::setDeleteOriginals)
 
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                    PText("Запуск обработки по таймеру", style = MaterialTheme.typography.titleSmall)
+                    PText(stringResource(R.string.ui_start_processing_by_timer), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        "Одноразовый запуск по местному времени. В момент срабатывания появится отменяемый 10-секундный отсчёт, затем будут обработаны все доступные файлы и создан ZIP.",
+                        stringResource(R.string.ui_one_time_launch_in_local_time_when),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     when (timerSnapshot.phase) {
-                        ProcessingTimerPhase.NONE -> PText("Таймер не назначен", style = MaterialTheme.typography.bodySmall)
+                        ProcessingTimerPhase.NONE -> PText(stringResource(R.string.ui_timer_not_assigned), style = MaterialTheme.typography.bodySmall)
                         ProcessingTimerPhase.SCHEDULED -> PText(
-                            "Назначено: ${timerSnapshot.scheduledAtMillis?.let { timerDateFormat.format(Date(it)) } ?: "—"}",
+                            stringResource(
+                                R.string.timer_scheduled,
+                                timerSnapshot.scheduledAtMillis?.let { timerDateFormat.format(Date(it)) } ?: "—",
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                         )
                         ProcessingTimerPhase.COUNTDOWN -> {
                             val remaining = (((timerSnapshot.countdownEndsAtMillis ?: 0L) - System.currentTimeMillis() + 999L) / 1000L).coerceAtLeast(0L)
-                            PText("Идёт отсчёт: обработка начнётся через $remaining с", style = MaterialTheme.typography.bodySmall)
+                            PText(stringResource(R.string.timer_countdown, remaining), style = MaterialTheme.typography.bodySmall)
                         }
                     }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -376,41 +369,55 @@ fun MainScreen(vm: MainViewModel) {
                             onClick = ::openProcessingTimePicker,
                             enabled = !running && s.output != null && s.archive != null,
                             modifier = Modifier.weight(1f),
-                        ) { Text(if (timerSnapshot.phase == ProcessingTimerPhase.NONE) "Выбрать время" else "Изменить время") }
+                        ) {
+                            Text(
+                                stringResource(
+                                    if (timerSnapshot.phase == ProcessingTimerPhase.NONE) R.string.choose_time else R.string.change_time,
+                                ),
+                            )
+                        }
                         if (timerSnapshot.phase != ProcessingTimerPhase.NONE) {
                             PButton(onClick = {
                                 ScheduledProcessingAlarm.cancel(ctx)
                                 timerSnapshot = ScheduledProcessingAlarm.snapshot(ctx)
-                            }) { Text("Отмена") }
+                            }) { Text(stringResource(R.string.ui_cancel)) }
                         }
                     }
                     Text(
-                        "Уведомления: ${if (timerNotificationsAvailable) "разрешены" else "не разрешены"} · точный будильник: ${if (exactAlarmAllowed) "разрешён" else "не разрешён"} · окно на блокировке: ${if (fullScreenIntentAllowed) "разрешено" else "не разрешено"}",
+                        stringResource(
+                            R.string.timer_permission_status,
+                            stringResource(if (timerNotificationsAvailable) R.string.permission_allowed else R.string.permission_denied),
+                            stringResource(if (exactAlarmAllowed) R.string.permission_allowed else R.string.permission_denied),
+                            stringResource(if (fullScreenIntentAllowed) R.string.permission_allowed else R.string.permission_denied),
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (!timerNotificationsAvailable || !exactAlarmAllowed || !fullScreenIntentAllowed) {
                         POutlinedButton(onClick = ::requestTimerPermissions) {
-                            Text(if (!fullScreenIntentAllowed) "Разрешить окно на экране блокировки" else "Запросить недостающие разрешения")
+                            Text(
+                                stringResource(
+                                    if (!fullScreenIntentAllowed) R.string.allow_lock_screen else R.string.request_missing_permissions,
+                                ),
+                            )
                         }
                     }
                     Text(
-                        "При разрешённом полноэкранном доступе отсчёт откроется поверх блокировки и разбудит экран. Если Android или магазин запрещает этот доступ, останется обычное уведомление; видимость уведомлений также зависит от настроек блокировки.",
+                        stringResource(R.string.ui_when_full_screen_access_is_allowed),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        if (s.settings.deleteOriginals) {
-                            "Сейчас удаление оригиналов включено: при таймерном запуске исходники будут удалены только после успешной проверки архива."
-                        } else {
-                            "Удаление оригиналов сейчас выключено; таймер применит текущую настройку на момент запуска."
-                        },
+                        stringResource(
+                            if (s.settings.deleteOriginals) R.string.timer_originals_enabled
+                            else R.string.timer_originals_disabled,
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = if (s.settings.deleteOriginals) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
 
                     Spacer(Modifier.height(8.dp))
-                    PText("Тема", style = MaterialTheme.typography.titleSmall)
+                    PText(stringResource(R.string.ui_theme), style = MaterialTheme.typography.titleSmall)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         ThemeMode.entries.forEach { mode ->
                             Row(
@@ -418,13 +425,28 @@ fun MainScreen(vm: MainViewModel) {
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 RadioButton(selected = s.theme == mode, onClick = { vm.setTheme(mode) })
-                                PText(mode.title)
+                                PText(
+                                    stringResource(
+                                        when (mode) {
+                                            ThemeMode.LIGHT -> R.string.theme_light
+                                            ThemeMode.DARK -> R.string.theme_dark
+                                            ThemeMode.AMOLED -> R.string.theme_amoled
+                                        },
+                                    ),
+                                )
                             }
                         }
                     }
 
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        PText(stringResource(R.string.language_setting), Modifier.weight(1f))
+                        POutlinedButton(onClick = { showLanguagePicker = true }) {
+                            Text(languageDisplayName(savedLanguage))
+                        }
+                    }
+
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                    PText("Отправка по почте (Gmail)", style = MaterialTheme.typography.titleSmall)
+                    PText(stringResource(R.string.ui_send_by_mail_gmail), style = MaterialTheme.typography.titleSmall)
                     s.mail.recipients.forEach { email ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Checkbox(
@@ -432,7 +454,7 @@ fun MainScreen(vm: MainViewModel) {
                                 onCheckedChange = { vm.setRecipientSelected(email, it) },
                             )
                             PText(email, Modifier.weight(1f))
-                            PButton(onClick = { vm.removeRecipient(email) }) { Text("Убрать") }
+                            PButton(onClick = { vm.removeRecipient(email) }) { Text(stringResource(R.string.remove)) }
                         }
                     }
                     val validEmail = Patterns.EMAIL_ADDRESS.matcher(newEmail.trim()).matches()
@@ -440,7 +462,7 @@ fun MainScreen(vm: MainViewModel) {
                         OutlinedTextField(
                             value = newEmail,
                             onValueChange = { newEmail = it },
-                            label = { Text("Email получателя") },
+                            label = { Text(stringResource(R.string.ui_recipient_s_email)) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                             colors = themedFieldColors(),
@@ -455,18 +477,18 @@ fun MainScreen(vm: MainViewModel) {
                     OutlinedTextField(
                         value = subjectEdit ?: s.mail.subject,
                         onValueChange = { subjectEdit = it; vm.setSubject(it) },
-                        label = { Text("Тема письма ({date} = дата архива)") },
+                        label = { Text(stringResource(R.string.email_subject_hint)) },
                         singleLine = true,
                         colors = themedFieldColors(),
                         modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                     )
-                    SwitchRow("Открывать Gmail после архивации", s.mail.autoOpen, vm::setAutoMail)
+                    SwitchRow(stringResource(R.string.ui_open_gmail_after_archiving), s.mail.autoOpen, vm::setAutoMail)
                 }
             }
 
             if (expanded) {
                 Spacer(Modifier.height(8.dp))
-                PText("Файлов (изображения и PDF): ${s.images.size}, выбрано: ${s.selected.size}")
+                PText(stringResource(R.string.file_count, s.images.size, s.selected.size))
                 val jpegCount = s.images.count { it.isJpeg }
                 val pdfCount = s.images.count { it.isPdf }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -474,15 +496,15 @@ fun MainScreen(vm: MainViewModel) {
                         onClick = { vm.selectCategory(pdf = false) },
                         enabled = !running && jpegCount > 0,
                         modifier = Modifier.weight(1f),
-                    ) { Text("Только JPEG ($jpegCount)", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                    ) { Text(stringResource(R.string.only_jpeg, jpegCount), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                     POutlinedButton(
                         onClick = { vm.selectCategory(pdf = true) },
                         enabled = !running && pdfCount > 0,
                         modifier = Modifier.weight(1f),
-                    ) { Text("Только PDF ($pdfCount)", maxLines = 1, overflow = TextOverflow.Ellipsis) }
+                    ) { Text(stringResource(R.string.only_pdf, pdfCount), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
                 Text(
-                    "Кнопка JPEG выделяет файлы .jpg/.jpeg; другие изображения можно отметить отдельно или выбрать вместе со всеми файлами.",
+                    stringResource(R.string.ui_the_jpeg_button_selects_jpg_jpeg_f),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -521,7 +543,7 @@ fun MainScreen(vm: MainViewModel) {
                 ) { Text("📷", fontSize = 24.sp) }
                 if (s.images.isEmpty()) {
                     Text(
-                        "Нет файлов. Откройте «Настройки», чтобы выбрать папки.",
+                        stringResource(R.string.no_files),
                         modifier = Modifier.align(Alignment.Center).fillMaxWidth().padding(24.dp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -536,20 +558,20 @@ fun MainScreen(vm: MainViewModel) {
                     progress = { if (s.progress.total == 0) 0f else s.progress.current.toFloat() / s.progress.total },
                     modifier = Modifier.fillMaxWidth(),
                 )
-                PText("Можно свернуть приложение: обработка идёт в фоне", style = MaterialTheme.typography.bodySmall)
+                PText(stringResource(R.string.process_background), style = MaterialTheme.typography.bodySmall)
             }
 
             if (expanded) {
                 Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     val allSelected = s.images.isNotEmpty() && s.selected.size == s.images.size
                     POutlinedButton(onClick = { if (allSelected) vm.clearSelection() else vm.selectAll() }, enabled = !running) {
-                        Text(if (allSelected) "Снять всё" else "Выбрать все")
+                        Text(stringResource(if (allSelected) R.string.deselect_all else R.string.select_all))
                     }
                     PFilledButton(
                         onClick = { if (s.settings.deleteOriginals) confirmDelete = true else vm.process() },
                         enabled = !running && s.selected.isNotEmpty() && s.output != null && s.archive != null,
                         modifier = Modifier.weight(1f),
-                    ) { Text("Обработать (${s.selected.size})") }
+                    ) { Text(stringResource(R.string.process_selected, s.selected.size)) }
                 }
             }
         }
@@ -571,7 +593,7 @@ fun MainScreen(vm: MainViewModel) {
                     vm.removeImage(item.uri)
                     previewIndex = reviewIndexAfterDeleting(deletedIndex, itemCount) ?: -1
                 } else {
-                    Toast.makeText(ctx, "Не удалось удалить ${item.name}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(ctx, ctx.getString(R.string.delete_file_failed, item.name), Toast.LENGTH_SHORT).show()
                 }
             },
         )
@@ -580,10 +602,38 @@ fun MainScreen(vm: MainViewModel) {
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Удалить исходные файлы?") },
-            text = { Text("После создания и проверки архива исходные изображения и PDF будут удалены безвозвратно.") },
-            confirmButton = { PButton(onClick = { confirmDelete = false; vm.process() }) { Text("Продолжить") } },
-            dismissButton = { PButton(onClick = { confirmDelete = false }) { Text("Отмена") } },
+            title = { Text(stringResource(R.string.ui_delete_source_files)) },
+            text = { Text(stringResource(R.string.ui_once_the_archive_is_created_and_ve)) },
+            confirmButton = { PButton(onClick = { confirmDelete = false; vm.process() }) { Text(stringResource(R.string.ui_continue)) } },
+            dismissButton = { PButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.ui_cancel)) } },
+        )
+    }
+
+    if (needsLanguageChoice || showLanguagePicker) {
+        AlertDialog(
+            onDismissRequest = {
+                if (!needsLanguageChoice) showLanguagePicker = false
+            },
+            title = { Text(stringResource(R.string.choose_language)) },
+            text = {
+                Column(Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState())) {
+                    supportedLanguages.forEach { (tag, displayNameRes) ->
+                        TextButton(
+                            onClick = {
+                                scope.launch {
+                                    store.setLanguage(tag)
+                                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
+                                    showLanguagePicker = false
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(displayNameRes), modifier = Modifier.fillMaxWidth())
+                        }
+                    }
+                }
+            },
+            confirmButton = {},
         )
     }
 
@@ -591,15 +641,31 @@ fun MainScreen(vm: MainViewModel) {
         val canSend = r is ProcessResult.Success && r.shareUri != null
         AlertDialog(
             onDismissRequest = vm::dismissResult,
-            title = { Text(if (r is ProcessResult.Success) "Готово" else "Ошибка") },
-            text = { Text(resultText(r)) },
-            confirmButton = { PButton(onClick = vm::dismissResult) { Text("OK") } },
+            title = { Text(stringResource(if (r is ProcessResult.Success) R.string.ui_done else R.string.error_title)) },
+            text = { Text(resultText(ctx, r)) },
+            confirmButton = { PButton(onClick = vm::dismissResult) { Text(stringResource(R.string.ok)) } },
             dismissButton = if (canSend) {
-                { PButton(onClick = { vm.sendLast(ctx) }) { Text("Отправить в Gmail") } }
+                { PButton(onClick = { vm.sendLast(ctx) }) { Text(stringResource(R.string.ui_send_to_gmail)) } }
             } else null,
         )
     }
 }
+
+private val supportedLanguages = listOf(
+    "ru" to R.string.language_name_ru,
+    "uk" to R.string.language_name_uk,
+    "en" to R.string.language_name_en,
+    "de" to R.string.language_name_de,
+    "fr" to R.string.language_name_fr,
+    "es" to R.string.language_name_es,
+    "it" to R.string.language_name_it,
+    "pt" to R.string.language_name_pt,
+    "zh" to R.string.language_name_zh,
+)
+
+@Composable
+private fun languageDisplayName(tag: String?): String =
+    stringResource(supportedLanguages.firstOrNull { it.first == tag }?.second ?: R.string.language_name_en)
 
 @Composable
 private fun StatsScreen(history: List<HistoryEntry>, onBack: () -> Unit, onClear: () -> Unit) {
@@ -608,29 +674,33 @@ private fun StatsScreen(history: List<HistoryEntry>, onBack: () -> Unit, onClear
 
     Column(Modifier.fillMaxSize().systemBarsPadding().padding(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            PButton(onClick = onBack) { Text("← Назад") }
+            PButton(onClick = onBack) { Text(stringResource(R.string.back)) }
             Spacer(Modifier.weight(1f))
-            PButton(onClick = { confirmClear = true }, enabled = history.isNotEmpty()) { Text("Очистить") }
+            PButton(onClick = { confirmClear = true }, enabled = history.isNotEmpty()) { Text(stringResource(R.string.clear)) }
         }
-        PText("Статистика", style = MaterialTheme.typography.headlineSmall)
+        PText(stringResource(R.string.ui_statistics), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(4.dp))
         val total = history.sumOf { it.sizeBytes }
         val opened = history.count { it.gmailOpenedAt != null }
-        PText("Архивов: ${history.size} · общий размер: ${mb(total)} · передано в Gmail: $opened")
+        PText(stringResource(R.string.archive_stats, history.size, mb(total), opened))
         Spacer(Modifier.height(8.dp))
 
         if (history.isEmpty()) {
-            PText("Пока пусто. Записи появятся после первой обработки.")
+            PText(stringResource(R.string.ui_empty_for_now_entries_will_appear))
         } else {
             LazyColumn(Modifier.weight(1f)) {
                 items(history, key = { it.id }) { e ->
                     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp).framed().padding(8.dp)) {
                         Text("${fmt.format(Date(e.id))} · ${e.zipName}", style = MaterialTheme.typography.titleSmall)
-                        Text("Размер: ${mb(e.sizeBytes)} · фото: ${e.files}")
-                        Text("Кому: ${e.to.joinToString().ifEmpty { "не указано" }}")
+                        Text(stringResource(R.string.archive_size, mb(e.sizeBytes), e.files))
+                        Text(stringResource(R.string.archive_recipient, e.to.joinToString().ifEmpty {
+                            stringResource(R.string.recipient_not_specified)
+                        }))
                         val sent = e.gmailOpenedAt
                         Text(
-                            if (sent != null) "Gmail открыт: ${fmt.format(Date(sent))}" else "В Gmail не передавался",
+                            if (sent != null) {
+                                stringResource(R.string.gmail_opened_at, fmt.format(Date(sent)))
+                            } else stringResource(R.string.gmail_not_sent),
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
@@ -642,21 +712,21 @@ private fun StatsScreen(history: List<HistoryEntry>, onBack: () -> Unit, onClear
     if (confirmClear) {
         AlertDialog(
             onDismissRequest = { confirmClear = false },
-            title = { Text("Очистить статистику?") },
-            text = { Text("Все записи будут удалены. Сами архивы это не затронет.") },
-            confirmButton = { PButton(onClick = { confirmClear = false; onClear() }) { Text("Очистить") } },
-            dismissButton = { PButton(onClick = { confirmClear = false }) { Text("Отмена") } },
+            title = { Text(stringResource(R.string.ui_clear_statistics)) },
+            text = { Text(stringResource(R.string.ui_all_entries_will_be_deleted_the_ar)) },
+            confirmButton = { PButton(onClick = { confirmClear = false; onClear() }) { Text(stringResource(R.string.ui_clear)) } },
+            dismissButton = { PButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.ui_cancel)) } },
         )
     }
 }
 
-private fun resultText(r: ProcessResult): String = when (r) {
+private fun resultText(ctx: Context, r: ProcessResult): String = when (r) {
     is ProcessResult.Success -> buildString {
-        appendLine("Архив: ${r.zipName}")
-        appendLine("Файлов: ${r.files}")
-        appendLine("Было: ${mb(r.originalBytes)} → архив: ${mb(r.zipSize)}")
-        if (r.deletedOriginals > 0) appendLine("Удалено исходных файлов: ${r.deletedOriginals}")
-        if (r.zipSize > 17L * 1048576) appendLine("\n⚠ Архив больше 17 МБ, Gmail может его не принять.")
+        appendLine(ctx.getString(R.string.stats_archive_name, r.zipName))
+        appendLine(ctx.getString(R.string.stats_file_count, r.files))
+        appendLine(ctx.getString(R.string.stats_size_change, mb(r.originalBytes), mb(r.zipSize)))
+        if (r.deletedOriginals > 0) appendLine(ctx.getString(R.string.stats_deleted_originals, r.deletedOriginals))
+        if (r.zipSize > 17L * 1048576) appendLine(ctx.getString(R.string.stats_gmail_limit_warning))
         r.warnings.forEach { appendLine("• $it") }
     }.trim()
     is ProcessResult.Failure -> r.reason
@@ -668,10 +738,10 @@ private fun FolderRow(label: String, name: String?, onPick: () -> Unit) {
         Column(Modifier.weight(1f)) {
             PText(label, style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(2.dp))
-            PText(name ?: "не выбрана", style = MaterialTheme.typography.bodySmall)
+            PText(name ?: stringResource(R.string.not_selected), style = MaterialTheme.typography.bodySmall)
         }
         Spacer(Modifier.width(8.dp))
-        POutlinedButton(onClick = onPick) { Text("Выбрать") }
+        POutlinedButton(onClick = onPick) { Text(stringResource(R.string.choose_folder)) }
     }
 }
 

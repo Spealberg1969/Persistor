@@ -30,7 +30,7 @@ object Mailer {
         try {
             context.startActivity(gmailIntent(shareUri, to, subject))
         } catch (e: ActivityNotFoundException) {
-            context.startActivity(Intent.createChooser(sendIntent(shareUri, to, subject), "Отправить архив"))
+            context.startActivity(Intent.createChooser(sendIntent(shareUri, to, subject), context.getString(R.string.email_send_archive)))
         }
     }
 }

@@ -23,13 +23,13 @@ internal object ArchiveVerifier {
                     checkCancelled()
                     val entry = entries.nextElement()
                     if (entry.isDirectory) {
-                        issue = issue ?: "в архиве обнаружена лишняя папка ${entry.name}"
+                        issue = issue ?: "EXTRA_DIRECTORY:${entry.name}"
                         continue
                     }
 
                     val expectedSize = expectedEntries[entry.name]
-                    if (expectedSize == null) issue = issue ?: "лишний или неизвестный файл ${entry.name}"
-                    if (!seen.add(entry.name)) issue = issue ?: "повторяющийся файл ${entry.name}"
+                    if (expectedSize == null) issue = issue ?: "UNKNOWN_FILE:${entry.name}"
+                    if (!seen.add(entry.name)) issue = issue ?: "DUPLICATE_FILE:${entry.name}"
 
                     val crc = CRC32()
                     var size = 0L
@@ -44,20 +44,20 @@ internal object ArchiveVerifier {
                         }
                     }
                     if (expectedSize != null && size != expectedSize) {
-                        issue = issue ?: "размер ${entry.name}: ожидалось $expectedSize, получено $size"
+                        issue = issue ?: "FILE_SIZE_MISMATCH:${entry.name}:$expectedSize:$size"
                     }
-                    if (entry.size != size) issue = issue ?: "размер в заголовке ZIP не совпадает для ${entry.name}"
-                    if (crc.value != entry.crc) issue = issue ?: "CRC не совпадает для ${entry.name}"
+                    if (entry.size != size) issue = issue ?: "ZIP_HEADER_SIZE_MISMATCH:${entry.name}"
+                    if (crc.value != entry.crc) issue = issue ?: "CRC_MISMATCH:${entry.name}"
                 }
             }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            return "ошибка чтения ZIP/CRC: ${e.message ?: e.javaClass.simpleName}"
+            return "ZIP_READ_FAILED:${e.javaClass.simpleName}"
         }
 
         val missing = expectedEntries.keys - seen
-        if (missing.isNotEmpty()) issue = issue ?: "в архиве отсутствуют: ${missing.joinToString()}"
+        if (missing.isNotEmpty()) issue = issue ?: "MISSING_FILES:${missing.joinToString()}"
         return issue
     }
 }

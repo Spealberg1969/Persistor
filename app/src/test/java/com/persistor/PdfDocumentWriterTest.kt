@@ -1,6 +1,7 @@
 package com.persistor
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -13,35 +14,33 @@ class PdfDocumentWriterTest {
     @get:Rule val temporaryFolder = TemporaryFolder()
 
     @Test
-    fun writesSinglePagePdfWithJpegImageXObject() {
-        val image = fixture("pdf-page-portrait.jpg")
+    fun writesSinglePagePdfWithCcittGroup4ImageXObject() {
         val output = File(temporaryFolder.root, "one-page.pdf")
 
-        PdfDocumentWriter.write(listOf(PdfJpegPage(image, 40, 60)), output)
+        PdfDocumentWriter.write(listOf(page("page.g4", 40, 60)), output)
 
         val pdf = output.readBytes().toString(StandardCharsets.ISO_8859_1)
         assertTrue(pdf.startsWith("%PDF-1.4"))
         assertTrue(pdf.contains("/Count 1"))
         assertTrue(pdf.contains("/Subtype /Image /Width 40 /Height 60"))
-        assertTrue(pdf.contains("/Filter /DCTDecode"))
+        assertTrue(pdf.contains("/Filter /CCITTFaxDecode"))
+        assertFalse(pdf.contains("/Filter /DCTDecode"))
         assertTrue(pdf.endsWith("%%EOF\n"))
         validateWithPdfInfoIfAvailable(output, 1)
     }
 
     @Test
     fun writesMultipagePdfAndUsesLandscapePageForLandscapeImage() {
-        val portrait = fixture("pdf-page-portrait.jpg")
-        val landscape = fixture("pdf-page-landscape.jpg")
         val output = File(temporaryFolder.root, "two-page.pdf")
 
         PdfDocumentWriter.write(
-            listOf(PdfJpegPage(portrait, 40, 60), PdfJpegPage(landscape, 60, 40)),
+            listOf(page("portrait.g4", 40, 60), page("landscape.g4", 60, 40)),
             output,
         )
 
         val pdf = output.readBytes().toString(StandardCharsets.ISO_8859_1)
         assertTrue(pdf.contains("/Count 2"))
-        assertEquals(2, Regex("/Subtype /Image").findAll(pdf).count())
+        assertEquals(2, Regex("/Filter /CCITTFaxDecode").findAll(pdf).count())
         assertTrue(pdf.contains("/MediaBox [0 0 595.276 841.890]"))
         assertTrue(pdf.contains("/MediaBox [0 0 841.890 595.276]"))
         assertTrue(pdf.contains("xref\n0 9\n"))
@@ -49,21 +48,11 @@ class PdfDocumentWriterTest {
     }
 
     @Test
-    fun retainsOriginalPageSizeAndUsesFullPageForOptimizedPdfPages() {
-        val image = fixture("pdf-page-portrait.jpg")
+    fun retainsOriginalPageSizeAndUsesFullPageForCustomPdfPages() {
         val output = File(temporaryFolder.root, "preserved-page-size.pdf")
 
         PdfDocumentWriter.write(
-            listOf(
-                PdfJpegPage(
-                    file = image,
-                    width = 40,
-                    height = 60,
-                    pageWidthPoints = 400f,
-                    pageHeightPoints = 600f,
-                    marginPoints = 0f,
-                ),
-            ),
+            listOf(page("custom.g4", 40, 60, pageWidthPoints = 400f, pageHeightPoints = 600f, marginPoints = 0f)),
             output,
         )
 
@@ -79,17 +68,24 @@ class PdfDocumentWriterTest {
     }
 
     @Test(expected = IllegalArgumentException::class)
-    fun rejectsNonJpegPageData() {
-        val invalid = File(temporaryFolder.root, "not-a-jpeg.bin").apply { writeBytes(byteArrayOf(1, 2, 3, 4)) }
-        PdfDocumentWriter.write(listOf(PdfJpegPage(invalid, 10, 10)), File(temporaryFolder.root, "invalid.pdf"))
+    fun rejectsPageDataWithoutCcittEndMarker() {
+        val invalid = File(temporaryFolder.root, "not-g4.bin").apply { writeBytes(byteArrayOf(1, 2, 3, 4)) }
+        PdfDocumentWriter.write(listOf(PdfCcittPage(invalid, 10, 10)), File(temporaryFolder.root, "invalid.pdf"))
     }
 
-    private fun fixture(name: String): File {
+    private fun page(
+        name: String,
+        width: Int,
+        height: Int,
+        pageWidthPoints: Float? = null,
+        pageHeightPoints: Float? = null,
+        marginPoints: Float? = null,
+    ): PdfCcittPage {
         val target = File(temporaryFolder.root, name)
-        javaClass.getResourceAsStream("/$name")!!.use { input ->
-            target.outputStream().use { output -> input.copyTo(output) }
-        }
-        return target
+        val rowBytes = (width + 7) / 8
+        val packedWhitePixels = ByteArray(rowBytes * height) { 0xFF.toByte() }
+        target.writeBytes(CcittGroup4Encoder.encode(packedWhitePixels, width, height))
+        return PdfCcittPage(target, width, height, pageWidthPoints, pageHeightPoints, marginPoints)
     }
 
     private fun validateWithPdfInfoIfAvailable(pdf: File, expectedPages: Int) {

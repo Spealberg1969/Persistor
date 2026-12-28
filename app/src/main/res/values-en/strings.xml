@@ -1,0 +1,409 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Processing logs</string>
+  <string name="log_save_all">Save all</string>
+  <string name="log_empty">No logs yet.</string>
+  <string name="log_save">Save</string>
+  <string name="log_clear_title">Clear all logs?</string>
+  <string name="log_clear_confirmation">The %1$s log files will be deleted.</string>
+  <string name="log_saved">Log saved</string>
+  <string name="log_save_failed">Could not save log: %1$s</string>
+  <string name="log_copied">Copied</string>
+  <string name="log_clear_failed">Could not clear logs: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Could not create log file %1$s</string>
+  <string name="log_latest_missing">No %1$s log exists to record the Matrix screen result</string>
+  <string name="log_delete_failed">Could not delete log file %1$s</string>
+  <string name="log_directory_failed">Could not create log directory %1$s</string>
+  <string name="choose_language">Choose a language</string>
+  <string name="language_setting">Language</string>
+  <string name="settings">Settings</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Statistics</string>
+  <string name="source_folders">Source folders</string>
+  <string name="remove">Remove</string>
+  <string name="add_folder">+ Add folder</string>
+  <string name="capture_folders">Capture folders</string>
+  <string name="camera_photo_folder">Camera photos (JPEG and other formats)</string>
+  <string name="camera_pdf_folder">Camera PDF captures</string>
+  <string name="camera_folders_hint">These folders are automatically added to the list of files to view and process.</string>
+  <string name="compressed_folder">Compressed files (a dated folder is created inside)</string>
+  <string name="zip_folder">ZIP folder</string>
+  <string name="image_format">Image format</string>
+  <string name="no_files">No files. Open Settings to choose folders.</string>
+  <string name="process_background">You can minimize the app while processing runs in the background</string>
+  <string name="select_all">Select all</string>
+  <string name="deselect_all">Clear selection</string>
+  <string name="process_selected">Process (%1$d)</string>
+  <string name="choose_folder">Choose</string>
+  <string name="not_selected">Not selected</string>
+  <string name="back">← Back</string>
+  <string name="cancel">Cancel</string>
+  <string name="delete">Delete</string>
+  <string name="delete_file_title">Delete file?</string>
+  <string name="delete_file_message">%1$s will be deleted from the folder.</string>
+  <string name="clear">Clear</string>
+  <string name="close">Close</string>
+  <string name="target_ssim">Target SSIM quality for photos: %1$.2f</string>
+  <string name="timer_scheduled">Scheduled: %1$s</string>
+  <string name="timer_countdown">Countdown: processing starts in %1$d s</string>
+  <string name="file_count">Files (images and PDFs): %1$d, selected: %2$d</string>
+  <string name="only_jpeg">JPEG only (%1$d)</string>
+  <string name="only_pdf">PDF only (%1$d)</string>
+  <string name="archive_stats">Archives: %1$d · total size: %2$s · sent via Gmail: %3$d</string>
+  <string name="archive_size">Size: %1$s · photos: %2$d</string>
+  <string name="archive_recipient">To: %1$s</string>
+  <string name="gmail_opened_at">Gmail opened: %1$s</string>
+  <string name="gmail_not_sent">Not sent to Gmail</string>
+  <string name="recipient_not_specified">Not specified</string>
+  <string name="choose_time">Choose time</string>
+  <string name="change_time">Change time</string>
+  <string name="allow_lock_screen">Allow lock-screen display</string>
+  <string name="request_missing_permissions">Request missing permissions</string>
+  <string name="email_subject_hint" formatted="false">Email subject ({date} = archive date)</string>
+  <string name="error_title">Error</string>
+  <string name="countdown_title">Automatic processing</string>
+  <string name="countdown_starts_in">Starts in</string>
+  <string name="countdown_seconds">seconds</string>
+  <string name="countdown_cancel">Cancel run</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM Presets</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Delete the folder with compressed files after archiving</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Delete original photos and PDFs after successful archiving</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Start processing by timer</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">One-time launch in local time. When triggered, a cancelable 10-second countdown will appear, then all available files will be processed and a ZIP will be created.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Timer not assigned</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">With full-screen access, the countdown appears over the lock screen and wakes the display. If Android or the app store blocks this access, a regular notification is shown instead; notification visibility also depends on lock-screen settings.</string>
+  <string name="ui_theme" formatted="false">Theme</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Send by mail (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Recipient\'s email</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Open Gmail after archiving</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">The JPEG button selects .jpg/.jpeg files; other images can be marked individually or selected along with all files.</string>
+  <string name="ui_delete_source_files" formatted="false">Delete source files?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Once the archive is created and verified, the original images and PDFs will be permanently deleted.</string>
+  <string name="ui_continue" formatted="false">Continue</string>
+  <string name="ui_send_to_gmail" formatted="false">Send to Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Empty for now. Entries will appear after the first processing.</string>
+  <string name="ui_clear_statistics" formatted="false">Clear statistics?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">All entries will be deleted. The archives themselves will not be affected.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Automatic resolution selection</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Cleaning paper background</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">PDF session limit reached. Complete the document or discard the draft.</string>
+  <string name="ui_reset" formatted="false">Reset</string>
+  <string name="ui_diagnostics" formatted="false">Diagnostics</string>
+  <string name="ui_focus_manual" formatted="false">Focus: Manual ✕</string>
+  <string name="ui_camera_quality" formatted="false">Camera quality</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Inside the frame is a document. The lower right corner changes scale from the center; the bottom label changes height.</string>
+  <string name="ui_camera_permission_required" formatted="false">Camera permission required</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Delete draft PDF?</string>
+  <string name="ui_delete_pages" formatted="false">Delete pages</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF not saved yet</string>
+  <string name="ui_save_and_exit" formatted="false">Save and exit</string>
+  <string name="ui_delete_and_exit" formatted="false">Delete and exit</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">The settings are frozen until the current multi-page PDF is completed.</string>
+  <string name="ui_done" formatted="false">Done</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Caption on the photo</string>
+  <string name="ui_stamp_into_photo" formatted="false">Stamp into photo</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">When enabled, the text becomes part of the image and will remain on the photo after it is compressed or sent.</string>
+  <string name="ui_date_and_time" formatted="false">Date and time</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Add first and last name</string>
+  <string name="ui_first_and_last_name" formatted="false">First and last name</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">The name is stored locally; when the caption is turned on, it will be visible in the pictures.</string>
+  <string name="ui_location" formatted="false">Location</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">These settings apply to new photos taken with the built-in camera.</string>
+  <string name="ui_image_resolution" formatted="false">Image resolution</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Custom size… (any aspect ratio)</string>
+  <string name="ui_custom_size" formatted="false">Custom size</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">The frame is cropped in the center to the desired proportions and reduced to size. It won’t work out more than what’s in the frame.</string>
+  <string name="ui_width" formatted="false">Width</string>
+  <string name="ui_height" formatted="false">Height</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Proportions (long side preserved):</string>
+  <string name="ui_apply" formatted="false">Apply</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Swipe: scroll · double tap: zoom</string>
+  <string name="ui_delete_the_photo" formatted="false">Delete the photo?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">The file will be deleted from the folder.</string>
+  <string name="ui_copy" formatted="false">Copy</string>
+  <string name="ui_camera_diagnostics" formatted="false">Camera diagnostics</string>
+  <string name="ui_page" formatted="false">Page ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Page</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Swipe to browse files · double tap to zoom</string>
+  <string name="camera_mode_label">Mode: %1$s</string>
+  <string name="camera_mode_photo">Photo</string>
+  <string name="camera_mode_pdf_single">PDF · 1 page</string>
+  <string name="camera_mode_pdf_multi">PDF · multiple pages</string>
+  <string name="camera_scan_enabled">Scan: on</string>
+  <string name="camera_scan_disabled">Scan: off</string>
+  <string name="camera_profile_label">Profile: %1$s</string>
+  <string name="camera_profile_screen">Screen · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Screen</string>
+  <string name="camera_profile_standard">Standard · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Standard</string>
+  <string name="camera_profile_print">Print · 2400 px / 1.2 MB</string>
+  <string name="camera_profile_print_short">Print</string>
+  <string name="camera_format_label">Format: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP lossy</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Could not decode the image for %1$s</string>
+  <string name="camera_error_prepare_format">Could not prepare the image for %1$s</string>
+  <string name="diag_device">Device: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Cameras (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">  └ physical camera %1$s (within ID %2$s)</string>
+  <string name="diag_hidden_check">--- Checking hidden IDs 2–9 ---</string>
+  <string name="diag_hidden_id">HIDDEN ID %1$s</string>
+  <string name="diag_no_hidden_cameras">No hidden cameras found.</string>
+  <string name="diag_no_data">no data</string>
+  <string name="diag_unavailable">%1$s: unavailable (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">front</string>
+  <string name="diag_facing_rear">rear</string>
+  <string name="diag_facing_external">external</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length"> (equivalent ≈%1$.0f mm)</string>
+  <string name="diag_active_array">Active array: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Sensor orientation: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Camera error (code %1$d)</string>
+  <string name="camera_error_open_camera">Could not open camera: %1$s</string>
+  <string name="camera_error_start_preview">Could not start preview: %1$s</string>
+  <string name="camera_error_configure_camera">Could not configure camera. This lens and size combination may not be supported; choose another size.</string>
+  <string name="camera_error_create_session">Could not create camera session: %1$s</string>
+  <string name="camera_error_focus">Could not focus: %1$s</string>
+  <string name="camera_error_capture_code">Photo capture failed (code %1$d)</string>
+  <string name="camera_error_take_photo">Could not take photo: %1$s</string>
+  <string name="camera_error_read_frame">Could not read camera frame: %1$s</string>
+  <string name="camera_error_start_processing">Could not start photo processing: %1$s</string>
+  <string name="camera_error_process_document">Could not process document: %1$s</string>
+  <string name="camera_status_paper_not_cleaned"> · background not cleaned</string>
+  <string name="camera_status_size_target_missed">size target not reached · </string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Not enough memory to scan · saved the original frame without cropping</string>
+  <string name="camera_status_scan_failed">Scan failed · saved the original frame without cropping</string>
+  <string name="camera_error_memory_photo">Not enough memory to process the photo. The file was not saved.</string>
+  <string name="camera_pdf_decode_failed">Could not decode camera image for PDF</string>
+  <string name="camera_pdf_bitmap_failed">Could not prepare PDF page bitmap</string>
+  <string name="camera_status_paper_cleaned"> · background evened out</string>
+  <string name="camera_status_pdf_page">PDF page %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Could not open the photo folder</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Could not process photo: %1$s</string>
+  <string name="camera_android_version_required">requires a newer Android version</string>
+  <string name="camera_pdf_page_count">Pages in document: %1$d</string>
+  <string name="camera_pdf_finalizing">Building PDF…</string>
+  <string name="camera_pdf_finish">Finish PDF</string>
+  <string name="camera_hide_settings">Hide camera settings</string>
+  <string name="camera_show_settings">Show camera settings</string>
+  <string name="camera_stamp_enabled">Caption: on</string>
+  <string name="camera_stamp_disabled">Caption: off</string>
+  <string name="camera_no_cameras">No cameras found</string>
+  <string name="camera_flash_enabled">Flash: on</string>
+  <string name="camera_flash_disabled">Flash: off</string>
+  <string name="camera_crop_label">, crop</string>
+  <string name="camera_photo_size">Photo: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Capture %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF page</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Auto: %1$s · small text %2$s px</string>
+  <string name="camera_auto_profile_default">Auto: analyzing text in the green frame · default profile: Standard</string>
+  <string name="camera_photo_folder_label">Photo folder: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF folder: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Photo folder not selected: open Persistor Settings</string>
+  <string name="camera_pdf_folder_not_selected">PDF folder not selected: open Persistor Settings</string>
+  <string name="camera_saved_count">Saved: %1$s · total: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Orientation lock enabled</string>
+  <string name="camera_orientation_lock_disabled">Orientation lock disabled</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">All %1$d temporary pages will be deleted. No PDF will be created.</string>
+  <string name="camera_pdf_exit_message">The document has %1$d pages. Save it or delete the draft before exiting.</string>
+  <string name="camera_caption_font_size">Font size: %1$d sp</string>
+  <string name="camera_position_top_left">Top left</string>
+  <string name="camera_position_top_center">Top center</string>
+  <string name="camera_position_top_right">Top right</string>
+  <string name="camera_position_center_left">Center left</string>
+  <string name="camera_position_center">Center</string>
+  <string name="camera_position_center_right">Center right</string>
+  <string name="camera_position_bottom_left">Bottom left</string>
+  <string name="camera_position_bottom_center">Bottom center</string>
+  <string name="camera_position_bottom_right">Bottom right</string>
+  <string name="camera_lens_type_ultrawide">ultra-wide</string>
+  <string name="camera_lens_type_main">main</string>
+  <string name="camera_lens_type_tele">telephoto</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix"> · logical camera</string>
+  <string name="camera_on">ON</string>
+  <string name="camera_off">OFF</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Light</string>
+  <string name="theme_dark" formatted="false">Dark</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Android 10+ and a supported HEVC codec are required.</string>
+  <string name="format_hint_avif" formatted="false">Android 14+ and a supported AV1 codec are required.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Output is .jxl; it is verified by the app library, but galleries and older viewers may not open the file.</string>
+  <string name="format_hint_ssim" formatted="false">For color formats, quality is selected using SSIM; results depend on the selected codec.</string>
+  <string name="timer_permission_status" formatted="false">Notifications: %1$s · exact alarm: %2$s · lock-screen window: %3$s</string>
+  <string name="permission_allowed" formatted="false">allowed</string>
+  <string name="permission_denied" formatted="false">not allowed</string>
+  <string name="preview_pdf_page" formatted="false">Page %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Previous file</string>
+  <string name="preview_next_file" formatted="false">Next file</string>
+  <string name="preview_pdf_low_memory" formatted="false">Not enough memory to preview this page</string>
+  <string name="preview_pdf_open_failed" formatted="false">Could not open PDF</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF page</string>
+  <string name="notification_processing_title" formatted="false">Persistor: processing</string>
+  <string name="notification_ready_title" formatted="false">Ready: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, files: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Processing error</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · processing in</string>
+  <string name="notification_alarm_text" formatted="false">All available files will be processed. Tap Cancel to stop the timer.</string>
+  <string name="camera_pdf_g4">PDF: B/W G4</string>
+  <string name="camera_logs">Camera logs</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">B/W: max frame %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF settings</string>
+  <string name="camera_bw_g4_label">B/W document (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Original deletion is currently enabled: timer runs will delete sources only after the archive passes verification.</string>
+  <string name="timer_originals_disabled">Original deletion is currently disabled; the timer will apply the current setting at launch.</string>
+  <string name="subject_default">Documents {date}</string>
+  <string name="processing_copy_pdf">Copying PDF</string>
+  <string name="processing_compress">Compression</string>
+  <string name="camera_pdf_page_limit">Page limit of %1$d reached in one PDF</string>
+  <string name="camera_pdf_size_limit">Adding this page would exceed the 256 MB PDF session limit</string>
+  <string name="camera_pdf_page_added">Page added to PDF · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Page added to PDF</string>
+  <string name="camera_pdf_memory_encoding">Not enough memory to encode the PDF page.</string>
+  <string name="camera_pdf_save_failed">Could not save PDF: %1$s</string>
+  <string name="camera_wait_page_processing">Wait for the current PDF page processing to finish.</string>
+  <string name="camera_wait_capture_processing">Wait for the current capture to finish saving.</string>
+  <string name="camera_pdf_build_memory">Not enough memory to build the PDF. Pages are saved as a draft.</string>
+  <string name="archive_notification_unavailable">The archive is no longer available for notification sending. Find it in the ZIP folder.</string>
+  <string name="timer_schedule_failed">Could not schedule processing</string>
+  <string name="delete_file_failed">Could not delete %1$s</string>
+  <string name="stats_archive_name">Archive: %1$s</string>
+  <string name="stats_file_count">Files: %1$d</string>
+  <string name="stats_size_change">Before: %1$s → archive: %2$s</string>
+  <string name="stats_deleted_originals">Original files deleted: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Archive exceeds 17 MB; Gmail may reject it.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Starting…</string>
+  <string name="processing_scheduled_preparing">Preparing scheduled processing…</string>
+  <string name="processing_create_archive">Creating archive…</string>
+  <string name="processing_verify_archive">Verifying archive…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">No files to process.</string>
+  <string name="processing_folder_access_failed">Cannot write to the output or archive folders. Select both folders again in Settings.</string>
+  <string name="processing_create_folder_failed">Could not create the output folder.</string>
+  <string name="processing_create_file_failed">Could not create an output file.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: already optimal; copied unchanged.</string>
+  <string name="processing_warning_ssim">%1$s: target SSIM was not reached; quality 95 was used.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">No output folder is selected.</string>
+  <string name="processing_archive_folder_missing">No ZIP archive folder is selected.</string>
+  <string name="processing_channel_progress">Processing</string>
+  <string name="processing_channel_result">Processing result</string>
+  <string name="timer_error_notifications">Allow Persistor notifications for the lock-screen countdown.</string>
+  <string name="timer_error_exact_alarm">Allow exact alarms to schedule processing.</string>
+  <string name="timer_error_save_schedule">Could not save the schedule.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Could not start the countdown. Check timer permissions.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Processing is already running; the scheduled run was cancelled.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Alarm service is unavailable.</string>
+  <string name="timer_channel_title">Processing timer</string>
+  <string name="timer_channel_description">Cancelable countdown before automatic file processing.</string>
+  <string name="timer_stopped_title">Persistor: timer stopped</string>
+  <string name="camera_error_size_list_unavailable">The camera did not report available sizes.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">The camera provides no JPEG sizes.</string>
+  <string name="camera_error_preview_sizes_unavailable">The camera provides no preview sizes.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Invalid PDF capture mode.</string>
+  <string name="camera_pdf_folder_open_failed">Could not open the PDF folder.</string>
+  <string name="camera_pdf_create_failed">Could not create a PDF in the selected folder.</string>
+  <string name="camera_pdf_file_open_failed">Could not open the PDF for writing.</string>
+  <string name="email_send_archive">Send archive</string>
+  <string name="camera_log_capture_started">Capture started</string>
+  <string name="camera_log_capture_metadata">Mode: %1$s · PDF style: %2$s · OpenCV loaded: %3$s · capture size: %4$s</string>
+  <string name="camera_log_focus_started">Autofocus started; angle: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Camera or capture session is unavailable.</string>
+  <string name="camera_log_capture_failed">Capture failed, code: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader returned no frame.</string>
+  <string name="camera_log_read_frame_failed">Could not read frame: %1$s</string>
+  <string name="camera_log_frame_received">Frame received: %1$d bytes</string>
+  <string name="camera_log_processing_start_failed">Could not start processing: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">Started preparing the PDF page bitmap.</string>
+  <string name="camera_log_pdf_bitmap_ready">PDF page bitmap ready: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Capture stage completed in %1$d ms.</string>
+  <string name="camera_log_photo_processing_started">Photo processing started.</string>
+  <string name="camera_log_photo_saved">Photo saved: %1$d bytes; processing took %2$d ms.</string>
+  <string name="camera_log_memory_error">Not enough memory: %1$s</string>
+  <string name="camera_log_processing_error">Processing error: %1$s</string>
+  <string name="camera_log_photo_folder_missing">No photo folder is selected.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Could not open file %1$s for writing.</string>
+  <string name="camera_log_pdf_page_encoding_started">PDF page encoding started (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF page encoded: %1$d bytes, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Single-page PDF assembly started.</string>
+  <string name="camera_log_pdf_saved">PDF saved: %1$s, %2$d bytes; assembly and save took %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Page added to multi-page PDF: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">Not enough memory to encode the PDF.</string>
+  <string name="camera_log_pdf_page_save_failed">Could not save PDF page: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF draft discarded; pages: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Multi-page PDF assembly started; pages: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">Multi-page PDF saved: %1$s, %2$d bytes, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Not enough memory to assemble the multi-page PDF.</string>
+  <string name="camera_log_multipage_pdf_save_failed">Could not save multi-page PDF: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">B/W PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+</resources>
