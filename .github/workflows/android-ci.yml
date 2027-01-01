@@ -53,10 +53,6 @@ jobs:
           ls -l keystore.properties
           sed 's/storePassword=.*/storePassword=***/; s/keyPassword=.*/keyPassword=***/' keystore.properties
 
-      - name: Check keystore file readable by keytool
-        run: |
-          keytool -list -keystore ${{ runner.temp }}/release.jks -storepass "${{ secrets.KEYSTORE_PASSWORD }}" -storetype PKCS12 | head -20 || echo "keytool failed"
-
       - name: Build signed release APK
         run: ./gradlew clean assembleRelease --no-daemon --max-workers=1
 
@@ -70,3 +66,12 @@ jobs:
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: app/build/outputs/apk/release/*.apk
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
