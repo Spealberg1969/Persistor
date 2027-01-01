@@ -8,13 +8,8 @@
 
 | Компонент и каталог | Зафиксированная версия / ревизия | Upstream | Лицензия по локальному источнику | Где находится текст лицензии |
 |---|---|---|---|---|
-| **JPEGli** — `app/src/main/cpp/jpegli/` | Upstream commit `031a0077f5799a6041004267fc12b956c1f52a20`, указан в `UPSTREAM_COMMIT.txt` | [google/jpegli](https://github.com/google/jpegli) | BSD 3-Clause согласно `LICENSE` и разделу JPEGli в notices | `app/src/main/cpp/jpegli/LICENSE`; также `app/src/main/assets/THIRD_PARTY_NOTICES.txt` |
-| **Highway** — `app/src/main/cpp/jpegli/third_party/highway/` (вложен в JPEGli) | `1.3.0` указан как версия проекта в `CMakeLists.txt`; отдельная ревизия/commit в этом дереве не зафиксирована | [google/highway](https://github.com/google/highway) | Основной проект: Apache 2.0 или BSD 3-Clause на выбор; `LICENSE` также отмечает отдельный файл `hwy/contrib/random/random-inl.h` под CC0 1.0 | `app/src/main/cpp/jpegli/third_party/highway/LICENSE`; также раздел Highway в notices |
-| **skcms** — `app/src/main/cpp/jpegli/third_party/skcms/` (вложен в JPEGli) | `README.chromium` указывает `Version: unknown`; точная версия и отдельная ревизия не зафиксированы в этом дереве | [google/skcms](https://github.com/google/skcms) | BSD 3-Clause согласно локальному `LICENSE` | `app/src/main/cpp/jpegli/third_party/skcms/LICENSE`; также раздел skcms в notices |
-| **libjpeg-turbo** — `app/src/main/cpp/jpegli/third_party/libjpeg-turbo/` (вложен в JPEGli) | Версия и отдельная ревизия не зафиксированы в этом дереве. Шаблон `jconfig.h.in` содержит подстановочные поля версии, а не конкретную версию | [libjpeg-turbo/libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo) | `LICENSE.md` описывает IJG License для унаследованного libjpeg API, Modified BSD 3-Clause и zlib License для SIMD-расширений | `app/src/main/cpp/jpegli/third_party/libjpeg-turbo/LICENSE.md`, `README.ijg`; также соответствующий раздел notices |
 | **MozJPEG** — `app/src/main/cpp/third_party/mozjpeg/` | `4.1.1` задано в `CMakeLists.txt`; отдельный upstream commit не зафиксирован в этом дереве | [mozilla/mozjpeg](https://github.com/mozilla/mozjpeg) | `LICENSE.md` содержит roll-up из IJG License, Modified BSD 3-Clause и zlib License (для SIMD-кода); notices включают также IJG README | `app/src/main/cpp/third_party/mozjpeg/LICENSE.md`, `README.ijg`; также разделы MozJPEG в notices |
 
-JPEGli commit является ревизией указанного upstream JPEGli subtree. Для вложенных Highway, skcms и libjpeg-turbo отдельные upstream commits/теги не указаны; наличие их файлов внутри snapshot само по себе не используется здесь для вывода об их отдельных ревизиях.
 
 ## Runtime-библиотеки из Maven
 

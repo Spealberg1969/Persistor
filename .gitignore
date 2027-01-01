@@ -24,5 +24,3 @@ keystore.properties
 signing.properties
 .env
 .env.*
-keystore.b64
-keystore.b64
