@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Verwerkingslogboeken</string>
+  <string name="log_save_all">Alles opslaan</string>
+  <string name="log_empty">Nog geen logboeken.</string>
+  <string name="log_save">Opslaan</string>
+  <string name="log_clear_title">Alle logboeken wissen?</string>
+  <string name="log_clear_confirmation">%1$s logbestanden worden verwijderd.</string>
+  <string name="log_saved">Logboek opgeslagen</string>
+  <string name="log_save_failed">Logboek niet opgeslagen: %1$s</string>
+  <string name="log_copied">Gekopieerd</string>
+  <string name="log_clear_failed">Logboeken niet gewist: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Kan logbestand %1$s niet maken</string>
+  <string name="log_latest_missing">Geen %1$s-logboek voor het resultaat van het Matrix-scherm</string>
+  <string name="log_delete_failed">Kan logbestand %1$s niet verwijderen</string>
+  <string name="log_directory_failed">Kan logmap %1$s niet maken</string>
+  <string name="choose_language">Kies een taal</string>
+  <string name="language_setting">Taal</string>
+  <string name="settings">Instellingen</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Statistieken</string>
+  <string name="source_folders">Bronmappen</string>
+  <string name="remove">Verwijderen</string>
+  <string name="add_folder">+ Map toevoegen</string>
+  <string name="capture_folders">Opnamemappen</string>
+  <string name="camera_photo_folder">Camerafoto’s (JPEG en andere formaten)</string>
+  <string name="camera_pdf_folder">PDF-opnamen van de camera</string>
+  <string name="camera_folders_hint">Deze mappen worden automatisch toegevoegd aan de lijst met te bekijken en verwerken bestanden.</string>
+  <string name="compressed_folder">Gecomprimeerde bestanden (daarin wordt een map met datum gemaakt)</string>
+  <string name="zip_folder">ZIP-map</string>
+  <string name="image_format">Afbeeldingsformaat</string>
+  <string name="no_files">Geen bestanden. Open Instellingen om mappen te kiezen.</string>
+  <string name="process_background">U kunt de app minimaliseren terwijl de verwerking op de achtergrond loopt</string>
+  <string name="select_all">Alles selecteren</string>
+  <string name="deselect_all">Selectie wissen</string>
+  <string name="process_selected">Verwerken (%1$d)</string>
+  <string name="choose_folder">Kiezen</string>
+  <string name="not_selected">Niet gekozen</string>
+  <string name="back">← Terug</string>
+  <string name="cancel">Annuleren</string>
+  <string name="delete">Verwijderen</string>
+  <string name="delete_file_title">Bestand verwijderen?</string>
+  <string name="delete_file_message">%1$s wordt uit de map verwijderd.</string>
+  <string name="clear">Wissen</string>
+  <string name="close">Sluiten</string>
+  <string name="target_ssim">Gewenste SSIM-kwaliteit voor foto’s: %1$.2f</string>
+  <string name="timer_scheduled">Gepland: %1$s</string>
+  <string name="timer_countdown">Aftellen: verwerking begint over %1$d s</string>
+  <string name="file_count">Bestanden (afbeeldingen en PDF): %1$d, geselecteerd: %2$d</string>
+  <string name="only_jpeg">Alleen JPEG (%1$d)</string>
+  <string name="only_pdf">Alleen PDF (%1$d)</string>
+  <string name="archive_stats">Archieven: %1$d · totale grootte: %2$s · via Gmail verzonden: %3$d</string>
+  <string name="archive_size">Grootte: %1$s · foto’s: %2$d</string>
+  <string name="archive_recipient">Aan: %1$s</string>
+  <string name="gmail_opened_at">Gmail geopend: %1$s</string>
+  <string name="gmail_not_sent">Niet naar Gmail verzonden</string>
+  <string name="recipient_not_specified">Niet opgegeven</string>
+  <string name="choose_time">Tijd kiezen</string>
+  <string name="change_time">Tijd wijzigen</string>
+  <string name="allow_lock_screen">Weergave op vergrendelscherm toestaan</string>
+  <string name="request_missing_permissions">Ontbrekende rechten vragen</string>
+  <string name="email_subject_hint" formatted="false">Onderwerp van e-mail ({date} = archiefdatum)</string>
+  <string name="error_title">Fout</string>
+  <string name="countdown_title">Automatische verwerking</string>
+  <string name="countdown_starts_in">Start over</string>
+  <string name="countdown_seconds">seconden</string>
+  <string name="countdown_cancel">Uitvoering annuleren</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM-voorinstellingen</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Map met gecomprimeerde bestanden na archiveren verwijderen</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Originele foto’s en PDF’s na geslaagd archiveren verwijderen</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Verwerking met timer starten</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Eenmalige start op lokale tijd. Dan verschijnt een aftelling van 10 seconden die u kunt annuleren, daarna worden alle bestanden verwerkt en wordt een ZIP gemaakt.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Geen timer ingesteld</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Met toegang tot het volledige scherm verschijnt de aftelling boven het vergrendelscherm en gaat het scherm aan. Als Android of de appwinkel dit blokkeert, verschijnt een gewone melding; de zichtbaarheid hangt ook af van de instellingen van het vergrendelscherm.</string>
+  <string name="ui_theme" formatted="false">Thema</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Per e-mail verzenden (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">E-mailadres van ontvanger</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Gmail openen na archiveren</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">De JPEG-knop selecteert .jpg/.jpeg-bestanden; andere afbeeldingen kunt u afzonderlijk of samen met alle bestanden selecteren.</string>
+  <string name="ui_delete_source_files" formatted="false">Bronbestanden verwijderen?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Nadat het archief is gemaakt en gecontroleerd, worden de originele afbeeldingen en PDF’s definitief verwijderd.</string>
+  <string name="ui_continue" formatted="false">Doorgaan</string>
+  <string name="ui_send_to_gmail" formatted="false">Naar Gmail verzenden</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Nog leeg. Vermeldingen verschijnen na de eerste verwerking.</string>
+  <string name="ui_clear_statistics" formatted="false">Statistieken wissen?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Alle vermeldingen worden verwijderd. De archieven zelf blijven bestaan.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Resolutie automatisch kiezen</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Papierachtergrond wordt opgeschoond</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">Limiet van de PDF-sessie bereikt. Voltooi het document of verwijder het concept.</string>
+  <string name="ui_reset" formatted="false">Herstellen</string>
+  <string name="ui_diagnostics" formatted="false">Diagnose</string>
+  <string name="ui_focus_manual" formatted="false">Focus: handmatig ✕</string>
+  <string name="ui_camera_quality" formatted="false">Camerakwaliteit</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Binnen het kader staat het document. De hoek rechtsonder schaalt vanuit het midden; de markering onderaan wijzigt de hoogte.</string>
+  <string name="ui_camera_permission_required" formatted="false">Cameratoestemming vereist</string>
+  <string name="ui_delete_draft_pdf" formatted="false">PDF-concept verwijderen?</string>
+  <string name="ui_delete_pages" formatted="false">Pagina’s verwijderen</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF nog niet opgeslagen</string>
+  <string name="ui_save_and_exit" formatted="false">Opslaan en afsluiten</string>
+  <string name="ui_delete_and_exit" formatted="false">Verwijderen en afsluiten</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Instellingen zijn vergrendeld tot de PDF met meerdere pagina’s klaar is.</string>
+  <string name="ui_done" formatted="false">Klaar</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Tekst op de foto</string>
+  <string name="ui_stamp_into_photo" formatted="false">In de foto stempelen</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Indien aan, wordt de tekst deel van de afbeelding en blijft hij staan na comprimeren of verzenden.</string>
+  <string name="ui_date_and_time" formatted="false">Datum en tijd</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Voor- en achternaam toevoegen</string>
+  <string name="ui_first_and_last_name" formatted="false">Voor- en achternaam</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">De naam wordt op het apparaat bewaard; met tekst aan is hij zichtbaar op de foto’s.</string>
+  <string name="ui_location" formatted="false">Positie</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Deze instellingen gelden voor nieuwe foto’s van de ingebouwde camera.</string>
+  <string name="ui_image_resolution" formatted="false">Beeldresolutie</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Aangepast formaat… (elke verhouding)</string>
+  <string name="ui_custom_size" formatted="false">Aangepast formaat</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Het kader wordt in het midden tot de gewenste verhouding bijgesneden en verkleind. Meer dan in het kader staat is niet mogelijk.</string>
+  <string name="ui_width" formatted="false">Breedte</string>
+  <string name="ui_height" formatted="false">Hoogte</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Verhoudingen (lange zijde behouden):</string>
+  <string name="ui_apply" formatted="false">Toepassen</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Vegen: scrollen · dubbeltikken: zoomen</string>
+  <string name="ui_delete_the_photo" formatted="false">Foto verwijderen?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Het bestand wordt uit de map verwijderd.</string>
+  <string name="ui_copy" formatted="false">Kopiëren</string>
+  <string name="ui_camera_diagnostics" formatted="false">Cameradiagnose</string>
+  <string name="ui_page" formatted="false">Pagina ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Pagina</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Veeg om te bladeren · dubbeltik om te zoomen</string>
+  <string name="camera_mode_label">Modus: %1$s</string>
+  <string name="camera_mode_photo">Foto</string>
+  <string name="camera_mode_pdf_single">PDF · 1 pagina</string>
+  <string name="camera_mode_pdf_multi">PDF · meerdere pagina’s</string>
+  <string name="camera_scan_enabled">Scannen: aan</string>
+  <string name="camera_scan_disabled">Scannen: uit</string>
+  <string name="camera_profile_label">Profiel: %1$s</string>
+  <string name="camera_profile_screen">Scherm · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Scherm</string>
+  <string name="camera_profile_standard">Standaard · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Standaard</string>
+  <string name="camera_profile_print">Afdruk · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Afdruk</string>
+  <string name="camera_format_label">Formaat: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP met verlies</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Kan de afbeelding voor %1$s niet decoderen</string>
+  <string name="camera_error_prepare_format">Kan de afbeelding voor %1$s niet voorbereiden</string>
+  <string name="diag_device">Apparaat: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Camera’s (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ fysieke camera %1$s (binnen ID %2$s)"</string>
+  <string name="diag_hidden_check">--- Verborgen ID’s 2–9 controleren ---</string>
+  <string name="diag_hidden_id">VERBORGEN ID %1$s</string>
+  <string name="diag_no_hidden_cameras">Geen verborgen camera’s gevonden.</string>
+  <string name="diag_no_data">geen gegevens</string>
+  <string name="diag_unavailable">%1$s: niet beschikbaar (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">voor</string>
+  <string name="diag_facing_rear">achter</string>
+  <string name="diag_facing_external">extern</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Actief gebied: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Oriëntatie van sensor: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Camerafout (code %1$d)</string>
+  <string name="camera_error_open_camera">Kan de camera niet openen: %1$s</string>
+  <string name="camera_error_start_preview">Kan het voorbeeld niet starten: %1$s</string>
+  <string name="camera_error_configure_camera">Kan de camera niet configureren. Deze combinatie van lens en formaat wordt mogelijk niet ondersteund; kies een ander formaat.</string>
+  <string name="camera_error_create_session">Kan geen camerasessie maken: %1$s</string>
+  <string name="camera_error_focus">Scherpstellen mislukt: %1$s</string>
+  <string name="camera_error_capture_code">Foto maken mislukt (code %1$d)</string>
+  <string name="camera_error_take_photo">Kan geen foto maken: %1$s</string>
+  <string name="camera_error_read_frame">Kan het camerabeeld niet lezen: %1$s</string>
+  <string name="camera_error_start_processing">Kan de fotoverwerking niet starten: %1$s</string>
+  <string name="camera_error_process_document">Kan het document niet verwerken: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · achtergrond niet opgeschoond"</string>
+  <string name="camera_status_size_target_missed">"gewenste grootte niet gehaald · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Te weinig geheugen om te scannen · origineel beeld zonder bijsnijden opgeslagen</string>
+  <string name="camera_status_scan_failed">Scannen mislukt · origineel beeld zonder bijsnijden opgeslagen</string>
+  <string name="camera_error_memory_photo">Te weinig geheugen voor de foto. Het bestand is niet opgeslagen.</string>
+  <string name="camera_pdf_decode_failed">Kan de camera-afbeelding niet decoderen voor PDF</string>
+  <string name="camera_pdf_bitmap_failed">Kan de bitmap van de PDF-pagina niet voorbereiden</string>
+  <string name="camera_status_paper_cleaned">" · achtergrond egaal gemaakt"</string>
+  <string name="camera_status_pdf_page">PDF-pagina %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Kan de fotomap niet openen</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Kan de foto niet verwerken: %1$s</string>
+  <string name="camera_android_version_required">vereist een nieuwere Android-versie</string>
+  <string name="camera_pdf_page_count">Pagina’s in document: %1$d</string>
+  <string name="camera_pdf_finalizing">PDF maken…</string>
+  <string name="camera_pdf_finish">PDF voltooien</string>
+  <string name="camera_hide_settings">Camera-instellingen verbergen</string>
+  <string name="camera_show_settings">Camera-instellingen tonen</string>
+  <string name="camera_stamp_enabled">Tekst: aan</string>
+  <string name="camera_stamp_disabled">Tekst: uit</string>
+  <string name="camera_no_cameras">Geen camera’s gevonden</string>
+  <string name="camera_flash_enabled">Flits: aan</string>
+  <string name="camera_flash_disabled">Flits: uit</string>
+  <string name="camera_crop_label">, bijsnijden</string>
+  <string name="camera_photo_size">Foto: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Opname %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF-pagina</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Auto: %1$s · kleine tekst %2$s px</string>
+  <string name="camera_auto_profile_default">Auto: tekst in het groene kader wordt geanalyseerd · standaardprofiel: Standaard</string>
+  <string name="camera_photo_folder_label">Fotomap: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF-map: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Geen fotomap gekozen: open de instellingen van Persistor</string>
+  <string name="camera_pdf_folder_not_selected">Geen PDF-map gekozen: open de instellingen van Persistor</string>
+  <string name="camera_saved_count">Opgeslagen: %1$s · totaal: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Oriëntatievergrendeling aan</string>
+  <string name="camera_orientation_lock_disabled">Oriëntatievergrendeling uit</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Alle %1$d tijdelijke pagina’s worden verwijderd. Er wordt geen PDF gemaakt.</string>
+  <string name="camera_pdf_exit_message">Het document heeft %1$d pagina’s. Sla het op of verwijder het concept voordat u afsluit.</string>
+  <string name="camera_caption_font_size">Tekengrootte: %1$d sp</string>
+  <string name="camera_position_top_left">Linksboven</string>
+  <string name="camera_position_top_center">Midden boven</string>
+  <string name="camera_position_top_right">Rechtsboven</string>
+  <string name="camera_position_center_left">Midden links</string>
+  <string name="camera_position_center">Midden</string>
+  <string name="camera_position_center_right">Midden rechts</string>
+  <string name="camera_position_bottom_left">Linksonder</string>
+  <string name="camera_position_bottom_center">Midden onder</string>
+  <string name="camera_position_bottom_right">Rechtsonder</string>
+  <string name="camera_lens_type_ultrawide">ultragroothoek</string>
+  <string name="camera_lens_type_main">hoofd</string>
+  <string name="camera_lens_type_tele">tele</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · logische camera"</string>
+  <string name="camera_on">AAN</string>
+  <string name="camera_off">UIT</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Licht</string>
+  <string name="theme_dark" formatted="false">Donker</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Android 10+ en een ondersteunde HEVC-codec vereist.</string>
+  <string name="format_hint_avif" formatted="false">Android 14+ en een ondersteunde AV1-codec vereist.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">De uitvoer is .jxl; de bibliotheek van de app controleert dit, maar galerijen en oudere viewers kunnen het bestand mogelijk niet openen.</string>
+  <string name="format_hint_ssim" formatted="false">Bij kleurformaten wordt de kwaliteit met SSIM gekozen; het resultaat hangt af van de codec.</string>
+  <string name="timer_permission_status" formatted="false">Meldingen: %1$s · exacte wekker: %2$s · venster op vergrendelscherm: %3$s</string>
+  <string name="permission_allowed" formatted="false">toegestaan</string>
+  <string name="permission_denied" formatted="false">niet toegestaan</string>
+  <string name="preview_pdf_page" formatted="false">Pagina %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Vorig bestand</string>
+  <string name="preview_next_file" formatted="false">Volgend bestand</string>
+  <string name="preview_pdf_low_memory" formatted="false">Te weinig geheugen om deze pagina te tonen</string>
+  <string name="preview_pdf_open_failed" formatted="false">Kan de PDF niet openen</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF-pagina</string>
+  <string name="notification_processing_title" formatted="false">Persistor: bezig</string>
+  <string name="notification_ready_title" formatted="false">Gereed: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, bestanden: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Verwerkingsfout</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · verwerking over</string>
+  <string name="notification_alarm_text" formatted="false">Alle bestanden worden verwerkt. Tik op Annuleren om de timer te stoppen.</string>
+  <string name="camera_pdf_g4">PDF: Z/W G4</string>
+  <string name="camera_logs">Cameralogboeken</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">Z/W: max. beeld %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF-instellingen</string>
+  <string name="camera_bw_g4_label">Zwart-witdocument (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Originelen verwijderen staat aan: de timer verwijdert bronnen pas nadat het archief is gecontroleerd.</string>
+  <string name="timer_originals_disabled">Originelen verwijderen staat uit; de timer gebruikt de instelling van het startmoment.</string>
+  <string name="subject_default">Documenten {date}</string>
+  <string name="processing_copy_pdf">PDF kopiëren</string>
+  <string name="processing_compress">Compressie</string>
+  <string name="camera_pdf_page_limit">Limiet van %1$d pagina’s in één PDF bereikt</string>
+  <string name="camera_pdf_size_limit">Deze pagina zou de PDF-limiet van 256 MB overschrijden</string>
+  <string name="camera_pdf_page_added">Pagina aan PDF toegevoegd · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Pagina aan PDF toegevoegd</string>
+  <string name="camera_pdf_memory_encoding">Te weinig geheugen om de PDF-pagina te coderen.</string>
+  <string name="camera_pdf_save_failed">Kan PDF niet opslaan: %1$s</string>
+  <string name="camera_wait_page_processing">Wacht tot de PDF-pagina is verwerkt.</string>
+  <string name="camera_wait_capture_processing">Wacht tot de opname is opgeslagen.</string>
+  <string name="camera_pdf_build_memory">Te weinig geheugen voor de PDF. De pagina’s zijn als concept bewaard.</string>
+  <string name="archive_notification_unavailable">Het archief kan niet meer vanuit de melding worden verzonden. U vindt het in de ZIP-map.</string>
+  <string name="timer_schedule_failed">Kan de verwerking niet plannen</string>
+  <string name="delete_file_failed">Kan %1$s niet verwijderen</string>
+  <string name="stats_archive_name">Archief: %1$s</string>
+  <string name="stats_file_count">Bestanden: %1$d</string>
+  <string name="stats_size_change">Vóór: %1$s → archief: %2$s</string>
+  <string name="stats_deleted_originals">Verwijderde originelen: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Het archief is groter dan 17 MB; Gmail kan het weigeren.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Starten…</string>
+  <string name="processing_scheduled_preparing">Geplande verwerking voorbereiden…</string>
+  <string name="processing_create_archive">Archief maken…</string>
+  <string name="processing_verify_archive">Archief controleren…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Geen bestanden om te verwerken.</string>
+  <string name="processing_folder_access_failed">Kan niet schrijven naar de uitvoer- of archiefmap. Kies beide opnieuw bij Instellingen.</string>
+  <string name="processing_create_folder_failed">Kan de uitvoermap niet maken.</string>
+  <string name="processing_create_file_failed">Kan het uitvoerbestand niet maken.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: al optimaal; ongewijzigd gekopieerd.</string>
+  <string name="processing_warning_ssim">%1$s: gewenste SSIM niet gehaald; kwaliteit 95 gebruikt.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Geen uitvoermap gekozen.</string>
+  <string name="processing_archive_folder_missing">Geen ZIP-archiefmap gekozen.</string>
+  <string name="processing_channel_progress">Bezig met verwerken</string>
+  <string name="processing_channel_result">Resultaat van de verwerking</string>
+  <string name="timer_error_notifications">Sta meldingen van Persistor toe voor de aftelling op het vergrendelscherm.</string>
+  <string name="timer_error_exact_alarm">Sta exacte wekkers toe om verwerking te plannen.</string>
+  <string name="timer_error_save_schedule">Kan de planning niet opslaan.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Kan de aftelling niet starten. Controleer de rechten van de timer.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">De verwerking loopt al; de geplande uitvoering is geannuleerd.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">De wekkerservice is niet beschikbaar.</string>
+  <string name="timer_channel_title">Verwerkingstimer</string>
+  <string name="timer_channel_description">Aftelling die u kunt annuleren vóór automatische verwerking.</string>
+  <string name="timer_stopped_title">Persistor: timer gestopt</string>
+  <string name="camera_error_size_list_unavailable">De camera gaf geen beschikbare formaten door.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">De camera heeft geen JPEG-formaten.</string>
+  <string name="camera_error_preview_sizes_unavailable">De camera heeft geen voorbeeldformaten.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Ongeldige PDF-modus.</string>
+  <string name="camera_pdf_folder_open_failed">Kan de PDF-map niet openen.</string>
+  <string name="camera_pdf_create_failed">Kan geen PDF maken in de gekozen map.</string>
+  <string name="camera_pdf_file_open_failed">Kan de PDF niet openen om te schrijven.</string>
+  <string name="email_send_archive">Archief verzenden</string>
+  <string name="camera_log_capture_started">Opname gestart</string>
+  <string name="camera_log_capture_metadata">Modus: %1$s · PDF-stijl: %2$s · OpenCV geladen: %3$s · formaat: %4$s</string>
+  <string name="camera_log_focus_started">Autofocus gestart; hoek: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Camera of opnamesessie niet beschikbaar.</string>
+  <string name="camera_log_capture_failed">Opname mislukt, code: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader gaf geen beeld terug.</string>
+  <string name="camera_log_read_frame_failed">Kan het beeld niet lezen: %1$s</string>
+  <string name="camera_log_frame_received">Beeld ontvangen: %1$d bytes</string>
+  <string name="camera_log_processing_start_failed">Kan de verwerking niet starten: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">Voorbereiden van de bitmap van de PDF-pagina gestart.</string>
+  <string name="camera_log_pdf_bitmap_ready">Bitmap van de PDF-pagina gereed: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Opnamestap voltooid in %1$d ms.</string>
+  <string name="camera_log_photo_processing_started">Fotoverwerking gestart.</string>
+  <string name="camera_log_photo_saved">Foto opgeslagen: %1$d bytes; verwerking duurde %2$d ms.</string>
+  <string name="camera_log_memory_error">Te weinig geheugen: %1$s</string>
+  <string name="camera_log_processing_error">Verwerkingsfout: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Geen fotomap gekozen.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Kan bestand %1$s niet openen om te schrijven.</string>
+  <string name="camera_log_pdf_page_encoding_started">Coderen van PDF-pagina gestart (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF-pagina gecodeerd: %1$d bytes, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Samenstellen van PDF met één pagina gestart.</string>
+  <string name="camera_log_pdf_saved">PDF opgeslagen: %1$s, %2$d bytes; samenstellen en opslaan %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Pagina toegevoegd aan PDF met meerdere pagina’s: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">Te weinig geheugen om de PDF te coderen.</string>
+  <string name="camera_log_pdf_page_save_failed">Kan PDF-pagina niet opslaan: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF-concept verwijderd; pagina’s: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Samenstellen van PDF met meerdere pagina’s gestart; pagina’s: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">PDF met meerdere pagina’s opgeslagen: %1$s, %2$d bytes, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Te weinig geheugen om de PDF met meerdere pagina’s samen te stellen.</string>
+  <string name="camera_log_multipage_pdf_save_failed">Kan PDF met meerdere pagina’s niet opslaan: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">Z/W-PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Kan het gekozen bestand niet openen</string>
+  <string name="x_copy_all">Alles kopiëren</string>
+  <string name="x_clear_all">Alles wissen</string>
+  <string name="x_zip_dir">onverwachte map in archief: %1$s</string>
+  <string name="x_zip_extra">onverwacht of onbekend bestand %1$s</string>
+  <string name="x_zip_dup">dubbel bestand %1$s</string>
+  <string name="x_zip_size">grootte van %1$s: verwacht %2$s, gekregen %3$s</string>
+  <string name="x_zip_header">grootte in ZIP-header klopt niet voor %1$s</string>
+  <string name="x_zip_crc">CRC klopt niet voor %1$s</string>
+  <string name="x_zip_read">leesfout ZIP/CRC: %1$s</string>
+  <string name="x_zip_missing">ontbreekt in archief: %1$s</string>
+  <string name="x_pick_pdf_folder">Kies een map om de PDF op te slaan.</string>
+  <string name="x_bw_auto">Automatische resolutie voor Z/W</string>
+  <string name="x_resolution">Resolutie: %1$s · %2$s px</string>
+  <string name="x_hide">Verbergen</string>
+  <string name="x_no_cameras">geen camera’s</string>
+  <string name="x_bw_auto_line">Z/W-PDF: auto · %1$s · %2$s px</string>
+  <string name="x_bw_line">Z/W-PDF: %1$s · %2$s px</string>
+  <string name="x_stay">Blijven</string>
+  <string name="x_bw_desc">OpenCV-Otsu, auto/handmatig 1200–2400 px op de lange zijde; 1-bits CCITT G4-pagina.</string>
+  <string name="x_matrix">Matrix-logboek op vergrendelscherm</string>
+  <string name="x_matrix_hint">Als de telefoon vergrendeld is, verschijnt na het aftellen het verwerkingslogboek. Daarna keert het vergrendelscherm terug.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF’s worden ongewijzigd gearchiveerd.</string>
+  <string name="x_pdf_empty">De PDF heeft geen pagina’s</string>
+  <string name="x_pdf_decode">Kan de foto niet decoderen voor PDF</string>
+  <string name="x_pdf_codec">De codec gaf geen geldige JPEG</string>
+  <string name="x_pdf_page_jpeg">Android JPEG kon de PDF-pagina niet comprimeren</string>
+  <string name="x_pdf_ssim_range">Gewenste SSIM moet 0,90–0,99 zijn</string>
+  <string name="x_pdf_tmp">Kan geen tijdelijke PDF-map maken</string>
+  <string name="x_pdf_open">Kan PDF %1$s niet openen</string>
+  <string name="x_pdf_pages">De PDF heeft %1$s pagina’s; maximaal %2$s ondersteund</string>
+  <string name="x_pdf_check">Kan de JPEG-pagina niet controleren</string>
+  <string name="x_pdf_bad_size">Ongeldig formaat van PDF-pagina</string>
+  <string name="x_read_photo">Kan de foto niet lezen</string>
+  <string name="x_stamp_decode">Kan de foto niet decoderen voor de tekst</string>
+  <string name="x_stamp_prepare">Kan de foto niet voorbereiden voor de tekst</string>
+  <string name="x_stamp_save">Kan de foto met tekst niet opslaan</string>
+  <string name="x_form_fail">Kan het afbeeldingsbestand niet maken</string>
+  <string name="x_bitmap_fail">Kan de bitmap niet voorbereiden</string>
+  <string name="x_create_file_named">Kan bestand %1$s niet maken</string>
+  <string name="x_timer_log">Logboek van de timer</string>
+  <string name="x_alarm_hint">De verwerking begint na het aftellen. Tik op Annuleren om te stoppen. Is volledig scherm niet beschikbaar, open dan de melding.</string>
+  <string name="x_wait_log">Wachten op het verwerkingslogboek...</string>
+  <string name="x_matrix_closed">Matrix-scherm gesloten na voltooiing</string>
+  <string name="x_fgs_start">Voorgrondservice starten</string>
+  <string name="x_fgs_log_fail">Kan het servicelogboek niet maken</string>
+  <string name="x_prepare_fail">Kan de verwerking niet voorbereiden: %1$s</string>
+  <string name="x_error">Fout: %1$s</string>
+  <string name="x_no_supported">Geen ondersteunde bestanden in de gekozen mappen</string>
+  <string name="x_of">%1$s · %2$s van %3$s</string>
+  <string name="x_run_start">Verwerking gestart: bestanden=%1$s</string>
+  <string name="x_stage">Fase: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Klaar: ZIP=%1$s, grootte=%2$s bytes, bestanden=%3$s, tijd=%4$sms</string>
+  <string name="x_run_err">Verwerking mislukt: %1$s; tijd=%2$sms</string>
+  <string name="x_run_cancel">Verwerking geannuleerd; tijd=%1$sms</string>
+  <string name="x_settings_log">Instellingen: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Resultatenmap gemaakt: %1$s</string>
+  <string name="x_pdf_log">PDF ongewijzigd gekopieerd: %1$s → %2$s, grootte=%3$s bytes</string>
+  <string name="x_img_log">Processor: afbeelding %1$s gecodeerd, grootte=%2$s bytes, formaat=%3$s, tijd=%4$sms</string>
+  <string name="x_write_in">Kan %1$s niet maken in map %2$s</string>
+  <string name="x_write">Kan %1$s niet schrijven</string>
+  <string name="x_zip_create">Kan archief %1$s niet maken</string>
+  <string name="x_zip_write">Kan archief %1$s niet schrijven</string>
+  <string name="x_zip_input">Kan %1$s niet lezen voor het archief</string>
+  <string name="x_zip_made">ZIP gemaakt: %1$s, grootte=%2$s bytes, tijd=%3$sms</string>
+  <string name="x_zip_check_open">Kan het archief niet openen voor controle</string>
+  <string name="x_zip_bad">ZIP-controle mislukt: %1$s</string>
+  <string name="x_zip_bad_long">Archiefcontrole mislukt: %1$s. Originelen zijn niet gewijzigd; de gecomprimeerde bestanden staan nog in %2$s.</string>
+  <string name="x_zip_ok">ZIP/CRC gecontroleerd in %1$sms</string>
+  <string name="x_cleanup">Opruimen klaar: resultatenmap verwijderd=%1$s, originelen verwijderd=%2$s</string>
+  <string name="x_open">Kan %1$s niet openen</string>
+  <string name="x_empty">%1$s is leeg</string>
+  <string name="x_read">Kan %1$s niet lezen</string>
+  <string name="x_mem_untouched">Te weinig geheugen. Originelen zijn niet gewijzigd.</string>
+  <string name="x_err_untouched">Fout: %1$s. Originelen zijn niet gewijzigd.</string>
+  <string name="x_service_fail">Kan de verwerking niet starten: %1$s. Open Persistor en controleer de mappen.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Richting: "</string>
+  <string name="x_hw">"HW-niveau: "</string>
+  <string name="x_caps">"Mogelijkheden: "</string>
+  <string name="x_focal">"Brandpuntsafstand, mm: "</string>
+  <string name="x_sensor" formatted="false">Sensor, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (equiv. ≈%.0f mm)"</string>
+  <string name="x_flash">"Flits: "</string>
+  <string name="x_jpeg_big">"Grootste JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, maximale resolutie: "</string>
+  <string name="x_no">geen</string>
+  <string name="x_nr">"Ruisonderdrukking: "</string>
+  <string name="x_edge">"Randverscherping: "</string>
+  <string name="x_aber">"Chromatische aberratie: "</string>
+  <string name="x_af">"Autofocus: "</string>
+  <string name="x_ois">"Stabilisatie (OIS): "</string>
+  <string name="cat_folders">Mappen</string>
+  <string name="cat_compression">Compressie</string>
+  <string name="cat_timer">Timer</string>
+  <string name="cat_mail">E-mail</string>
+  <string name="cat_appearance">Weergave</string>
+  <string name="cat_mode">Modus en formaat</string>
+  <string name="cat_scan">Documenten scannen</string>
+  <string name="cat_camera">Lens en tekst</string>
+  <string name="cat_pdf_draft">PDF-concept</string>
+  <string name="cat_info">Resolutie en info</string>
+  <string name="camera_settings_title">Camera-instellingen</string>
+  <string name="search_settings">Zoeken in instellingen</string>
+  <string name="select_files">Selecteren</string>
+  <string name="photo_count">Foto’s: %1$s</string>
+  <string name="about_title">Over</string>
+  <string name="about_text">Persistor is een app om documenten in het veld te scannen. De app gebruikt geavanceerde technologie om beelden te maken en na te bewerken, pakt ze in een archief en laat u dit per e-mail verzenden.</string>
+  <string name="about_developer">Ontwikkelaar: Oleg Spivakov (Spealberg1969), Kyiv, Oekraïne, 2026.</string>
+  <string name="about_site">Website:</string>
+  <string name="about_email">E-mail:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

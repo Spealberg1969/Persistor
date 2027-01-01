@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Өңдеу журналдары</string>
+  <string name="log_save_all">Барлығын сақтау</string>
+  <string name="log_empty">Әзірге журнал жоқ.</string>
+  <string name="log_save">Сақтау</string>
+  <string name="log_clear_title">Барлық журналды тазалау керек пе?</string>
+  <string name="log_clear_confirmation">%1$s журнал файлы жойылады.</string>
+  <string name="log_saved">Журнал сақталды</string>
+  <string name="log_save_failed">Журнал сақталмады: %1$s</string>
+  <string name="log_copied">Көшірілді</string>
+  <string name="log_clear_failed">Журналдар тазаланбады: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">%1$s журнал файлын жасау мүмкін болмады</string>
+  <string name="log_latest_missing">Matrix экранының нәтижесіне %1$s журналы жоқ</string>
+  <string name="log_delete_failed">%1$s журнал файлын жою мүмкін болмады</string>
+  <string name="log_directory_failed">%1$s журнал қалтасын жасау мүмкін болмады</string>
+  <string name="choose_language">Тілді таңдаңыз</string>
+  <string name="language_setting">Тіл</string>
+  <string name="settings">Параметрлер</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Статистика</string>
+  <string name="source_folders">Бастапқы қалталар</string>
+  <string name="remove">Алып тастау</string>
+  <string name="add_folder">+ Қалта қосу</string>
+  <string name="capture_folders">Түсіру қалталары</string>
+  <string name="camera_photo_folder">Камера фотолары (JPEG және басқа форматтар)</string>
+  <string name="camera_pdf_folder">Камераның PDF түсірілімдері</string>
+  <string name="camera_folders_hint">Бұл қалталар қарау және өңдеу тізіміне автоматты түрде қосылады.</string>
+  <string name="compressed_folder">Сығылған файлдар (ішінде күні бар қалта жасалады)</string>
+  <string name="zip_folder">ZIP қалтасы</string>
+  <string name="image_format">Сурет форматы</string>
+  <string name="no_files">Файл жоқ. Қалта таңдау үшін параметрлерді ашыңыз.</string>
+  <string name="process_background">Өңдеу фонда жүргенде қолданбаны жиюға болады</string>
+  <string name="select_all">Барлығын таңдау</string>
+  <string name="deselect_all">Таңдауды алу</string>
+  <string name="process_selected">Өңдеу (%1$d)</string>
+  <string name="choose_folder">Таңдау</string>
+  <string name="not_selected">Таңдалмаған</string>
+  <string name="back">← Артқа</string>
+  <string name="cancel">Бас тарту</string>
+  <string name="delete">Жою</string>
+  <string name="delete_file_title">Файлды жою керек пе?</string>
+  <string name="delete_file_message">%1$s қалтадан жойылады.</string>
+  <string name="clear">Тазалау</string>
+  <string name="close">Жабу</string>
+  <string name="target_ssim">Фото үшін мақсатты SSIM сапасы: %1$.2f</string>
+  <string name="timer_scheduled">Жоспарланды: %1$s</string>
+  <string name="timer_countdown">Кері санақ: өңдеу %1$d с кейін басталады</string>
+  <string name="file_count">Файлдар (сурет және PDF): %1$d, таңдалды: %2$d</string>
+  <string name="only_jpeg">Тек JPEG (%1$d)</string>
+  <string name="only_pdf">Тек PDF (%1$d)</string>
+  <string name="archive_stats">Мұрағаттар: %1$d · жалпы көлемі: %2$s · Gmail арқылы жіберілді: %3$d</string>
+  <string name="archive_size">Көлемі: %1$s · фото: %2$d</string>
+  <string name="archive_recipient">Кімге: %1$s</string>
+  <string name="gmail_opened_at">Gmail ашылды: %1$s</string>
+  <string name="gmail_not_sent">Gmail-ге жіберілмеген</string>
+  <string name="recipient_not_specified">Көрсетілмеген</string>
+  <string name="choose_time">Уақытты таңдау</string>
+  <string name="change_time">Уақытты өзгерту</string>
+  <string name="allow_lock_screen">Құлып экранында көрсетуге рұқсат беру</string>
+  <string name="request_missing_permissions">Жетіспейтін рұқсаттарды сұрау</string>
+  <string name="email_subject_hint" formatted="false">Хат тақырыбы ({date} = мұрағат күні)</string>
+  <string name="error_title">Қате</string>
+  <string name="countdown_title">Автоматты өңдеу</string>
+  <string name="countdown_starts_in">Басталуына</string>
+  <string name="countdown_seconds">секунд</string>
+  <string name="countdown_cancel">Іске қосуды болдырмау</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM дайын мәндері</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Мұрағаттаудан кейін сығылған файлдар қалтасын жою</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Сәтті мұрағаттаудан кейін түпнұсқа фото мен PDF-терді жою</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Өңдеуді таймермен бастау</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Жергілікті уақыт бойынша бір реттік іске қосу. Уақыты келгенде болдырмауға болатын 10 секундтық санақ шығады, содан кейін барлық файл өңделіп, ZIP жасалады.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Таймер орнатылмаған</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Толық экран рұқсаты болса, санақ құлып экранының үстінде көрініп, экранды оятады. Android не дүкен бұған тыйым салса, кәдімгі хабарландыру шығады; оның көрінуі құлып экранының параметрлеріне де байланысты.</string>
+  <string name="ui_theme" formatted="false">Тақырып</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Поштамен жіберу (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Алушының email мекенжайы</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Мұрағаттаудан кейін Gmail ашу</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">JPEG түймесі .jpg/.jpeg файлдарын таңдайды; басқа суреттерді жеке не барлық файлмен бірге белгілеуге болады.</string>
+  <string name="ui_delete_source_files" formatted="false">Бастапқы файлдарды жою керек пе?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Мұрағат жасалып тексерілгеннен кейін түпнұсқа суреттер мен PDF-тер біржола жойылады.</string>
+  <string name="ui_continue" formatted="false">Жалғастыру</string>
+  <string name="ui_send_to_gmail" formatted="false">Gmail-ге жіберу</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Әзірге бос. Жазбалар алғашқы өңдеуден кейін шығады.</string>
+  <string name="ui_clear_statistics" formatted="false">Статистиканы тазалау керек пе?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Барлық жазба жойылады. Мұрағаттардың өзіне тиіспейді.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Ажыратымдылықты автоматты таңдау</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Қағаз фоны тазартылуда</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">PDF сеансының шегіне жетті. Құжатты аяқтаңыз не нобайды өшіріңіз.</string>
+  <string name="ui_reset" formatted="false">Қалпына келтіру</string>
+  <string name="ui_diagnostics" formatted="false">Диагностика</string>
+  <string name="ui_focus_manual" formatted="false">Фокус: қолмен ✕</string>
+  <string name="ui_camera_quality" formatted="false">Камера сапасы</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Жақтау ішінде құжат. Төменгі оң бұрыш ортадан масштабтайды; төменгі белгі биіктікті өзгертеді.</string>
+  <string name="ui_camera_permission_required" formatted="false">Камера рұқсаты қажет</string>
+  <string name="ui_delete_draft_pdf" formatted="false">PDF нобайын жою керек пе?</string>
+  <string name="ui_delete_pages" formatted="false">Беттерді жою</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF әлі сақталмаған</string>
+  <string name="ui_save_and_exit" formatted="false">Сақтап шығу</string>
+  <string name="ui_delete_and_exit" formatted="false">Жойып шығу</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Көпбетті PDF аяқталғанша параметрлер құлыпталған.</string>
+  <string name="ui_done" formatted="false">Дайын</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Фотодағы жазу</string>
+  <string name="ui_stamp_into_photo" formatted="false">Фотоға басу</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Қосулы болса, мәтін суреттің бөлігіне айналып, сығу мен жіберуден кейін де қалады.</string>
+  <string name="ui_date_and_time" formatted="false">Күні мен уақыты</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Аты мен тегін қосу</string>
+  <string name="ui_first_and_last_name" formatted="false">Аты мен тегі</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Аты құрылғыда сақталады; жазу қосулы болса, фотода көрінеді.</string>
+  <string name="ui_location" formatted="false">Орналасуы</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Параметрлер кірістірілген камераның жаңа фотоларына қолданылады.</string>
+  <string name="ui_image_resolution" formatted="false">Сурет ажыратымдылығы</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Өз өлшемі… (кез келген арақатынас)</string>
+  <string name="ui_custom_size" formatted="false">Өз өлшемі</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Кадр ортасынан қажетті арақатынаспен қиылып, кішірейтіледі. Кадрдағыдан артық алу мүмкін емес.</string>
+  <string name="ui_width" formatted="false">Ені</string>
+  <string name="ui_height" formatted="false">Биіктігі</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Пропорциялар (ұзын жағы сақталады):</string>
+  <string name="ui_apply" formatted="false">Қолдану</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Сырғыту: ауыстыру · екі рет түрту: үлкейту</string>
+  <string name="ui_delete_the_photo" formatted="false">Фотоны жою керек пе?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Файл қалтадан жойылады.</string>
+  <string name="ui_copy" formatted="false">Көшіру</string>
+  <string name="ui_camera_diagnostics" formatted="false">Камера диагностикасы</string>
+  <string name="ui_page" formatted="false">Бет ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Бет</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Файлдарды ауыстыру үшін сырғытыңыз · үлкейту үшін екі рет түртіңіз</string>
+  <string name="camera_mode_label">Режим: %1$s</string>
+  <string name="camera_mode_photo">Фото</string>
+  <string name="camera_mode_pdf_single">PDF · 1 бет</string>
+  <string name="camera_mode_pdf_multi">PDF · бірнеше бет</string>
+  <string name="camera_scan_enabled">Сканерлеу: қосулы</string>
+  <string name="camera_scan_disabled">Сканерлеу: өшірулі</string>
+  <string name="camera_profile_label">Профиль: %1$s</string>
+  <string name="camera_profile_screen">Экран · 1000 px / 200 КБ</string>
+  <string name="camera_profile_screen_short">Экран</string>
+  <string name="camera_profile_standard">Қалыпты · 1600 px / 450 КБ</string>
+  <string name="camera_profile_standard_short">Қалыпты</string>
+  <string name="camera_profile_print">Басып шығару · 2400 px / 1,2 МБ</string>
+  <string name="camera_profile_print_short">Басып шығару</string>
+  <string name="camera_format_label">Формат: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">Шығынды WebP</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">%1$s үшін суретті декодтау мүмкін болмады</string>
+  <string name="camera_error_prepare_format">%1$s үшін суретті дайындау мүмкін болмады</string>
+  <string name="diag_device">Құрылғы: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Камералар (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ физикалық камера %1$s (ID %2$s ішінде)"</string>
+  <string name="diag_hidden_check">--- Жасырын ID 2–9 тексерілуде ---</string>
+  <string name="diag_hidden_id">ЖАСЫРЫН ID %1$s</string>
+  <string name="diag_no_hidden_cameras">Жасырын камера табылмады.</string>
+  <string name="diag_no_data">дерек жоқ</string>
+  <string name="diag_unavailable">%1$s: қолжетімсіз (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">алдыңғы</string>
+  <string name="diag_facing_rear">артқы</string>
+  <string name="diag_facing_external">сыртқы</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Белсенді аймақ: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Сенсор бағыты: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Камера қатесі (код %1$d)</string>
+  <string name="camera_error_open_camera">Камера ашылмады: %1$s</string>
+  <string name="camera_error_start_preview">Алдын ала қарау басталмады: %1$s</string>
+  <string name="camera_error_configure_camera">Камераны баптау мүмкін болмады. Бұл объектив пен өлшемге қолдау болмауы мүмкін; басқа өлшем таңдаңыз.</string>
+  <string name="camera_error_create_session">Камера сеансы жасалмады: %1$s</string>
+  <string name="camera_error_focus">Фокустау мүмкін болмады: %1$s</string>
+  <string name="camera_error_capture_code">Суретке түсіру сәтсіз (код %1$d)</string>
+  <string name="camera_error_take_photo">Фото түсірілмеді: %1$s</string>
+  <string name="camera_error_read_frame">Камера кадры оқылмады: %1$s</string>
+  <string name="camera_error_start_processing">Фотоны өңдеу басталмады: %1$s</string>
+  <string name="camera_error_process_document">Құжат өңделмеді: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · фон тазартылмаған"</string>
+  <string name="camera_status_size_target_missed">"мақсатты көлемге жетпеді · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d КБ · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Сканерлеуге жад жетпеді · түпнұсқа кадр қиылмай сақталды</string>
+  <string name="camera_status_scan_failed">Сканерлеу сәтсіз · түпнұсқа кадр қиылмай сақталды</string>
+  <string name="camera_error_memory_photo">Фотоны өңдеуге жад жетпеді. Файл сақталмады.</string>
+  <string name="camera_pdf_decode_failed">PDF үшін камера суретін декодтау мүмкін болмады</string>
+  <string name="camera_pdf_bitmap_failed">PDF бетінің растрын дайындау мүмкін болмады</string>
+  <string name="camera_status_paper_cleaned">" · фон тегістелді"</string>
+  <string name="camera_status_pdf_page">PDF беті %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Фото қалтасы ашылмады</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Фото өңделмеді: %1$s</string>
+  <string name="camera_android_version_required">Android-тың жаңарақ нұсқасы қажет</string>
+  <string name="camera_pdf_page_count">Құжаттағы бет саны: %1$d</string>
+  <string name="camera_pdf_finalizing">PDF жасалуда…</string>
+  <string name="camera_pdf_finish">PDF аяқтау</string>
+  <string name="camera_hide_settings">Камера параметрлерін жасыру</string>
+  <string name="camera_show_settings">Камера параметрлерін көрсету</string>
+  <string name="camera_stamp_enabled">Жазу: қосулы</string>
+  <string name="camera_stamp_disabled">Жазу: өшірулі</string>
+  <string name="camera_no_cameras">Камера табылмады</string>
+  <string name="camera_flash_enabled">Жарқыл: қосулы</string>
+  <string name="camera_flash_disabled">Жарқыл: өшірулі</string>
+  <string name="camera_crop_label">, қию</string>
+  <string name="camera_photo_size">Фото: %1$d×%2$d (%3$s Мп%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Кадр %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF беті</string>
+  <string name="camera_max_file_size">≤%1$d КБ</string>
+  <string name="camera_auto_profile_estimate">Авто: %1$s · ұсақ мәтін %2$s px</string>
+  <string name="camera_auto_profile_default">Авто: жасыл жақтаудағы мәтін талдануда · әдепкі профиль: Қалыпты</string>
+  <string name="camera_photo_folder_label">Фото қалтасы: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF қалтасы: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Фото қалтасы таңдалмаған: Persistor параметрлерін ашыңыз</string>
+  <string name="camera_pdf_folder_not_selected">PDF қалтасы таңдалмаған: Persistor параметрлерін ашыңыз</string>
+  <string name="camera_saved_count">Сақталды: %1$s · барлығы: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Бағыт құлпы қосулы</string>
+  <string name="camera_orientation_lock_disabled">Бағыт құлпы өшірулі</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Барлық уақытша бет (%1$d) жойылады. PDF жасалмайды.</string>
+  <string name="camera_pdf_exit_message">Құжатта %1$d бет бар. Шығар алдында сақтаңыз не нобайды жойыңыз.</string>
+  <string name="camera_caption_font_size">Қаріп өлшемі: %1$d sp</string>
+  <string name="camera_position_top_left">Жоғарғы сол</string>
+  <string name="camera_position_top_center">Жоғарғы орта</string>
+  <string name="camera_position_top_right">Жоғарғы оң</string>
+  <string name="camera_position_center_left">Орта сол</string>
+  <string name="camera_position_center">Ортасы</string>
+  <string name="camera_position_center_right">Орта оң</string>
+  <string name="camera_position_bottom_left">Төменгі сол</string>
+  <string name="camera_position_bottom_center">Төменгі орта</string>
+  <string name="camera_position_bottom_right">Төменгі оң</string>
+  <string name="camera_lens_type_ultrawide">ультра кең</string>
+  <string name="camera_lens_type_main">негізгі</string>
+  <string name="camera_lens_type_tele">телефото</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d мм, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · логикалық камера"</string>
+  <string name="camera_on">ҚОСУ</string>
+  <string name="camera_off">ӨШІРУ</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d КБ</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Жарық</string>
+  <string name="theme_dark" formatted="false">Қараңғы</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Android 10+ және қолдау көрсетілетін HEVC кодегі қажет.</string>
+  <string name="format_hint_avif" formatted="false">Android 14+ және қолдау көрсетілетін AV1 кодегі қажет.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Нәтиже — .jxl; қолданба кітапханасы тексереді, бірақ галереялар мен ескі бағдарламалар аша алмауы мүмкін.</string>
+  <string name="format_hint_ssim" formatted="false">Түрлі түсті форматтарда сапа SSIM бойынша таңдалады; нәтиже кодекке байланысты.</string>
+  <string name="timer_permission_status" formatted="false">Хабарландырулар: %1$s · дәл оятқыш: %2$s · құлып экранының терезесі: %3$s</string>
+  <string name="permission_allowed" formatted="false">рұқсат берілген</string>
+  <string name="permission_denied" formatted="false">рұқсат берілмеген</string>
+  <string name="preview_pdf_page" formatted="false">Бет %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Алдыңғы файл</string>
+  <string name="preview_next_file" formatted="false">Келесі файл</string>
+  <string name="preview_pdf_low_memory" formatted="false">Бетті қарауға жад жетпейді</string>
+  <string name="preview_pdf_open_failed" formatted="false">PDF ашылмады</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF беті</string>
+  <string name="notification_processing_title" formatted="false">Persistor: өңделуде</string>
+  <string name="notification_ready_title" formatted="false">Дайын: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, файл: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Өңдеу қатесі</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · өңдеуге дейін</string>
+  <string name="notification_alarm_text" formatted="false">Барлық файл өңделеді. Таймерді тоқтату үшін «Бас тарту» түймесін басыңыз.</string>
+  <string name="camera_pdf_g4">PDF: А/Қ G4</string>
+  <string name="camera_logs">Камера журналдары</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">А/Қ: ең үлкен кадр %1$d×%2$d (%3$s Мп%4$s)</string>
+  <string name="camera_pdf_settings">PDF параметрлері</string>
+  <string name="camera_bw_g4_label">Ақ-қара құжат (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Түпнұсқаны жою қосулы: таймер оларды тек мұрағат тексерілгеннен кейін жояды.</string>
+  <string name="timer_originals_disabled">Түпнұсқаны жою өшірулі; таймер іске қосылған сәттегі параметрді қолданады.</string>
+  <string name="subject_default">Құжаттар {date}</string>
+  <string name="processing_copy_pdf">PDF көшірілуде</string>
+  <string name="processing_compress">Сығу</string>
+  <string name="camera_pdf_page_limit">Бір PDF-те %1$d бет шегіне жетті</string>
+  <string name="camera_pdf_size_limit">Бұл бет PDF-тің 256 МБ шегінен асады</string>
+  <string name="camera_pdf_page_added">Бет PDF-ке қосылды · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Бет PDF-ке қосылды</string>
+  <string name="camera_pdf_memory_encoding">PDF бетін кодтауға жад жетпеді.</string>
+  <string name="camera_pdf_save_failed">PDF сақталмады: %1$s</string>
+  <string name="camera_wait_page_processing">PDF бетінің өңделуін күтіңіз.</string>
+  <string name="camera_wait_capture_processing">Ағымдағы кадрдың сақталуын күтіңіз.</string>
+  <string name="camera_pdf_build_memory">PDF үшін жад жетпеді. Беттер нобайда сақталды.</string>
+  <string name="archive_notification_unavailable">Мұрағатты енді хабарландырудан жіберу мүмкін емес. Оны ZIP қалтасынан табыңыз.</string>
+  <string name="timer_schedule_failed">Өңдеуді жоспарлау мүмкін болмады</string>
+  <string name="delete_file_failed">%1$s жойылмады</string>
+  <string name="stats_archive_name">Мұрағат: %1$s</string>
+  <string name="stats_file_count">Файлдар: %1$d</string>
+  <string name="stats_size_change">Бұрын: %1$s → мұрағат: %2$s</string>
+  <string name="stats_deleted_originals">Жойылған түпнұсқалар: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Мұрағат 17 МБ-тан үлкен; Gmail қабылдамауы мүмкін.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Басталуда…</string>
+  <string name="processing_scheduled_preparing">Жоспарланған өңдеу дайындалуда…</string>
+  <string name="processing_create_archive">Мұрағат жасалуда…</string>
+  <string name="processing_verify_archive">Мұрағат тексерілуде…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Өңдейтін файл жоқ.</string>
+  <string name="processing_folder_access_failed">Нәтиже не мұрағат қалтасына жазу мүмкін емес. Параметрлерде екеуін қайта таңдаңыз.</string>
+  <string name="processing_create_folder_failed">Нәтиже қалтасы жасалмады.</string>
+  <string name="processing_create_file_failed">Нәтиже файлы жасалмады.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: оңтайлы күйде, өзгеріссіз көшірілді.</string>
+  <string name="processing_warning_ssim">%1$s: мақсатты SSIM-ге жетпеді, 95 сапасы қолданылды.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Нәтиже қалтасы таңдалмаған.</string>
+  <string name="processing_archive_folder_missing">ZIP мұрағат қалтасы таңдалмаған.</string>
+  <string name="processing_channel_progress">Өңделуде</string>
+  <string name="processing_channel_result">Өңдеу нәтижесі</string>
+  <string name="timer_error_notifications">Құлып экранындағы санақ үшін Persistor хабарландыруларына рұқсат беріңіз.</string>
+  <string name="timer_error_exact_alarm">Өңдеуді жоспарлау үшін дәл оятқыштарға рұқсат беріңіз.</string>
+  <string name="timer_error_save_schedule">Кесте сақталмады.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Санақ басталмады. Таймер рұқсаттарын тексеріңіз.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Өңдеу жүріп жатыр; жоспарлы іске қосу тоқтатылды.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Оятқыш қызметі қолжетімсіз.</string>
+  <string name="timer_channel_title">Өңдеу таймері</string>
+  <string name="timer_channel_description">Автоматты өңдеу алдындағы болдырмауға болатын санақ.</string>
+  <string name="timer_stopped_title">Persistor: таймер тоқтады</string>
+  <string name="camera_error_size_list_unavailable">Камера қолжетімді өлшемдерді хабарламады.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Камерада JPEG өлшемі жоқ.</string>
+  <string name="camera_error_preview_sizes_unavailable">Камерада алдын ала қарау өлшемі жоқ.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">PDF режимі жарамсыз.</string>
+  <string name="camera_pdf_folder_open_failed">PDF қалтасы ашылмады.</string>
+  <string name="camera_pdf_create_failed">Таңдалған қалтада PDF жасалмады.</string>
+  <string name="camera_pdf_file_open_failed">PDF жазу үшін ашылмады.</string>
+  <string name="email_send_archive">Мұрағатты жіберу</string>
+  <string name="camera_log_capture_started">Түсіру басталды</string>
+  <string name="camera_log_capture_metadata">Режим: %1$s · PDF стилі: %2$s · OpenCV жүктелді: %3$s · өлшем: %4$s</string>
+  <string name="camera_log_focus_started">Автофокус басталды; бұрыш: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Камера не түсіру сеансы қолжетімсіз.</string>
+  <string name="camera_log_capture_failed">Түсіру сәтсіз, код: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader кадр қайтармады.</string>
+  <string name="camera_log_read_frame_failed">Кадр оқылмады: %1$s</string>
+  <string name="camera_log_frame_received">Кадр алынды: %1$d байт</string>
+  <string name="camera_log_processing_start_failed">Өңдеу басталмады: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">PDF бетінің растрын дайындау басталды.</string>
+  <string name="camera_log_pdf_bitmap_ready">PDF бетінің растры дайын: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Түсіру кезеңі %1$d мс ішінде аяқталды.</string>
+  <string name="camera_log_photo_processing_started">Фотоны өңдеу басталды.</string>
+  <string name="camera_log_photo_saved">Фото сақталды: %1$d байт; өңдеу %2$d мс.</string>
+  <string name="camera_log_memory_error">Жад жетпеді: %1$s</string>
+  <string name="camera_log_processing_error">Өңдеу қатесі: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Фото қалтасы таңдалмаған.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">%1$s файлы жазу үшін ашылмады.</string>
+  <string name="camera_log_pdf_page_encoding_started">PDF бетін кодтау басталды (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF беті кодталды: %1$d байт, %2$d мс.</string>
+  <string name="camera_log_single_pdf_assembly_started">Бір бетті PDF құрастыру басталды.</string>
+  <string name="camera_log_pdf_saved">PDF сақталды: %1$s, %2$d байт; құрастыру мен сақтау %3$d мс.</string>
+  <string name="camera_log_pdf_page_added">Көпбетті PDF-ке бет қосылды: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">PDF кодтауға жад жетпеді.</string>
+  <string name="camera_log_pdf_page_save_failed">PDF беті сақталмады: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF нобайы өшірілді; бет: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Көпбетті PDF құрастыру басталды; бет: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">Көпбетті PDF сақталды: %1$s, %2$d байт, %3$d мс.</string>
+  <string name="camera_log_pdf_memory_assembly">Көпбетті PDF-ке жад жетпеді.</string>
+  <string name="camera_log_multipage_pdf_save_failed">Көпбетті PDF сақталмады: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">А/Қ PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Таңдалған файл ашылмады</string>
+  <string name="x_copy_all">Барлығын көшіру</string>
+  <string name="x_clear_all">Барлығын тазалау</string>
+  <string name="x_zip_dir">мұрағатта күтпеген қалта: %1$s</string>
+  <string name="x_zip_extra">артық не белгісіз файл %1$s</string>
+  <string name="x_zip_dup">қайталанған файл %1$s</string>
+  <string name="x_zip_size">%1$s көлемі: күтілгені %2$s, алынғаны %3$s</string>
+  <string name="x_zip_header">%1$s үшін ZIP тақырыбындағы көлем сәйкес емес</string>
+  <string name="x_zip_crc">%1$s үшін CRC сәйкес емес</string>
+  <string name="x_zip_read">ZIP/CRC оқу қатесі: %1$s</string>
+  <string name="x_zip_missing">мұрағатта жоқ: %1$s</string>
+  <string name="x_pick_pdf_folder">PDF сақтайтын қалтаны таңдаңыз.</string>
+  <string name="x_bw_auto">А/Қ үшін автоматты ажыратымдылық</string>
+  <string name="x_resolution">Ажыратымдылық: %1$s · %2$s px</string>
+  <string name="x_hide">Жасыру</string>
+  <string name="x_no_cameras">камера жоқ</string>
+  <string name="x_bw_auto_line">А/Қ PDF: авто · %1$s · %2$s px</string>
+  <string name="x_bw_line">А/Қ PDF: %1$s · %2$s px</string>
+  <string name="x_stay">Қалу</string>
+  <string name="x_bw_desc">OpenCV-Otsu, ұзын жағы бойынша авто/қолмен 1200–2400 px; 1 биттік CCITT G4 беті.</string>
+  <string name="x_matrix">Құлып экранындағы Matrix журналы</string>
+  <string name="x_matrix_hint">Телефон құлыпталса, санақтан кейін өңдеу журналы көрсетіледі. Соңында құлып экраны қайтады.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF-тер өзгеріссіз мұрағатталады.</string>
+  <string name="x_pdf_empty">PDF-те бет жоқ</string>
+  <string name="x_pdf_decode">Фотоны PDF үшін декодтау мүмкін болмады</string>
+  <string name="x_pdf_codec">Кодек жарамды JPEG қайтармады</string>
+  <string name="x_pdf_page_jpeg">Android JPEG PDF бетін сыға алмады</string>
+  <string name="x_pdf_ssim_range">Мақсатты SSIM 0,90–0,99 болуы керек</string>
+  <string name="x_pdf_tmp">Уақытша PDF қалтасы жасалмады</string>
+  <string name="x_pdf_open">%1$s PDF ашылмады</string>
+  <string name="x_pdf_pages">PDF-те %1$s бет; ең көбі %2$s қолдау көрсетіледі</string>
+  <string name="x_pdf_check">JPEG беті тексерілмеді</string>
+  <string name="x_pdf_bad_size">PDF бетінің өлшемі жарамсыз</string>
+  <string name="x_read_photo">Фото оқылмады</string>
+  <string name="x_stamp_decode">Жазу үшін фото декодталмады</string>
+  <string name="x_stamp_prepare">Жазу үшін фото дайындалмады</string>
+  <string name="x_stamp_save">Жазуы бар фото сақталмады</string>
+  <string name="x_form_fail">Сурет файлы жасалмады</string>
+  <string name="x_bitmap_fail">Растр дайындалмады</string>
+  <string name="x_create_file_named">%1$s файлы жасалмады</string>
+  <string name="x_timer_log">Өңдеу таймерінің журналы</string>
+  <string name="x_alarm_hint">Өңдеу санақтан кейін басталады. Тоқтату үшін «Бас тарту» түймесін басыңыз. Толық экран болмаса, хабарландыруды ашыңыз.</string>
+  <string name="x_wait_log">Өңдеу журналы күтілуде...</string>
+  <string name="x_matrix_closed">Matrix экраны аяқталған соң жабылды</string>
+  <string name="x_fgs_start">Алдыңғы жоспардағы қызмет іске қосылуда</string>
+  <string name="x_fgs_log_fail">Қызмет журналы жасалмады</string>
+  <string name="x_prepare_fail">Өңдеу дайындалмады: %1$s</string>
+  <string name="x_error">Қате: %1$s</string>
+  <string name="x_no_supported">Таңдалған қалталарда қолдау көрсетілетін файл жоқ</string>
+  <string name="x_of">%1$s · %2$s/%3$s</string>
+  <string name="x_run_start">Өңдеу басталды: файл=%1$s</string>
+  <string name="x_stage">Кезең: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Дайын: ZIP=%1$s, көлемі=%2$s байт, файл=%3$s, уақыт=%4$sms</string>
+  <string name="x_run_err">Өңдеу сәтсіз: %1$s; уақыт=%2$sms</string>
+  <string name="x_run_cancel">Өңдеу тоқтатылды; уақыт=%1$sms</string>
+  <string name="x_settings_log">Параметрлер: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Нәтиже қалтасы жасалды: %1$s</string>
+  <string name="x_pdf_log">PDF өзгеріссіз көшірілді: %1$s → %2$s, көлемі=%3$s байт</string>
+  <string name="x_img_log">Processor: %1$s суреті кодталды, көлемі=%2$s байт, формат=%3$s, уақыт=%4$sms</string>
+  <string name="x_write_in">%2$s қалтасында %1$s жасалмады</string>
+  <string name="x_write">%1$s жазылмады</string>
+  <string name="x_zip_create">%1$s мұрағаты жасалмады</string>
+  <string name="x_zip_write">%1$s мұрағаты жазылмады</string>
+  <string name="x_zip_input">%1$s файлы мұрағат үшін оқылмады</string>
+  <string name="x_zip_made">ZIP жасалды: %1$s, көлемі=%2$s байт, уақыт=%3$sms</string>
+  <string name="x_zip_check_open">Мұрағат тексеруге ашылмады</string>
+  <string name="x_zip_bad">ZIP тексеруі өтпеді: %1$s</string>
+  <string name="x_zip_bad_long">Мұрағат тексеруі өтпеді: %1$s. Түпнұсқаларға тиіспеді; сығылған файлдар %2$s ішінде қалды.</string>
+  <string name="x_zip_ok">ZIP/CRC %1$sms ішінде тексерілді</string>
+  <string name="x_cleanup">Тазалау аяқталды: нәтиже қалтасы жойылды=%1$s, жойылған түпнұсқа=%2$s</string>
+  <string name="x_open">%1$s ашылмады</string>
+  <string name="x_empty">%1$s бос</string>
+  <string name="x_read">%1$s оқылмады</string>
+  <string name="x_mem_untouched">Жад жетпеді. Түпнұсқаларға тиіспеді.</string>
+  <string name="x_err_untouched">Қате: %1$s. Түпнұсқаларға тиіспеді.</string>
+  <string name="x_service_fail">Өңдеу басталмады: %1$s. Persistor ашып, қалталарды тексеріңіз.</string>
+  <string name="x_mb">%1$s МБ</string>
+  <string name="x_side">"Жағы: "</string>
+  <string name="x_hw">"HW деңгейі: "</string>
+  <string name="x_caps">"Мүмкіндіктер: "</string>
+  <string name="x_focal">"Фокус қашықтығы, мм: "</string>
+  <string name="x_sensor" formatted="false">Сенсор, мм: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (экв. ≈%.0f мм)"</string>
+  <string name="x_flash">"Жарқыл: "</string>
+  <string name="x_jpeg_big">"Ең үлкен JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, ең жоғары ажыратымдылық: "</string>
+  <string name="x_no">жоқ</string>
+  <string name="x_nr">"Шуды азайту: "</string>
+  <string name="x_edge">"Жиек айқындығы: "</string>
+  <string name="x_aber">"Хром. аберрация: "</string>
+  <string name="x_af">"Автофокус: "</string>
+  <string name="x_ois">"Тұрақтандыру (OIS): "</string>
+  <string name="cat_folders">Қалталар</string>
+  <string name="cat_compression">Сығу</string>
+  <string name="cat_timer">Таймер</string>
+  <string name="cat_mail">Пошта</string>
+  <string name="cat_appearance">Көрініс</string>
+  <string name="cat_mode">Режим мен формат</string>
+  <string name="cat_scan">Құжат сканерлеу</string>
+  <string name="cat_camera">Объектив пен жазу</string>
+  <string name="cat_pdf_draft">PDF нобайы</string>
+  <string name="cat_info">Ажыратымдылық және мәлімет</string>
+  <string name="camera_settings_title">Камера параметрлері</string>
+  <string name="search_settings">Параметрлерден іздеу</string>
+  <string name="select_files">Таңдау</string>
+  <string name="photo_count">Фото: %1$s</string>
+  <string name="about_title">Қолданба туралы</string>
+  <string name="about_text">Persistor — құжаттарды «далалық» жағдайда сканерлеуге арналған қолданба. Ол суретке түсіру мен өңдеуде озық технологияларды пайдаланады, суреттерді мұрағатқа жинап, e-mail арқылы жіберуге мүмкіндік береді.</string>
+  <string name="about_developer">Әзірлеуші: Олег Спиваков (Spealberg1969), Киев, Украина, 2026.</string>
+  <string name="about_site">Сайт:</string>
+  <string name="about_email">E-mail:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

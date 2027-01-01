@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">سجلات المعالجة</string>
+  <string name="log_save_all">حفظ الكل</string>
+  <string name="log_empty">لا توجد سجلات بعد.</string>
+  <string name="log_save">حفظ</string>
+  <string name="log_clear_title">مسح كل السجلات؟</string>
+  <string name="log_clear_confirmation">ستُحذف ملفات السجل: %1$s.</string>
+  <string name="log_saved">حُفظ السجل</string>
+  <string name="log_save_failed">تعذّر حفظ السجل: %1$s</string>
+  <string name="log_copied">تم النسخ</string>
+  <string name="log_clear_failed">تعذّر مسح السجلات: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">تعذّر إنشاء ملف السجل %1$s</string>
+  <string name="log_latest_missing">لا يوجد سجل %1$s لتدوين نتيجة شاشة Matrix</string>
+  <string name="log_delete_failed">تعذّر حذف ملف السجل %1$s</string>
+  <string name="log_directory_failed">تعذّر إنشاء مجلد السجلات %1$s</string>
+  <string name="choose_language">اختر اللغة</string>
+  <string name="language_setting">اللغة</string>
+  <string name="settings">الإعدادات</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">الإحصاءات</string>
+  <string name="source_folders">مجلدات المصدر</string>
+  <string name="remove">إزالة</string>
+  <string name="add_folder">+ إضافة مجلد</string>
+  <string name="capture_folders">مجلدات الالتقاط</string>
+  <string name="camera_photo_folder">صور الكاميرا (JPEG وصيغ أخرى)</string>
+  <string name="camera_pdf_folder">لقطات PDF من الكاميرا</string>
+  <string name="camera_folders_hint">تُضاف هذه المجلدات تلقائيًا إلى قائمة الملفات للعرض والمعالجة.</string>
+  <string name="compressed_folder">الملفات المضغوطة (يُنشأ داخله مجلد بالتاريخ)</string>
+  <string name="zip_folder">مجلد ZIP</string>
+  <string name="image_format">صيغة الصورة</string>
+  <string name="no_files">لا توجد ملفات. افتح الإعدادات لاختيار المجلدات.</string>
+  <string name="process_background">يمكنك تصغير التطبيق أثناء المعالجة في الخلفية</string>
+  <string name="select_all">تحديد الكل</string>
+  <string name="deselect_all">إلغاء التحديد</string>
+  <string name="process_selected">معالجة (%1$d)</string>
+  <string name="choose_folder">اختيار</string>
+  <string name="not_selected">لم يُحدَّد</string>
+  <string name="back">→ رجوع</string>
+  <string name="cancel">إلغاء</string>
+  <string name="delete">حذف</string>
+  <string name="delete_file_title">حذف الملف؟</string>
+  <string name="delete_file_message">سيُحذف %1$s من المجلد.</string>
+  <string name="clear">مسح</string>
+  <string name="close">إغلاق</string>
+  <string name="target_ssim">جودة SSIM المستهدفة للصور: %1$.2f</string>
+  <string name="timer_scheduled">مجدول: %1$s</string>
+  <string name="timer_countdown">العد التنازلي: تبدأ المعالجة خلال %1$d ث</string>
+  <string name="file_count">الملفات (صور وPDF): %1$d، المحدد: %2$d</string>
+  <string name="only_jpeg">JPEG فقط (%1$d)</string>
+  <string name="only_pdf">PDF فقط (%1$d)</string>
+  <string name="archive_stats">الأرشيفات: %1$d · الحجم الكلي: %2$s · المرسلة عبر Gmail: %3$d</string>
+  <string name="archive_size">الحجم: %1$s · الصور: %2$d</string>
+  <string name="archive_recipient">إلى: %1$s</string>
+  <string name="gmail_opened_at">فُتح Gmail: %1$s</string>
+  <string name="gmail_not_sent">لم يُرسل إلى Gmail</string>
+  <string name="recipient_not_specified">غير محدد</string>
+  <string name="choose_time">اختر الوقت</string>
+  <string name="change_time">تغيير الوقت</string>
+  <string name="allow_lock_screen">السماح بالعرض على شاشة القفل</string>
+  <string name="request_missing_permissions">طلب الأذونات الناقصة</string>
+  <string name="email_subject_hint" formatted="false">موضوع البريد ({date} = تاريخ الأرشيف)</string>
+  <string name="error_title">خطأ</string>
+  <string name="countdown_title">المعالجة التلقائية</string>
+  <string name="countdown_starts_in">تبدأ خلال</string>
+  <string name="countdown_seconds">ثانية</string>
+  <string name="countdown_cancel">إلغاء التشغيل</string>
+  <string name="ui_ssim_presets" formatted="false">إعدادات SSIM الجاهزة</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">حذف مجلد الملفات المضغوطة بعد الأرشفة</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">حذف الصور وملفات PDF الأصلية بعد نجاح الأرشفة</string>
+  <string name="ui_start_processing_by_timer" formatted="false">بدء المعالجة بمؤقت</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">تشغيل لمرة واحدة بالتوقيت المحلي. عند الموعد يظهر عد تنازلي 10 ثوانٍ يمكن إلغاؤه، ثم تُعالج كل الملفات ويُنشأ ZIP.</string>
+  <string name="ui_timer_not_assigned" formatted="false">لم يُضبط المؤقت</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">مع إذن ملء الشاشة يظهر العد التنازلي فوق شاشة القفل ويوقظ الشاشة. إذا منعه Android أو متجر التطبيقات يظهر إشعار عادي، ويتوقف ظهوره أيضًا على إعدادات شاشة القفل.</string>
+  <string name="ui_theme" formatted="false">المظهر</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">الإرسال بالبريد (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">بريد المستلم</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">فتح Gmail بعد الأرشفة</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">زر JPEG يحدد ملفات ‎.jpg/.jpeg؛ ويمكن تحديد الصور الأخرى منفردة أو مع كل الملفات.</string>
+  <string name="ui_delete_source_files" formatted="false">حذف ملفات المصدر؟</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">بعد إنشاء الأرشيف والتحقق منه ستُحذف الصور وملفات PDF الأصلية نهائيًا.</string>
+  <string name="ui_continue" formatted="false">متابعة</string>
+  <string name="ui_send_to_gmail" formatted="false">إرسال إلى Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">فارغ حاليًا. تظهر السجلات بعد أول معالجة.</string>
+  <string name="ui_clear_statistics" formatted="false">مسح الإحصاءات؟</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">ستُحذف كل السجلات. لن تتأثر الأرشيفات نفسها.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">اختيار الدقة تلقائيًا</string>
+  <string name="ui_cleaning_paper_background" formatted="false">تنظيف خلفية الورقة</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">بلغت حد جلسة PDF. أكمل المستند أو تجاهل المسودة.</string>
+  <string name="ui_reset" formatted="false">إعادة ضبط</string>
+  <string name="ui_diagnostics" formatted="false">التشخيص</string>
+  <string name="ui_focus_manual" formatted="false">التركيز: يدوي ✕</string>
+  <string name="ui_camera_quality" formatted="false">جودة الكاميرا</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">ما داخل الإطار هو المستند. الزاوية اليمنى السفلى تغير الحجم من المركز، والعلامة السفلى تغير الارتفاع.</string>
+  <string name="ui_camera_permission_required" formatted="false">يلزم إذن الكاميرا</string>
+  <string name="ui_delete_draft_pdf" formatted="false">حذف مسودة PDF؟</string>
+  <string name="ui_delete_pages" formatted="false">حذف الصفحات</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">لم يُحفظ PDF بعد</string>
+  <string name="ui_save_and_exit" formatted="false">حفظ وخروج</string>
+  <string name="ui_delete_and_exit" formatted="false">حذف وخروج</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">الإعدادات مقفلة حتى يكتمل ملف PDF متعدد الصفحات الحالي.</string>
+  <string name="ui_done" formatted="false">تم</string>
+  <string name="ui_caption_on_the_photo" formatted="false">تعليق على الصورة</string>
+  <string name="ui_stamp_into_photo" formatted="false">طبعه على الصورة</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">عند التفعيل يصبح النص جزءًا من الصورة ويبقى بعد ضغطها أو إرسالها.</string>
+  <string name="ui_date_and_time" formatted="false">التاريخ والوقت</string>
+  <string name="ui_add_first_and_last_name" formatted="false">إضافة الاسم واللقب</string>
+  <string name="ui_first_and_last_name" formatted="false">الاسم واللقب</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">يُحفظ الاسم على الجهاز، ويظهر في الصور عند تفعيل التعليق.</string>
+  <string name="ui_location" formatted="false">الموضع</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">تنطبق هذه الإعدادات على الصور الجديدة من الكاميرا المدمجة.</string>
+  <string name="ui_image_resolution" formatted="false">دقة الصورة</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">حجم مخصص… (أي نسبة)</string>
+  <string name="ui_custom_size" formatted="false">حجم مخصص</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">يُقص الإطار من الوسط بالنسبة المطلوبة ثم يُصغَّر. لا يمكن الحصول على أكثر مما في الإطار.</string>
+  <string name="ui_width" formatted="false">العرض</string>
+  <string name="ui_height" formatted="false">الارتفاع</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">النسب (مع الحفاظ على الضلع الأطول):</string>
+  <string name="ui_apply" formatted="false">تطبيق</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">اسحب: تنقل · نقرتان: تكبير</string>
+  <string name="ui_delete_the_photo" formatted="false">حذف الصورة؟</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">سيُحذف الملف من المجلد.</string>
+  <string name="ui_copy" formatted="false">نسخ</string>
+  <string name="ui_camera_diagnostics" formatted="false">تشخيص الكاميرا</string>
+  <string name="ui_page" formatted="false">صفحة ◀</string>
+  <string name="ui_page_2" formatted="false">▶ صفحة</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">اسحب لتصفح الملفات · انقر مرتين للتكبير</string>
+  <string name="camera_mode_label">الوضع: %1$s</string>
+  <string name="camera_mode_photo">صورة</string>
+  <string name="camera_mode_pdf_single">PDF · صفحة واحدة</string>
+  <string name="camera_mode_pdf_multi">PDF · عدة صفحات</string>
+  <string name="camera_scan_enabled">المسح: مفعّل</string>
+  <string name="camera_scan_disabled">المسح: متوقف</string>
+  <string name="camera_profile_label">النمط: %1$s</string>
+  <string name="camera_profile_screen">شاشة · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">شاشة</string>
+  <string name="camera_profile_standard">قياسي · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">قياسي</string>
+  <string name="camera_profile_print">طباعة · 2400 px / 1.2 MB</string>
+  <string name="camera_profile_print_short">طباعة</string>
+  <string name="camera_format_label">الصيغة: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP مع فقد</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">تعذّر فك ترميز الصورة لصيغة %1$s</string>
+  <string name="camera_error_prepare_format">تعذّر تجهيز الصورة لصيغة %1$s</string>
+  <string name="diag_device">الجهاز: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">الكاميرات (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ كاميرا فعلية %1$s (ضمن ID %2$s)"</string>
+  <string name="diag_hidden_check">--- فحص المعرفات المخفية 2–9 ---</string>
+  <string name="diag_hidden_id">معرف مخفي %1$s</string>
+  <string name="diag_no_hidden_cameras">لم يُعثر على كاميرات مخفية.</string>
+  <string name="diag_no_data">لا بيانات</string>
+  <string name="diag_unavailable">%1$s: غير متاحة (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">أمامية</string>
+  <string name="diag_facing_rear">خلفية</string>
+  <string name="diag_facing_external">خارجية</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">المساحة الفعالة: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">اتجاه المستشعر: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">خطأ في الكاميرا (الرمز %1$d)</string>
+  <string name="camera_error_open_camera">تعذّر فتح الكاميرا: %1$s</string>
+  <string name="camera_error_start_preview">تعذّر بدء المعاينة: %1$s</string>
+  <string name="camera_error_configure_camera">تعذّر ضبط الكاميرا. قد لا تكون هذه العدسة والحجم مدعومين؛ اختر حجمًا آخر.</string>
+  <string name="camera_error_create_session">تعذّر إنشاء جلسة الكاميرا: %1$s</string>
+  <string name="camera_error_focus">تعذّر التركيز: %1$s</string>
+  <string name="camera_error_capture_code">فشل التقاط الصورة (الرمز %1$d)</string>
+  <string name="camera_error_take_photo">تعذّر التقاط الصورة: %1$s</string>
+  <string name="camera_error_read_frame">تعذّر قراءة إطار الكاميرا: %1$s</string>
+  <string name="camera_error_start_processing">تعذّر بدء معالجة الصورة: %1$s</string>
+  <string name="camera_error_process_document">تعذّرت معالجة المستند: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · لم تُنظَّف الخلفية"</string>
+  <string name="camera_status_size_target_missed">"لم يتحقق الحجم المستهدف · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">الذاكرة لا تكفي للمسح · حُفظ الإطار الأصلي دون قص</string>
+  <string name="camera_status_scan_failed">فشل المسح · حُفظ الإطار الأصلي دون قص</string>
+  <string name="camera_error_memory_photo">الذاكرة لا تكفي لمعالجة الصورة. لم يُحفظ الملف.</string>
+  <string name="camera_pdf_decode_failed">تعذّر فك ترميز صورة الكاميرا لملف PDF</string>
+  <string name="camera_pdf_bitmap_failed">تعذّر تجهيز صورة نقطية لصفحة PDF</string>
+  <string name="camera_status_paper_cleaned">" · سُوّيت الخلفية"</string>
+  <string name="camera_status_pdf_page">صفحة PDF %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">تعذّر فتح مجلد الصور</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">تعذّرت معالجة الصورة: %1$s</string>
+  <string name="camera_android_version_required">يتطلب إصدار Android أحدث</string>
+  <string name="camera_pdf_page_count">صفحات المستند: %1$d</string>
+  <string name="camera_pdf_finalizing">جارٍ إنشاء PDF…</string>
+  <string name="camera_pdf_finish">إنهاء PDF</string>
+  <string name="camera_hide_settings">إخفاء إعدادات الكاميرا</string>
+  <string name="camera_show_settings">إظهار إعدادات الكاميرا</string>
+  <string name="camera_stamp_enabled">التعليق: مفعّل</string>
+  <string name="camera_stamp_disabled">التعليق: متوقف</string>
+  <string name="camera_no_cameras">لم يُعثر على كاميرات</string>
+  <string name="camera_flash_enabled">الفلاش: مفعّل</string>
+  <string name="camera_flash_disabled">الفلاش: متوقف</string>
+  <string name="camera_crop_label">، قص</string>
+  <string name="camera_photo_size">صورة: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">التقاط %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">صفحة PDF</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">تلقائي: %1$s · نص صغير %2$s px</string>
+  <string name="camera_auto_profile_default">تلقائي: تحليل النص في الإطار الأخضر · النمط الافتراضي: قياسي</string>
+  <string name="camera_photo_folder_label">مجلد الصور: %1$s</string>
+  <string name="camera_pdf_folder_label">مجلد PDF: %1$s</string>
+  <string name="camera_photo_folder_not_selected">لم يُحدد مجلد الصور: افتح إعدادات Persistor</string>
+  <string name="camera_pdf_folder_not_selected">لم يُحدد مجلد PDF: افتح إعدادات Persistor</string>
+  <string name="camera_saved_count">حُفظ: %1$s · الإجمالي: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">قفل الاتجاه مفعّل</string>
+  <string name="camera_orientation_lock_disabled">قفل الاتجاه متوقف</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">ستُحذف كل الصفحات المؤقتة (%1$d). لن يُنشأ PDF.</string>
+  <string name="camera_pdf_exit_message">في المستند %1$d صفحات. احفظه أو احذف المسودة قبل الخروج.</string>
+  <string name="camera_caption_font_size">حجم الخط: %1$d sp</string>
+  <string name="camera_position_top_left">أعلى اليسار</string>
+  <string name="camera_position_top_center">أعلى الوسط</string>
+  <string name="camera_position_top_right">أعلى اليمين</string>
+  <string name="camera_position_center_left">وسط اليسار</string>
+  <string name="camera_position_center">الوسط</string>
+  <string name="camera_position_center_right">وسط اليمين</string>
+  <string name="camera_position_bottom_left">أسفل اليسار</string>
+  <string name="camera_position_bottom_center">أسفل الوسط</string>
+  <string name="camera_position_bottom_right">أسفل اليمين</string>
+  <string name="camera_lens_type_ultrawide">فائقة الاتساع</string>
+  <string name="camera_lens_type_main">رئيسية</string>
+  <string name="camera_lens_type_tele">مقرِّبة</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm، %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · كاميرا منطقية"</string>
+  <string name="camera_on">تشغيل</string>
+  <string name="camera_off">إيقاف</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">فاتح</string>
+  <string name="theme_dark" formatted="false">داكن</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">يلزم Android 10+ وترميز HEVC مدعوم.</string>
+  <string name="format_hint_avif" formatted="false">يلزم Android 14+ وترميز AV1 مدعوم.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">الناتج ‎.jxl؛ تتحقق منه مكتبة التطبيق، لكن المعارض والعارضات القديمة قد لا تفتحه.</string>
+  <string name="format_hint_ssim" formatted="false">في الصيغ الملونة تُختار الجودة بمعيار SSIM، وتتوقف النتيجة على الترميز.</string>
+  <string name="timer_permission_status" formatted="false">الإشعارات: %1$s · المنبه الدقيق: %2$s · نافذة شاشة القفل: %3$s</string>
+  <string name="permission_allowed" formatted="false">مسموح</string>
+  <string name="permission_denied" formatted="false">غير مسموح</string>
+  <string name="preview_pdf_page" formatted="false">صفحة %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">الملف السابق</string>
+  <string name="preview_next_file" formatted="false">الملف التالي</string>
+  <string name="preview_pdf_low_memory" formatted="false">الذاكرة لا تكفي لمعاينة هذه الصفحة</string>
+  <string name="preview_pdf_open_failed" formatted="false">تعذّر فتح PDF</string>
+  <string name="preview_pdf_page_content" formatted="false">صفحة PDF</string>
+  <string name="notification_processing_title" formatted="false">Persistor: جارٍ المعالجة</string>
+  <string name="notification_ready_title" formatted="false">جاهز: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s، الملفات: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">خطأ في المعالجة</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · المعالجة خلال</string>
+  <string name="notification_alarm_text" formatted="false">ستُعالج كل الملفات. اضغط إلغاء لإيقاف المؤقت.</string>
+  <string name="camera_pdf_g4">PDF: أبيض وأسود G4</string>
+  <string name="camera_logs">سجلات الكاميرا</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">أبيض وأسود: أقصى إطار %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">إعدادات PDF</string>
+  <string name="camera_bw_g4_label">مستند أبيض وأسود (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">حذف الأصول مفعّل: يحذف المؤقت المصادر بعد التحقق من الأرشيف فقط.</string>
+  <string name="timer_originals_disabled">حذف الأصول متوقف، ويطبق المؤقت الإعداد الحالي عند التشغيل.</string>
+  <string name="subject_default">مستندات {date}</string>
+  <string name="processing_copy_pdf">نسخ PDF</string>
+  <string name="processing_compress">الضغط</string>
+  <string name="camera_pdf_page_limit">بلغ ملف PDF الواحد حد %1$d صفحة</string>
+  <string name="camera_pdf_size_limit">إضافة هذه الصفحة تتجاوز حد 256 MB</string>
+  <string name="camera_pdf_page_added">أُضيفت الصفحة إلى PDF · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">أُضيفت الصفحة إلى PDF</string>
+  <string name="camera_pdf_memory_encoding">الذاكرة لا تكفي لترميز صفحة PDF.</string>
+  <string name="camera_pdf_save_failed">تعذّر حفظ PDF: %1$s</string>
+  <string name="camera_wait_page_processing">انتظر اكتمال معالجة صفحة PDF الحالية.</string>
+  <string name="camera_wait_capture_processing">انتظر اكتمال حفظ اللقطة الحالية.</string>
+  <string name="camera_pdf_build_memory">الذاكرة لا تكفي لإنشاء PDF. حُفظت الصفحات كمسودة.</string>
+  <string name="archive_notification_unavailable">لم يعد الأرشيف متاحًا للإرسال من الإشعار. تجده في مجلد ZIP.</string>
+  <string name="timer_schedule_failed">تعذّرت جدولة المعالجة</string>
+  <string name="delete_file_failed">تعذّر حذف %1$s</string>
+  <string name="stats_archive_name">الأرشيف: %1$s</string>
+  <string name="stats_file_count">الملفات: %1$d</string>
+  <string name="stats_size_change">قبل: %1$s → الأرشيف: %2$s</string>
+  <string name="stats_deleted_originals">الملفات الأصلية المحذوفة: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ الأرشيف يتجاوز 17 MB وقد يرفضه Gmail.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">جارٍ البدء…</string>
+  <string name="processing_scheduled_preparing">تجهيز المعالجة المجدولة…</string>
+  <string name="processing_create_archive">إنشاء الأرشيف…</string>
+  <string name="processing_verify_archive">التحقق من الأرشيف…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">لا توجد ملفات للمعالجة.</string>
+  <string name="processing_folder_access_failed">تعذّرت الكتابة في مجلد الناتج أو الأرشيف. أعد اختيارهما في الإعدادات.</string>
+  <string name="processing_create_folder_failed">تعذّر إنشاء مجلد الناتج.</string>
+  <string name="processing_create_file_failed">تعذّر إنشاء ملف الناتج.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: مثالي بالفعل، نُسخ دون تغيير.</string>
+  <string name="processing_warning_ssim">%1$s: لم يتحقق SSIM المستهدف، استُخدمت الجودة 95.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">لم يُحدد مجلد الناتج.</string>
+  <string name="processing_archive_folder_missing">لم يُحدد مجلد أرشيف ZIP.</string>
+  <string name="processing_channel_progress">جارٍ المعالجة</string>
+  <string name="processing_channel_result">نتيجة المعالجة</string>
+  <string name="timer_error_notifications">اسمح بإشعارات Persistor للعد التنازلي على شاشة القفل.</string>
+  <string name="timer_error_exact_alarm">اسمح بالمنبهات الدقيقة لجدولة المعالجة.</string>
+  <string name="timer_error_save_schedule">تعذّر حفظ الجدولة.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">تعذّر بدء العد التنازلي. تحقق من أذونات المؤقت.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">المعالجة جارية بالفعل، فأُلغي التشغيل المجدول.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">خدمة المنبه غير متاحة.</string>
+  <string name="timer_channel_title">مؤقت المعالجة</string>
+  <string name="timer_channel_description">عد تنازلي قابل للإلغاء قبل المعالجة التلقائية.</string>
+  <string name="timer_stopped_title">Persistor: توقف المؤقت</string>
+  <string name="camera_error_size_list_unavailable">لم تبلغ الكاميرا عن الأحجام المتاحة.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">لا توفر الكاميرا أحجام JPEG.</string>
+  <string name="camera_error_preview_sizes_unavailable">لا توفر الكاميرا أحجام معاينة.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">وضع التقاط PDF غير صالح.</string>
+  <string name="camera_pdf_folder_open_failed">تعذّر فتح مجلد PDF.</string>
+  <string name="camera_pdf_create_failed">تعذّر إنشاء PDF في المجلد المحدد.</string>
+  <string name="camera_pdf_file_open_failed">تعذّر فتح PDF للكتابة.</string>
+  <string name="email_send_archive">إرسال الأرشيف</string>
+  <string name="camera_log_capture_started">بدأ الالتقاط</string>
+  <string name="camera_log_capture_metadata">الوضع: %1$s · نمط PDF: %2$s · تحميل OpenCV: %3$s · حجم اللقطة: %4$s</string>
+  <string name="camera_log_focus_started">بدأ التركيز التلقائي، الزاوية: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">الكاميرا أو جلسة الالتقاط غير متاحة.</string>
+  <string name="camera_log_capture_failed">فشل الالتقاط، الرمز: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">لم يُرجع ImageReader أي إطار.</string>
+  <string name="camera_log_read_frame_failed">تعذّر قراءة الإطار: %1$s</string>
+  <string name="camera_log_frame_received">استُلم إطار: %1$d بايت</string>
+  <string name="camera_log_processing_start_failed">تعذّر بدء المعالجة: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">بدأ تجهيز صورة صفحة PDF النقطية.</string>
+  <string name="camera_log_pdf_bitmap_ready">صورة صفحة PDF جاهزة: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">اكتملت مرحلة الالتقاط خلال %1$d ms.</string>
+  <string name="camera_log_photo_processing_started">بدأت معالجة الصورة.</string>
+  <string name="camera_log_photo_saved">حُفظت الصورة: %1$d بايت، استغرقت المعالجة %2$d ms.</string>
+  <string name="camera_log_memory_error">الذاكرة لا تكفي: %1$s</string>
+  <string name="camera_log_processing_error">خطأ في المعالجة: %1$s</string>
+  <string name="camera_log_photo_folder_missing">لم يُحدد مجلد الصور.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">تعذّر فتح الملف %1$s للكتابة.</string>
+  <string name="camera_log_pdf_page_encoding_started">بدأ ترميز صفحة PDF (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">رُمّزت صفحة PDF: %1$d بايت، %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">بدأ تجميع PDF من صفحة واحدة.</string>
+  <string name="camera_log_pdf_saved">حُفظ PDF: %1$s، %2$d بايت، التجميع والحفظ %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">أُضيفت صفحة إلى PDF متعدد الصفحات: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">الذاكرة لا تكفي لترميز PDF.</string>
+  <string name="camera_log_pdf_page_save_failed">تعذّر حفظ صفحة PDF: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">حُذفت مسودة PDF، الصفحات: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">بدأ تجميع PDF متعدد الصفحات، الصفحات: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">حُفظ PDF متعدد الصفحات: %1$s، %2$d بايت، %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">الذاكرة لا تكفي لتجميع PDF متعدد الصفحات.</string>
+  <string name="camera_log_multipage_pdf_save_failed">تعذّر حفظ PDF متعدد الصفحات: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">PDF أبيض وأسود: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">تعذّر فتح الملف المحدد</string>
+  <string name="x_copy_all">نسخ الكل</string>
+  <string name="x_clear_all">مسح الكل</string>
+  <string name="x_zip_dir">مجلد غير متوقع في الأرشيف: %1$s</string>
+  <string name="x_zip_extra">ملف غير متوقع أو غير معروف %1$s</string>
+  <string name="x_zip_dup">ملف مكرر %1$s</string>
+  <string name="x_zip_size">حجم %1$s: المتوقع %2$s والفعلي %3$s</string>
+  <string name="x_zip_header">حجم ترويسة ZIP لا يطابق %1$s</string>
+  <string name="x_zip_crc">قيمة CRC لا تطابق %1$s</string>
+  <string name="x_zip_read">خطأ قراءة ZIP/CRC: %1$s</string>
+  <string name="x_zip_missing">مفقود من الأرشيف: %1$s</string>
+  <string name="x_pick_pdf_folder">اختر مجلدًا لحفظ PDF.</string>
+  <string name="x_bw_auto">دقة تلقائية للأبيض والأسود</string>
+  <string name="x_resolution">الدقة: %1$s · %2$s px</string>
+  <string name="x_hide">إخفاء</string>
+  <string name="x_no_cameras">لا كاميرات</string>
+  <string name="x_bw_auto_line">PDF أبيض وأسود: تلقائي · %1$s · %2$s px</string>
+  <string name="x_bw_line">PDF أبيض وأسود: %1$s · %2$s px</string>
+  <string name="x_stay">البقاء</string>
+  <string name="x_bw_desc">OpenCV-Otsu، تلقائي/يدوي 1200–2400 px على الضلع الأطول، صفحة CCITT G4 بعمق 1 بت.</string>
+  <string name="x_matrix">سجل Matrix على شاشة القفل</string>
+  <string name="x_matrix_hint">إذا كان الهاتف مقفلًا يظهر سجل المعالجة بعد العد التنازلي، وتعود شاشة القفل عند الانتهاء.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">تُؤرشف ملفات PDF دون تغيير.</string>
+  <string name="x_pdf_empty">لا صفحات في PDF</string>
+  <string name="x_pdf_decode">تعذّر فك ترميز الصورة لملف PDF</string>
+  <string name="x_pdf_codec">لم يُرجع الترميز ملف JPEG صالحًا</string>
+  <string name="x_pdf_page_jpeg">تعذّر على Android JPEG ضغط صفحة PDF</string>
+  <string name="x_pdf_ssim_range">يجب أن يكون SSIM المستهدف 0.90–0.99</string>
+  <string name="x_pdf_tmp">تعذّر إنشاء مجلد PDF مؤقت</string>
+  <string name="x_pdf_open">تعذّر فتح PDF %1$s</string>
+  <string name="x_pdf_pages">في PDF ‏%1$s صفحة، والحد الأقصى %2$s</string>
+  <string name="x_pdf_check">تعذّر التحقق من صفحة JPEG</string>
+  <string name="x_pdf_bad_size">حجم صفحة PDF غير صالح</string>
+  <string name="x_read_photo">تعذّرت قراءة الصورة</string>
+  <string name="x_stamp_decode">تعذّر فك ترميز الصورة للتعليق</string>
+  <string name="x_stamp_prepare">تعذّر تجهيز الصورة للتعليق</string>
+  <string name="x_stamp_save">تعذّر حفظ الصورة مع التعليق</string>
+  <string name="x_form_fail">تعذّر إنشاء ملف الصورة</string>
+  <string name="x_bitmap_fail">تعذّر تجهيز الصورة النقطية</string>
+  <string name="x_create_file_named">تعذّر إنشاء الملف %1$s</string>
+  <string name="x_timer_log">سجل مؤقت المعالجة</string>
+  <string name="x_alarm_hint">تبدأ المعالجة بعد العد التنازلي. اضغط إلغاء للإيقاف. إذا لم يتوفر ملء الشاشة فافتح الإشعار.</string>
+  <string name="x_wait_log">بانتظار سجل المعالجة...</string>
+  <string name="x_matrix_closed">أُغلقت شاشة Matrix بعد الانتهاء</string>
+  <string name="x_fgs_start">بدء خدمة المقدمة</string>
+  <string name="x_fgs_log_fail">تعذّر إنشاء سجل الخدمة</string>
+  <string name="x_prepare_fail">تعذّر تجهيز المعالجة: %1$s</string>
+  <string name="x_error">خطأ: %1$s</string>
+  <string name="x_no_supported">لا ملفات مدعومة في المجلدات المحددة</string>
+  <string name="x_of">%1$s · %2$s من %3$s</string>
+  <string name="x_run_start">بدأت المعالجة: الملفات=%1$s</string>
+  <string name="x_stage">المرحلة: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">تم: ZIP=%1$s، الحجم=%2$s بايت، الملفات=%3$s، الوقت=%4$sms</string>
+  <string name="x_run_err">فشلت المعالجة: %1$s، الوقت=%2$sms</string>
+  <string name="x_run_cancel">أُلغيت المعالجة، الوقت=%1$sms</string>
+  <string name="x_settings_log">الإعدادات: codec=%1$s، SSIM=%2$s</string>
+  <string name="x_folder_made">أُنشئ مجلد النتائج: %1$s</string>
+  <string name="x_pdf_log">نُسخ PDF دون تغيير: %1$s → %2$s، الحجم=%3$s بايت</string>
+  <string name="x_img_log">Processor: رُمّزت الصورة %1$s، الحجم=%2$s بايت، الصيغة=%3$s، الوقت=%4$sms</string>
+  <string name="x_write_in">تعذّر إنشاء %1$s في المجلد %2$s</string>
+  <string name="x_write">تعذّرت كتابة %1$s</string>
+  <string name="x_zip_create">تعذّر إنشاء الأرشيف %1$s</string>
+  <string name="x_zip_write">تعذّرت كتابة الأرشيف %1$s</string>
+  <string name="x_zip_input">تعذّرت قراءة %1$s للأرشيف</string>
+  <string name="x_zip_made">أُنشئ ZIP: %1$s، الحجم=%2$s بايت، الوقت=%3$sms</string>
+  <string name="x_zip_check_open">تعذّر فتح الأرشيف للفحص</string>
+  <string name="x_zip_bad">فشل فحص ZIP: %1$s</string>
+  <string name="x_zip_bad_long">فشل فحص الأرشيف: %1$s. لم تُمس الأصول، وبقيت الملفات المضغوطة في %2$s.</string>
+  <string name="x_zip_ok">تم التحقق من ZIP/CRC خلال %1$sms</string>
+  <string name="x_cleanup">اكتمل التنظيف: حذف مجلد النتائج=%1$s، الأصول المحذوفة=%2$s</string>
+  <string name="x_open">تعذّر فتح %1$s</string>
+  <string name="x_empty">%1$s فارغ</string>
+  <string name="x_read">تعذّرت قراءة %1$s</string>
+  <string name="x_mem_untouched">الذاكرة لا تكفي. لم تُمس الأصول.</string>
+  <string name="x_err_untouched">خطأ: %1$s. لم تُمس الأصول.</string>
+  <string name="x_service_fail">تعذّر بدء المعالجة: %1$s. افتح Persistor وتحقق من المجلدات.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"الاتجاه: "</string>
+  <string name="x_hw">"مستوى HW: "</string>
+  <string name="x_caps">"الإمكانات: "</string>
+  <string name="x_focal">"البعد البؤري، mm: "</string>
+  <string name="x_sensor" formatted="false">المستشعر، mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (مكافئ ≈%.0f mm)"</string>
+  <string name="x_flash">"الفلاش: "</string>
+  <string name="x_jpeg_big">"أكبر JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG، وضع الدقة القصوى: "</string>
+  <string name="x_no">لا يوجد</string>
+  <string name="x_nr">"تقليل الضوضاء: "</string>
+  <string name="x_edge">"زيادة حدة الحواف: "</string>
+  <string name="x_aber">"الزيغ اللوني: "</string>
+  <string name="x_af">"التركيز التلقائي: "</string>
+  <string name="x_ois">"التثبيت (OIS): "</string>
+  <string name="cat_folders">المجلدات</string>
+  <string name="cat_compression">الضغط</string>
+  <string name="cat_timer">المؤقت</string>
+  <string name="cat_mail">البريد</string>
+  <string name="cat_appearance">المظهر</string>
+  <string name="cat_mode">الوضع والصيغة</string>
+  <string name="cat_scan">مسح المستندات</string>
+  <string name="cat_camera">العدسة والتعليق</string>
+  <string name="cat_pdf_draft">مسودة PDF</string>
+  <string name="cat_info">الدقة والمعلومات</string>
+  <string name="camera_settings_title">إعدادات الكاميرا</string>
+  <string name="search_settings">البحث في الإعدادات</string>
+  <string name="select_files">تحديد</string>
+  <string name="photo_count">الصور: %1$s</string>
+  <string name="about_title">حول التطبيق</string>
+  <string name="about_text">Persistor تطبيق لمسح المستندات ميدانيًا. يستخدم تقنيات متقدمة لالتقاط الصور ومعالجتها، ويجمعها في أرشيف ويتيح إرساله بالبريد الإلكتروني.</string>
+  <string name="about_developer">المطوّر: Oleg Spivakov (Spealberg1969)، كييف، أوكرانيا، 2026.</string>
+  <string name="about_site">الموقع:</string>
+  <string name="about_email">البريد الإلكتروني:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

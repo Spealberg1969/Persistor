@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Behandlingslogfiler</string>
+  <string name="log_save_all">Gem alle</string>
+  <string name="log_empty">Ingen logfiler endnu.</string>
+  <string name="log_save">Gem</string>
+  <string name="log_clear_title">Ryd alle logfiler?</string>
+  <string name="log_clear_confirmation">%1$s logfiler slettes.</string>
+  <string name="log_saved">Log gemt</string>
+  <string name="log_save_failed">Kunne ikke gemme log: %1$s</string>
+  <string name="log_copied">Kopieret</string>
+  <string name="log_clear_failed">Kunne ikke rydde logfiler: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Kunne ikke oprette logfilen %1$s</string>
+  <string name="log_latest_missing">Ingen %1$s-log til at registrere Matrix-skærmens resultat</string>
+  <string name="log_delete_failed">Kunne ikke slette logfilen %1$s</string>
+  <string name="log_directory_failed">Kunne ikke oprette logmappen %1$s</string>
+  <string name="choose_language">Vælg sprog</string>
+  <string name="language_setting">Sprog</string>
+  <string name="settings">Indstillinger</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Statistik</string>
+  <string name="source_folders">Kildemapper</string>
+  <string name="remove">Fjern</string>
+  <string name="add_folder">+ Tilføj mappe</string>
+  <string name="capture_folders">Optagelsesmapper</string>
+  <string name="camera_photo_folder">Kamerafotos (JPEG og andre formater)</string>
+  <string name="camera_pdf_folder">Kameraets PDF-optagelser</string>
+  <string name="camera_folders_hint">Disse mapper føjes automatisk til listen over filer til visning og behandling.</string>
+  <string name="compressed_folder">Komprimerede filer (en dateret mappe oprettes indeni)</string>
+  <string name="zip_folder">ZIP-mappe</string>
+  <string name="image_format">Billedformat</string>
+  <string name="no_files">Ingen filer. Åbn Indstillinger for at vælge mapper.</string>
+  <string name="process_background">Du kan minimere appen, mens behandlingen kører i baggrunden</string>
+  <string name="select_all">Vælg alle</string>
+  <string name="deselect_all">Ryd markering</string>
+  <string name="process_selected">Behandl (%1$d)</string>
+  <string name="choose_folder">Vælg</string>
+  <string name="not_selected">Ikke valgt</string>
+  <string name="back">← Tilbage</string>
+  <string name="cancel">Annuller</string>
+  <string name="delete">Slet</string>
+  <string name="delete_file_title">Slet fil?</string>
+  <string name="delete_file_message">%1$s slettes fra mappen.</string>
+  <string name="clear">Ryd</string>
+  <string name="close">Luk</string>
+  <string name="target_ssim">Ønsket SSIM-kvalitet for fotos: %1$.2f</string>
+  <string name="timer_scheduled">Planlagt: %1$s</string>
+  <string name="timer_countdown">Nedtælling: behandlingen starter om %1$d s</string>
+  <string name="file_count">Filer (billeder og PDF): %1$d, valgt: %2$d</string>
+  <string name="only_jpeg">Kun JPEG (%1$d)</string>
+  <string name="only_pdf">Kun PDF (%1$d)</string>
+  <string name="archive_stats">Arkiver: %1$d · samlet størrelse: %2$s · sendt via Gmail: %3$d</string>
+  <string name="archive_size">Størrelse: %1$s · fotos: %2$d</string>
+  <string name="archive_recipient">Til: %1$s</string>
+  <string name="gmail_opened_at">Gmail åbnet: %1$s</string>
+  <string name="gmail_not_sent">Ikke sendt til Gmail</string>
+  <string name="recipient_not_specified">Ikke angivet</string>
+  <string name="choose_time">Vælg tidspunkt</string>
+  <string name="change_time">Skift tidspunkt</string>
+  <string name="allow_lock_screen">Tillad visning på låseskærmen</string>
+  <string name="request_missing_permissions">Anmod om manglende tilladelser</string>
+  <string name="email_subject_hint" formatted="false">E-mailens emne ({date} = arkivdato)</string>
+  <string name="error_title">Fejl</string>
+  <string name="countdown_title">Automatisk behandling</string>
+  <string name="countdown_starts_in">Starter om</string>
+  <string name="countdown_seconds">sekunder</string>
+  <string name="countdown_cancel">Annuller kørslen</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM-forudindstillinger</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Slet mappen med komprimerede filer efter arkivering</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Slet originale fotos og PDF\'er efter vellykket arkivering</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Start behandling med timer</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Engangsstart efter lokal tid. På tidspunktet vises en 10-sekunders nedtælling, der kan annulleres; derefter behandles alle filer, og der oprettes en ZIP.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Ingen timer indstillet</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Med fuldskærmsadgang vises nedtællingen over låseskærmen og vækker skærmen. Hvis Android eller appbutikken blokerer adgangen, vises en almindelig meddelelse; synligheden afhænger også af låseskærmens indstillinger.</string>
+  <string name="ui_theme" formatted="false">Tema</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Send med e-mail (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Modtagerens e-mail</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Åbn Gmail efter arkivering</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">JPEG-knappen vælger .jpg/.jpeg-filer; andre billeder kan markeres enkeltvis eller vælges sammen med alle filer.</string>
+  <string name="ui_delete_source_files" formatted="false">Slet kildefiler?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Når arkivet er oprettet og kontrolleret, slettes originale billeder og PDF\'er permanent.</string>
+  <string name="ui_continue" formatted="false">Fortsæt</string>
+  <string name="ui_send_to_gmail" formatted="false">Send til Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Tomt indtil videre. Poster vises efter første behandling.</string>
+  <string name="ui_clear_statistics" formatted="false">Ryd statistik?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Alle poster slettes. Selve arkiverne påvirkes ikke.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Automatisk valg af opløsning</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Renser papirbaggrunden</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">Grænsen for PDF-sessionen er nået. Færdiggør dokumentet eller kassér kladden.</string>
+  <string name="ui_reset" formatted="false">Nulstil</string>
+  <string name="ui_diagnostics" formatted="false">Diagnostik</string>
+  <string name="ui_focus_manual" formatted="false">Fokus: manuelt ✕</string>
+  <string name="ui_camera_quality" formatted="false">Kamerakvalitet</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Inden for rammen er dokumentet. Nederste højre hjørne skalerer fra midten; nederste markør ændrer højden.</string>
+  <string name="ui_camera_permission_required" formatted="false">Kameratilladelse kræves</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Slet PDF-kladde?</string>
+  <string name="ui_delete_pages" formatted="false">Slet sider</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF er ikke gemt endnu</string>
+  <string name="ui_save_and_exit" formatted="false">Gem og afslut</string>
+  <string name="ui_delete_and_exit" formatted="false">Slet og afslut</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Indstillingerne er låst, indtil den flersidede PDF er færdig.</string>
+  <string name="ui_done" formatted="false">Færdig</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Tekst på fotoet</string>
+  <string name="ui_stamp_into_photo" formatted="false">Indbrænd i fotoet</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Når det er slået til, bliver teksten en del af billedet og bevares efter komprimering eller afsendelse.</string>
+  <string name="ui_date_and_time" formatted="false">Dato og klokkeslæt</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Tilføj for- og efternavn</string>
+  <string name="ui_first_and_last_name" formatted="false">For- og efternavn</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Navnet gemmes lokalt; når teksten er slået til, ses det på billederne.</string>
+  <string name="ui_location" formatted="false">Placering</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Indstillingerne gælder nye fotos fra det indbyggede kamera.</string>
+  <string name="ui_image_resolution" formatted="false">Billedopløsning</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Brugerdefineret størrelse… (alle formater)</string>
+  <string name="ui_custom_size" formatted="false">Brugerdefineret størrelse</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Rammen beskæres i midten til det ønskede format og formindskes. Der kan ikke fås mere, end der er i rammen.</string>
+  <string name="ui_width" formatted="false">Bredde</string>
+  <string name="ui_height" formatted="false">Højde</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Proportioner (lang side bevares):</string>
+  <string name="ui_apply" formatted="false">Anvend</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Stryg: rul · dobbelttryk: zoom</string>
+  <string name="ui_delete_the_photo" formatted="false">Slet fotoet?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Filen slettes fra mappen.</string>
+  <string name="ui_copy" formatted="false">Kopiér</string>
+  <string name="ui_camera_diagnostics" formatted="false">Kameradiagnostik</string>
+  <string name="ui_page" formatted="false">Side ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Side</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Stryg for at bladre · dobbelttryk for at zoome</string>
+  <string name="camera_mode_label">Tilstand: %1$s</string>
+  <string name="camera_mode_photo">Foto</string>
+  <string name="camera_mode_pdf_single">PDF · 1 side</string>
+  <string name="camera_mode_pdf_multi">PDF · flere sider</string>
+  <string name="camera_scan_enabled">Scan: til</string>
+  <string name="camera_scan_disabled">Scan: fra</string>
+  <string name="camera_profile_label">Profil: %1$s</string>
+  <string name="camera_profile_screen">Skærm · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Skærm</string>
+  <string name="camera_profile_standard">Standard · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Standard</string>
+  <string name="camera_profile_print">Print · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Print</string>
+  <string name="camera_format_label">Format: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP med tab</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Kunne ikke afkode billedet til %1$s</string>
+  <string name="camera_error_prepare_format">Kunne ikke klargøre billedet til %1$s</string>
+  <string name="diag_device">Enhed: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Kameraer (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ fysisk kamera %1$s (i ID %2$s)"</string>
+  <string name="diag_hidden_check">--- Kontrollerer skjulte ID 2–9 ---</string>
+  <string name="diag_hidden_id">SKJULT ID %1$s</string>
+  <string name="diag_no_hidden_cameras">Ingen skjulte kameraer fundet.</string>
+  <string name="diag_no_data">ingen data</string>
+  <string name="diag_unavailable">%1$s: ikke tilgængelig (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">front</string>
+  <string name="diag_facing_rear">bag</string>
+  <string name="diag_facing_external">ekstern</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Aktivt område: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Sensorens retning: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Kamerafejl (kode %1$d)</string>
+  <string name="camera_error_open_camera">Kunne ikke åbne kameraet: %1$s</string>
+  <string name="camera_error_start_preview">Kunne ikke starte forhåndsvisning: %1$s</string>
+  <string name="camera_error_configure_camera">Kunne ikke konfigurere kameraet. Kombinationen af objektiv og størrelse understøttes måske ikke; vælg en anden størrelse.</string>
+  <string name="camera_error_create_session">Kunne ikke oprette kamerasession: %1$s</string>
+  <string name="camera_error_focus">Kunne ikke fokusere: %1$s</string>
+  <string name="camera_error_capture_code">Optagelsen mislykkedes (kode %1$d)</string>
+  <string name="camera_error_take_photo">Kunne ikke tage billedet: %1$s</string>
+  <string name="camera_error_read_frame">Kunne ikke læse kamerabilledet: %1$s</string>
+  <string name="camera_error_start_processing">Kunne ikke starte fotobehandling: %1$s</string>
+  <string name="camera_error_process_document">Kunne ikke behandle dokumentet: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · baggrund ikke renset"</string>
+  <string name="camera_status_size_target_missed">"størrelsesmål ikke nået · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Ikke nok hukommelse til scanning · originalbilledet gemt uden beskæring</string>
+  <string name="camera_status_scan_failed">Scanning mislykkedes · originalbilledet gemt uden beskæring</string>
+  <string name="camera_error_memory_photo">Ikke nok hukommelse til fotoet. Filen blev ikke gemt.</string>
+  <string name="camera_pdf_decode_failed">Kunne ikke afkode kamerabilledet til PDF</string>
+  <string name="camera_pdf_bitmap_failed">Kunne ikke klargøre PDF-sidens bitmap</string>
+  <string name="camera_status_paper_cleaned">" · baggrund udjævnet"</string>
+  <string name="camera_status_pdf_page">PDF-side %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Kunne ikke åbne fotomappen</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Kunne ikke behandle fotoet: %1$s</string>
+  <string name="camera_android_version_required">kræver en nyere Android-version</string>
+  <string name="camera_pdf_page_count">Sider i dokumentet: %1$d</string>
+  <string name="camera_pdf_finalizing">Opretter PDF…</string>
+  <string name="camera_pdf_finish">Færdiggør PDF</string>
+  <string name="camera_hide_settings">Skjul kameraindstillinger</string>
+  <string name="camera_show_settings">Vis kameraindstillinger</string>
+  <string name="camera_stamp_enabled">Tekst: til</string>
+  <string name="camera_stamp_disabled">Tekst: fra</string>
+  <string name="camera_no_cameras">Ingen kameraer fundet</string>
+  <string name="camera_flash_enabled">Blitz: til</string>
+  <string name="camera_flash_disabled">Blitz: fra</string>
+  <string name="camera_crop_label">, beskær</string>
+  <string name="camera_photo_size">Foto: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Optagelse %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF-side</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Auto: %1$s · lille tekst %2$s px</string>
+  <string name="camera_auto_profile_default">Auto: analyserer teksten i den grønne ramme · standardprofil: Standard</string>
+  <string name="camera_photo_folder_label">Fotomappe: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF-mappe: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Fotomappe ikke valgt: åbn Persistors indstillinger</string>
+  <string name="camera_pdf_folder_not_selected">PDF-mappe ikke valgt: åbn Persistors indstillinger</string>
+  <string name="camera_saved_count">Gemt: %1$s · i alt: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Retningslås slået til</string>
+  <string name="camera_orientation_lock_disabled">Retningslås slået fra</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Alle %1$d midlertidige sider slettes. Der oprettes ingen PDF.</string>
+  <string name="camera_pdf_exit_message">Dokumentet har %1$d sider. Gem det eller slet kladden, før du afslutter.</string>
+  <string name="camera_caption_font_size">Skriftstørrelse: %1$d sp</string>
+  <string name="camera_position_top_left">Øverst til venstre</string>
+  <string name="camera_position_top_center">Øverst i midten</string>
+  <string name="camera_position_top_right">Øverst til højre</string>
+  <string name="camera_position_center_left">Midt til venstre</string>
+  <string name="camera_position_center">Midten</string>
+  <string name="camera_position_center_right">Midt til højre</string>
+  <string name="camera_position_bottom_left">Nederst til venstre</string>
+  <string name="camera_position_bottom_center">Nederst i midten</string>
+  <string name="camera_position_bottom_right">Nederst til højre</string>
+  <string name="camera_lens_type_ultrawide">ultravidvinkel</string>
+  <string name="camera_lens_type_main">hoved</string>
+  <string name="camera_lens_type_tele">tele</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · logisk kamera"</string>
+  <string name="camera_on">TIL</string>
+  <string name="camera_off">FRA</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Lys</string>
+  <string name="theme_dark" formatted="false">Mørk</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Android 10+ og et understøttet HEVC-codec kræves.</string>
+  <string name="format_hint_avif" formatted="false">Android 14+ og et understøttet AV1-codec kræves.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Output er .jxl; det kontrolleres af appens bibliotek, men gallerier og ældre fremvisere kan måske ikke åbne filen.</string>
+  <string name="format_hint_ssim" formatted="false">For farveformater vælges kvaliteten med SSIM; resultatet afhænger af codec.</string>
+  <string name="timer_permission_status" formatted="false">Meddelelser: %1$s · præcis alarm: %2$s · låseskærmsvindue: %3$s</string>
+  <string name="permission_allowed" formatted="false">tilladt</string>
+  <string name="permission_denied" formatted="false">ikke tilladt</string>
+  <string name="preview_pdf_page" formatted="false">Side %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Forrige fil</string>
+  <string name="preview_next_file" formatted="false">Næste fil</string>
+  <string name="preview_pdf_low_memory" formatted="false">Ikke nok hukommelse til at vise siden</string>
+  <string name="preview_pdf_open_failed" formatted="false">Kunne ikke åbne PDF</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF-side</string>
+  <string name="notification_processing_title" formatted="false">Persistor: behandler</string>
+  <string name="notification_ready_title" formatted="false">Klar: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, filer: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Behandlingsfejl</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · behandling om</string>
+  <string name="notification_alarm_text" formatted="false">Alle filer behandles. Tryk på Annuller for at stoppe timeren.</string>
+  <string name="camera_pdf_g4">PDF: S/H G4</string>
+  <string name="camera_logs">Kameralogfiler</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">S/H: maks. billede %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF-indstillinger</string>
+  <string name="camera_bw_g4_label">Sort-hvidt dokument (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Sletning af originaler er slået til: timeren sletter kun kilder, efter arkivet er kontrolleret.</string>
+  <string name="timer_originals_disabled">Sletning af originaler er slået fra; timeren bruger indstillingen på starttidspunktet.</string>
+  <string name="subject_default">Dokumenter {date}</string>
+  <string name="processing_copy_pdf">Kopierer PDF</string>
+  <string name="processing_compress">Komprimering</string>
+  <string name="camera_pdf_page_limit">Grænsen på %1$d sider i én PDF er nået</string>
+  <string name="camera_pdf_size_limit">Siden ville overskride PDF-grænsen på 256 MB</string>
+  <string name="camera_pdf_page_added">Side føjet til PDF · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Side føjet til PDF</string>
+  <string name="camera_pdf_memory_encoding">Ikke nok hukommelse til at kode PDF-siden.</string>
+  <string name="camera_pdf_save_failed">Kunne ikke gemme PDF: %1$s</string>
+  <string name="camera_wait_page_processing">Vent, til den aktuelle PDF-side er behandlet.</string>
+  <string name="camera_wait_capture_processing">Vent, til den aktuelle optagelse er gemt.</string>
+  <string name="camera_pdf_build_memory">Ikke nok hukommelse til PDF\'en. Siderne er gemt som kladde.</string>
+  <string name="archive_notification_unavailable">Arkivet kan ikke længere sendes fra meddelelsen. Find det i ZIP-mappen.</string>
+  <string name="timer_schedule_failed">Kunne ikke planlægge behandlingen</string>
+  <string name="delete_file_failed">Kunne ikke slette %1$s</string>
+  <string name="stats_archive_name">Arkiv: %1$s</string>
+  <string name="stats_file_count">Filer: %1$d</string>
+  <string name="stats_size_change">Før: %1$s → arkiv: %2$s</string>
+  <string name="stats_deleted_originals">Slettede originaler: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Arkivet overstiger 17 MB; Gmail kan afvise det.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Starter…</string>
+  <string name="processing_scheduled_preparing">Forbereder planlagt behandling…</string>
+  <string name="processing_create_archive">Opretter arkiv…</string>
+  <string name="processing_verify_archive">Kontrollerer arkiv…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Ingen filer at behandle.</string>
+  <string name="processing_folder_access_failed">Kan ikke skrive til output- eller arkivmappen. Vælg begge igen i Indstillinger.</string>
+  <string name="processing_create_folder_failed">Kunne ikke oprette outputmappen.</string>
+  <string name="processing_create_file_failed">Kunne ikke oprette outputfilen.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: allerede optimal; kopieret uændret.</string>
+  <string name="processing_warning_ssim">%1$s: ønsket SSIM blev ikke nået; kvalitet 95 blev brugt.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Ingen outputmappe valgt.</string>
+  <string name="processing_archive_folder_missing">Ingen ZIP-arkivmappe valgt.</string>
+  <string name="processing_channel_progress">Behandler</string>
+  <string name="processing_channel_result">Resultat af behandlingen</string>
+  <string name="timer_error_notifications">Tillad Persistor-meddelelser til nedtælling på låseskærmen.</string>
+  <string name="timer_error_exact_alarm">Tillad præcise alarmer for at planlægge behandling.</string>
+  <string name="timer_error_save_schedule">Kunne ikke gemme planen.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Kunne ikke starte nedtællingen. Kontrollér timerens tilladelser.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Behandlingen kører allerede; den planlagte kørsel blev annulleret.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Alarmtjenesten er ikke tilgængelig.</string>
+  <string name="timer_channel_title">Behandlingstimer</string>
+  <string name="timer_channel_description">Nedtælling, der kan annulleres, før automatisk behandling.</string>
+  <string name="timer_stopped_title">Persistor: timer stoppet</string>
+  <string name="camera_error_size_list_unavailable">Kameraet oplyste ingen størrelser.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Kameraet har ingen JPEG-størrelser.</string>
+  <string name="camera_error_preview_sizes_unavailable">Kameraet har ingen størrelser til forhåndsvisning.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Ugyldig PDF-tilstand.</string>
+  <string name="camera_pdf_folder_open_failed">Kunne ikke åbne PDF-mappen.</string>
+  <string name="camera_pdf_create_failed">Kunne ikke oprette PDF i den valgte mappe.</string>
+  <string name="camera_pdf_file_open_failed">Kunne ikke åbne PDF til skrivning.</string>
+  <string name="email_send_archive">Send arkiv</string>
+  <string name="camera_log_capture_started">Optagelse startet</string>
+  <string name="camera_log_capture_metadata">Tilstand: %1$s · PDF-stil: %2$s · OpenCV indlæst: %3$s · størrelse: %4$s</string>
+  <string name="camera_log_focus_started">Autofokus startet; vinkel: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Kamera eller optagelsessession er ikke tilgængelig.</string>
+  <string name="camera_log_capture_failed">Optagelsen mislykkedes, kode: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader returnerede intet billede.</string>
+  <string name="camera_log_read_frame_failed">Kunne ikke læse billedet: %1$s</string>
+  <string name="camera_log_frame_received">Billede modtaget: %1$d byte</string>
+  <string name="camera_log_processing_start_failed">Kunne ikke starte behandlingen: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">Klargøring af PDF-sidens bitmap startet.</string>
+  <string name="camera_log_pdf_bitmap_ready">PDF-sidens bitmap klar: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Optagelsestrinnet fuldført på %1$d ms.</string>
+  <string name="camera_log_photo_processing_started">Fotobehandling startet.</string>
+  <string name="camera_log_photo_saved">Foto gemt: %1$d byte; behandlingen tog %2$d ms.</string>
+  <string name="camera_log_memory_error">Ikke nok hukommelse: %1$s</string>
+  <string name="camera_log_processing_error">Behandlingsfejl: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Ingen fotomappe valgt.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Kunne ikke åbne filen %1$s til skrivning.</string>
+  <string name="camera_log_pdf_page_encoding_started">Kodning af PDF-side startet (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF-side kodet: %1$d byte, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Samling af enkeltsidet PDF startet.</string>
+  <string name="camera_log_pdf_saved">PDF gemt: %1$s, %2$d byte; samling og lagring %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Side føjet til flersidet PDF: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">Ikke nok hukommelse til at kode PDF.</string>
+  <string name="camera_log_pdf_page_save_failed">Kunne ikke gemme PDF-side: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF-kladde kasseret; sider: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Samling af flersidet PDF startet; sider: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">Flersidet PDF gemt: %1$s, %2$d byte, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Ikke nok hukommelse til at samle flersidet PDF.</string>
+  <string name="camera_log_multipage_pdf_save_failed">Kunne ikke gemme flersidet PDF: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">S/H PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Kunne ikke åbne den valgte fil</string>
+  <string name="x_copy_all">Kopiér alle</string>
+  <string name="x_clear_all">Ryd alle</string>
+  <string name="x_zip_dir">uventet mappe i arkivet: %1$s</string>
+  <string name="x_zip_extra">uventet eller ukendt fil %1$s</string>
+  <string name="x_zip_dup">dublet: %1$s</string>
+  <string name="x_zip_size">størrelse på %1$s: forventet %2$s, fik %3$s</string>
+  <string name="x_zip_header">ZIP-headerens størrelse passer ikke for %1$s</string>
+  <string name="x_zip_crc">CRC-fejl for %1$s</string>
+  <string name="x_zip_read">læsefejl i ZIP/CRC: %1$s</string>
+  <string name="x_zip_missing">mangler i arkivet: %1$s</string>
+  <string name="x_pick_pdf_folder">Vælg en mappe til PDF\'en.</string>
+  <string name="x_bw_auto">Automatisk opløsning for S/H</string>
+  <string name="x_resolution">Opløsning: %1$s · %2$s px</string>
+  <string name="x_hide">Skjul</string>
+  <string name="x_no_cameras">ingen kameraer</string>
+  <string name="x_bw_auto_line">S/H PDF: auto · %1$s · %2$s px</string>
+  <string name="x_bw_line">S/H PDF: %1$s · %2$s px</string>
+  <string name="x_stay">Bliv</string>
+  <string name="x_bw_desc">OpenCV-Otsu, auto/manuel 1200–2400 px på den lange side; 1-bit CCITT G4-side.</string>
+  <string name="x_matrix">Matrix-log på låseskærmen</string>
+  <string name="x_matrix_hint">Hvis telefonen er låst, vises behandlingsloggen efter nedtællingen. Låseskærmen vender tilbage, når den er færdig.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF\'er arkiveres uændret.</string>
+  <string name="x_pdf_empty">PDF\'en har ingen sider</string>
+  <string name="x_pdf_decode">Kunne ikke afkode fotoet til PDF</string>
+  <string name="x_pdf_codec">Codec returnerede ikke en gyldig JPEG</string>
+  <string name="x_pdf_page_jpeg">Android JPEG kunne ikke komprimere PDF-siden</string>
+  <string name="x_pdf_ssim_range">Ønsket SSIM skal være 0,90–0,99</string>
+  <string name="x_pdf_tmp">Kunne ikke oprette midlertidig PDF-mappe</string>
+  <string name="x_pdf_open">Kunne ikke åbne PDF %1$s</string>
+  <string name="x_pdf_pages">PDF har %1$s sider; højst %2$s understøttes</string>
+  <string name="x_pdf_check">Kunne ikke kontrollere JPEG-siden</string>
+  <string name="x_pdf_bad_size">Ugyldig PDF-sidestørrelse</string>
+  <string name="x_read_photo">Kunne ikke læse fotoet</string>
+  <string name="x_stamp_decode">Kunne ikke afkode fotoet til teksten</string>
+  <string name="x_stamp_prepare">Kunne ikke klargøre fotoet til teksten</string>
+  <string name="x_stamp_save">Kunne ikke gemme fotoet med tekst</string>
+  <string name="x_form_fail">Kunne ikke oprette billedfilen</string>
+  <string name="x_bitmap_fail">Kunne ikke klargøre bitmap</string>
+  <string name="x_create_file_named">Kunne ikke oprette filen %1$s</string>
+  <string name="x_timer_log">Timerlog</string>
+  <string name="x_alarm_hint">Behandlingen starter efter nedtællingen. Tryk på Annuller for at stoppe. Hvis fuld skærm ikke er mulig, så åbn meddelelsen.</string>
+  <string name="x_wait_log">Venter på behandlingsloggen...</string>
+  <string name="x_matrix_closed">Matrix-skærmen lukket efter afslutning</string>
+  <string name="x_fgs_start">Starter forgrundstjeneste</string>
+  <string name="x_fgs_log_fail">Kunne ikke oprette tjenestens log</string>
+  <string name="x_prepare_fail">Kunne ikke forberede behandlingen: %1$s</string>
+  <string name="x_error">Fejl: %1$s</string>
+  <string name="x_no_supported">Ingen understøttede filer i de valgte mapper</string>
+  <string name="x_of">%1$s · %2$s af %3$s</string>
+  <string name="x_run_start">Behandling startet: filer=%1$s</string>
+  <string name="x_stage">Trin: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Færdig: ZIP=%1$s, størrelse=%2$s byte, filer=%3$s, tid=%4$sms</string>
+  <string name="x_run_err">Behandling mislykkedes: %1$s; tid=%2$sms</string>
+  <string name="x_run_cancel">Behandling annulleret; tid=%1$sms</string>
+  <string name="x_settings_log">Indstillinger: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Resultatmappe oprettet: %1$s</string>
+  <string name="x_pdf_log">PDF kopieret uændret: %1$s → %2$s, størrelse=%3$s byte</string>
+  <string name="x_img_log">Processor: billede %1$s kodet, størrelse=%2$s byte, format=%3$s, tid=%4$sms</string>
+  <string name="x_write_in">Kunne ikke oprette %1$s i mappen %2$s</string>
+  <string name="x_write">Kunne ikke skrive %1$s</string>
+  <string name="x_zip_create">Kunne ikke oprette arkivet %1$s</string>
+  <string name="x_zip_write">Kunne ikke skrive arkivet %1$s</string>
+  <string name="x_zip_input">Kunne ikke læse %1$s til arkivet</string>
+  <string name="x_zip_made">ZIP oprettet: %1$s, størrelse=%2$s byte, tid=%3$sms</string>
+  <string name="x_zip_check_open">Kunne ikke åbne arkivet til kontrol</string>
+  <string name="x_zip_bad">ZIP-kontrol mislykkedes: %1$s</string>
+  <string name="x_zip_bad_long">Arkivkontrol mislykkedes: %1$s. Originalerne er urørte; komprimerede filer ligger i %2$s.</string>
+  <string name="x_zip_ok">ZIP/CRC kontrolleret på %1$sms</string>
+  <string name="x_cleanup">Oprydning færdig: resultatmappe slettet=%1$s, originaler slettet=%2$s</string>
+  <string name="x_open">Kunne ikke åbne %1$s</string>
+  <string name="x_empty">%1$s er tom</string>
+  <string name="x_read">Kunne ikke læse %1$s</string>
+  <string name="x_mem_untouched">Ikke nok hukommelse. Originalerne er urørte.</string>
+  <string name="x_err_untouched">Fejl: %1$s. Originalerne er urørte.</string>
+  <string name="x_service_fail">Kunne ikke starte behandlingen: %1$s. Åbn Persistor og kontrollér mapperne.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Retning: "</string>
+  <string name="x_hw">"HW-niveau: "</string>
+  <string name="x_caps">"Funktioner: "</string>
+  <string name="x_focal">"Brændvidde, mm: "</string>
+  <string name="x_sensor" formatted="false">Sensor, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (ækv. ≈%.0f mm)"</string>
+  <string name="x_flash">"Blitz: "</string>
+  <string name="x_jpeg_big">"Største JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, maks. opløsning: "</string>
+  <string name="x_no">ingen</string>
+  <string name="x_nr">"Støjreduktion: "</string>
+  <string name="x_edge">"Kantskarphed: "</string>
+  <string name="x_aber">"Kromatisk aberration: "</string>
+  <string name="x_af">"Autofokus: "</string>
+  <string name="x_ois">"Stabilisering (OIS): "</string>
+  <string name="cat_folders">Mapper</string>
+  <string name="cat_compression">Komprimering</string>
+  <string name="cat_timer">Timer</string>
+  <string name="cat_mail">Post</string>
+  <string name="cat_appearance">Udseende</string>
+  <string name="cat_mode">Tilstand og format</string>
+  <string name="cat_scan">Dokumentscanning</string>
+  <string name="cat_camera">Objektiv og tekst</string>
+  <string name="cat_pdf_draft">PDF-kladde</string>
+  <string name="cat_info">Opløsning og info</string>
+  <string name="camera_settings_title">Kameraindstillinger</string>
+  <string name="search_settings">Søg i indstillinger</string>
+  <string name="select_files">Markér</string>
+  <string name="photo_count">Fotos: %1$s</string>
+  <string name="about_title">Om</string>
+  <string name="about_text">Persistor er en app til scanning af dokumenter i felten. Den bruger avanceret teknologi til at tage og efterbehandle billeder, pakker dem i et arkiv og lader dig sende det med e-mail.</string>
+  <string name="about_developer">Udvikler: Oleg Spivakov (Spealberg1969), Kyiv, Ukraine, 2026.</string>
+  <string name="about_site">Websted:</string>
+  <string name="about_email">E-mail:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

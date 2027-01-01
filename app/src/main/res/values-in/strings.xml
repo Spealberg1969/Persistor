@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Log pemrosesan</string>
+  <string name="log_save_all">Simpan semua</string>
+  <string name="log_empty">Belum ada log.</string>
+  <string name="log_save">Simpan</string>
+  <string name="log_clear_title">Hapus semua log?</string>
+  <string name="log_clear_confirmation">%1$s file log akan dihapus.</string>
+  <string name="log_saved">Log disimpan</string>
+  <string name="log_save_failed">Gagal menyimpan log: %1$s</string>
+  <string name="log_copied">Disalin</string>
+  <string name="log_clear_failed">Gagal membersihkan log: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Gagal membuat file log %1$s</string>
+  <string name="log_latest_missing">Tidak ada log %1$s untuk mencatat hasil layar Matrix</string>
+  <string name="log_delete_failed">Gagal menghapus file log %1$s</string>
+  <string name="log_directory_failed">Gagal membuat folder log %1$s</string>
+  <string name="choose_language">Pilih bahasa</string>
+  <string name="language_setting">Bahasa</string>
+  <string name="settings">Setelan</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Statistik</string>
+  <string name="source_folders">Folder sumber</string>
+  <string name="remove">Hapus</string>
+  <string name="add_folder">+ Tambah folder</string>
+  <string name="capture_folders">Folder tangkapan</string>
+  <string name="camera_photo_folder">Foto kamera (JPEG dan format lain)</string>
+  <string name="camera_pdf_folder">Tangkapan PDF kamera</string>
+  <string name="camera_folders_hint">Folder ini otomatis ditambahkan ke daftar file untuk dilihat dan diproses.</string>
+  <string name="compressed_folder">File terkompresi (folder bertanggal dibuat di dalamnya)</string>
+  <string name="zip_folder">Folder ZIP</string>
+  <string name="image_format">Format gambar</string>
+  <string name="no_files">Tidak ada file. Buka Setelan untuk memilih folder.</string>
+  <string name="process_background">Anda dapat meminimalkan aplikasi saat pemrosesan berjalan di latar belakang</string>
+  <string name="select_all">Pilih semua</string>
+  <string name="deselect_all">Batalkan pilihan</string>
+  <string name="process_selected">Proses (%1$d)</string>
+  <string name="choose_folder">Pilih</string>
+  <string name="not_selected">Belum dipilih</string>
+  <string name="back">← Kembali</string>
+  <string name="cancel">Batal</string>
+  <string name="delete">Hapus</string>
+  <string name="delete_file_title">Hapus file?</string>
+  <string name="delete_file_message">%1$s akan dihapus dari folder.</string>
+  <string name="clear">Bersihkan</string>
+  <string name="close">Tutup</string>
+  <string name="target_ssim">Target kualitas SSIM untuk foto: %1$.2f</string>
+  <string name="timer_scheduled">Dijadwalkan: %1$s</string>
+  <string name="timer_countdown">Hitung mundur: pemrosesan dimulai dalam %1$d dtk</string>
+  <string name="file_count">File (gambar dan PDF): %1$d, dipilih: %2$d</string>
+  <string name="only_jpeg">Hanya JPEG (%1$d)</string>
+  <string name="only_pdf">Hanya PDF (%1$d)</string>
+  <string name="archive_stats">Arsip: %1$d · ukuran total: %2$s · dikirim via Gmail: %3$d</string>
+  <string name="archive_size">Ukuran: %1$s · foto: %2$d</string>
+  <string name="archive_recipient">Kepada: %1$s</string>
+  <string name="gmail_opened_at">Gmail dibuka: %1$s</string>
+  <string name="gmail_not_sent">Belum dikirim ke Gmail</string>
+  <string name="recipient_not_specified">Tidak ditentukan</string>
+  <string name="choose_time">Pilih waktu</string>
+  <string name="change_time">Ubah waktu</string>
+  <string name="allow_lock_screen">Izinkan tampil di layar kunci</string>
+  <string name="request_missing_permissions">Minta izin yang kurang</string>
+  <string name="email_subject_hint" formatted="false">Subjek email ({date} = tanggal arsip)</string>
+  <string name="error_title">Kesalahan</string>
+  <string name="countdown_title">Pemrosesan otomatis</string>
+  <string name="countdown_starts_in">Mulai dalam</string>
+  <string name="countdown_seconds">detik</string>
+  <string name="countdown_cancel">Batalkan proses</string>
+  <string name="ui_ssim_presets" formatted="false">Preset SSIM</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Hapus folder file terkompresi setelah pengarsipan</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Hapus foto dan PDF asli setelah pengarsipan berhasil</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Mulai pemrosesan dengan timer</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Peluncuran sekali menurut waktu setempat. Saat tiba, muncul hitung mundur 10 detik yang dapat dibatalkan, lalu semua file diproses dan ZIP dibuat.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Timer belum diatur</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Dengan akses layar penuh, hitung mundur muncul di atas layar kunci dan menyalakan layar. Jika Android atau toko aplikasi memblokirnya, notifikasi biasa ditampilkan; visibilitasnya juga bergantung pada setelan layar kunci.</string>
+  <string name="ui_theme" formatted="false">Tema</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Kirim lewat email (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Email penerima</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Buka Gmail setelah pengarsipan</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">Tombol JPEG memilih file .jpg/.jpeg; gambar lain dapat ditandai satu per satu atau dipilih bersama semua file.</string>
+  <string name="ui_delete_source_files" formatted="false">Hapus file sumber?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Setelah arsip dibuat dan diverifikasi, gambar dan PDF asli akan dihapus permanen.</string>
+  <string name="ui_continue" formatted="false">Lanjutkan</string>
+  <string name="ui_send_to_gmail" formatted="false">Kirim ke Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Masih kosong. Entri muncul setelah pemrosesan pertama.</string>
+  <string name="ui_clear_statistics" formatted="false">Bersihkan statistik?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Semua entri akan dihapus. Arsipnya tidak terpengaruh.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Pemilihan resolusi otomatis</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Membersihkan latar kertas</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">Batas sesi PDF tercapai. Selesaikan dokumen atau buang draf.</string>
+  <string name="ui_reset" formatted="false">Atur ulang</string>
+  <string name="ui_diagnostics" formatted="false">Diagnostik</string>
+  <string name="ui_focus_manual" formatted="false">Fokus: Manual ✕</string>
+  <string name="ui_camera_quality" formatted="false">Kualitas kamera</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Isi bingkai adalah dokumen. Sudut kanan bawah mengubah skala dari tengah; penanda bawah mengubah tinggi.</string>
+  <string name="ui_camera_permission_required" formatted="false">Izin kamera diperlukan</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Hapus draf PDF?</string>
+  <string name="ui_delete_pages" formatted="false">Hapus halaman</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF belum disimpan</string>
+  <string name="ui_save_and_exit" formatted="false">Simpan dan keluar</string>
+  <string name="ui_delete_and_exit" formatted="false">Hapus dan keluar</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Setelan dikunci sampai PDF multihalaman saat ini selesai.</string>
+  <string name="ui_done" formatted="false">Selesai</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Teks pada foto</string>
+  <string name="ui_stamp_into_photo" formatted="false">Cap ke foto</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Jika aktif, teks menjadi bagian gambar dan tetap ada setelah foto dikompres atau dikirim.</string>
+  <string name="ui_date_and_time" formatted="false">Tanggal dan waktu</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Tambahkan nama depan dan belakang</string>
+  <string name="ui_first_and_last_name" formatted="false">Nama depan dan belakang</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Nama disimpan di perangkat; jika teks aktif, nama terlihat pada foto.</string>
+  <string name="ui_location" formatted="false">Posisi</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Setelan ini berlaku untuk foto baru dari kamera bawaan.</string>
+  <string name="ui_image_resolution" formatted="false">Resolusi gambar</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Ukuran khusus… (rasio apa pun)</string>
+  <string name="ui_custom_size" formatted="false">Ukuran khusus</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Bingkai dipotong di tengah sesuai rasio lalu diperkecil. Tidak bisa melebihi isi bingkai.</string>
+  <string name="ui_width" formatted="false">Lebar</string>
+  <string name="ui_height" formatted="false">Tinggi</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Rasio (sisi panjang dipertahankan):</string>
+  <string name="ui_apply" formatted="false">Terapkan</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Geser: gulir · ketuk dua kali: perbesar</string>
+  <string name="ui_delete_the_photo" formatted="false">Hapus foto?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">File akan dihapus dari folder.</string>
+  <string name="ui_copy" formatted="false">Salin</string>
+  <string name="ui_camera_diagnostics" formatted="false">Diagnostik kamera</string>
+  <string name="ui_page" formatted="false">Halaman ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Halaman</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Geser untuk menjelajah file · ketuk dua kali untuk memperbesar</string>
+  <string name="camera_mode_label">Mode: %1$s</string>
+  <string name="camera_mode_photo">Foto</string>
+  <string name="camera_mode_pdf_single">PDF · 1 halaman</string>
+  <string name="camera_mode_pdf_multi">PDF · banyak halaman</string>
+  <string name="camera_scan_enabled">Pindai: aktif</string>
+  <string name="camera_scan_disabled">Pindai: mati</string>
+  <string name="camera_profile_label">Profil: %1$s</string>
+  <string name="camera_profile_screen">Layar · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Layar</string>
+  <string name="camera_profile_standard">Standar · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Standar</string>
+  <string name="camera_profile_print">Cetak · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Cetak</string>
+  <string name="camera_format_label">Format: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP lossy</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Gagal mendekode gambar untuk %1$s</string>
+  <string name="camera_error_prepare_format">Gagal menyiapkan gambar untuk %1$s</string>
+  <string name="diag_device">Perangkat: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Kamera (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ kamera fisik %1$s (dalam ID %2$s)"</string>
+  <string name="diag_hidden_check">--- Memeriksa ID tersembunyi 2–9 ---</string>
+  <string name="diag_hidden_id">ID TERSEMBUNYI %1$s</string>
+  <string name="diag_no_hidden_cameras">Tidak ada kamera tersembunyi.</string>
+  <string name="diag_no_data">tidak ada data</string>
+  <string name="diag_unavailable">%1$s: tidak tersedia (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">depan</string>
+  <string name="diag_facing_rear">belakang</string>
+  <string name="diag_facing_external">eksternal</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Area aktif: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Orientasi sensor: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Kesalahan kamera (kode %1$d)</string>
+  <string name="camera_error_open_camera">Gagal membuka kamera: %1$s</string>
+  <string name="camera_error_start_preview">Gagal memulai pratinjau: %1$s</string>
+  <string name="camera_error_configure_camera">Gagal mengonfigurasi kamera. Kombinasi lensa dan ukuran ini mungkin tidak didukung; pilih ukuran lain.</string>
+  <string name="camera_error_create_session">Gagal membuat sesi kamera: %1$s</string>
+  <string name="camera_error_focus">Gagal fokus: %1$s</string>
+  <string name="camera_error_capture_code">Pengambilan foto gagal (kode %1$d)</string>
+  <string name="camera_error_take_photo">Gagal mengambil foto: %1$s</string>
+  <string name="camera_error_read_frame">Gagal membaca bingkai kamera: %1$s</string>
+  <string name="camera_error_start_processing">Gagal memulai pemrosesan foto: %1$s</string>
+  <string name="camera_error_process_document">Gagal memproses dokumen: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · latar tidak dibersihkan"</string>
+  <string name="camera_status_size_target_missed">"target ukuran tidak tercapai · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Memori tidak cukup untuk memindai · bingkai asli disimpan tanpa dipotong</string>
+  <string name="camera_status_scan_failed">Pemindaian gagal · bingkai asli disimpan tanpa dipotong</string>
+  <string name="camera_error_memory_photo">Memori tidak cukup untuk memproses foto. File tidak disimpan.</string>
+  <string name="camera_pdf_decode_failed">Gagal mendekode gambar kamera untuk PDF</string>
+  <string name="camera_pdf_bitmap_failed">Gagal menyiapkan bitmap halaman PDF</string>
+  <string name="camera_status_paper_cleaned">" · latar diratakan"</string>
+  <string name="camera_status_pdf_page">Halaman PDF %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Gagal membuka folder foto</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Gagal memproses foto: %1$s</string>
+  <string name="camera_android_version_required">memerlukan Android yang lebih baru</string>
+  <string name="camera_pdf_page_count">Halaman dalam dokumen: %1$d</string>
+  <string name="camera_pdf_finalizing">Membuat PDF…</string>
+  <string name="camera_pdf_finish">Selesaikan PDF</string>
+  <string name="camera_hide_settings">Sembunyikan setelan kamera</string>
+  <string name="camera_show_settings">Tampilkan setelan kamera</string>
+  <string name="camera_stamp_enabled">Teks: aktif</string>
+  <string name="camera_stamp_disabled">Teks: mati</string>
+  <string name="camera_no_cameras">Kamera tidak ditemukan</string>
+  <string name="camera_flash_enabled">Lampu kilat: nyala</string>
+  <string name="camera_flash_disabled">Lampu kilat: mati</string>
+  <string name="camera_crop_label">, potong</string>
+  <string name="camera_photo_size">Foto: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Tangkap %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">Halaman PDF</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Otomatis: %1$s · teks kecil %2$s px</string>
+  <string name="camera_auto_profile_default">Otomatis: menganalisis teks dalam bingkai hijau · profil bawaan: Standar</string>
+  <string name="camera_photo_folder_label">Folder foto: %1$s</string>
+  <string name="camera_pdf_folder_label">Folder PDF: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Folder foto belum dipilih: buka Setelan Persistor</string>
+  <string name="camera_pdf_folder_not_selected">Folder PDF belum dipilih: buka Setelan Persistor</string>
+  <string name="camera_saved_count">Disimpan: %1$s · total: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Kunci orientasi aktif</string>
+  <string name="camera_orientation_lock_disabled">Kunci orientasi mati</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Semua %1$d halaman sementara akan dihapus. PDF tidak akan dibuat.</string>
+  <string name="camera_pdf_exit_message">Dokumen berisi %1$d halaman. Simpan atau hapus draf sebelum keluar.</string>
+  <string name="camera_caption_font_size">Ukuran huruf: %1$d sp</string>
+  <string name="camera_position_top_left">Kiri atas</string>
+  <string name="camera_position_top_center">Atas tengah</string>
+  <string name="camera_position_top_right">Kanan atas</string>
+  <string name="camera_position_center_left">Tengah kiri</string>
+  <string name="camera_position_center">Tengah</string>
+  <string name="camera_position_center_right">Tengah kanan</string>
+  <string name="camera_position_bottom_left">Kiri bawah</string>
+  <string name="camera_position_bottom_center">Bawah tengah</string>
+  <string name="camera_position_bottom_right">Kanan bawah</string>
+  <string name="camera_lens_type_ultrawide">ultra-lebar</string>
+  <string name="camera_lens_type_main">utama</string>
+  <string name="camera_lens_type_tele">telefoto</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · kamera logis"</string>
+  <string name="camera_on">AKTIF</string>
+  <string name="camera_off">MATI</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Terang</string>
+  <string name="theme_dark" formatted="false">Gelap</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Memerlukan Android 10+ dan codec HEVC yang didukung.</string>
+  <string name="format_hint_avif" formatted="false">Memerlukan Android 14+ dan codec AV1 yang didukung.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Hasilnya .jxl; diverifikasi pustaka aplikasi, tetapi galeri dan penampil lama mungkin tidak dapat membukanya.</string>
+  <string name="format_hint_ssim" formatted="false">Untuk format warna, kualitas dipilih dengan SSIM; hasilnya bergantung pada codec.</string>
+  <string name="timer_permission_status" formatted="false">Notifikasi: %1$s · alarm presisi: %2$s · jendela layar kunci: %3$s</string>
+  <string name="permission_allowed" formatted="false">diizinkan</string>
+  <string name="permission_denied" formatted="false">tidak diizinkan</string>
+  <string name="preview_pdf_page" formatted="false">Halaman %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">File sebelumnya</string>
+  <string name="preview_next_file" formatted="false">File berikutnya</string>
+  <string name="preview_pdf_low_memory" formatted="false">Memori tidak cukup untuk pratinjau halaman ini</string>
+  <string name="preview_pdf_open_failed" formatted="false">Gagal membuka PDF</string>
+  <string name="preview_pdf_page_content" formatted="false">Halaman PDF</string>
+  <string name="notification_processing_title" formatted="false">Persistor: memproses</string>
+  <string name="notification_ready_title" formatted="false">Siap: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, file: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Kesalahan pemrosesan</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · pemrosesan dalam</string>
+  <string name="notification_alarm_text" formatted="false">Semua file akan diproses. Ketuk Batal untuk menghentikan timer.</string>
+  <string name="camera_pdf_g4">PDF: H/P G4</string>
+  <string name="camera_logs">Log kamera</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">H/P: bingkai maks %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">Setelan PDF</string>
+  <string name="camera_bw_g4_label">Dokumen H/P (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Penghapusan file asli aktif: timer menghapus sumber hanya setelah arsip lolos verifikasi.</string>
+  <string name="timer_originals_disabled">Penghapusan file asli mati; timer memakai setelan saat peluncuran.</string>
+  <string name="subject_default">Dokumen {date}</string>
+  <string name="processing_copy_pdf">Menyalin PDF</string>
+  <string name="processing_compress">Kompresi</string>
+  <string name="camera_pdf_page_limit">Batas %1$d halaman dalam satu PDF tercapai</string>
+  <string name="camera_pdf_size_limit">Halaman ini akan melebihi batas sesi PDF 256 MB</string>
+  <string name="camera_pdf_page_added">Halaman ditambahkan ke PDF · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Halaman ditambahkan ke PDF</string>
+  <string name="camera_pdf_memory_encoding">Memori tidak cukup untuk mengodekan halaman PDF.</string>
+  <string name="camera_pdf_save_failed">Gagal menyimpan PDF: %1$s</string>
+  <string name="camera_wait_page_processing">Tunggu halaman PDF saat ini selesai diproses.</string>
+  <string name="camera_wait_capture_processing">Tunggu tangkapan saat ini selesai disimpan.</string>
+  <string name="camera_pdf_build_memory">Memori tidak cukup untuk membuat PDF. Halaman disimpan sebagai draf.</string>
+  <string name="archive_notification_unavailable">Arsip tidak lagi tersedia dari notifikasi. Cari di folder ZIP.</string>
+  <string name="timer_schedule_failed">Gagal menjadwalkan pemrosesan</string>
+  <string name="delete_file_failed">Gagal menghapus %1$s</string>
+  <string name="stats_archive_name">Arsip: %1$s</string>
+  <string name="stats_file_count">File: %1$d</string>
+  <string name="stats_size_change">Sebelum: %1$s → arsip: %2$s</string>
+  <string name="stats_deleted_originals">File asli dihapus: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Arsip melebihi 17 MB; Gmail mungkin menolaknya.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Memulai…</string>
+  <string name="processing_scheduled_preparing">Menyiapkan pemrosesan terjadwal…</string>
+  <string name="processing_create_archive">Membuat arsip…</string>
+  <string name="processing_verify_archive">Memverifikasi arsip…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Tidak ada file untuk diproses.</string>
+  <string name="processing_folder_access_failed">Tidak bisa menulis ke folder hasil atau arsip. Pilih ulang kedua folder di Setelan.</string>
+  <string name="processing_create_folder_failed">Gagal membuat folder hasil.</string>
+  <string name="processing_create_file_failed">Gagal membuat file hasil.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: sudah optimal; disalin tanpa perubahan.</string>
+  <string name="processing_warning_ssim">%1$s: target SSIM tidak tercapai; kualitas 95 digunakan.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Folder hasil belum dipilih.</string>
+  <string name="processing_archive_folder_missing">Folder arsip ZIP belum dipilih.</string>
+  <string name="processing_channel_progress">Memproses</string>
+  <string name="processing_channel_result">Hasil pemrosesan</string>
+  <string name="timer_error_notifications">Izinkan notifikasi Persistor untuk hitung mundur di layar kunci.</string>
+  <string name="timer_error_exact_alarm">Izinkan alarm presisi untuk menjadwalkan pemrosesan.</string>
+  <string name="timer_error_save_schedule">Gagal menyimpan jadwal.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Gagal memulai hitung mundur. Periksa izin timer.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Pemrosesan sudah berjalan; proses terjadwal dibatalkan.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Layanan alarm tidak tersedia.</string>
+  <string name="timer_channel_title">Timer pemrosesan</string>
+  <string name="timer_channel_description">Hitung mundur yang dapat dibatalkan sebelum pemrosesan otomatis.</string>
+  <string name="timer_stopped_title">Persistor: timer berhenti</string>
+  <string name="camera_error_size_list_unavailable">Kamera tidak melaporkan ukuran yang tersedia.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Kamera tidak menyediakan ukuran JPEG.</string>
+  <string name="camera_error_preview_sizes_unavailable">Kamera tidak menyediakan ukuran pratinjau.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Mode tangkapan PDF tidak valid.</string>
+  <string name="camera_pdf_folder_open_failed">Gagal membuka folder PDF.</string>
+  <string name="camera_pdf_create_failed">Gagal membuat PDF di folder terpilih.</string>
+  <string name="camera_pdf_file_open_failed">Gagal membuka PDF untuk ditulis.</string>
+  <string name="email_send_archive">Kirim arsip</string>
+  <string name="camera_log_capture_started">Pengambilan dimulai</string>
+  <string name="camera_log_capture_metadata">Mode: %1$s · gaya PDF: %2$s · OpenCV dimuat: %3$s · ukuran tangkapan: %4$s</string>
+  <string name="camera_log_focus_started">Fokus otomatis dimulai; sudut: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Kamera atau sesi tangkapan tidak tersedia.</string>
+  <string name="camera_log_capture_failed">Pengambilan gagal, kode: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader tidak mengembalikan bingkai.</string>
+  <string name="camera_log_read_frame_failed">Gagal membaca bingkai: %1$s</string>
+  <string name="camera_log_frame_received">Bingkai diterima: %1$d byte</string>
+  <string name="camera_log_processing_start_failed">Gagal memulai pemrosesan: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">Mulai menyiapkan bitmap halaman PDF.</string>
+  <string name="camera_log_pdf_bitmap_ready">Bitmap halaman PDF siap: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Tahap pengambilan selesai dalam %1$d ms.</string>
+  <string name="camera_log_photo_processing_started">Pemrosesan foto dimulai.</string>
+  <string name="camera_log_photo_saved">Foto disimpan: %1$d byte; pemrosesan %2$d ms.</string>
+  <string name="camera_log_memory_error">Memori tidak cukup: %1$s</string>
+  <string name="camera_log_processing_error">Kesalahan pemrosesan: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Folder foto belum dipilih.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Gagal membuka file %1$s untuk ditulis.</string>
+  <string name="camera_log_pdf_page_encoding_started">Pengodean halaman PDF dimulai (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">Halaman PDF dikodekan: %1$d byte, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Penyusunan PDF satu halaman dimulai.</string>
+  <string name="camera_log_pdf_saved">PDF disimpan: %1$s, %2$d byte; penyusunan dan penyimpanan %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Halaman ditambahkan ke PDF multihalaman: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">Memori tidak cukup untuk mengodekan PDF.</string>
+  <string name="camera_log_pdf_page_save_failed">Gagal menyimpan halaman PDF: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">Draf PDF dibuang; halaman: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Penyusunan PDF multihalaman dimulai; halaman: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">PDF multihalaman disimpan: %1$s, %2$d byte, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Memori tidak cukup untuk menyusun PDF multihalaman.</string>
+  <string name="camera_log_multipage_pdf_save_failed">Gagal menyimpan PDF multihalaman: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">PDF H/P: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Gagal membuka file terpilih</string>
+  <string name="x_copy_all">Salin semua</string>
+  <string name="x_clear_all">Bersihkan semua</string>
+  <string name="x_zip_dir">folder tak terduga dalam arsip: %1$s</string>
+  <string name="x_zip_extra">file tak terduga atau tak dikenal %1$s</string>
+  <string name="x_zip_dup">file duplikat %1$s</string>
+  <string name="x_zip_size">ukuran %1$s: diharapkan %2$s, diperoleh %3$s</string>
+  <string name="x_zip_header">ukuran header ZIP tidak cocok untuk %1$s</string>
+  <string name="x_zip_crc">CRC tidak cocok untuk %1$s</string>
+  <string name="x_zip_read">kesalahan baca ZIP/CRC: %1$s</string>
+  <string name="x_zip_missing">tidak ada dalam arsip: %1$s</string>
+  <string name="x_pick_pdf_folder">Pilih folder untuk menyimpan PDF.</string>
+  <string name="x_bw_auto">Resolusi otomatis untuk H/P</string>
+  <string name="x_resolution">Resolusi: %1$s · %2$s px</string>
+  <string name="x_hide">Sembunyikan</string>
+  <string name="x_no_cameras">tidak ada kamera</string>
+  <string name="x_bw_auto_line">PDF H/P: otomatis · %1$s · %2$s px</string>
+  <string name="x_bw_line">PDF H/P: %1$s · %2$s px</string>
+  <string name="x_stay">Tetap di sini</string>
+  <string name="x_bw_desc">OpenCV-Otsu, otomatis/manual 1200–2400 px pada sisi panjang; halaman CCITT G4 1-bit.</string>
+  <string name="x_matrix">Log Matrix di layar kunci</string>
+  <string name="x_matrix_hint">Jika ponsel terkunci, log pemrosesan tampil setelah hitung mundur. Layar kunci kembali saat selesai.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF diarsipkan tanpa perubahan.</string>
+  <string name="x_pdf_empty">PDF tidak memiliki halaman</string>
+  <string name="x_pdf_decode">Gagal mendekode foto untuk PDF</string>
+  <string name="x_pdf_codec">Codec tidak menghasilkan JPEG yang valid</string>
+  <string name="x_pdf_page_jpeg">Android JPEG gagal mengompres halaman PDF</string>
+  <string name="x_pdf_ssim_range">Target SSIM harus 0,90–0,99</string>
+  <string name="x_pdf_tmp">Gagal membuat folder PDF sementara</string>
+  <string name="x_pdf_open">Gagal membuka PDF %1$s</string>
+  <string name="x_pdf_pages">PDF berisi %1$s halaman; maksimal %2$s</string>
+  <string name="x_pdf_check">Gagal memverifikasi halaman JPEG</string>
+  <string name="x_pdf_bad_size">Ukuran halaman PDF tidak valid</string>
+  <string name="x_read_photo">Gagal membaca foto</string>
+  <string name="x_stamp_decode">Gagal mendekode foto untuk teks</string>
+  <string name="x_stamp_prepare">Gagal menyiapkan foto untuk teks</string>
+  <string name="x_stamp_save">Gagal menyimpan foto berteks</string>
+  <string name="x_form_fail">Gagal membuat file gambar</string>
+  <string name="x_bitmap_fail">Gagal menyiapkan bitmap</string>
+  <string name="x_create_file_named">Gagal membuat file %1$s</string>
+  <string name="x_timer_log">Log timer pemrosesan</string>
+  <string name="x_alarm_hint">Pemrosesan dimulai setelah hitung mundur. Ketuk Batal untuk menghentikan. Jika layar penuh tidak tersedia, buka notifikasi.</string>
+  <string name="x_wait_log">Menunggu log pemrosesan...</string>
+  <string name="x_matrix_closed">Layar Matrix ditutup setelah selesai</string>
+  <string name="x_fgs_start">Memulai layanan latar depan</string>
+  <string name="x_fgs_log_fail">Gagal membuat log layanan</string>
+  <string name="x_prepare_fail">Gagal menyiapkan pemrosesan: %1$s</string>
+  <string name="x_error">Kesalahan: %1$s</string>
+  <string name="x_no_supported">Tidak ada file yang didukung di folder terpilih</string>
+  <string name="x_of">%1$s · %2$s dari %3$s</string>
+  <string name="x_run_start">Pemrosesan dimulai: file=%1$s</string>
+  <string name="x_stage">Tahap: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Selesai: ZIP=%1$s, ukuran=%2$s byte, file=%3$s, waktu=%4$sms</string>
+  <string name="x_run_err">Pemrosesan gagal: %1$s; waktu=%2$sms</string>
+  <string name="x_run_cancel">Pemrosesan dibatalkan; waktu=%1$sms</string>
+  <string name="x_settings_log">Setelan: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Folder hasil dibuat: %1$s</string>
+  <string name="x_pdf_log">PDF disalin tanpa perubahan: %1$s → %2$s, ukuran=%3$s byte</string>
+  <string name="x_img_log">Processor: gambar %1$s dikodekan, ukuran=%2$s byte, format=%3$s, waktu=%4$sms</string>
+  <string name="x_write_in">Gagal membuat %1$s di folder %2$s</string>
+  <string name="x_write">Gagal menulis %1$s</string>
+  <string name="x_zip_create">Gagal membuat arsip %1$s</string>
+  <string name="x_zip_write">Gagal menulis arsip %1$s</string>
+  <string name="x_zip_input">Gagal membaca %1$s untuk arsip</string>
+  <string name="x_zip_made">ZIP dibuat: %1$s, ukuran=%2$s byte, waktu=%3$sms</string>
+  <string name="x_zip_check_open">Gagal membuka arsip untuk diperiksa</string>
+  <string name="x_zip_bad">Pemeriksaan ZIP gagal: %1$s</string>
+  <string name="x_zip_bad_long">Pemeriksaan arsip gagal: %1$s. File asli tidak diubah; file terkompresi tetap di %2$s.</string>
+  <string name="x_zip_ok">ZIP/CRC diverifikasi dalam %1$sms</string>
+  <string name="x_cleanup">Pembersihan selesai: folder hasil dihapus=%1$s, file asli dihapus=%2$s</string>
+  <string name="x_open">Gagal membuka %1$s</string>
+  <string name="x_empty">%1$s kosong</string>
+  <string name="x_read">Gagal membaca %1$s</string>
+  <string name="x_mem_untouched">Memori tidak cukup. File asli tidak diubah.</string>
+  <string name="x_err_untouched">Kesalahan: %1$s. File asli tidak diubah.</string>
+  <string name="x_service_fail">Gagal memulai pemrosesan: %1$s. Buka Persistor dan periksa folder.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Arah: "</string>
+  <string name="x_hw">"Level HW: "</string>
+  <string name="x_caps">"Kemampuan: "</string>
+  <string name="x_focal">"Panjang fokus, mm: "</string>
+  <string name="x_sensor" formatted="false">Sensor, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (setara ≈%.0f mm)"</string>
+  <string name="x_flash">"Lampu kilat: "</string>
+  <string name="x_jpeg_big">"JPEG terbesar: "</string>
+  <string name="x_jpeg_max">"JPEG, mode resolusi maksimum: "</string>
+  <string name="x_no">tidak ada</string>
+  <string name="x_nr">"Pengurangan derau: "</string>
+  <string name="x_edge">"Penajaman tepi: "</string>
+  <string name="x_aber">"Aberasi kromatik: "</string>
+  <string name="x_af">"Fokus otomatis: "</string>
+  <string name="x_ois">"Stabilisasi (OIS): "</string>
+  <string name="cat_folders">Folder</string>
+  <string name="cat_compression">Kompresi</string>
+  <string name="cat_timer">Timer</string>
+  <string name="cat_mail">Email</string>
+  <string name="cat_appearance">Tampilan</string>
+  <string name="cat_mode">Mode dan format</string>
+  <string name="cat_scan">Pemindaian dokumen</string>
+  <string name="cat_camera">Lensa dan teks</string>
+  <string name="cat_pdf_draft">Draf PDF</string>
+  <string name="cat_info">Resolusi dan info</string>
+  <string name="camera_settings_title">Setelan kamera</string>
+  <string name="search_settings">Cari setelan</string>
+  <string name="select_files">Pilih</string>
+  <string name="photo_count">Foto: %1$s</string>
+  <string name="about_title">Tentang</string>
+  <string name="about_text">Persistor adalah aplikasi untuk memindai dokumen di lapangan. Aplikasi ini memakai teknologi canggih untuk mengambil dan mengolah gambar, mengemasnya dalam arsip, dan memungkinkan Anda mengirimnya lewat email.</string>
+  <string name="about_developer">Pengembang: Oleg Spivakov (Spealberg1969), Kyiv, Ukraina, 2026.</string>
+  <string name="about_site">Situs web:</string>
+  <string name="about_email">Email:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

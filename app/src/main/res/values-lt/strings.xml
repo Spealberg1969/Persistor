@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Apdorojimo žurnalai</string>
+  <string name="log_save_all">Įrašyti visus</string>
+  <string name="log_empty">Žurnalų dar nėra.</string>
+  <string name="log_save">Įrašyti</string>
+  <string name="log_clear_title">Išvalyti visus žurnalus?</string>
+  <string name="log_clear_confirmation">Bus ištrinta žurnalo failų: %1$s.</string>
+  <string name="log_saved">Žurnalas įrašytas</string>
+  <string name="log_save_failed">Nepavyko įrašyti žurnalo: %1$s</string>
+  <string name="log_copied">Nukopijuota</string>
+  <string name="log_clear_failed">Nepavyko išvalyti žurnalų: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Nepavyko sukurti žurnalo failo %1$s</string>
+  <string name="log_latest_missing">Nėra %1$s žurnalo Matrix ekrano rezultatui</string>
+  <string name="log_delete_failed">Nepavyko ištrinti žurnalo failo %1$s</string>
+  <string name="log_directory_failed">Nepavyko sukurti žurnalų aplanko %1$s</string>
+  <string name="choose_language">Pasirinkite kalbą</string>
+  <string name="language_setting">Kalba</string>
+  <string name="settings">Nustatymai</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Statistika</string>
+  <string name="source_folders">Šaltinio aplankai</string>
+  <string name="remove">Pašalinti</string>
+  <string name="add_folder">+ Pridėti aplanką</string>
+  <string name="capture_folders">Fotografavimo aplankai</string>
+  <string name="camera_photo_folder">Kameros nuotraukos (JPEG ir kiti formatai)</string>
+  <string name="camera_pdf_folder">Kameros PDF kadrai</string>
+  <string name="camera_folders_hint">Šie aplankai automatiškai įtraukiami į peržiūrimų ir apdorojamų failų sąrašą.</string>
+  <string name="compressed_folder">Suglaudinti failai (viduje sukuriamas aplankas su data)</string>
+  <string name="zip_folder">ZIP aplankas</string>
+  <string name="image_format">Vaizdo formatas</string>
+  <string name="no_files">Failų nėra. Atverkite Nustatymus ir pasirinkite aplankus.</string>
+  <string name="process_background">Kol apdorojama fone, programėlę galite sumažinti</string>
+  <string name="select_all">Pažymėti viską</string>
+  <string name="deselect_all">Atžymėti</string>
+  <string name="process_selected">Apdoroti (%1$d)</string>
+  <string name="choose_folder">Pasirinkti</string>
+  <string name="not_selected">Nepasirinkta</string>
+  <string name="back">← Atgal</string>
+  <string name="cancel">Atšaukti</string>
+  <string name="delete">Ištrinti</string>
+  <string name="delete_file_title">Ištrinti failą?</string>
+  <string name="delete_file_message">%1$s bus ištrintas iš aplanko.</string>
+  <string name="clear">Išvalyti</string>
+  <string name="close">Užverti</string>
+  <string name="target_ssim">Siekiama nuotraukų SSIM kokybė: %1$.2f</string>
+  <string name="timer_scheduled">Suplanuota: %1$s</string>
+  <string name="timer_countdown">Atskaita: apdorojimas prasidės po %1$d s</string>
+  <string name="file_count">Failai (vaizdai ir PDF): %1$d, pažymėta: %2$d</string>
+  <string name="only_jpeg">Tik JPEG (%1$d)</string>
+  <string name="only_pdf">Tik PDF (%1$d)</string>
+  <string name="archive_stats">Archyvai: %1$d · bendras dydis: %2$s · išsiųsta per Gmail: %3$d</string>
+  <string name="archive_size">Dydis: %1$s · nuotraukų: %2$d</string>
+  <string name="archive_recipient">Kam: %1$s</string>
+  <string name="gmail_opened_at">Gmail atverta: %1$s</string>
+  <string name="gmail_not_sent">Neišsiųsta į Gmail</string>
+  <string name="recipient_not_specified">Nenurodyta</string>
+  <string name="choose_time">Pasirinkti laiką</string>
+  <string name="change_time">Keisti laiką</string>
+  <string name="allow_lock_screen">Leisti rodyti užrakto ekrane</string>
+  <string name="request_missing_permissions">Prašyti trūkstamų leidimų</string>
+  <string name="email_subject_hint" formatted="false">El. laiško tema ({date} = archyvo data)</string>
+  <string name="error_title">Klaida</string>
+  <string name="countdown_title">Automatinis apdorojimas</string>
+  <string name="countdown_starts_in">Prasidės po</string>
+  <string name="countdown_seconds">sekundžių</string>
+  <string name="countdown_cancel">Atšaukti paleidimą</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM išankstinės reikšmės</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Po archyvavimo ištrinti suglaudintų failų aplanką</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Sėkmingai suarchyvavus ištrinti originalias nuotraukas ir PDF</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Pradėti apdorojimą laikmačiu</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Vienkartinis paleidimas vietos laiku. Tada rodoma atšaukiama 10 sekundžių atskaita, po to apdorojami visi failai ir sukuriamas ZIP.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Laikmatis nenustatytas</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Turint viso ekrano leidimą, atskaita rodoma virš užrakto ekrano ir jį pažadina. Jei Android ar parduotuvė tai blokuoja, rodomas įprastas pranešimas; jo matomumas priklauso ir nuo užrakto ekrano nustatymų.</string>
+  <string name="ui_theme" formatted="false">Tema</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Siųsti el. paštu (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Gavėjo el. paštas</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Po archyvavimo atverti Gmail</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">JPEG mygtukas pažymi .jpg/.jpeg failus; kitus vaizdus galima žymėti atskirai arba su visais failais.</string>
+  <string name="ui_delete_source_files" formatted="false">Ištrinti šaltinio failus?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Sukūrus ir patikrinus archyvą, originalūs vaizdai ir PDF bus negrįžtamai ištrinti.</string>
+  <string name="ui_continue" formatted="false">Tęsti</string>
+  <string name="ui_send_to_gmail" formatted="false">Siųsti į Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Kol kas tuščia. Įrašai atsiras po pirmo apdorojimo.</string>
+  <string name="ui_clear_statistics" formatted="false">Išvalyti statistiką?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Visi įrašai bus ištrinti. Pačių archyvų tai nepaveiks.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Automatinis skyros parinkimas</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Valomas popieriaus fonas</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">Pasiekta PDF seanso riba. Užbaikite dokumentą arba atmeskite juodraštį.</string>
+  <string name="ui_reset" formatted="false">Atkurti</string>
+  <string name="ui_diagnostics" formatted="false">Diagnostika</string>
+  <string name="ui_focus_manual" formatted="false">Fokusavimas: rankinis ✕</string>
+  <string name="ui_camera_quality" formatted="false">Kameros kokybė</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Rėmelio viduje yra dokumentas. Apatinis dešinys kampas keičia mastelį nuo centro; apatinė žymė keičia aukštį.</string>
+  <string name="ui_camera_permission_required" formatted="false">Reikia kameros leidimo</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Ištrinti PDF juodraštį?</string>
+  <string name="ui_delete_pages" formatted="false">Ištrinti puslapius</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF dar neįrašytas</string>
+  <string name="ui_save_and_exit" formatted="false">Įrašyti ir išeiti</string>
+  <string name="ui_delete_and_exit" formatted="false">Ištrinti ir išeiti</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Nustatymai užrakinti, kol bus baigtas kelių puslapių PDF.</string>
+  <string name="ui_done" formatted="false">Atlikta</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Užrašas ant nuotraukos</string>
+  <string name="ui_stamp_into_photo" formatted="false">Įspausti į nuotrauką</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Įjungus tekstas tampa vaizdo dalimi ir lieka po glaudinimo ar siuntimo.</string>
+  <string name="ui_date_and_time" formatted="false">Data ir laikas</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Pridėti vardą ir pavardę</string>
+  <string name="ui_first_and_last_name" formatted="false">Vardas ir pavardė</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Vardas saugomas įrenginyje; įjungus užrašą jis matomas nuotraukose.</string>
+  <string name="ui_location" formatted="false">Padėtis</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Nustatymai taikomi naujoms integruotos kameros nuotraukoms.</string>
+  <string name="ui_image_resolution" formatted="false">Vaizdo skyra</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Pasirinktinis dydis… (bet koks santykis)</string>
+  <string name="ui_custom_size" formatted="false">Pasirinktinis dydis</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Kadras apkerpamas per vidurį reikiamu santykiu ir sumažinamas. Daugiau, nei yra kadre, gauti negalima.</string>
+  <string name="ui_width" formatted="false">Plotis</string>
+  <string name="ui_height" formatted="false">Aukštis</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Proporcijos (ilgoji kraštinė išlieka):</string>
+  <string name="ui_apply" formatted="false">Taikyti</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Braukite: slinkti · dukart bakstelėkite: didinti</string>
+  <string name="ui_delete_the_photo" formatted="false">Ištrinti nuotrauką?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Failas bus ištrintas iš aplanko.</string>
+  <string name="ui_copy" formatted="false">Kopijuoti</string>
+  <string name="ui_camera_diagnostics" formatted="false">Kameros diagnostika</string>
+  <string name="ui_page" formatted="false">Puslapis ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Puslapis</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Braukite per failus · dukart bakstelėkite, kad padidintumėte</string>
+  <string name="camera_mode_label">Režimas: %1$s</string>
+  <string name="camera_mode_photo">Nuotrauka</string>
+  <string name="camera_mode_pdf_single">PDF · 1 puslapis</string>
+  <string name="camera_mode_pdf_multi">PDF · keli puslapiai</string>
+  <string name="camera_scan_enabled">Skenavimas: įj.</string>
+  <string name="camera_scan_disabled">Skenavimas: išj.</string>
+  <string name="camera_profile_label">Profilis: %1$s</string>
+  <string name="camera_profile_screen">Ekranas · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Ekranas</string>
+  <string name="camera_profile_standard">Įprastas · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Įprastas</string>
+  <string name="camera_profile_print">Spausdinimas · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Spausdinimas</string>
+  <string name="camera_format_label">Formatas: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP su nuostoliais</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Nepavyko dekoduoti vaizdo formatui %1$s</string>
+  <string name="camera_error_prepare_format">Nepavyko paruošti vaizdo formatui %1$s</string>
+  <string name="diag_device">Įrenginys: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Kameros (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ fizinė kamera %1$s (ID %2$s viduje)"</string>
+  <string name="diag_hidden_check">--- Tikrinami paslėpti ID 2–9 ---</string>
+  <string name="diag_hidden_id">PASLĖPTAS ID %1$s</string>
+  <string name="diag_no_hidden_cameras">Paslėptų kamerų nerasta.</string>
+  <string name="diag_no_data">nėra duomenų</string>
+  <string name="diag_unavailable">%1$s: neprieinama (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">priekinė</string>
+  <string name="diag_facing_rear">galinė</string>
+  <string name="diag_facing_external">išorinė</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Aktyvi sritis: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Jutiklio orientacija: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Kameros klaida (kodas %1$d)</string>
+  <string name="camera_error_open_camera">Nepavyko atverti kameros: %1$s</string>
+  <string name="camera_error_start_preview">Nepavyko paleisti peržiūros: %1$s</string>
+  <string name="camera_error_configure_camera">Nepavyko sukonfigūruoti kameros. Šis objektyvo ir dydžio derinys gali būti nepalaikomas; pasirinkite kitą dydį.</string>
+  <string name="camera_error_create_session">Nepavyko sukurti kameros seanso: %1$s</string>
+  <string name="camera_error_focus">Nepavyko sufokusuoti: %1$s</string>
+  <string name="camera_error_capture_code">Fotografuoti nepavyko (kodas %1$d)</string>
+  <string name="camera_error_take_photo">Nepavyko nufotografuoti: %1$s</string>
+  <string name="camera_error_read_frame">Nepavyko nuskaityti kameros kadro: %1$s</string>
+  <string name="camera_error_start_processing">Nepavyko pradėti nuotraukos apdorojimo: %1$s</string>
+  <string name="camera_error_process_document">Nepavyko apdoroti dokumento: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · fonas neišvalytas"</string>
+  <string name="camera_status_size_target_missed">"siekiamas dydis nepasiektas · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Nepakanka atminties skenuoti · originalus kadras įrašytas neapkirptas</string>
+  <string name="camera_status_scan_failed">Skenuoti nepavyko · originalus kadras įrašytas neapkirptas</string>
+  <string name="camera_error_memory_photo">Nepakanka atminties nuotraukai apdoroti. Failas neįrašytas.</string>
+  <string name="camera_pdf_decode_failed">Nepavyko dekoduoti kameros vaizdo PDF failui</string>
+  <string name="camera_pdf_bitmap_failed">Nepavyko paruošti PDF puslapio taškinio vaizdo</string>
+  <string name="camera_status_paper_cleaned">" · fonas išlygintas"</string>
+  <string name="camera_status_pdf_page">PDF puslapis %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Nepavyko atverti nuotraukų aplanko</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Nepavyko apdoroti nuotraukos: %1$s</string>
+  <string name="camera_android_version_required">reikia naujesnės Android versijos</string>
+  <string name="camera_pdf_page_count">Puslapių dokumente: %1$d</string>
+  <string name="camera_pdf_finalizing">Kuriamas PDF…</string>
+  <string name="camera_pdf_finish">Užbaigti PDF</string>
+  <string name="camera_hide_settings">Slėpti kameros nustatymus</string>
+  <string name="camera_show_settings">Rodyti kameros nustatymus</string>
+  <string name="camera_stamp_enabled">Užrašas: įj.</string>
+  <string name="camera_stamp_disabled">Užrašas: išj.</string>
+  <string name="camera_no_cameras">Kamerų nerasta</string>
+  <string name="camera_flash_enabled">Blykstė: įj.</string>
+  <string name="camera_flash_disabled">Blykstė: išj.</string>
+  <string name="camera_crop_label">, apkirpimas</string>
+  <string name="camera_photo_size">Nuotrauka: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Kadras %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF puslapis</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Auto: %1$s · smulkus tekstas %2$s px</string>
+  <string name="camera_auto_profile_default">Auto: analizuojamas tekstas žaliame rėmelyje · numatytasis profilis: Įprastas</string>
+  <string name="camera_photo_folder_label">Nuotraukų aplankas: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF aplankas: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Nepasirinktas nuotraukų aplankas: atverkite Persistor nustatymus</string>
+  <string name="camera_pdf_folder_not_selected">Nepasirinktas PDF aplankas: atverkite Persistor nustatymus</string>
+  <string name="camera_saved_count">Įrašyta: %1$s · iš viso: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Orientacijos užraktas įjungtas</string>
+  <string name="camera_orientation_lock_disabled">Orientacijos užraktas išjungtas</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Bus ištrinti visi laikini puslapiai (%1$d). PDF nebus sukurtas.</string>
+  <string name="camera_pdf_exit_message">Dokumente yra %1$d psl. Prieš išeidami įrašykite arba ištrinkite juodraštį.</string>
+  <string name="camera_caption_font_size">Šrifto dydis: %1$d sp</string>
+  <string name="camera_position_top_left">Viršuje kairėje</string>
+  <string name="camera_position_top_center">Viršuje centre</string>
+  <string name="camera_position_top_right">Viršuje dešinėje</string>
+  <string name="camera_position_center_left">Viduryje kairėje</string>
+  <string name="camera_position_center">Centre</string>
+  <string name="camera_position_center_right">Viduryje dešinėje</string>
+  <string name="camera_position_bottom_left">Apačioje kairėje</string>
+  <string name="camera_position_bottom_center">Apačioje centre</string>
+  <string name="camera_position_bottom_right">Apačioje dešinėje</string>
+  <string name="camera_lens_type_ultrawide">ypač plati</string>
+  <string name="camera_lens_type_main">pagrindinė</string>
+  <string name="camera_lens_type_tele">teleobjektyvas</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · loginė kamera"</string>
+  <string name="camera_on">ĮJ.</string>
+  <string name="camera_off">IŠJ.</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Šviesi</string>
+  <string name="theme_dark" formatted="false">Tamsi</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Reikia Android 10+ ir palaikomo HEVC kodeko.</string>
+  <string name="format_hint_avif" formatted="false">Reikia Android 14+ ir palaikomo AV1 kodeko.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Rezultatas yra .jxl; jį patikrina programėlės biblioteka, bet galerijos ir senesnės peržiūros programos gali neatverti.</string>
+  <string name="format_hint_ssim" formatted="false">Spalvotiems formatams kokybė parenkama pagal SSIM; rezultatas priklauso nuo kodeko.</string>
+  <string name="timer_permission_status" formatted="false">Pranešimai: %1$s · tikslus žadintuvas: %2$s · užrakto ekrano langas: %3$s</string>
+  <string name="permission_allowed" formatted="false">leista</string>
+  <string name="permission_denied" formatted="false">neleista</string>
+  <string name="preview_pdf_page" formatted="false">Puslapis %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Ankstesnis failas</string>
+  <string name="preview_next_file" formatted="false">Kitas failas</string>
+  <string name="preview_pdf_low_memory" formatted="false">Nepakanka atminties puslapiui peržiūrėti</string>
+  <string name="preview_pdf_open_failed" formatted="false">Nepavyko atverti PDF</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF puslapis</string>
+  <string name="notification_processing_title" formatted="false">Persistor: apdorojama</string>
+  <string name="notification_ready_title" formatted="false">Paruošta: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, failų: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Apdorojimo klaida</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · apdorojimas po</string>
+  <string name="notification_alarm_text" formatted="false">Bus apdoroti visi failai. Palieskite Atšaukti, kad sustabdytumėte laikmatį.</string>
+  <string name="camera_pdf_g4">PDF: J/B G4</string>
+  <string name="camera_logs">Kameros žurnalai</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">J/B: didž. kadras %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF nustatymai</string>
+  <string name="camera_bw_g4_label">Nespalvotas dokumentas (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Originalų trynimas įjungtas: laikmatis šaltinius ištrins tik patikrinus archyvą.</string>
+  <string name="timer_originals_disabled">Originalų trynimas išjungtas; laikmatis taikys paleidimo metu galiojantį nustatymą.</string>
+  <string name="subject_default">Dokumentai {date}</string>
+  <string name="processing_copy_pdf">Kopijuojamas PDF</string>
+  <string name="processing_compress">Glaudinimas</string>
+  <string name="camera_pdf_page_limit">Pasiekta %1$d puslapių riba viename PDF</string>
+  <string name="camera_pdf_size_limit">Šis puslapis viršytų 256 MB PDF ribą</string>
+  <string name="camera_pdf_page_added">Puslapis pridėtas į PDF · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Puslapis pridėtas į PDF</string>
+  <string name="camera_pdf_memory_encoding">Nepakanka atminties PDF puslapiui koduoti.</string>
+  <string name="camera_pdf_save_failed">Nepavyko įrašyti PDF: %1$s</string>
+  <string name="camera_wait_page_processing">Palaukite, kol bus apdorotas PDF puslapis.</string>
+  <string name="camera_wait_capture_processing">Palaukite, kol bus įrašytas kadras.</string>
+  <string name="camera_pdf_build_memory">Nepakanka atminties PDF sukurti. Puslapiai įrašyti kaip juodraštis.</string>
+  <string name="archive_notification_unavailable">Archyvo nebegalima išsiųsti iš pranešimo. Raskite jį ZIP aplanke.</string>
+  <string name="timer_schedule_failed">Nepavyko suplanuoti apdorojimo</string>
+  <string name="delete_file_failed">Nepavyko ištrinti %1$s</string>
+  <string name="stats_archive_name">Archyvas: %1$s</string>
+  <string name="stats_file_count">Failai: %1$d</string>
+  <string name="stats_size_change">Prieš: %1$s → archyvas: %2$s</string>
+  <string name="stats_deleted_originals">Ištrinta originalų: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Archyvas viršija 17 MB; Gmail gali jį atmesti.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Paleidžiama…</string>
+  <string name="processing_scheduled_preparing">Ruošiamas suplanuotas apdorojimas…</string>
+  <string name="processing_create_archive">Kuriamas archyvas…</string>
+  <string name="processing_verify_archive">Tikrinamas archyvas…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Nėra ką apdoroti.</string>
+  <string name="processing_folder_access_failed">Negalima rašyti į išvesties ar archyvo aplanką. Nustatymuose pasirinkite abu iš naujo.</string>
+  <string name="processing_create_folder_failed">Nepavyko sukurti išvesties aplanko.</string>
+  <string name="processing_create_file_failed">Nepavyko sukurti išvesties failo.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: jau optimalus; nukopijuota be pakeitimų.</string>
+  <string name="processing_warning_ssim">%1$s: siekiamas SSIM nepasiektas; naudota 95 kokybė.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Nepasirinktas išvesties aplankas.</string>
+  <string name="processing_archive_folder_missing">Nepasirinktas ZIP archyvo aplankas.</string>
+  <string name="processing_channel_progress">Apdorojama</string>
+  <string name="processing_channel_result">Apdorojimo rezultatas</string>
+  <string name="timer_error_notifications">Leiskite Persistor pranešimus atskaitai užrakto ekrane.</string>
+  <string name="timer_error_exact_alarm">Leiskite tikslius žadintuvus apdorojimui planuoti.</string>
+  <string name="timer_error_save_schedule">Nepavyko įrašyti plano.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Nepavyko pradėti atskaitos. Patikrinkite laikmačio leidimus.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Apdorojimas jau vyksta; suplanuotas paleidimas atšauktas.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Žadintuvo paslauga neprieinama.</string>
+  <string name="timer_channel_title">Apdorojimo laikmatis</string>
+  <string name="timer_channel_description">Atšaukiama atskaita prieš automatinį apdorojimą.</string>
+  <string name="timer_stopped_title">Persistor: laikmatis sustabdytas</string>
+  <string name="camera_error_size_list_unavailable">Kamera nepranešė galimų dydžių.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Kamera neturi JPEG dydžių.</string>
+  <string name="camera_error_preview_sizes_unavailable">Kamera neturi peržiūros dydžių.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Netinkamas PDF režimas.</string>
+  <string name="camera_pdf_folder_open_failed">Nepavyko atverti PDF aplanko.</string>
+  <string name="camera_pdf_create_failed">Nepavyko sukurti PDF pasirinktame aplanke.</string>
+  <string name="camera_pdf_file_open_failed">Nepavyko atverti PDF rašymui.</string>
+  <string name="email_send_archive">Siųsti archyvą</string>
+  <string name="camera_log_capture_started">Fotografavimas pradėtas</string>
+  <string name="camera_log_capture_metadata">Režimas: %1$s · PDF stilius: %2$s · OpenCV įkelta: %3$s · kadro dydis: %4$s</string>
+  <string name="camera_log_focus_started">Automatinis fokusavimas pradėtas; kampas: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Kamera ar fotografavimo seansas neprieinami.</string>
+  <string name="camera_log_capture_failed">Fotografuoti nepavyko, kodas: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader negrąžino kadro.</string>
+  <string name="camera_log_read_frame_failed">Nepavyko nuskaityti kadro: %1$s</string>
+  <string name="camera_log_frame_received">Gautas kadras: %1$d baitų</string>
+  <string name="camera_log_processing_start_failed">Nepavyko pradėti apdorojimo: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">Pradėtas PDF puslapio taškinio vaizdo ruošimas.</string>
+  <string name="camera_log_pdf_bitmap_ready">PDF puslapio taškinis vaizdas paruoštas: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Fotografavimo etapas baigtas per %1$d ms.</string>
+  <string name="camera_log_photo_processing_started">Nuotraukos apdorojimas pradėtas.</string>
+  <string name="camera_log_photo_saved">Nuotrauka įrašyta: %1$d baitų; apdorojimas truko %2$d ms.</string>
+  <string name="camera_log_memory_error">Nepakanka atminties: %1$s</string>
+  <string name="camera_log_processing_error">Apdorojimo klaida: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Nepasirinktas nuotraukų aplankas.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Nepavyko atverti failo %1$s rašymui.</string>
+  <string name="camera_log_pdf_page_encoding_started">Pradėtas PDF puslapio kodavimas (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF puslapis užkoduotas: %1$d baitų, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Pradėtas vieno puslapio PDF surinkimas.</string>
+  <string name="camera_log_pdf_saved">PDF įrašytas: %1$s, %2$d baitų; surinkimas ir įrašymas %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Puslapis pridėtas į kelių puslapių PDF: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">Nepakanka atminties PDF koduoti.</string>
+  <string name="camera_log_pdf_page_save_failed">Nepavyko įrašyti PDF puslapio: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF juodraštis atmestas; puslapių: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Pradėtas kelių puslapių PDF surinkimas; puslapių: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">Kelių puslapių PDF įrašytas: %1$s, %2$d baitų, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Nepakanka atminties kelių puslapių PDF surinkti.</string>
+  <string name="camera_log_multipage_pdf_save_failed">Nepavyko įrašyti kelių puslapių PDF: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">J/B PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Nepavyko atverti pasirinkto failo</string>
+  <string name="x_copy_all">Kopijuoti viską</string>
+  <string name="x_clear_all">Išvalyti viską</string>
+  <string name="x_zip_dir">netikėtas aplankas archyve: %1$s</string>
+  <string name="x_zip_extra">netikėtas ar nežinomas failas %1$s</string>
+  <string name="x_zip_dup">pasikartojantis failas %1$s</string>
+  <string name="x_zip_size">%1$s dydis: tikėtasi %2$s, gauta %3$s</string>
+  <string name="x_zip_header">nesutampa ZIP antraštės dydis: %1$s</string>
+  <string name="x_zip_crc">nesutampa CRC: %1$s</string>
+  <string name="x_zip_read">ZIP/CRC skaitymo klaida: %1$s</string>
+  <string name="x_zip_missing">archyve trūksta: %1$s</string>
+  <string name="x_pick_pdf_folder">Pasirinkite aplanką PDF įrašyti.</string>
+  <string name="x_bw_auto">Automatinė J/B skyra</string>
+  <string name="x_resolution">Skyra: %1$s · %2$s px</string>
+  <string name="x_hide">Slėpti</string>
+  <string name="x_no_cameras">nėra kamerų</string>
+  <string name="x_bw_auto_line">J/B PDF: auto · %1$s · %2$s px</string>
+  <string name="x_bw_line">J/B PDF: %1$s · %2$s px</string>
+  <string name="x_stay">Likti</string>
+  <string name="x_bw_desc">OpenCV-Otsu, auto/rankiniu būdu 1200–2400 px ilgojoje kraštinėje; 1 bito CCITT G4 puslapis.</string>
+  <string name="x_matrix">Matrix žurnalas užrakto ekrane</string>
+  <string name="x_matrix_hint">Jei telefonas užrakintas, po atskaitos rodomas apdorojimo žurnalas. Baigus grįžta užrakto ekranas.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF failai archyvuojami nepakeisti.</string>
+  <string name="x_pdf_empty">PDF neturi puslapių</string>
+  <string name="x_pdf_decode">Nepavyko dekoduoti nuotraukos PDF failui</string>
+  <string name="x_pdf_codec">Kodekas negrąžino tinkamo JPEG</string>
+  <string name="x_pdf_page_jpeg">Android JPEG nepavyko suglaudinti PDF puslapio</string>
+  <string name="x_pdf_ssim_range">Siekiamas SSIM turi būti 0,90–0,99</string>
+  <string name="x_pdf_tmp">Nepavyko sukurti laikino PDF aplanko</string>
+  <string name="x_pdf_open">Nepavyko atverti PDF %1$s</string>
+  <string name="x_pdf_pages">PDF yra %1$s psl.; palaikoma daugiausia %2$s</string>
+  <string name="x_pdf_check">Nepavyko patikrinti JPEG puslapio</string>
+  <string name="x_pdf_bad_size">Netinkamas PDF puslapio dydis</string>
+  <string name="x_read_photo">Nepavyko nuskaityti nuotraukos</string>
+  <string name="x_stamp_decode">Nepavyko dekoduoti nuotraukos užrašui</string>
+  <string name="x_stamp_prepare">Nepavyko paruošti nuotraukos užrašui</string>
+  <string name="x_stamp_save">Nepavyko įrašyti nuotraukos su užrašu</string>
+  <string name="x_form_fail">Nepavyko sukurti vaizdo failo</string>
+  <string name="x_bitmap_fail">Nepavyko paruošti taškinio vaizdo</string>
+  <string name="x_create_file_named">Nepavyko sukurti failo %1$s</string>
+  <string name="x_timer_log">Laikmačio žurnalas</string>
+  <string name="x_alarm_hint">Apdorojimas prasidės po atskaitos. Norėdami sustabdyti, palieskite Atšaukti. Jei viso ekrano nėra, atverkite pranešimą.</string>
+  <string name="x_wait_log">Laukiama apdorojimo žurnalo...</string>
+  <string name="x_matrix_closed">Baigus Matrix ekranas užvertas</string>
+  <string name="x_fgs_start">Paleidžiama priekinio plano paslauga</string>
+  <string name="x_fgs_log_fail">Nepavyko sukurti paslaugos žurnalo</string>
+  <string name="x_prepare_fail">Nepavyko paruošti apdorojimo: %1$s</string>
+  <string name="x_error">Klaida: %1$s</string>
+  <string name="x_no_supported">Pasirinktuose aplankuose nėra palaikomų failų</string>
+  <string name="x_of">%1$s · %2$s iš %3$s</string>
+  <string name="x_run_start">Apdorojimas pradėtas: failų=%1$s</string>
+  <string name="x_stage">Etapas: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Atlikta: ZIP=%1$s, dydis=%2$s baitų, failų=%3$s, laikas=%4$sms</string>
+  <string name="x_run_err">Apdorojimas nepavyko: %1$s; laikas=%2$sms</string>
+  <string name="x_run_cancel">Apdorojimas atšauktas; laikas=%1$sms</string>
+  <string name="x_settings_log">Nustatymai: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Sukurtas rezultatų aplankas: %1$s</string>
+  <string name="x_pdf_log">PDF nukopijuotas nepakeistas: %1$s → %2$s, dydis=%3$s baitų</string>
+  <string name="x_img_log">Processor: vaizdas %1$s užkoduotas, dydis=%2$s baitų, formatas=%3$s, laikas=%4$sms</string>
+  <string name="x_write_in">Nepavyko sukurti %1$s aplanke %2$s</string>
+  <string name="x_write">Nepavyko įrašyti %1$s</string>
+  <string name="x_zip_create">Nepavyko sukurti archyvo %1$s</string>
+  <string name="x_zip_write">Nepavyko įrašyti archyvo %1$s</string>
+  <string name="x_zip_input">Nepavyko nuskaityti %1$s archyvui</string>
+  <string name="x_zip_made">ZIP sukurtas: %1$s, dydis=%2$s baitų, laikas=%3$sms</string>
+  <string name="x_zip_check_open">Nepavyko atverti archyvo patikrai</string>
+  <string name="x_zip_bad">ZIP patikra nepavyko: %1$s</string>
+  <string name="x_zip_bad_long">Archyvo patikra nepavyko: %1$s. Originalai nepaliesti; suglaudinti failai liko %2$s.</string>
+  <string name="x_zip_ok">ZIP/CRC patikrinta per %1$sms</string>
+  <string name="x_cleanup">Valymas baigtas: rezultatų aplankas ištrintas=%1$s, ištrinta originalų=%2$s</string>
+  <string name="x_open">Nepavyko atverti %1$s</string>
+  <string name="x_empty">%1$s tuščias</string>
+  <string name="x_read">Nepavyko nuskaityti %1$s</string>
+  <string name="x_mem_untouched">Nepakanka atminties. Originalai nepaliesti.</string>
+  <string name="x_err_untouched">Klaida: %1$s. Originalai nepaliesti.</string>
+  <string name="x_service_fail">Nepavyko pradėti apdorojimo: %1$s. Atverkite Persistor ir patikrinkite aplankus.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Kryptis: "</string>
+  <string name="x_hw">"HW lygis: "</string>
+  <string name="x_caps">"Galimybės: "</string>
+  <string name="x_focal">"Židinio nuotolis, mm: "</string>
+  <string name="x_sensor" formatted="false">Jutiklis, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (ekv. ≈%.0f mm)"</string>
+  <string name="x_flash">"Blykstė: "</string>
+  <string name="x_jpeg_big">"Didžiausi JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, didžiausia skyra: "</string>
+  <string name="x_no">nėra</string>
+  <string name="x_nr">"Triukšmo mažinimas: "</string>
+  <string name="x_edge">"Kraštų ryškinimas: "</string>
+  <string name="x_aber">"Chromatinė aberacija: "</string>
+  <string name="x_af">"Automatinis fokusavimas: "</string>
+  <string name="x_ois">"Stabilizavimas (OIS): "</string>
+  <string name="cat_folders">Aplankai</string>
+  <string name="cat_compression">Glaudinimas</string>
+  <string name="cat_timer">Laikmatis</string>
+  <string name="cat_mail">Paštas</string>
+  <string name="cat_appearance">Išvaizda</string>
+  <string name="cat_mode">Režimas ir formatas</string>
+  <string name="cat_scan">Dokumentų skenavimas</string>
+  <string name="cat_camera">Objektyvas ir užrašas</string>
+  <string name="cat_pdf_draft">PDF juodraštis</string>
+  <string name="cat_info">Skyra ir informacija</string>
+  <string name="camera_settings_title">Kameros nustatymai</string>
+  <string name="search_settings">Ieškoti nustatymuose</string>
+  <string name="select_files">Žymėti</string>
+  <string name="photo_count">Nuotraukų: %1$s</string>
+  <string name="about_title">Apie</string>
+  <string name="about_text">Persistor yra programėlė dokumentams skenuoti vietoje. Ji pažangiomis technologijomis fotografuoja ir apdoroja vaizdus, supakuoja juos į archyvą ir leidžia išsiųsti el. paštu.</string>
+  <string name="about_developer">Kūrėjas: Oleg Spivakov (Spealberg1969), Kyjivas, Ukraina, 2026.</string>
+  <string name="about_site">Svetainė:</string>
+  <string name="about_email">El. paštas:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

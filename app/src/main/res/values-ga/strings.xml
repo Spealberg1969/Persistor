@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Logaí próiseála</string>
+  <string name="log_save_all">Sábháil uile</string>
+  <string name="log_empty">Níl aon logaí fós.</string>
+  <string name="log_save">Sábháil</string>
+  <string name="log_clear_title">Glan na logaí uile?</string>
+  <string name="log_clear_confirmation">Scriosfar %1$s comhad loga.</string>
+  <string name="log_saved">Sábháladh an loga</string>
+  <string name="log_save_failed">Níorbh fhéidir an loga a shábháil: %1$s</string>
+  <string name="log_copied">Cóipeáilte</string>
+  <string name="log_clear_failed">Níorbh fhéidir na logaí a ghlanadh: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Níorbh fhéidir an comhad loga %1$s a chruthú</string>
+  <string name="log_latest_missing">Níl loga %1$s ann do thoradh an scáileáin Matrix</string>
+  <string name="log_delete_failed">Níorbh fhéidir an comhad loga %1$s a scriosadh</string>
+  <string name="log_directory_failed">Níorbh fhéidir fillteán loga %1$s a chruthú</string>
+  <string name="choose_language">Roghnaigh teanga</string>
+  <string name="language_setting">Teanga</string>
+  <string name="settings">Socruithe</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Staitisticí</string>
+  <string name="source_folders">Fillteáin fhoinse</string>
+  <string name="remove">Bain</string>
+  <string name="add_folder">+ Cuir fillteán leis</string>
+  <string name="capture_folders">Fillteáin ghabhála</string>
+  <string name="camera_photo_folder">Grianghraif an cheamara (JPEG agus formáidí eile)</string>
+  <string name="camera_pdf_folder">Gabhálacha PDF an cheamara</string>
+  <string name="camera_folders_hint">Cuirtear na fillteáin seo go huathoibríoch le liosta na gcomhad le féachaint agus le próiseáil.</string>
+  <string name="compressed_folder">Comhaid chomhbhrúite (cruthaítear fillteán dátaithe istigh)</string>
+  <string name="zip_folder">Fillteán ZIP</string>
+  <string name="image_format">Formáid íomhá</string>
+  <string name="no_files">Níl aon chomhaid ann. Oscail Socruithe chun fillteáin a roghnú.</string>
+  <string name="process_background">Is féidir leat an aip a íoslaghdú fad atá an phróiseáil ar siúl sa chúlra</string>
+  <string name="select_all">Roghnaigh uile</string>
+  <string name="deselect_all">Glan an rogha</string>
+  <string name="process_selected">Próiseáil (%1$d)</string>
+  <string name="choose_folder">Roghnaigh</string>
+  <string name="not_selected">Gan roghnú</string>
+  <string name="back">← Siar</string>
+  <string name="cancel">Cealaigh</string>
+  <string name="delete">Scrios</string>
+  <string name="delete_file_title">Scrios an comhad?</string>
+  <string name="delete_file_message">Scriosfar %1$s ón bhfillteán.</string>
+  <string name="clear">Glan</string>
+  <string name="close">Dún</string>
+  <string name="target_ssim">Sprioc-cháilíocht SSIM do ghrianghraif: %1$.2f</string>
+  <string name="timer_scheduled">Sceidealta: %1$s</string>
+  <string name="timer_countdown">Comhaireamh síos: tosóidh an phróiseáil i gceann %1$d s</string>
+  <string name="file_count">Comhaid (íomhánna agus PDF): %1$d, roghnaithe: %2$d</string>
+  <string name="only_jpeg">JPEG amháin (%1$d)</string>
+  <string name="only_pdf">PDF amháin (%1$d)</string>
+  <string name="archive_stats">Cartlanna: %1$d · méid iomlán: %2$s · seolta le Gmail: %3$d</string>
+  <string name="archive_size">Méid: %1$s · grianghraif: %2$d</string>
+  <string name="archive_recipient">Chuig: %1$s</string>
+  <string name="gmail_opened_at">Osclaíodh Gmail: %1$s</string>
+  <string name="gmail_not_sent">Níor seoladh chuig Gmail</string>
+  <string name="recipient_not_specified">Gan sonrú</string>
+  <string name="choose_time">Roghnaigh am</string>
+  <string name="change_time">Athraigh an t-am</string>
+  <string name="allow_lock_screen">Ceadaigh taispeáint ar an scáileán glasála</string>
+  <string name="request_missing_permissions">Iarr na ceadanna atá in easnamh</string>
+  <string name="email_subject_hint" formatted="false">Ábhar an ríomhphoist ({date} = dáta na cartlainne)</string>
+  <string name="error_title">Earráid</string>
+  <string name="countdown_title">Próiseáil uathoibríoch</string>
+  <string name="countdown_starts_in">Ag tosú i gceann</string>
+  <string name="countdown_seconds">soicind</string>
+  <string name="countdown_cancel">Cealaigh an rith</string>
+  <string name="ui_ssim_presets" formatted="false">Réamhshocruithe SSIM</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Scrios fillteán na gcomhad comhbhrúite tar éis cartlannaithe</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Scrios na bunghrianghraif agus PDF tar éis cartlannú rathúil</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Tosaigh an phróiseáil le hamadóir</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Seoladh aon uaire de réir an ama áitiúil. Ansin taispeántar comhaireamh 10 soicind is féidir a chealú, próiseáiltear na comhaid uile agus cruthaítear ZIP.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Níl amadóir socraithe</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Le rochtain lánscáileáin, taispeántar an comhaireamh os cionn an scáileáin ghlasála agus dúisítear an scáileán. Má chuireann Android nó an siopa bac air, taispeántar gnáthfhógra; braitheann sé freisin ar shocruithe an scáileáin ghlasála.</string>
+  <string name="ui_theme" formatted="false">Téama</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Seol le ríomhphost (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Ríomhphost an fhaighteora</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Oscail Gmail tar éis cartlannaithe</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">Roghnaíonn an cnaipe JPEG comhaid .jpg/.jpeg; is féidir íomhánna eile a mharcáil ina n-aonar nó leis na comhaid uile.</string>
+  <string name="ui_delete_source_files" formatted="false">Scrios na comhaid fhoinse?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Tar éis an chartlann a chruthú agus a dheimhniú, scriosfar na bun-íomhánna agus PDF go buan.</string>
+  <string name="ui_continue" formatted="false">Lean ar aghaidh</string>
+  <string name="ui_send_to_gmail" formatted="false">Seol chuig Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Folamh faoi láthair. Feicfear iontrálacha tar éis na chéad phróiseála.</string>
+  <string name="ui_clear_statistics" formatted="false">Glan na staitisticí?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Scriosfar gach iontráil. Ní bhainfear do na cartlanna féin.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Roghnú uathoibríoch taifigh</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Cúlra an pháipéir á ghlanadh</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">Sroicheadh teorainn an tseisiúin PDF. Críochnaigh an doiciméad nó caith uait an dréacht.</string>
+  <string name="ui_reset" formatted="false">Athshocraigh</string>
+  <string name="ui_diagnostics" formatted="false">Diagnóisic</string>
+  <string name="ui_focus_manual" formatted="false">Fócas: de láimh ✕</string>
+  <string name="ui_camera_quality" formatted="false">Cáilíocht an cheamara</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Istigh sa fhráma atá an doiciméad. Scálaíonn an cúinne íochtarach ar dheis ón lár; athraíonn an marc íochtarach an airde.</string>
+  <string name="ui_camera_permission_required" formatted="false">Tá cead ceamara de dhíth</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Scrios dréacht PDF?</string>
+  <string name="ui_delete_pages" formatted="false">Scrios na leathanaigh</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">Níl an PDF sábháilte fós</string>
+  <string name="ui_save_and_exit" formatted="false">Sábháil agus scoir</string>
+  <string name="ui_delete_and_exit" formatted="false">Scrios agus scoir</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Tá na socruithe faoi ghlas go dtí go mbeidh an PDF illeathanach críochnaithe.</string>
+  <string name="ui_done" formatted="false">Déanta</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Téacs ar an ngrianghraf</string>
+  <string name="ui_stamp_into_photo" formatted="false">Stampáil ar an ngrianghraf</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Nuair atá sé air, bíonn an téacs mar chuid den íomhá agus fanann sé tar éis comhbhrú nó seoladh.</string>
+  <string name="ui_date_and_time" formatted="false">Dáta agus am</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Cuir ainm agus sloinne leis</string>
+  <string name="ui_first_and_last_name" formatted="false">Ainm agus sloinne</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Stóráiltear an t-ainm ar an ngléas; nuair atá an téacs air, feictear sna grianghraif é.</string>
+  <string name="ui_location" formatted="false">Suíomh</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Baineann na socruithe seo le grianghraif nua ón gceamara ionsuite.</string>
+  <string name="ui_image_resolution" formatted="false">Taifeach íomhá</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Méid saincheaptha… (aon chóimheas)</string>
+  <string name="ui_custom_size" formatted="false">Méid saincheaptha</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Bearrtar an fráma sa lár de réir an chóimheasa agus laghdaítear é. Ní féidir níos mó ná a bhfuil sa fhráma a fháil.</string>
+  <string name="ui_width" formatted="false">Leithead</string>
+  <string name="ui_height" formatted="false">Airde</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Comhréireanna (coinnítear an taobh fada):</string>
+  <string name="ui_apply" formatted="false">Cuir i bhfeidhm</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Svaidhpeáil: scrollaigh · tapáil faoi dhó: zúmáil</string>
+  <string name="ui_delete_the_photo" formatted="false">Scrios an grianghraf?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Scriosfar an comhad ón bhfillteán.</string>
+  <string name="ui_copy" formatted="false">Cóipeáil</string>
+  <string name="ui_camera_diagnostics" formatted="false">Diagnóisic an cheamara</string>
+  <string name="ui_page" formatted="false">Leathanach ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Leathanach</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Svaidhpeáil chun comhaid a bhrabhsáil · tapáil faoi dhó chun zúmáil</string>
+  <string name="camera_mode_label">Mód: %1$s</string>
+  <string name="camera_mode_photo">Grianghraf</string>
+  <string name="camera_mode_pdf_single">PDF · 1 leathanach</string>
+  <string name="camera_mode_pdf_multi">PDF · illeathanaigh</string>
+  <string name="camera_scan_enabled">Scanadh: air</string>
+  <string name="camera_scan_disabled">Scanadh: as</string>
+  <string name="camera_profile_label">Próifíl: %1$s</string>
+  <string name="camera_profile_screen">Scáileán · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Scáileán</string>
+  <string name="camera_profile_standard">Caighdeánach · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Caighdeánach</string>
+  <string name="camera_profile_print">Priontáil · 2400 px / 1.2 MB</string>
+  <string name="camera_profile_print_short">Priontáil</string>
+  <string name="camera_format_label">Formáid: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP le caillteanas</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Níorbh fhéidir an íomhá a dhíchódú do %1$s</string>
+  <string name="camera_error_prepare_format">Níorbh fhéidir an íomhá a ullmhú do %1$s</string>
+  <string name="diag_device">Gléas: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Ceamaraí (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ ceamara fisiceach %1$s (laistigh de ID %2$s)"</string>
+  <string name="diag_hidden_check">--- IDanna folaithe 2–9 á seiceáil ---</string>
+  <string name="diag_hidden_id">ID FOLAITHE %1$s</string>
+  <string name="diag_no_hidden_cameras">Ní bhfuarthas ceamaraí folaithe.</string>
+  <string name="diag_no_data">gan sonraí</string>
+  <string name="diag_unavailable">%1$s: níl ar fáil (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">tosaigh</string>
+  <string name="diag_facing_rear">cúil</string>
+  <string name="diag_facing_external">seachtrach</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Limistéar gníomhach: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Treoshuíomh an bhraiteora: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Earráid cheamara (cód %1$d)</string>
+  <string name="camera_error_open_camera">Níorbh fhéidir an ceamara a oscailt: %1$s</string>
+  <string name="camera_error_start_preview">Níorbh fhéidir an réamhamharc a thosú: %1$s</string>
+  <string name="camera_error_configure_camera">Níorbh fhéidir an ceamara a chumrú. Seans nach dtacaítear leis an teaglaim seo lionsa agus méide; roghnaigh méid eile.</string>
+  <string name="camera_error_create_session">Níorbh fhéidir seisiún ceamara a chruthú: %1$s</string>
+  <string name="camera_error_focus">Theip ar fhócasú: %1$s</string>
+  <string name="camera_error_capture_code">Theip ar ghlacadh an ghrianghraif (cód %1$d)</string>
+  <string name="camera_error_take_photo">Níorbh fhéidir grianghraf a ghlacadh: %1$s</string>
+  <string name="camera_error_read_frame">Níorbh fhéidir fráma an cheamara a léamh: %1$s</string>
+  <string name="camera_error_start_processing">Níorbh fhéidir próiseáil an ghrianghraif a thosú: %1$s</string>
+  <string name="camera_error_process_document">Níorbh fhéidir an doiciméad a phróiseáil: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · cúlra gan ghlanadh"</string>
+  <string name="camera_status_size_target_missed">"níor baineadh an sprioc-mhéid amach · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Gan dóthain cuimhne le scanadh · sábháladh an bunfhráma gan bearradh</string>
+  <string name="camera_status_scan_failed">Theip ar an scanadh · sábháladh an bunfhráma gan bearradh</string>
+  <string name="camera_error_memory_photo">Gan dóthain cuimhne don ghrianghraf. Níor sábháladh an comhad.</string>
+  <string name="camera_pdf_decode_failed">Níorbh fhéidir íomhá an cheamara a dhíchódú don PDF</string>
+  <string name="camera_pdf_bitmap_failed">Níorbh fhéidir mapa giotán an leathanaigh PDF a ullmhú</string>
+  <string name="camera_status_paper_cleaned">" · cúlra cothromaithe"</string>
+  <string name="camera_status_pdf_page">Leathanach PDF %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Níorbh fhéidir fillteán na ngrianghraf a oscailt</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Níorbh fhéidir an grianghraf a phróiseáil: %1$s</string>
+  <string name="camera_android_version_required">teastaíonn leagan Android níos nuaí</string>
+  <string name="camera_pdf_page_count">Leathanaigh sa doiciméad: %1$d</string>
+  <string name="camera_pdf_finalizing">PDF á chruthú…</string>
+  <string name="camera_pdf_finish">Críochnaigh an PDF</string>
+  <string name="camera_hide_settings">Folaigh socruithe an cheamara</string>
+  <string name="camera_show_settings">Taispeáin socruithe an cheamara</string>
+  <string name="camera_stamp_enabled">Téacs: air</string>
+  <string name="camera_stamp_disabled">Téacs: as</string>
+  <string name="camera_no_cameras">Ní bhfuarthas ceamaraí</string>
+  <string name="camera_flash_enabled">Splanc: air</string>
+  <string name="camera_flash_disabled">Splanc: as</string>
+  <string name="camera_crop_label">, bearradh</string>
+  <string name="camera_photo_size">Grianghraf: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Gabháil %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">Leathanach PDF</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Uath: %1$s · téacs beag %2$s px</string>
+  <string name="camera_auto_profile_default">Uath: téacs sa fhráma glas á anailísiú · próifíl réamhshocraithe: Caighdeánach</string>
+  <string name="camera_photo_folder_label">Fillteán grianghraf: %1$s</string>
+  <string name="camera_pdf_folder_label">Fillteán PDF: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Níl fillteán grianghraf roghnaithe: oscail Socruithe Persistor</string>
+  <string name="camera_pdf_folder_not_selected">Níl fillteán PDF roghnaithe: oscail Socruithe Persistor</string>
+  <string name="camera_saved_count">Sábháilte: %1$s · iomlán: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Glas treoshuímh air</string>
+  <string name="camera_orientation_lock_disabled">Glas treoshuímh as</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Scriosfar gach leathanach sealadach (%1$d). Ní chruthófar PDF.</string>
+  <string name="camera_pdf_exit_message">Tá %1$d leathanach sa doiciméad. Sábháil é nó scrios an dréacht sula scoirfidh tú.</string>
+  <string name="camera_caption_font_size">Clómhéid: %1$d sp</string>
+  <string name="camera_position_top_left">Barr ar chlé</string>
+  <string name="camera_position_top_center">Barr sa lár</string>
+  <string name="camera_position_top_right">Barr ar dheis</string>
+  <string name="camera_position_center_left">Lár ar chlé</string>
+  <string name="camera_position_center">Lár</string>
+  <string name="camera_position_center_right">Lár ar dheis</string>
+  <string name="camera_position_bottom_left">Bun ar chlé</string>
+  <string name="camera_position_bottom_center">Bun sa lár</string>
+  <string name="camera_position_bottom_right">Bun ar dheis</string>
+  <string name="camera_lens_type_ultrawide">ultra-leathan</string>
+  <string name="camera_lens_type_main">príomh</string>
+  <string name="camera_lens_type_tele">teileafótó</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · ceamara loighciúil"</string>
+  <string name="camera_on">AIR</string>
+  <string name="camera_off">AS</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Geal</string>
+  <string name="theme_dark" formatted="false">Dorcha</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Teastaíonn Android 10+ agus códóir HEVC a dtacaítear leis.</string>
+  <string name="format_hint_avif" formatted="false">Teastaíonn Android 14+ agus códóir AV1 a dtacaítear leis.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Is .jxl an t-aschur; deimhníonn leabharlann na haipe é, ach seans nach n-osclóidh gailearaithe ná seanamharcóirí é.</string>
+  <string name="format_hint_ssim" formatted="false">I bhformáidí daite roghnaítear an cháilíocht le SSIM; braitheann an toradh ar an gcódóir.</string>
+  <string name="timer_permission_status" formatted="false">Fógraí: %1$s · aláram beacht: %2$s · fuinneog scáileáin ghlasála: %3$s</string>
+  <string name="permission_allowed" formatted="false">ceadaithe</string>
+  <string name="permission_denied" formatted="false">gan cead</string>
+  <string name="preview_pdf_page" formatted="false">Leathanach %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">An comhad roimhe</string>
+  <string name="preview_next_file" formatted="false">An chéad chomhad eile</string>
+  <string name="preview_pdf_low_memory" formatted="false">Gan dóthain cuimhne chun an leathanach a réamhamharc</string>
+  <string name="preview_pdf_open_failed" formatted="false">Níorbh fhéidir an PDF a oscailt</string>
+  <string name="preview_pdf_page_content" formatted="false">Leathanach PDF</string>
+  <string name="notification_processing_title" formatted="false">Persistor: ag próiseáil</string>
+  <string name="notification_ready_title" formatted="false">Réidh: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, comhaid: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Earráid phróiseála</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · próiseáil i gceann</string>
+  <string name="notification_alarm_text" formatted="false">Próiseálfar gach comhad. Tapáil Cealaigh chun an t-amadóir a stopadh.</string>
+  <string name="camera_pdf_g4">PDF: D/B G4</string>
+  <string name="camera_logs">Logaí an cheamara</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">D/B: fráma uasta %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">Socruithe PDF</string>
+  <string name="camera_bw_g4_label">Doiciméad dubh agus bán (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Tá scriosadh na mbunchomhad air: ní scriosfaidh an t-amadóir na foinsí ach tar éis an chartlann a dheimhniú.</string>
+  <string name="timer_originals_disabled">Tá scriosadh na mbunchomhad as; úsáidfidh an t-amadóir an socrú ag am an tosaithe.</string>
+  <string name="subject_default">Doiciméid {date}</string>
+  <string name="processing_copy_pdf">PDF á chóipeáil</string>
+  <string name="processing_compress">Comhbhrú</string>
+  <string name="camera_pdf_page_limit">Sroicheadh teorainn %1$d leathanach in aon PDF</string>
+  <string name="camera_pdf_size_limit">Rachadh an leathanach seo thar theorainn 256 MB an PDF</string>
+  <string name="camera_pdf_page_added">Cuireadh leathanach leis an PDF · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Cuireadh leathanach leis an PDF</string>
+  <string name="camera_pdf_memory_encoding">Gan dóthain cuimhne chun an leathanach PDF a ionchódú.</string>
+  <string name="camera_pdf_save_failed">Níorbh fhéidir an PDF a shábháil: %1$s</string>
+  <string name="camera_wait_page_processing">Fan go mbeidh an leathanach PDF próiseáilte.</string>
+  <string name="camera_wait_capture_processing">Fan go mbeidh an ghabháil sábháilte.</string>
+  <string name="camera_pdf_build_memory">Gan dóthain cuimhne don PDF. Sábháladh na leathanaigh mar dhréacht.</string>
+  <string name="archive_notification_unavailable">Ní féidir an chartlann a sheoladh ón bhfógra a thuilleadh. Tá sí san fhillteán ZIP.</string>
+  <string name="timer_schedule_failed">Níorbh fhéidir an phróiseáil a sceidealú</string>
+  <string name="delete_file_failed">Níorbh fhéidir %1$s a scriosadh</string>
+  <string name="stats_archive_name">Cartlann: %1$s</string>
+  <string name="stats_file_count">Comhaid: %1$d</string>
+  <string name="stats_size_change">Roimh: %1$s → cartlann: %2$s</string>
+  <string name="stats_deleted_originals">Bunchomhaid scriosta: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Tá an chartlann níos mó ná 17 MB; seans go ndiúltóidh Gmail di.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Ag tosú…</string>
+  <string name="processing_scheduled_preparing">Próiseáil sceidealta á hullmhú…</string>
+  <string name="processing_create_archive">Cartlann á cruthú…</string>
+  <string name="processing_verify_archive">Cartlann á deimhniú…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Níl aon chomhaid le próiseáil.</string>
+  <string name="processing_folder_access_failed">Ní féidir scríobh chuig an bhfillteán aschuir ná cartlainne. Roghnaigh arís iad sna Socruithe.</string>
+  <string name="processing_create_folder_failed">Níorbh fhéidir fillteán aschuir a chruthú.</string>
+  <string name="processing_create_file_failed">Níorbh fhéidir comhad aschuir a chruthú.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: barrfheabhsaithe cheana; cóipeáladh gan athrú.</string>
+  <string name="processing_warning_ssim">%1$s: níor baineadh an sprioc SSIM amach; úsáideadh cáilíocht 95.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Níl fillteán aschuir roghnaithe.</string>
+  <string name="processing_archive_folder_missing">Níl fillteán cartlainne ZIP roghnaithe.</string>
+  <string name="processing_channel_progress">Ag próiseáil</string>
+  <string name="processing_channel_result">Toradh na próiseála</string>
+  <string name="timer_error_notifications">Ceadaigh fógraí Persistor don chomhaireamh ar an scáileán glasála.</string>
+  <string name="timer_error_exact_alarm">Ceadaigh aláraim bheachta chun próiseáil a sceidealú.</string>
+  <string name="timer_error_save_schedule">Níorbh fhéidir an sceideal a shábháil.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Níorbh fhéidir an comhaireamh a thosú. Seiceáil ceadanna an amadóra.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Tá próiseáil ar siúl cheana; cealaíodh an rith sceidealta.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Níl an tseirbhís aláraim ar fáil.</string>
+  <string name="timer_channel_title">Amadóir próiseála</string>
+  <string name="timer_channel_description">Comhaireamh síos is féidir a chealú roimh phróiseáil uathoibríoch.</string>
+  <string name="timer_stopped_title">Persistor: stopadh an t-amadóir</string>
+  <string name="camera_error_size_list_unavailable">Níor thuairiscigh an ceamara aon mhéideanna.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Níl aon mhéid JPEG ag an gceamara.</string>
+  <string name="camera_error_preview_sizes_unavailable">Níl aon mhéid réamhamhairc ag an gceamara.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Mód PDF neamhbhailí.</string>
+  <string name="camera_pdf_folder_open_failed">Níorbh fhéidir an fillteán PDF a oscailt.</string>
+  <string name="camera_pdf_create_failed">Níorbh fhéidir PDF a chruthú san fhillteán roghnaithe.</string>
+  <string name="camera_pdf_file_open_failed">Níorbh fhéidir an PDF a oscailt lena scríobh.</string>
+  <string name="email_send_archive">Seol an chartlann</string>
+  <string name="camera_log_capture_started">Cuireadh tús leis an ngabháil</string>
+  <string name="camera_log_capture_metadata">Mód: %1$s · stíl PDF: %2$s · OpenCV luchtaithe: %3$s · méid: %4$s</string>
+  <string name="camera_log_focus_started">Thosaigh uathfhócas; uillinn: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Níl an ceamara ná an seisiún gabhála ar fáil.</string>
+  <string name="camera_log_capture_failed">Theip ar an ngabháil, cód: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">Níor thug ImageReader aon fhráma ar ais.</string>
+  <string name="camera_log_read_frame_failed">Níorbh fhéidir an fráma a léamh: %1$s</string>
+  <string name="camera_log_frame_received">Fuarthas fráma: %1$d beart</string>
+  <string name="camera_log_processing_start_failed">Níorbh fhéidir an phróiseáil a thosú: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">Thosaigh ullmhú mhapa giotán an leathanaigh PDF.</string>
+  <string name="camera_log_pdf_bitmap_ready">Mapa giotán an leathanaigh PDF réidh: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Críochnaíodh céim na gabhála in %1$d ms.</string>
+  <string name="camera_log_photo_processing_started">Thosaigh próiseáil an ghrianghraif.</string>
+  <string name="camera_log_photo_saved">Sábháladh an grianghraf: %1$d beart; thóg an phróiseáil %2$d ms.</string>
+  <string name="camera_log_memory_error">Gan dóthain cuimhne: %1$s</string>
+  <string name="camera_log_processing_error">Earráid phróiseála: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Níl fillteán grianghraf roghnaithe.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Níorbh fhéidir comhad %1$s a oscailt lena scríobh.</string>
+  <string name="camera_log_pdf_page_encoding_started">Thosaigh ionchódú an leathanaigh PDF (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">Leathanach PDF ionchódaithe: %1$d beart, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Thosaigh cóimeáil PDF aon leathanaigh.</string>
+  <string name="camera_log_pdf_saved">PDF sábháilte: %1$s, %2$d beart; cóimeáil agus sábháil %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Cuireadh leathanach le PDF illeathanach: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">Gan dóthain cuimhne chun an PDF a ionchódú.</string>
+  <string name="camera_log_pdf_page_save_failed">Níorbh fhéidir leathanach PDF a shábháil: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">Caitheadh dréacht PDF; leathanaigh: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Thosaigh cóimeáil PDF illeathanaigh; leathanaigh: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">PDF illeathanach sábháilte: %1$s, %2$d beart, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Gan dóthain cuimhne chun PDF illeathanach a chóimeáil.</string>
+  <string name="camera_log_multipage_pdf_save_failed">Níorbh fhéidir PDF illeathanach a shábháil: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">PDF D/B: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Níorbh fhéidir an comhad roghnaithe a oscailt</string>
+  <string name="x_copy_all">Cóipeáil uile</string>
+  <string name="x_clear_all">Glan uile</string>
+  <string name="x_zip_dir">fillteán gan choinne sa chartlann: %1$s</string>
+  <string name="x_zip_extra">comhad gan choinne nó anaithnid %1$s</string>
+  <string name="x_zip_dup">comhad dúblach %1$s</string>
+  <string name="x_zip_size">méid %1$s: súil le %2$s, fuarthas %3$s</string>
+  <string name="x_zip_header">níl méid cheanntásc ZIP ag teacht le %1$s</string>
+  <string name="x_zip_crc">níl CRC ag teacht le %1$s</string>
+  <string name="x_zip_read">earráid léite ZIP/CRC: %1$s</string>
+  <string name="x_zip_missing">ar iarraidh sa chartlann: %1$s</string>
+  <string name="x_pick_pdf_folder">Roghnaigh fillteán chun an PDF a shábháil.</string>
+  <string name="x_bw_auto">Taifeach uathoibríoch do D/B</string>
+  <string name="x_resolution">Taifeach: %1$s · %2$s px</string>
+  <string name="x_hide">Folaigh</string>
+  <string name="x_no_cameras">gan cheamaraí</string>
+  <string name="x_bw_auto_line">PDF D/B: uath · %1$s · %2$s px</string>
+  <string name="x_bw_line">PDF D/B: %1$s · %2$s px</string>
+  <string name="x_stay">Fan</string>
+  <string name="x_bw_desc">OpenCV-Otsu, uath/de láimh 1200–2400 px ar an taobh fada; leathanach CCITT G4 1 ghiotán.</string>
+  <string name="x_matrix">Loga Matrix ar an scáileán glasála</string>
+  <string name="x_matrix_hint">Má tá an fón faoi ghlas, taispeántar an loga próiseála tar éis an chomhairimh. Filleann an scáileán glasála ag an deireadh.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">Cartlannaítear comhaid PDF gan athrú.</string>
+  <string name="x_pdf_empty">Níl leathanaigh sa PDF</string>
+  <string name="x_pdf_decode">Níorbh fhéidir an grianghraf a dhíchódú don PDF</string>
+  <string name="x_pdf_codec">Níor thug an códóir JPEG bailí ar ais</string>
+  <string name="x_pdf_page_jpeg">Níor éirigh le Android JPEG an leathanach PDF a chomhbhrú</string>
+  <string name="x_pdf_ssim_range">Caithfidh an sprioc SSIM a bheith 0.90–0.99</string>
+  <string name="x_pdf_tmp">Níorbh fhéidir fillteán sealadach PDF a chruthú</string>
+  <string name="x_pdf_open">Níorbh fhéidir PDF %1$s a oscailt</string>
+  <string name="x_pdf_pages">Tá %1$s leathanach sa PDF; tacaítear le %2$s ar a mhéad</string>
+  <string name="x_pdf_check">Níorbh fhéidir an leathanach JPEG a dheimhniú</string>
+  <string name="x_pdf_bad_size">Méid leathanaigh PDF neamhbhailí</string>
+  <string name="x_read_photo">Níorbh fhéidir an grianghraf a léamh</string>
+  <string name="x_stamp_decode">Níorbh fhéidir an grianghraf a dhíchódú don téacs</string>
+  <string name="x_stamp_prepare">Níorbh fhéidir an grianghraf a ullmhú don téacs</string>
+  <string name="x_stamp_save">Níorbh fhéidir an grianghraf leis an téacs a shábháil</string>
+  <string name="x_form_fail">Níorbh fhéidir an comhad íomhá a chruthú</string>
+  <string name="x_bitmap_fail">Níorbh fhéidir an mapa giotán a ullmhú</string>
+  <string name="x_create_file_named">Níorbh fhéidir comhad %1$s a chruthú</string>
+  <string name="x_timer_log">Loga an amadóra</string>
+  <string name="x_alarm_hint">Tosóidh an phróiseáil tar éis an chomhairimh. Tapáil Cealaigh chun stopadh. Mura bhfuil lánscáileán ar fáil, oscail an fógra.</string>
+  <string name="x_wait_log">Ag fanacht leis an loga...</string>
+  <string name="x_matrix_closed">Dúnadh an scáileán Matrix tar éis críochnaithe</string>
+  <string name="x_fgs_start">Seirbhís tulra á tosú</string>
+  <string name="x_fgs_log_fail">Níorbh fhéidir loga na seirbhíse a chruthú</string>
+  <string name="x_prepare_fail">Níorbh fhéidir an phróiseáil a ullmhú: %1$s</string>
+  <string name="x_error">Earráid: %1$s</string>
+  <string name="x_no_supported">Níl comhaid a dtacaítear leo sna fillteáin roghnaithe</string>
+  <string name="x_of">%1$s · %2$s as %3$s</string>
+  <string name="x_run_start">Thosaigh an phróiseáil: comhaid=%1$s</string>
+  <string name="x_stage">Céim: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Déanta: ZIP=%1$s, méid=%2$s beart, comhaid=%3$s, am=%4$sms</string>
+  <string name="x_run_err">Theip ar an bpróiseáil: %1$s; am=%2$sms</string>
+  <string name="x_run_cancel">Cealaíodh an phróiseáil; am=%1$sms</string>
+  <string name="x_settings_log">Socruithe: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Cruthaíodh fillteán torthaí: %1$s</string>
+  <string name="x_pdf_log">Cóipeáladh PDF gan athrú: %1$s → %2$s, méid=%3$s beart</string>
+  <string name="x_img_log">Processor: ionchódaíodh íomhá %1$s, méid=%2$s beart, formáid=%3$s, am=%4$sms</string>
+  <string name="x_write_in">Níorbh fhéidir %1$s a chruthú i bhfillteán %2$s</string>
+  <string name="x_write">Níorbh fhéidir %1$s a scríobh</string>
+  <string name="x_zip_create">Níorbh fhéidir cartlann %1$s a chruthú</string>
+  <string name="x_zip_write">Níorbh fhéidir cartlann %1$s a scríobh</string>
+  <string name="x_zip_input">Níorbh fhéidir %1$s a léamh don chartlann</string>
+  <string name="x_zip_made">Cruthaíodh ZIP: %1$s, méid=%2$s beart, am=%3$sms</string>
+  <string name="x_zip_check_open">Níorbh fhéidir an chartlann a oscailt lena seiceáil</string>
+  <string name="x_zip_bad">Theip ar sheiceáil ZIP: %1$s</string>
+  <string name="x_zip_bad_long">Theip ar sheiceáil na cartlainne: %1$s. Níor bhaineadh do na bunchomhaid; tá na comhaid chomhbhrúite fós i %2$s.</string>
+  <string name="x_zip_ok">Deimhníodh ZIP/CRC in %1$sms</string>
+  <string name="x_cleanup">Glanadh déanta: fillteán torthaí scriosta=%1$s, bunchomhaid scriosta=%2$s</string>
+  <string name="x_open">Níorbh fhéidir %1$s a oscailt</string>
+  <string name="x_empty">Tá %1$s folamh</string>
+  <string name="x_read">Níorbh fhéidir %1$s a léamh</string>
+  <string name="x_mem_untouched">Gan dóthain cuimhne. Níor bhaineadh do na bunchomhaid.</string>
+  <string name="x_err_untouched">Earráid: %1$s. Níor bhaineadh do na bunchomhaid.</string>
+  <string name="x_service_fail">Níorbh fhéidir an phróiseáil a thosú: %1$s. Oscail Persistor agus seiceáil na fillteáin.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Aghaidh: "</string>
+  <string name="x_hw">"Leibhéal HW: "</string>
+  <string name="x_caps">"Cumais: "</string>
+  <string name="x_focal">"Fad fócasach, mm: "</string>
+  <string name="x_sensor" formatted="false">Braiteoir, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (coib. ≈%.0f mm)"</string>
+  <string name="x_flash">"Splanc: "</string>
+  <string name="x_jpeg_big">"JPEG is mó: "</string>
+  <string name="x_jpeg_max">"JPEG, taifeach uasta: "</string>
+  <string name="x_no">dada</string>
+  <string name="x_nr">"Laghdú torainn: "</string>
+  <string name="x_edge">"Géarú imill: "</string>
+  <string name="x_aber">"Saobhadh crómatach: "</string>
+  <string name="x_af">"Uathfhócas: "</string>
+  <string name="x_ois">"Cobhsú (OIS): "</string>
+  <string name="cat_folders">Fillteáin</string>
+  <string name="cat_compression">Comhbhrú</string>
+  <string name="cat_timer">Amadóir</string>
+  <string name="cat_mail">Post</string>
+  <string name="cat_appearance">Cuma</string>
+  <string name="cat_mode">Mód agus formáid</string>
+  <string name="cat_scan">Scanadh doiciméad</string>
+  <string name="cat_camera">Lionsa agus téacs</string>
+  <string name="cat_pdf_draft">Dréacht PDF</string>
+  <string name="cat_info">Taifeach agus eolas</string>
+  <string name="camera_settings_title">Socruithe an cheamara</string>
+  <string name="search_settings">Cuardaigh sna socruithe</string>
+  <string name="select_files">Roghnú</string>
+  <string name="photo_count">Grianghraif: %1$s</string>
+  <string name="about_title">Maidir leis</string>
+  <string name="about_text">Is aip é Persistor chun doiciméid a scanadh amuigh faoin obair. Úsáideann sí teicneolaíocht chun cinn chun íomhánna a ghlacadh agus a phróiseáil, cuireann sí i gcartlann iad agus ligeann duit í a sheoladh le ríomhphost.</string>
+  <string name="about_developer">Forbróir: Oleg Spivakov (Spealberg1969), Cív, an Úcráin, 2026.</string>
+  <string name="about_site">Suíomh gréasáin:</string>
+  <string name="about_email">Ríomhphost:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

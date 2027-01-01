@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">처리 로그</string>
+  <string name="log_save_all">모두 저장</string>
+  <string name="log_empty">아직 로그가 없습니다.</string>
+  <string name="log_save">저장</string>
+  <string name="log_clear_title">모든 로그를 삭제할까요?</string>
+  <string name="log_clear_confirmation">%1$s 로그 파일이 삭제됩니다.</string>
+  <string name="log_saved">로그를 저장했습니다</string>
+  <string name="log_save_failed">로그 저장 실패: %1$s</string>
+  <string name="log_copied">복사했습니다</string>
+  <string name="log_clear_failed">로그 지우기 실패: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">로그 파일 %1$s을(를) 만들 수 없습니다</string>
+  <string name="log_latest_missing">Matrix 화면 결과를 기록할 %1$s 로그가 없습니다</string>
+  <string name="log_delete_failed">로그 파일 %1$s을(를) 삭제할 수 없습니다</string>
+  <string name="log_directory_failed">로그 폴더 %1$s을(를) 만들 수 없습니다</string>
+  <string name="choose_language">언어 선택</string>
+  <string name="language_setting">언어</string>
+  <string name="settings">설정</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">통계</string>
+  <string name="source_folders">원본 폴더</string>
+  <string name="remove">제거</string>
+  <string name="add_folder">+ 폴더 추가</string>
+  <string name="capture_folders">촬영 폴더</string>
+  <string name="camera_photo_folder">카메라 사진(JPEG 및 기타 형식)</string>
+  <string name="camera_pdf_folder">카메라 PDF 촬영본</string>
+  <string name="camera_folders_hint">이 폴더들은 보기 및 처리할 파일 목록에 자동으로 추가됩니다.</string>
+  <string name="compressed_folder">압축 파일(안에 날짜 폴더 생성)</string>
+  <string name="zip_folder">ZIP 폴더</string>
+  <string name="image_format">이미지 형식</string>
+  <string name="no_files">파일이 없습니다. 설정에서 폴더를 선택하세요.</string>
+  <string name="process_background">백그라운드 처리 중에는 앱을 최소화할 수 있습니다</string>
+  <string name="select_all">모두 선택</string>
+  <string name="deselect_all">선택 해제</string>
+  <string name="process_selected">처리 (%1$d)</string>
+  <string name="choose_folder">선택</string>
+  <string name="not_selected">선택 안 됨</string>
+  <string name="back">← 뒤로</string>
+  <string name="cancel">취소</string>
+  <string name="delete">삭제</string>
+  <string name="delete_file_title">파일을 삭제할까요?</string>
+  <string name="delete_file_message">폴더에서 %1$s이(가) 삭제됩니다.</string>
+  <string name="clear">지우기</string>
+  <string name="close">닫기</string>
+  <string name="target_ssim">사진 목표 SSIM 품질: %1$.2f</string>
+  <string name="timer_scheduled">예약됨: %1$s</string>
+  <string name="timer_countdown">카운트다운: %1$d초 후 처리 시작</string>
+  <string name="file_count">파일(이미지·PDF): %1$d, 선택: %2$d</string>
+  <string name="only_jpeg">JPEG만 (%1$d)</string>
+  <string name="only_pdf">PDF만 (%1$d)</string>
+  <string name="archive_stats">압축 파일: %1$d · 총 크기: %2$s · Gmail 전송: %3$d</string>
+  <string name="archive_size">크기: %1$s · 사진: %2$d</string>
+  <string name="archive_recipient">받는 사람: %1$s</string>
+  <string name="gmail_opened_at">Gmail 열림: %1$s</string>
+  <string name="gmail_not_sent">Gmail로 보내지 않음</string>
+  <string name="recipient_not_specified">지정 안 됨</string>
+  <string name="choose_time">시간 선택</string>
+  <string name="change_time">시간 변경</string>
+  <string name="allow_lock_screen">잠금 화면 표시 허용</string>
+  <string name="request_missing_permissions">누락된 권한 요청</string>
+  <string name="email_subject_hint" formatted="false">이메일 제목({date} = 압축 날짜)</string>
+  <string name="error_title">오류</string>
+  <string name="countdown_title">자동 처리</string>
+  <string name="countdown_starts_in">시작까지</string>
+  <string name="countdown_seconds">초</string>
+  <string name="countdown_cancel">실행 취소</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM 프리셋</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">압축 후 압축 파일 폴더 삭제</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">압축 성공 후 원본 사진과 PDF 삭제</string>
+  <string name="ui_start_processing_by_timer" formatted="false">타이머로 처리 시작</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">현지 시간 기준 1회 실행입니다. 시간이 되면 취소 가능한 10초 카운트다운 후 모든 파일을 처리하고 ZIP을 만듭니다.</string>
+  <string name="ui_timer_not_assigned" formatted="false">타이머 미설정</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">전체 화면 권한이 있으면 카운트다운이 잠금 화면 위에 표시되고 화면이 켜집니다. Android나 스토어가 이를 차단하면 일반 알림이 표시되며, 표시 여부는 잠금 화면 설정에 따라 다릅니다.</string>
+  <string name="ui_theme" formatted="false">테마</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">메일로 보내기(Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">받는 사람 이메일</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">압축 후 Gmail 열기</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">JPEG 버튼은 .jpg/.jpeg 파일을 선택합니다. 다른 이미지는 개별 선택하거나 전체 파일과 함께 선택할 수 있습니다.</string>
+  <string name="ui_delete_source_files" formatted="false">원본 파일을 삭제할까요?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">압축 파일을 만들고 검증한 후 원본 이미지와 PDF가 영구 삭제됩니다.</string>
+  <string name="ui_continue" formatted="false">계속</string>
+  <string name="ui_send_to_gmail" formatted="false">Gmail로 보내기</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">아직 비어 있습니다. 첫 처리 후 기록이 표시됩니다.</string>
+  <string name="ui_clear_statistics" formatted="false">통계를 지울까요?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">모든 기록이 삭제됩니다. 압축 파일 자체는 그대로입니다.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">자동 해상도 선택</string>
+  <string name="ui_cleaning_paper_background" formatted="false">종이 배경 정리 중</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">PDF 세션 한도에 도달했습니다. 문서를 완료하거나 초안을 버리세요.</string>
+  <string name="ui_reset" formatted="false">초기화</string>
+  <string name="ui_diagnostics" formatted="false">진단</string>
+  <string name="ui_focus_manual" formatted="false">초점: 수동 ✕</string>
+  <string name="ui_camera_quality" formatted="false">카메라 품질</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">프레임 안이 문서입니다. 오른쪽 아래 모서리는 중심 기준 크기를, 아래 표시는 높이를 바꿉니다.</string>
+  <string name="ui_camera_permission_required" formatted="false">카메라 권한이 필요합니다</string>
+  <string name="ui_delete_draft_pdf" formatted="false">PDF 초안을 삭제할까요?</string>
+  <string name="ui_delete_pages" formatted="false">페이지 삭제</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF가 아직 저장되지 않았습니다</string>
+  <string name="ui_save_and_exit" formatted="false">저장하고 나가기</string>
+  <string name="ui_delete_and_exit" formatted="false">삭제하고 나가기</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">현재 여러 페이지 PDF를 완료할 때까지 설정이 고정됩니다.</string>
+  <string name="ui_done" formatted="false">완료</string>
+  <string name="ui_caption_on_the_photo" formatted="false">사진 위 문구</string>
+  <string name="ui_stamp_into_photo" formatted="false">사진에 새기기</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">켜면 문구가 이미지의 일부가 되어 압축하거나 보낸 후에도 남습니다.</string>
+  <string name="ui_date_and_time" formatted="false">날짜와 시간</string>
+  <string name="ui_add_first_and_last_name" formatted="false">이름과 성 추가</string>
+  <string name="ui_first_and_last_name" formatted="false">이름과 성</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">이름은 기기에 저장되며 문구를 켜면 사진에 보입니다.</string>
+  <string name="ui_location" formatted="false">위치</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">이 설정은 내장 카메라로 찍는 새 사진에 적용됩니다.</string>
+  <string name="ui_image_resolution" formatted="false">이미지 해상도</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">사용자 크기… (모든 비율)</string>
+  <string name="ui_custom_size" formatted="false">사용자 크기</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">프레임 중앙을 원하는 비율로 자르고 축소합니다. 프레임에 담긴 것보다 커질 수는 없습니다.</string>
+  <string name="ui_width" formatted="false">너비</string>
+  <string name="ui_height" formatted="false">높이</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">비율(긴 변 유지):</string>
+  <string name="ui_apply" formatted="false">적용</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">밀기: 넘기기 · 두 번 탭: 확대</string>
+  <string name="ui_delete_the_photo" formatted="false">사진을 삭제할까요?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">폴더에서 파일이 삭제됩니다.</string>
+  <string name="ui_copy" formatted="false">복사</string>
+  <string name="ui_camera_diagnostics" formatted="false">카메라 진단</string>
+  <string name="ui_page" formatted="false">페이지 ◀</string>
+  <string name="ui_page_2" formatted="false">▶ 페이지</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">밀어서 파일 넘기기 · 두 번 탭하여 확대</string>
+  <string name="camera_mode_label">모드: %1$s</string>
+  <string name="camera_mode_photo">사진</string>
+  <string name="camera_mode_pdf_single">PDF · 1페이지</string>
+  <string name="camera_mode_pdf_multi">PDF · 여러 페이지</string>
+  <string name="camera_scan_enabled">스캔: 켬</string>
+  <string name="camera_scan_disabled">스캔: 끔</string>
+  <string name="camera_profile_label">프로필: %1$s</string>
+  <string name="camera_profile_screen">화면 · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">화면</string>
+  <string name="camera_profile_standard">표준 · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">표준</string>
+  <string name="camera_profile_print">인쇄 · 2400 px / 1.2 MB</string>
+  <string name="camera_profile_print_short">인쇄</string>
+  <string name="camera_format_label">형식: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP 손실</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">%1$s용 이미지를 디코딩할 수 없습니다</string>
+  <string name="camera_error_prepare_format">%1$s용 이미지를 준비할 수 없습니다</string>
+  <string name="diag_device">기기: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">카메라(cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ 물리 카메라 %1$s (ID %2$s 내부)"</string>
+  <string name="diag_hidden_check">--- 숨은 ID 2–9 확인 ---</string>
+  <string name="diag_hidden_id">숨은 ID %1$s</string>
+  <string name="diag_no_hidden_cameras">숨은 카메라가 없습니다.</string>
+  <string name="diag_no_data">데이터 없음</string>
+  <string name="diag_unavailable">%1$s: 사용할 수 없음 (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">전면</string>
+  <string name="diag_facing_rear">후면</string>
+  <string name="diag_facing_external">외장</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">활성 영역: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">센서 방향: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">카메라 오류(코드 %1$d)</string>
+  <string name="camera_error_open_camera">카메라를 열 수 없습니다: %1$s</string>
+  <string name="camera_error_start_preview">미리보기를 시작할 수 없습니다: %1$s</string>
+  <string name="camera_error_configure_camera">카메라를 구성할 수 없습니다. 이 렌즈와 크기 조합은 지원되지 않을 수 있습니다. 다른 크기를 선택하세요.</string>
+  <string name="camera_error_create_session">카메라 세션을 만들 수 없습니다: %1$s</string>
+  <string name="camera_error_focus">초점을 맞출 수 없습니다: %1$s</string>
+  <string name="camera_error_capture_code">사진 촬영 실패(코드 %1$d)</string>
+  <string name="camera_error_take_photo">사진을 찍을 수 없습니다: %1$s</string>
+  <string name="camera_error_read_frame">카메라 프레임을 읽을 수 없습니다: %1$s</string>
+  <string name="camera_error_start_processing">사진 처리를 시작할 수 없습니다: %1$s</string>
+  <string name="camera_error_process_document">문서를 처리할 수 없습니다: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · 배경 정리 안 됨"</string>
+  <string name="camera_status_size_target_missed">"목표 크기 미달성 · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">스캔 메모리 부족 · 원본 프레임을 자르지 않고 저장했습니다</string>
+  <string name="camera_status_scan_failed">스캔 실패 · 원본 프레임을 자르지 않고 저장했습니다</string>
+  <string name="camera_error_memory_photo">사진 처리 메모리가 부족합니다. 파일이 저장되지 않았습니다.</string>
+  <string name="camera_pdf_decode_failed">PDF용 카메라 이미지를 디코딩할 수 없습니다</string>
+  <string name="camera_pdf_bitmap_failed">PDF 페이지 비트맵을 준비할 수 없습니다</string>
+  <string name="camera_status_paper_cleaned">" · 배경 고르게 보정"</string>
+  <string name="camera_status_pdf_page">PDF 페이지 %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">사진 폴더를 열 수 없습니다</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">사진을 처리할 수 없습니다: %1$s</string>
+  <string name="camera_android_version_required">최신 Android 버전이 필요합니다</string>
+  <string name="camera_pdf_page_count">문서 페이지 수: %1$d</string>
+  <string name="camera_pdf_finalizing">PDF 생성 중…</string>
+  <string name="camera_pdf_finish">PDF 완료</string>
+  <string name="camera_hide_settings">카메라 설정 숨기기</string>
+  <string name="camera_show_settings">카메라 설정 보기</string>
+  <string name="camera_stamp_enabled">문구: 켬</string>
+  <string name="camera_stamp_disabled">문구: 끔</string>
+  <string name="camera_no_cameras">카메라가 없습니다</string>
+  <string name="camera_flash_enabled">플래시: 켬</string>
+  <string name="camera_flash_disabled">플래시: 끔</string>
+  <string name="camera_crop_label">, 자르기</string>
+  <string name="camera_photo_size">사진: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">촬영 %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF 페이지</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">자동: %1$s · 작은 글자 %2$s px</string>
+  <string name="camera_auto_profile_default">자동: 녹색 프레임의 글자 분석 중 · 기본 프로필: 표준</string>
+  <string name="camera_photo_folder_label">사진 폴더: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF 폴더: %1$s</string>
+  <string name="camera_photo_folder_not_selected">사진 폴더 미선택: Persistor 설정을 여세요</string>
+  <string name="camera_pdf_folder_not_selected">PDF 폴더 미선택: Persistor 설정을 여세요</string>
+  <string name="camera_saved_count">저장됨: %1$s · 총 %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">방향 고정 켜짐</string>
+  <string name="camera_orientation_lock_disabled">방향 고정 꺼짐</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">임시 페이지 %1$d장이 모두 삭제됩니다. PDF는 만들어지지 않습니다.</string>
+  <string name="camera_pdf_exit_message">문서에 %1$d페이지가 있습니다. 나가기 전에 저장하거나 초안을 삭제하세요.</string>
+  <string name="camera_caption_font_size">글자 크기: %1$d sp</string>
+  <string name="camera_position_top_left">왼쪽 위</string>
+  <string name="camera_position_top_center">위 가운데</string>
+  <string name="camera_position_top_right">오른쪽 위</string>
+  <string name="camera_position_center_left">왼쪽 가운데</string>
+  <string name="camera_position_center">가운데</string>
+  <string name="camera_position_center_right">오른쪽 가운데</string>
+  <string name="camera_position_bottom_left">왼쪽 아래</string>
+  <string name="camera_position_bottom_center">아래 가운데</string>
+  <string name="camera_position_bottom_right">오른쪽 아래</string>
+  <string name="camera_lens_type_ultrawide">초광각</string>
+  <string name="camera_lens_type_main">기본</string>
+  <string name="camera_lens_type_tele">망원</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · 논리 카메라"</string>
+  <string name="camera_on">켬</string>
+  <string name="camera_off">끔</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">밝게</string>
+  <string name="theme_dark" formatted="false">어둡게</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Android 10 이상과 지원되는 HEVC 코덱이 필요합니다.</string>
+  <string name="format_hint_avif" formatted="false">Android 14 이상과 지원되는 AV1 코덱이 필요합니다.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">출력은 .jxl이며 앱 라이브러리로 검증하지만 갤러리나 구형 뷰어에서는 열리지 않을 수 있습니다.</string>
+  <string name="format_hint_ssim" formatted="false">컬러 형식은 SSIM으로 품질을 선택하며 결과는 코덱에 따라 다릅니다.</string>
+  <string name="timer_permission_status" formatted="false">알림: %1$s · 정확한 알람: %2$s · 잠금 화면 창: %3$s</string>
+  <string name="permission_allowed" formatted="false">허용됨</string>
+  <string name="permission_denied" formatted="false">허용 안 됨</string>
+  <string name="preview_pdf_page" formatted="false">페이지 %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">이전 파일</string>
+  <string name="preview_next_file" formatted="false">다음 파일</string>
+  <string name="preview_pdf_low_memory" formatted="false">이 페이지를 미리 볼 메모리가 부족합니다</string>
+  <string name="preview_pdf_open_failed" formatted="false">PDF를 열 수 없습니다</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF 페이지</string>
+  <string name="notification_processing_title" formatted="false">Persistor: 처리 중</string>
+  <string name="notification_ready_title" formatted="false">완료: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, 파일: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">처리 오류</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · 처리까지</string>
+  <string name="notification_alarm_text" formatted="false">모든 파일을 처리합니다. 타이머를 멈추려면 취소를 누르세요.</string>
+  <string name="camera_pdf_g4">PDF: 흑백 G4</string>
+  <string name="camera_logs">카메라 로그</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">흑백: 최대 프레임 %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF 설정</string>
+  <string name="camera_bw_g4_label">흑백 문서(CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">원본 삭제가 켜져 있습니다. 타이머는 압축 파일 검증 후에만 원본을 삭제합니다.</string>
+  <string name="timer_originals_disabled">원본 삭제가 꺼져 있습니다. 타이머는 실행 시점의 설정을 따릅니다.</string>
+  <string name="subject_default">문서 {date}</string>
+  <string name="processing_copy_pdf">PDF 복사 중</string>
+  <string name="processing_compress">압축</string>
+  <string name="camera_pdf_page_limit">PDF 하나의 %1$d페이지 한도에 도달했습니다</string>
+  <string name="camera_pdf_size_limit">이 페이지를 추가하면 256 MB PDF 세션 한도를 넘습니다</string>
+  <string name="camera_pdf_page_added">PDF에 페이지 추가됨 · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">PDF에 페이지 추가됨</string>
+  <string name="camera_pdf_memory_encoding">PDF 페이지를 인코딩할 메모리가 부족합니다.</string>
+  <string name="camera_pdf_save_failed">PDF를 저장할 수 없습니다: %1$s</string>
+  <string name="camera_wait_page_processing">현재 PDF 페이지 처리가 끝날 때까지 기다리세요.</string>
+  <string name="camera_wait_capture_processing">현재 촬영본 저장이 끝날 때까지 기다리세요.</string>
+  <string name="camera_pdf_build_memory">PDF를 만들 메모리가 부족합니다. 페이지는 초안으로 저장됩니다.</string>
+  <string name="archive_notification_unavailable">알림에서 더는 보낼 수 없습니다. ZIP 폴더에서 찾으세요.</string>
+  <string name="timer_schedule_failed">처리를 예약할 수 없습니다</string>
+  <string name="delete_file_failed">%1$s을(를) 삭제할 수 없습니다</string>
+  <string name="stats_archive_name">압축 파일: %1$s</string>
+  <string name="stats_file_count">파일: %1$d</string>
+  <string name="stats_size_change">처리 전: %1$s → 압축: %2$s</string>
+  <string name="stats_deleted_originals">삭제한 원본: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ 압축 파일이 17 MB를 넘어 Gmail이 거부할 수 있습니다.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">시작 중…</string>
+  <string name="processing_scheduled_preparing">예약 처리 준비 중…</string>
+  <string name="processing_create_archive">압축 파일 생성 중…</string>
+  <string name="processing_verify_archive">압축 파일 검증 중…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">처리할 파일이 없습니다.</string>
+  <string name="processing_folder_access_failed">결과 또는 압축 폴더에 쓸 수 없습니다. 설정에서 두 폴더를 다시 선택하세요.</string>
+  <string name="processing_create_folder_failed">결과 폴더를 만들 수 없습니다.</string>
+  <string name="processing_create_file_failed">결과 파일을 만들 수 없습니다.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: 이미 최적 상태라 그대로 복사했습니다.</string>
+  <string name="processing_warning_ssim">%1$s: 목표 SSIM에 도달하지 못해 품질 95를 사용했습니다.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">결과 폴더가 선택되지 않았습니다.</string>
+  <string name="processing_archive_folder_missing">ZIP 폴더가 선택되지 않았습니다.</string>
+  <string name="processing_channel_progress">처리 중</string>
+  <string name="processing_channel_result">처리 결과</string>
+  <string name="timer_error_notifications">잠금 화면 카운트다운을 위해 Persistor 알림을 허용하세요.</string>
+  <string name="timer_error_exact_alarm">처리 예약을 위해 정확한 알람을 허용하세요.</string>
+  <string name="timer_error_save_schedule">예약을 저장할 수 없습니다.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">카운트다운을 시작할 수 없습니다. 타이머 권한을 확인하세요.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">이미 처리 중이라 예약 실행을 취소했습니다.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">알람 서비스를 사용할 수 없습니다.</string>
+  <string name="timer_channel_title">처리 타이머</string>
+  <string name="timer_channel_description">자동 파일 처리 전 취소 가능한 카운트다운.</string>
+  <string name="timer_stopped_title">Persistor: 타이머 중지됨</string>
+  <string name="camera_error_size_list_unavailable">카메라가 사용 가능한 크기를 알려주지 않았습니다.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">카메라에 JPEG 크기가 없습니다.</string>
+  <string name="camera_error_preview_sizes_unavailable">카메라에 미리보기 크기가 없습니다.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">잘못된 PDF 촬영 모드입니다.</string>
+  <string name="camera_pdf_folder_open_failed">PDF 폴더를 열 수 없습니다.</string>
+  <string name="camera_pdf_create_failed">선택한 폴더에 PDF를 만들 수 없습니다.</string>
+  <string name="camera_pdf_file_open_failed">PDF를 쓰기용으로 열 수 없습니다.</string>
+  <string name="email_send_archive">압축 파일 보내기</string>
+  <string name="camera_log_capture_started">촬영 시작</string>
+  <string name="camera_log_capture_metadata">모드: %1$s · PDF 스타일: %2$s · OpenCV 로드: %3$s · 촬영 크기: %4$s</string>
+  <string name="camera_log_focus_started">자동 초점 시작, 각도: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">카메라 또는 촬영 세션을 사용할 수 없습니다.</string>
+  <string name="camera_log_capture_failed">촬영 실패, 코드: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader가 프레임을 반환하지 않았습니다.</string>
+  <string name="camera_log_read_frame_failed">프레임 읽기 실패: %1$s</string>
+  <string name="camera_log_frame_received">프레임 수신: %1$d바이트</string>
+  <string name="camera_log_processing_start_failed">처리 시작 실패: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">PDF 페이지 비트맵 준비를 시작했습니다.</string>
+  <string name="camera_log_pdf_bitmap_ready">PDF 페이지 비트맵 준비됨: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">촬영 단계 완료: %1$d ms.</string>
+  <string name="camera_log_photo_processing_started">사진 처리를 시작했습니다.</string>
+  <string name="camera_log_photo_saved">사진 저장됨: %1$d바이트, 처리 %2$d ms.</string>
+  <string name="camera_log_memory_error">메모리 부족: %1$s</string>
+  <string name="camera_log_processing_error">처리 오류: %1$s</string>
+  <string name="camera_log_photo_folder_missing">사진 폴더가 선택되지 않았습니다.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">파일 %1$s을(를) 쓰기용으로 열 수 없습니다.</string>
+  <string name="camera_log_pdf_page_encoding_started">PDF 페이지 인코딩 시작(%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF 페이지 인코딩됨: %1$d바이트, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">단일 페이지 PDF 조립 시작.</string>
+  <string name="camera_log_pdf_saved">PDF 저장됨: %1$s, %2$d바이트, 조립·저장 %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">여러 페이지 PDF에 페이지 추가: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">PDF를 인코딩할 메모리가 부족합니다.</string>
+  <string name="camera_log_pdf_page_save_failed">PDF 페이지 저장 실패: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF 초안 삭제, 페이지: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">여러 페이지 PDF 조립 시작, 페이지: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">여러 페이지 PDF 저장됨: %1$s, %2$d바이트, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">여러 페이지 PDF를 조립할 메모리가 부족합니다.</string>
+  <string name="camera_log_multipage_pdf_save_failed">여러 페이지 PDF 저장 실패: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">흑백 PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">선택한 파일을 열 수 없습니다</string>
+  <string name="x_copy_all">모두 복사</string>
+  <string name="x_clear_all">모두 지우기</string>
+  <string name="x_zip_dir">압축 파일에 예상 밖의 폴더: %1$s</string>
+  <string name="x_zip_extra">예상 밖이거나 알 수 없는 파일 %1$s</string>
+  <string name="x_zip_dup">중복 파일 %1$s</string>
+  <string name="x_zip_size">%1$s 크기: 예상 %2$s, 실제 %3$s</string>
+  <string name="x_zip_header">%1$s의 ZIP 헤더 크기 불일치</string>
+  <string name="x_zip_crc">%1$s의 CRC 불일치</string>
+  <string name="x_zip_read">ZIP/CRC 읽기 오류: %1$s</string>
+  <string name="x_zip_missing">압축 파일에 누락: %1$s</string>
+  <string name="x_pick_pdf_folder">PDF를 저장할 폴더를 선택하세요.</string>
+  <string name="x_bw_auto">흑백 자동 해상도</string>
+  <string name="x_resolution">해상도: %1$s · %2$s px</string>
+  <string name="x_hide">숨기기</string>
+  <string name="x_no_cameras">카메라 없음</string>
+  <string name="x_bw_auto_line">흑백 PDF: 자동 · %1$s · %2$s px</string>
+  <string name="x_bw_line">흑백 PDF: %1$s · %2$s px</string>
+  <string name="x_stay">머무르기</string>
+  <string name="x_bw_desc">OpenCV-Otsu, 긴 변 1200–2400 px 자동/수동, 1비트 CCITT G4 페이지.</string>
+  <string name="x_matrix">잠금 화면의 Matrix 로그</string>
+  <string name="x_matrix_hint">휴대전화가 잠겨 있으면 카운트다운 후 처리 로그가 표시되고, 처리가 끝나면 잠금 화면으로 돌아갑니다.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF는 변경 없이 압축됩니다.</string>
+  <string name="x_pdf_empty">PDF에 페이지가 없습니다</string>
+  <string name="x_pdf_decode">PDF용 사진을 디코딩할 수 없습니다</string>
+  <string name="x_pdf_codec">코덱이 올바른 JPEG를 반환하지 않았습니다</string>
+  <string name="x_pdf_page_jpeg">Android JPEG가 PDF 페이지를 압축하지 못했습니다</string>
+  <string name="x_pdf_ssim_range">목표 SSIM은 0.90–0.99여야 합니다</string>
+  <string name="x_pdf_tmp">임시 PDF 폴더를 만들 수 없습니다</string>
+  <string name="x_pdf_open">PDF %1$s을(를) 열 수 없습니다</string>
+  <string name="x_pdf_pages">PDF가 %1$s페이지입니다. 최대 %2$s페이지까지 지원합니다</string>
+  <string name="x_pdf_check">JPEG 페이지를 검증할 수 없습니다</string>
+  <string name="x_pdf_bad_size">잘못된 PDF 페이지 크기</string>
+  <string name="x_read_photo">사진을 읽을 수 없습니다</string>
+  <string name="x_stamp_decode">문구용 사진을 디코딩할 수 없습니다</string>
+  <string name="x_stamp_prepare">문구용 사진을 준비할 수 없습니다</string>
+  <string name="x_stamp_save">문구를 넣은 사진을 저장할 수 없습니다</string>
+  <string name="x_form_fail">이미지 파일을 만들 수 없습니다</string>
+  <string name="x_bitmap_fail">비트맵을 준비할 수 없습니다</string>
+  <string name="x_create_file_named">파일 %1$s을(를) 만들 수 없습니다</string>
+  <string name="x_timer_log">처리 타이머 로그</string>
+  <string name="x_alarm_hint">카운트다운 후 처리가 시작됩니다. 멈추려면 취소를 누르세요. 전체 화면을 쓸 수 없으면 알림을 여세요.</string>
+  <string name="x_wait_log">처리 로그를 기다리는 중...</string>
+  <string name="x_matrix_closed">완료 후 Matrix 화면을 닫았습니다</string>
+  <string name="x_fgs_start">포그라운드 서비스 시작</string>
+  <string name="x_fgs_log_fail">서비스 로그를 만들 수 없습니다</string>
+  <string name="x_prepare_fail">처리를 준비할 수 없습니다: %1$s</string>
+  <string name="x_error">오류: %1$s</string>
+  <string name="x_no_supported">선택한 폴더에 지원되는 파일이 없습니다</string>
+  <string name="x_of">%1$s · %2$s/%3$s</string>
+  <string name="x_run_start">처리 시작: 파일=%1$s</string>
+  <string name="x_stage">단계: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">완료: ZIP=%1$s, 크기=%2$s바이트, 파일=%3$s, 시간=%4$sms</string>
+  <string name="x_run_err">처리 실패: %1$s, 시간=%2$sms</string>
+  <string name="x_run_cancel">처리 취소, 시간=%1$sms</string>
+  <string name="x_settings_log">설정: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">결과 폴더 생성: %1$s</string>
+  <string name="x_pdf_log">PDF 변경 없이 복사: %1$s → %2$s, 크기=%3$s바이트</string>
+  <string name="x_img_log">Processor: 이미지 %1$s 인코딩, 크기=%2$s바이트, 형식=%3$s, 시간=%4$sms</string>
+  <string name="x_write_in">폴더 %2$s에 %1$s을(를) 만들 수 없습니다</string>
+  <string name="x_write">%1$s을(를) 쓸 수 없습니다</string>
+  <string name="x_zip_create">압축 파일 %1$s을(를) 만들 수 없습니다</string>
+  <string name="x_zip_write">압축 파일 %1$s을(를) 쓸 수 없습니다</string>
+  <string name="x_zip_input">압축할 %1$s을(를) 읽을 수 없습니다</string>
+  <string name="x_zip_made">ZIP 생성: %1$s, 크기=%2$s바이트, 시간=%3$sms</string>
+  <string name="x_zip_check_open">검사할 압축 파일을 열 수 없습니다</string>
+  <string name="x_zip_bad">ZIP 검사 실패: %1$s</string>
+  <string name="x_zip_bad_long">압축 검사 실패: %1$s. 원본은 그대로이며 압축 파일은 %2$s에 남아 있습니다.</string>
+  <string name="x_zip_ok">ZIP/CRC 검증 완료: %1$sms</string>
+  <string name="x_cleanup">정리 완료: 결과 폴더 삭제=%1$s, 원본 삭제=%2$s</string>
+  <string name="x_open">%1$s을(를) 열 수 없습니다</string>
+  <string name="x_empty">%1$s이(가) 비어 있습니다</string>
+  <string name="x_read">%1$s을(를) 읽을 수 없습니다</string>
+  <string name="x_mem_untouched">메모리가 부족합니다. 원본은 그대로입니다.</string>
+  <string name="x_err_untouched">오류: %1$s. 원본은 그대로입니다.</string>
+  <string name="x_service_fail">처리를 시작할 수 없습니다: %1$s. Persistor를 열어 폴더를 확인하세요.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"방향: "</string>
+  <string name="x_hw">"HW 수준: "</string>
+  <string name="x_caps">"기능: "</string>
+  <string name="x_focal">"초점 거리, mm: "</string>
+  <string name="x_sensor" formatted="false">센서, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (환산 ≈%.0f mm)"</string>
+  <string name="x_flash">"플래시: "</string>
+  <string name="x_jpeg_big">"최대 JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, 최대 해상도 모드: "</string>
+  <string name="x_no">없음</string>
+  <string name="x_nr">"노이즈 감소: "</string>
+  <string name="x_edge">"윤곽 선명화: "</string>
+  <string name="x_aber">"색수차: "</string>
+  <string name="x_af">"자동 초점: "</string>
+  <string name="x_ois">"손떨림 보정(OIS): "</string>
+  <string name="cat_folders">폴더</string>
+  <string name="cat_compression">압축</string>
+  <string name="cat_timer">타이머</string>
+  <string name="cat_mail">메일</string>
+  <string name="cat_appearance">화면 모양</string>
+  <string name="cat_mode">모드와 형식</string>
+  <string name="cat_scan">문서 스캔</string>
+  <string name="cat_camera">렌즈와 문구</string>
+  <string name="cat_pdf_draft">PDF 초안</string>
+  <string name="cat_info">해상도와 정보</string>
+  <string name="camera_settings_title">카메라 설정</string>
+  <string name="search_settings">설정 검색</string>
+  <string name="select_files">선택</string>
+  <string name="photo_count">사진: %1$s</string>
+  <string name="about_title">정보</string>
+  <string name="about_text">Persistor는 현장에서 문서를 스캔하는 앱입니다. 첨단 기술로 이미지를 촬영하고 후처리하여 압축 파일로 만들고 이메일로 보낼 수 있게 해 줍니다.</string>
+  <string name="about_developer">개발자: Oleg Spivakov (Spealberg1969), 우크라이나 키이우, 2026.</string>
+  <string name="about_site">웹사이트:</string>
+  <string name="about_email">이메일:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

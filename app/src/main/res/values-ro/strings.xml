@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Jurnale de procesare</string>
+  <string name="log_save_all">Salvează tot</string>
+  <string name="log_empty">Încă nu există jurnale.</string>
+  <string name="log_save">Salvează</string>
+  <string name="log_clear_title">Ștergeți toate jurnalele?</string>
+  <string name="log_clear_confirmation">Se vor șterge %1$s fișiere jurnal.</string>
+  <string name="log_saved">Jurnal salvat</string>
+  <string name="log_save_failed">Jurnalul nu a putut fi salvat: %1$s</string>
+  <string name="log_copied">Copiat</string>
+  <string name="log_clear_failed">Jurnalele nu au putut fi șterse: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Nu s-a putut crea fișierul jurnal %1$s</string>
+  <string name="log_latest_missing">Nu există jurnal %1$s pentru rezultatul ecranului Matrix</string>
+  <string name="log_delete_failed">Nu s-a putut șterge fișierul jurnal %1$s</string>
+  <string name="log_directory_failed">Nu s-a putut crea dosarul de jurnale %1$s</string>
+  <string name="choose_language">Alegeți limba</string>
+  <string name="language_setting">Limbă</string>
+  <string name="settings">Setări</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Statistici</string>
+  <string name="source_folders">Dosare sursă</string>
+  <string name="remove">Elimină</string>
+  <string name="add_folder">+ Adaugă dosar</string>
+  <string name="capture_folders">Dosare de capturi</string>
+  <string name="camera_photo_folder">Fotografii din cameră (JPEG și alte formate)</string>
+  <string name="camera_pdf_folder">Capturi PDF din cameră</string>
+  <string name="camera_folders_hint">Aceste dosare sunt adăugate automat în lista de fișiere pentru vizualizare și procesare.</string>
+  <string name="compressed_folder">Fișiere comprimate (în interior se creează un dosar datat)</string>
+  <string name="zip_folder">Dosar ZIP</string>
+  <string name="image_format">Format imagine</string>
+  <string name="no_files">Niciun fișier. Deschideți Setările pentru a alege dosarele.</string>
+  <string name="process_background">Puteți minimiza aplicația cât timp procesarea rulează în fundal</string>
+  <string name="select_all">Selectează tot</string>
+  <string name="deselect_all">Anulează selecția</string>
+  <string name="process_selected">Procesează (%1$d)</string>
+  <string name="choose_folder">Alege</string>
+  <string name="not_selected">Neselectat</string>
+  <string name="back">← Înapoi</string>
+  <string name="cancel">Anulează</string>
+  <string name="delete">Șterge</string>
+  <string name="delete_file_title">Ștergeți fișierul?</string>
+  <string name="delete_file_message">%1$s va fi șters din dosar.</string>
+  <string name="clear">Golește</string>
+  <string name="close">Închide</string>
+  <string name="target_ssim">Calitate SSIM țintă pentru fotografii: %1$.2f</string>
+  <string name="timer_scheduled">Programat: %1$s</string>
+  <string name="timer_countdown">Numărătoare inversă: procesarea începe în %1$d s</string>
+  <string name="file_count">Fișiere (imagini și PDF): %1$d, selectate: %2$d</string>
+  <string name="only_jpeg">Doar JPEG (%1$d)</string>
+  <string name="only_pdf">Doar PDF (%1$d)</string>
+  <string name="archive_stats">Arhive: %1$d · dimensiune totală: %2$s · trimise prin Gmail: %3$d</string>
+  <string name="archive_size">Dimensiune: %1$s · fotografii: %2$d</string>
+  <string name="archive_recipient">Către: %1$s</string>
+  <string name="gmail_opened_at">Gmail deschis: %1$s</string>
+  <string name="gmail_not_sent">Netrimis în Gmail</string>
+  <string name="recipient_not_specified">Nespecificat</string>
+  <string name="choose_time">Alege ora</string>
+  <string name="change_time">Schimbă ora</string>
+  <string name="allow_lock_screen">Permite afișarea pe ecranul de blocare</string>
+  <string name="request_missing_permissions">Solicită permisiunile lipsă</string>
+  <string name="email_subject_hint" formatted="false">Subiectul e-mailului ({date} = data arhivei)</string>
+  <string name="error_title">Eroare</string>
+  <string name="countdown_title">Procesare automată</string>
+  <string name="countdown_starts_in">Începe în</string>
+  <string name="countdown_seconds">secunde</string>
+  <string name="countdown_cancel">Anulează rularea</string>
+  <string name="ui_ssim_presets" formatted="false">Presetări SSIM</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Șterge dosarul cu fișiere comprimate după arhivare</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Șterge fotografiile și PDF-urile originale după arhivarea reușită</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Pornește procesarea cu temporizator</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">O singură lansare la ora locală. Atunci apare o numărătoare de 10 secunde care poate fi anulată, apoi toate fișierele sunt procesate și se creează un ZIP.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Temporizator nesetat</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Cu acces pe tot ecranul, numărătoarea apare peste ecranul de blocare și aprinde ecranul. Dacă Android sau magazinul blochează accesul, apare o notificare obișnuită; vizibilitatea ei depinde și de setările ecranului de blocare.</string>
+  <string name="ui_theme" formatted="false">Temă</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Trimitere prin e-mail (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">E-mailul destinatarului</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Deschide Gmail după arhivare</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">Butonul JPEG selectează fișierele .jpg/.jpeg; alte imagini pot fi marcate individual sau selectate cu toate fișierele.</string>
+  <string name="ui_delete_source_files" formatted="false">Ștergeți fișierele sursă?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">După crearea și verificarea arhivei, imaginile și PDF-urile originale vor fi șterse definitiv.</string>
+  <string name="ui_continue" formatted="false">Continuă</string>
+  <string name="ui_send_to_gmail" formatted="false">Trimite în Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Deocamdată gol. Intrările apar după prima procesare.</string>
+  <string name="ui_clear_statistics" formatted="false">Ștergeți statisticile?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Toate intrările vor fi șterse. Arhivele nu sunt afectate.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Selectare automată a rezoluției</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Curățare fundal hârtie</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">Limita sesiunii PDF a fost atinsă. Finalizați documentul sau renunțați la ciornă.</string>
+  <string name="ui_reset" formatted="false">Resetează</string>
+  <string name="ui_diagnostics" formatted="false">Diagnosticare</string>
+  <string name="ui_focus_manual" formatted="false">Focalizare: manuală ✕</string>
+  <string name="ui_camera_quality" formatted="false">Calitatea camerei</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">În cadru este documentul. Colțul din dreapta jos scalează din centru; marcajul de jos schimbă înălțimea.</string>
+  <string name="ui_camera_permission_required" formatted="false">Este necesară permisiunea camerei</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Ștergeți ciorna PDF?</string>
+  <string name="ui_delete_pages" formatted="false">Șterge paginile</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF încă nesalvat</string>
+  <string name="ui_save_and_exit" formatted="false">Salvează și ieși</string>
+  <string name="ui_delete_and_exit" formatted="false">Șterge și ieși</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Setările sunt blocate până la finalizarea PDF-ului cu mai multe pagini.</string>
+  <string name="ui_done" formatted="false">Gata</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Text pe fotografie</string>
+  <string name="ui_stamp_into_photo" formatted="false">Imprimă pe fotografie</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Când e activat, textul devine parte din imagine și rămâne după comprimare sau trimitere.</string>
+  <string name="ui_date_and_time" formatted="false">Data și ora</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Adaugă prenumele și numele</string>
+  <string name="ui_first_and_last_name" formatted="false">Prenume și nume</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Numele e stocat local; cu textul activat, va fi vizibil în fotografii.</string>
+  <string name="ui_location" formatted="false">Poziție</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Aceste setări se aplică fotografiilor noi din camera integrată.</string>
+  <string name="ui_image_resolution" formatted="false">Rezoluția imaginii</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Dimensiune personalizată… (orice raport)</string>
+  <string name="ui_custom_size" formatted="false">Dimensiune personalizată</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Cadrul e decupat central la proporția dorită și micșorat. Nu se poate obține mai mult decât este în cadru.</string>
+  <string name="ui_width" formatted="false">Lățime</string>
+  <string name="ui_height" formatted="false">Înălțime</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Proporții (latura lungă păstrată):</string>
+  <string name="ui_apply" formatted="false">Aplică</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Glisați: derulare · atingere dublă: zoom</string>
+  <string name="ui_delete_the_photo" formatted="false">Ștergeți fotografia?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Fișierul va fi șters din dosar.</string>
+  <string name="ui_copy" formatted="false">Copiază</string>
+  <string name="ui_camera_diagnostics" formatted="false">Diagnosticare cameră</string>
+  <string name="ui_page" formatted="false">Pagina ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Pagina</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Glisați printre fișiere · atingeți de două ori pentru zoom</string>
+  <string name="camera_mode_label">Mod: %1$s</string>
+  <string name="camera_mode_photo">Fotografie</string>
+  <string name="camera_mode_pdf_single">PDF · 1 pagină</string>
+  <string name="camera_mode_pdf_multi">PDF · mai multe pagini</string>
+  <string name="camera_scan_enabled">Scanare: activă</string>
+  <string name="camera_scan_disabled">Scanare: oprită</string>
+  <string name="camera_profile_label">Profil: %1$s</string>
+  <string name="camera_profile_screen">Ecran · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Ecran</string>
+  <string name="camera_profile_standard">Standard · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Standard</string>
+  <string name="camera_profile_print">Tipar · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Tipar</string>
+  <string name="camera_format_label">Format: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP cu pierderi</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Imaginea nu a putut fi decodată pentru %1$s</string>
+  <string name="camera_error_prepare_format">Imaginea nu a putut fi pregătită pentru %1$s</string>
+  <string name="diag_device">Dispozitiv: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Camere (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ cameră fizică %1$s (în ID %2$s)"</string>
+  <string name="diag_hidden_check">--- Verificarea ID-urilor ascunse 2–9 ---</string>
+  <string name="diag_hidden_id">ID ASCUNS %1$s</string>
+  <string name="diag_no_hidden_cameras">Nu s-au găsit camere ascunse.</string>
+  <string name="diag_no_data">fără date</string>
+  <string name="diag_unavailable">%1$s: indisponibilă (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">frontală</string>
+  <string name="diag_facing_rear">spate</string>
+  <string name="diag_facing_external">externă</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Zonă activă: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Orientarea senzorului: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Eroare cameră (cod %1$d)</string>
+  <string name="camera_error_open_camera">Camera nu a putut fi deschisă: %1$s</string>
+  <string name="camera_error_start_preview">Previzualizarea nu a pornit: %1$s</string>
+  <string name="camera_error_configure_camera">Camera nu a putut fi configurată. Combinația de obiectiv și dimensiune poate fi neacceptată; alegeți altă dimensiune.</string>
+  <string name="camera_error_create_session">Sesiunea camerei nu a putut fi creată: %1$s</string>
+  <string name="camera_error_focus">Focalizare eșuată: %1$s</string>
+  <string name="camera_error_capture_code">Fotografierea a eșuat (cod %1$d)</string>
+  <string name="camera_error_take_photo">Fotografia nu a putut fi făcută: %1$s</string>
+  <string name="camera_error_read_frame">Cadrul camerei nu a putut fi citit: %1$s</string>
+  <string name="camera_error_start_processing">Procesarea fotografiei nu a pornit: %1$s</string>
+  <string name="camera_error_process_document">Documentul nu a putut fi procesat: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · fundal necurățat"</string>
+  <string name="camera_status_size_target_missed">"dimensiunea țintă neatinsă · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Memorie insuficientă pentru scanare · cadrul original salvat fără decupare</string>
+  <string name="camera_status_scan_failed">Scanare eșuată · cadrul original salvat fără decupare</string>
+  <string name="camera_error_memory_photo">Memorie insuficientă pentru fotografie. Fișierul nu a fost salvat.</string>
+  <string name="camera_pdf_decode_failed">Imaginea camerei nu a putut fi decodată pentru PDF</string>
+  <string name="camera_pdf_bitmap_failed">Bitmapul paginii PDF nu a putut fi pregătit</string>
+  <string name="camera_status_paper_cleaned">" · fundal uniformizat"</string>
+  <string name="camera_status_pdf_page">Pagină PDF %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Dosarul de fotografii nu a putut fi deschis</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Fotografia nu a putut fi procesată: %1$s</string>
+  <string name="camera_android_version_required">necesită o versiune Android mai nouă</string>
+  <string name="camera_pdf_page_count">Pagini în document: %1$d</string>
+  <string name="camera_pdf_finalizing">Se creează PDF…</string>
+  <string name="camera_pdf_finish">Finalizează PDF</string>
+  <string name="camera_hide_settings">Ascunde setările camerei</string>
+  <string name="camera_show_settings">Afișează setările camerei</string>
+  <string name="camera_stamp_enabled">Text: activ</string>
+  <string name="camera_stamp_disabled">Text: oprit</string>
+  <string name="camera_no_cameras">Nu s-au găsit camere</string>
+  <string name="camera_flash_enabled">Bliț: pornit</string>
+  <string name="camera_flash_disabled">Bliț: oprit</string>
+  <string name="camera_crop_label">, decupare</string>
+  <string name="camera_photo_size">Foto: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Captură %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">Pagină PDF</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Auto: %1$s · text mic %2$s px</string>
+  <string name="camera_auto_profile_default">Auto: se analizează textul din cadrul verde · profil implicit: Standard</string>
+  <string name="camera_photo_folder_label">Dosar foto: %1$s</string>
+  <string name="camera_pdf_folder_label">Dosar PDF: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Dosarul foto neales: deschideți Setările Persistor</string>
+  <string name="camera_pdf_folder_not_selected">Dosarul PDF neales: deschideți Setările Persistor</string>
+  <string name="camera_saved_count">Salvat: %1$s · total: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Blocarea orientării activă</string>
+  <string name="camera_orientation_lock_disabled">Blocarea orientării oprită</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Toate cele %1$d pagini temporare vor fi șterse. Nu se va crea PDF.</string>
+  <string name="camera_pdf_exit_message">Documentul are %1$d pagini. Salvați-l sau ștergeți ciorna înainte de ieșire.</string>
+  <string name="camera_caption_font_size">Dimensiune font: %1$d sp</string>
+  <string name="camera_position_top_left">Stânga sus</string>
+  <string name="camera_position_top_center">Sus centru</string>
+  <string name="camera_position_top_right">Dreapta sus</string>
+  <string name="camera_position_center_left">Centru stânga</string>
+  <string name="camera_position_center">Centru</string>
+  <string name="camera_position_center_right">Centru dreapta</string>
+  <string name="camera_position_bottom_left">Stânga jos</string>
+  <string name="camera_position_bottom_center">Jos centru</string>
+  <string name="camera_position_bottom_right">Dreapta jos</string>
+  <string name="camera_lens_type_ultrawide">ultra-larg</string>
+  <string name="camera_lens_type_main">principal</string>
+  <string name="camera_lens_type_tele">teleobiectiv</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · cameră logică"</string>
+  <string name="camera_on">DA</string>
+  <string name="camera_off">NU</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Luminoasă</string>
+  <string name="theme_dark" formatted="false">Întunecată</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Sunt necesare Android 10+ și un codec HEVC acceptat.</string>
+  <string name="format_hint_avif" formatted="false">Sunt necesare Android 14+ și un codec AV1 acceptat.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Rezultatul este .jxl; e verificat de biblioteca aplicației, dar galeriile și vizualizatoarele vechi pot să nu îl deschidă.</string>
+  <string name="format_hint_ssim" formatted="false">La formatele color, calitatea se alege după SSIM; rezultatul depinde de codec.</string>
+  <string name="timer_permission_status" formatted="false">Notificări: %1$s · alarmă exactă: %2$s · fereastră pe ecranul de blocare: %3$s</string>
+  <string name="permission_allowed" formatted="false">permis</string>
+  <string name="permission_denied" formatted="false">nepermis</string>
+  <string name="preview_pdf_page" formatted="false">Pagina %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Fișierul anterior</string>
+  <string name="preview_next_file" formatted="false">Fișierul următor</string>
+  <string name="preview_pdf_low_memory" formatted="false">Memorie insuficientă pentru previzualizarea paginii</string>
+  <string name="preview_pdf_open_failed" formatted="false">PDF-ul nu a putut fi deschis</string>
+  <string name="preview_pdf_page_content" formatted="false">Pagină PDF</string>
+  <string name="notification_processing_title" formatted="false">Persistor: se procesează</string>
+  <string name="notification_ready_title" formatted="false">Gata: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, fișiere: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Eroare de procesare</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · procesare în</string>
+  <string name="notification_alarm_text" formatted="false">Toate fișierele vor fi procesate. Atingeți Anulează pentru a opri temporizatorul.</string>
+  <string name="camera_pdf_g4">PDF: A/N G4</string>
+  <string name="camera_logs">Jurnalele camerei</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">A/N: cadru maxim %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">Setări PDF</string>
+  <string name="camera_bw_g4_label">Document alb-negru (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Ștergerea originalelor e activă: temporizatorul șterge sursele doar după verificarea arhivei.</string>
+  <string name="timer_originals_disabled">Ștergerea originalelor e oprită; temporizatorul aplică setarea de la lansare.</string>
+  <string name="subject_default">Documente {date}</string>
+  <string name="processing_copy_pdf">Se copiază PDF</string>
+  <string name="processing_compress">Comprimare</string>
+  <string name="camera_pdf_page_limit">S-a atins limita de %1$d pagini într-un PDF</string>
+  <string name="camera_pdf_size_limit">Pagina ar depăși limita de 256 MB a sesiunii PDF</string>
+  <string name="camera_pdf_page_added">Pagină adăugată în PDF · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Pagină adăugată în PDF</string>
+  <string name="camera_pdf_memory_encoding">Memorie insuficientă pentru codarea paginii PDF.</string>
+  <string name="camera_pdf_save_failed">PDF-ul nu a putut fi salvat: %1$s</string>
+  <string name="camera_wait_page_processing">Așteptați finalizarea paginii PDF curente.</string>
+  <string name="camera_wait_capture_processing">Așteptați salvarea capturii curente.</string>
+  <string name="camera_pdf_build_memory">Memorie insuficientă pentru PDF. Paginile sunt salvate ca ciornă.</string>
+  <string name="archive_notification_unavailable">Arhiva nu mai poate fi trimisă din notificare. O găsiți în dosarul ZIP.</string>
+  <string name="timer_schedule_failed">Procesarea nu a putut fi programată</string>
+  <string name="delete_file_failed">Nu s-a putut șterge %1$s</string>
+  <string name="stats_archive_name">Arhivă: %1$s</string>
+  <string name="stats_file_count">Fișiere: %1$d</string>
+  <string name="stats_size_change">Înainte: %1$s → arhivă: %2$s</string>
+  <string name="stats_deleted_originals">Fișiere originale șterse: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Arhiva depășește 17 MB; Gmail o poate respinge.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Se pornește…</string>
+  <string name="processing_scheduled_preparing">Se pregătește procesarea programată…</string>
+  <string name="processing_create_archive">Se creează arhiva…</string>
+  <string name="processing_verify_archive">Se verifică arhiva…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Niciun fișier de procesat.</string>
+  <string name="processing_folder_access_failed">Nu se poate scrie în dosarele de ieșire sau arhivă. Alegeți-le din nou în Setări.</string>
+  <string name="processing_create_folder_failed">Dosarul de ieșire nu a putut fi creat.</string>
+  <string name="processing_create_file_failed">Fișierul de ieșire nu a putut fi creat.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: deja optim; copiat neschimbat.</string>
+  <string name="processing_warning_ssim">%1$s: SSIM țintă neatins; s-a folosit calitatea 95.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Niciun dosar de ieșire ales.</string>
+  <string name="processing_archive_folder_missing">Niciun dosar de arhive ZIP ales.</string>
+  <string name="processing_channel_progress">Se procesează</string>
+  <string name="processing_channel_result">Rezultatul procesării</string>
+  <string name="timer_error_notifications">Permiteți notificările Persistor pentru numărătoarea de pe ecranul de blocare.</string>
+  <string name="timer_error_exact_alarm">Permiteți alarmele exacte pentru programare.</string>
+  <string name="timer_error_save_schedule">Programarea nu a putut fi salvată.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Numărătoarea nu a pornit. Verificați permisiunile temporizatorului.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Procesarea rulează deja; lansarea programată a fost anulată.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Serviciul de alarmă nu este disponibil.</string>
+  <string name="timer_channel_title">Temporizator de procesare</string>
+  <string name="timer_channel_description">Numărătoare anulabilă înainte de procesarea automată.</string>
+  <string name="timer_stopped_title">Persistor: temporizator oprit</string>
+  <string name="camera_error_size_list_unavailable">Camera nu a raportat dimensiuni disponibile.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Camera nu oferă dimensiuni JPEG.</string>
+  <string name="camera_error_preview_sizes_unavailable">Camera nu oferă dimensiuni de previzualizare.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Mod de captură PDF nevalid.</string>
+  <string name="camera_pdf_folder_open_failed">Dosarul PDF nu a putut fi deschis.</string>
+  <string name="camera_pdf_create_failed">Nu s-a putut crea PDF în dosarul ales.</string>
+  <string name="camera_pdf_file_open_failed">PDF-ul nu a putut fi deschis pentru scriere.</string>
+  <string name="email_send_archive">Trimite arhiva</string>
+  <string name="camera_log_capture_started">Captura a început</string>
+  <string name="camera_log_capture_metadata">Mod: %1$s · stil PDF: %2$s · OpenCV încărcat: %3$s · dimensiune captură: %4$s</string>
+  <string name="camera_log_focus_started">Autofocalizare pornită; unghi: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Camera sau sesiunea de captură nu este disponibilă.</string>
+  <string name="camera_log_capture_failed">Captură eșuată, cod: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader nu a returnat niciun cadru.</string>
+  <string name="camera_log_read_frame_failed">Cadrul nu a putut fi citit: %1$s</string>
+  <string name="camera_log_frame_received">Cadru primit: %1$d octeți</string>
+  <string name="camera_log_processing_start_failed">Procesarea nu a pornit: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">A început pregătirea bitmapului paginii PDF.</string>
+  <string name="camera_log_pdf_bitmap_ready">Bitmapul paginii PDF gata: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Etapa de captură încheiată în %1$d ms.</string>
+  <string name="camera_log_photo_processing_started">Procesarea fotografiei a început.</string>
+  <string name="camera_log_photo_saved">Fotografie salvată: %1$d octeți; procesarea a durat %2$d ms.</string>
+  <string name="camera_log_memory_error">Memorie insuficientă: %1$s</string>
+  <string name="camera_log_processing_error">Eroare de procesare: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Niciun dosar foto ales.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Fișierul %1$s nu a putut fi deschis pentru scriere.</string>
+  <string name="camera_log_pdf_page_encoding_started">Codarea paginii PDF a început (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">Pagină PDF codată: %1$d octeți, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">A început asamblarea PDF cu o pagină.</string>
+  <string name="camera_log_pdf_saved">PDF salvat: %1$s, %2$d octeți; asamblare și salvare %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Pagină adăugată în PDF cu mai multe pagini: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">Memorie insuficientă pentru codarea PDF.</string>
+  <string name="camera_log_pdf_page_save_failed">Pagina PDF nu a putut fi salvată: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">Ciorna PDF eliminată; pagini: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">A început asamblarea PDF cu mai multe pagini; pagini: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">PDF cu mai multe pagini salvat: %1$s, %2$d octeți, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Memorie insuficientă pentru asamblarea PDF.</string>
+  <string name="camera_log_multipage_pdf_save_failed">PDF-ul cu mai multe pagini nu a putut fi salvat: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">PDF A/N: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Fișierul selectat nu a putut fi deschis</string>
+  <string name="x_copy_all">Copiază tot</string>
+  <string name="x_clear_all">Șterge tot</string>
+  <string name="x_zip_dir">dosar neașteptat în arhivă: %1$s</string>
+  <string name="x_zip_extra">fișier neașteptat sau necunoscut %1$s</string>
+  <string name="x_zip_dup">fișier duplicat %1$s</string>
+  <string name="x_zip_size">dimensiunea %1$s: așteptat %2$s, obținut %3$s</string>
+  <string name="x_zip_header">dimensiunea din antetul ZIP nu corespunde pentru %1$s</string>
+  <string name="x_zip_crc">CRC nu corespunde pentru %1$s</string>
+  <string name="x_zip_read">eroare de citire ZIP/CRC: %1$s</string>
+  <string name="x_zip_missing">lipsesc din arhivă: %1$s</string>
+  <string name="x_pick_pdf_folder">Alegeți un dosar pentru salvarea PDF.</string>
+  <string name="x_bw_auto">Rezoluție automată pentru A/N</string>
+  <string name="x_resolution">Rezoluție: %1$s · %2$s px</string>
+  <string name="x_hide">Ascunde</string>
+  <string name="x_no_cameras">fără camere</string>
+  <string name="x_bw_auto_line">PDF A/N: auto · %1$s · %2$s px</string>
+  <string name="x_bw_line">PDF A/N: %1$s · %2$s px</string>
+  <string name="x_stay">Rămâi</string>
+  <string name="x_bw_desc">OpenCV-Otsu, auto/manual 1200–2400 px pe latura lungă; pagină CCITT G4 pe 1 bit.</string>
+  <string name="x_matrix">Jurnal Matrix pe ecranul de blocare</string>
+  <string name="x_matrix_hint">Dacă telefonul e blocat, după numărătoare apare jurnalul de procesare. La final revine ecranul de blocare.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF-urile sunt arhivate neschimbate.</string>
+  <string name="x_pdf_empty">PDF-ul nu are pagini</string>
+  <string name="x_pdf_decode">Fotografia nu a putut fi decodată pentru PDF</string>
+  <string name="x_pdf_codec">Codecul nu a returnat un JPEG valid</string>
+  <string name="x_pdf_page_jpeg">Android JPEG nu a putut comprima pagina PDF</string>
+  <string name="x_pdf_ssim_range">SSIM țintă trebuie să fie 0,90–0,99</string>
+  <string name="x_pdf_tmp">Nu s-a putut crea dosarul PDF temporar</string>
+  <string name="x_pdf_open">PDF-ul %1$s nu a putut fi deschis</string>
+  <string name="x_pdf_pages">PDF-ul are %1$s pagini; maximum %2$s</string>
+  <string name="x_pdf_check">Pagina JPEG nu a putut fi verificată</string>
+  <string name="x_pdf_bad_size">Dimensiune de pagină PDF nevalidă</string>
+  <string name="x_read_photo">Fotografia nu a putut fi citită</string>
+  <string name="x_stamp_decode">Fotografia nu a putut fi decodată pentru text</string>
+  <string name="x_stamp_prepare">Fotografia nu a putut fi pregătită pentru text</string>
+  <string name="x_stamp_save">Fotografia cu text nu a putut fi salvată</string>
+  <string name="x_form_fail">Fișierul imagine nu a putut fi creat</string>
+  <string name="x_bitmap_fail">Bitmapul nu a putut fi pregătit</string>
+  <string name="x_create_file_named">Fișierul %1$s nu a putut fi creat</string>
+  <string name="x_timer_log">Jurnalul temporizatorului</string>
+  <string name="x_alarm_hint">Procesarea începe după numărătoare. Atingeți Anulează pentru oprire. Dacă ecranul complet nu e disponibil, deschideți notificarea.</string>
+  <string name="x_wait_log">Se așteaptă jurnalul...</string>
+  <string name="x_matrix_closed">Ecranul Matrix închis după finalizare</string>
+  <string name="x_fgs_start">Se pornește serviciul în prim-plan</string>
+  <string name="x_fgs_log_fail">Jurnalul serviciului nu a putut fi creat</string>
+  <string name="x_prepare_fail">Procesarea nu a putut fi pregătită: %1$s</string>
+  <string name="x_error">Eroare: %1$s</string>
+  <string name="x_no_supported">Niciun fișier acceptat în dosarele alese</string>
+  <string name="x_of">%1$s · %2$s din %3$s</string>
+  <string name="x_run_start">Procesare pornită: fișiere=%1$s</string>
+  <string name="x_stage">Etapă: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Gata: ZIP=%1$s, dimensiune=%2$s octeți, fișiere=%3$s, timp=%4$sms</string>
+  <string name="x_run_err">Procesare eșuată: %1$s; timp=%2$sms</string>
+  <string name="x_run_cancel">Procesare anulată; timp=%1$sms</string>
+  <string name="x_settings_log">Setări: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Dosar de rezultate creat: %1$s</string>
+  <string name="x_pdf_log">PDF copiat neschimbat: %1$s → %2$s, dimensiune=%3$s octeți</string>
+  <string name="x_img_log">Processor: imaginea %1$s codată, dimensiune=%2$s octeți, format=%3$s, timp=%4$sms</string>
+  <string name="x_write_in">Nu s-a putut crea %1$s în dosarul %2$s</string>
+  <string name="x_write">Nu s-a putut scrie %1$s</string>
+  <string name="x_zip_create">Arhiva %1$s nu a putut fi creată</string>
+  <string name="x_zip_write">Arhiva %1$s nu a putut fi scrisă</string>
+  <string name="x_zip_input">%1$s nu a putut fi citit pentru arhivă</string>
+  <string name="x_zip_made">ZIP creat: %1$s, dimensiune=%2$s octeți, timp=%3$sms</string>
+  <string name="x_zip_check_open">Arhiva nu a putut fi deschisă pentru verificare</string>
+  <string name="x_zip_bad">Verificare ZIP eșuată: %1$s</string>
+  <string name="x_zip_bad_long">Verificarea arhivei a eșuat: %1$s. Originalele sunt neatinse; fișierele comprimate au rămas în %2$s.</string>
+  <string name="x_zip_ok">ZIP/CRC verificat în %1$sms</string>
+  <string name="x_cleanup">Curățare încheiată: dosar de rezultate șters=%1$s, originale șterse=%2$s</string>
+  <string name="x_open">%1$s nu a putut fi deschis</string>
+  <string name="x_empty">%1$s este gol</string>
+  <string name="x_read">%1$s nu a putut fi citit</string>
+  <string name="x_mem_untouched">Memorie insuficientă. Originalele sunt neatinse.</string>
+  <string name="x_err_untouched">Eroare: %1$s. Originalele sunt neatinse.</string>
+  <string name="x_service_fail">Procesarea nu a pornit: %1$s. Deschideți Persistor și verificați dosarele.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Orientare: "</string>
+  <string name="x_hw">"Nivel HW: "</string>
+  <string name="x_caps">"Capabilități: "</string>
+  <string name="x_focal">"Distanță focală, mm: "</string>
+  <string name="x_sensor" formatted="false">Senzor, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (echiv. ≈%.0f mm)"</string>
+  <string name="x_flash">"Bliț: "</string>
+  <string name="x_jpeg_big">"Cele mai mari JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, rezoluție maximă: "</string>
+  <string name="x_no">niciunul</string>
+  <string name="x_nr">"Reducerea zgomotului: "</string>
+  <string name="x_edge">"Accentuarea marginilor: "</string>
+  <string name="x_aber">"Aberație cromatică: "</string>
+  <string name="x_af">"Autofocalizare: "</string>
+  <string name="x_ois">"Stabilizare (OIS): "</string>
+  <string name="cat_folders">Dosare</string>
+  <string name="cat_compression">Comprimare</string>
+  <string name="cat_timer">Temporizator</string>
+  <string name="cat_mail">Poștă</string>
+  <string name="cat_appearance">Aspect</string>
+  <string name="cat_mode">Mod și format</string>
+  <string name="cat_scan">Scanare documente</string>
+  <string name="cat_camera">Obiectiv și text</string>
+  <string name="cat_pdf_draft">Ciornă PDF</string>
+  <string name="cat_info">Rezoluție și informații</string>
+  <string name="camera_settings_title">Setările camerei</string>
+  <string name="search_settings">Caută în setări</string>
+  <string name="select_files">Selectare</string>
+  <string name="photo_count">Fotografii: %1$s</string>
+  <string name="about_title">Despre</string>
+  <string name="about_text">Persistor este o aplicație pentru scanarea documentelor pe teren. Folosește tehnologii avansate pentru a face și a prelucra imaginile, le împachetează într-o arhivă și permite trimiterea ei prin e-mail.</string>
+  <string name="about_developer">Dezvoltator: Oleg Spivakov (Spealberg1969), Kiev, Ucraina, 2026.</string>
+  <string name="about_site">Site web:</string>
+  <string name="about_email">E-mail:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">יומני עיבוד</string>
+  <string name="log_save_all">שמירת הכול</string>
+  <string name="log_empty">אין עדיין יומנים.</string>
+  <string name="log_save">שמירה</string>
+  <string name="log_clear_title">למחוק את כל היומנים?</string>
+  <string name="log_clear_confirmation">%1$s קובצי היומן יימחקו.</string>
+  <string name="log_saved">היומן נשמר</string>
+  <string name="log_save_failed">לא ניתן לשמור את היומן: %1$s</string>
+  <string name="log_copied">הועתק</string>
+  <string name="log_clear_failed">לא ניתן לנקות את היומנים: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">לא ניתן ליצור את קובץ היומן %1$s</string>
+  <string name="log_latest_missing">אין יומן %1$s לרישום תוצאת מסך Matrix</string>
+  <string name="log_delete_failed">לא ניתן למחוק את קובץ היומן %1$s</string>
+  <string name="log_directory_failed">לא ניתן ליצור את תיקיית היומנים %1$s</string>
+  <string name="choose_language">בחירת שפה</string>
+  <string name="language_setting">שפה</string>
+  <string name="settings">הגדרות</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">סטטיסטיקה</string>
+  <string name="source_folders">תיקיות מקור</string>
+  <string name="remove">הסרה</string>
+  <string name="add_folder">+ הוספת תיקייה</string>
+  <string name="capture_folders">תיקיות צילום</string>
+  <string name="camera_photo_folder">תמונות מהמצלמה (JPEG ופורמטים אחרים)</string>
+  <string name="camera_pdf_folder">צילומי PDF מהמצלמה</string>
+  <string name="camera_folders_hint">תיקיות אלו מתווספות אוטומטית לרשימת הקבצים לצפייה ולעיבוד.</string>
+  <string name="compressed_folder">קבצים דחוסים (בתוכה נוצרת תיקייה עם תאריך)</string>
+  <string name="zip_folder">תיקיית ZIP</string>
+  <string name="image_format">פורמט תמונה</string>
+  <string name="no_files">אין קבצים. פתחו את ההגדרות לבחירת תיקיות.</string>
+  <string name="process_background">אפשר למזער את היישום בזמן שהעיבוד רץ ברקע</string>
+  <string name="select_all">בחירת הכול</string>
+  <string name="deselect_all">ביטול הבחירה</string>
+  <string name="process_selected">עיבוד (%1$d)</string>
+  <string name="choose_folder">בחירה</string>
+  <string name="not_selected">לא נבחר</string>
+  <string name="back">→ חזרה</string>
+  <string name="cancel">ביטול</string>
+  <string name="delete">מחיקה</string>
+  <string name="delete_file_title">למחוק את הקובץ?</string>
+  <string name="delete_file_message">%1$s יימחק מהתיקייה.</string>
+  <string name="clear">ניקוי</string>
+  <string name="close">סגירה</string>
+  <string name="target_ssim">יעד איכות SSIM לתמונות: %1$.2f</string>
+  <string name="timer_scheduled">מתוזמן: %1$s</string>
+  <string name="timer_countdown">ספירה לאחור: העיבוד יתחיל בעוד %1$d שנ׳</string>
+  <string name="file_count">קבצים (תמונות ו‑PDF): %1$d, נבחרו: %2$d</string>
+  <string name="only_jpeg">JPEG בלבד (%1$d)</string>
+  <string name="only_pdf">PDF בלבד (%1$d)</string>
+  <string name="archive_stats">ארכיונים: %1$d · גודל כולל: %2$s · נשלחו ב‑Gmail: %3$d</string>
+  <string name="archive_size">גודל: %1$s · תמונות: %2$d</string>
+  <string name="archive_recipient">אל: %1$s</string>
+  <string name="gmail_opened_at">Gmail נפתח: %1$s</string>
+  <string name="gmail_not_sent">לא נשלח ל‑Gmail</string>
+  <string name="recipient_not_specified">לא צוין</string>
+  <string name="choose_time">בחירת שעה</string>
+  <string name="change_time">שינוי שעה</string>
+  <string name="allow_lock_screen">לאפשר תצוגה במסך הנעילה</string>
+  <string name="request_missing_permissions">בקשת ההרשאות החסרות</string>
+  <string name="email_subject_hint" formatted="false">נושא הדוא״ל ({date} = תאריך הארכיון)</string>
+  <string name="error_title">שגיאה</string>
+  <string name="countdown_title">עיבוד אוטומטי</string>
+  <string name="countdown_starts_in">מתחיל בעוד</string>
+  <string name="countdown_seconds">שניות</string>
+  <string name="countdown_cancel">ביטול ההרצה</string>
+  <string name="ui_ssim_presets" formatted="false">ערכי SSIM מוגדרים</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">מחיקת תיקיית הקבצים הדחוסים לאחר הארכוב</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">מחיקת התמונות וקובצי ה‑PDF המקוריים לאחר ארכוב מוצלח</string>
+  <string name="ui_start_processing_by_timer" formatted="false">הפעלת העיבוד לפי טיימר</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">הפעלה חד‑פעמית לפי השעה המקומית. במועד תופיע ספירה לאחור של 10 שניות שניתן לבטל, ואז כל הקבצים יעובדו וייווצר ZIP.</string>
+  <string name="ui_timer_not_assigned" formatted="false">לא הוגדר טיימר</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">עם הרשאת מסך מלא, הספירה מופיעה מעל מסך הנעילה ומדליקה את המסך. אם Android או חנות היישומים חוסמים זאת, תוצג התראה רגילה; הצגתה תלויה גם בהגדרות מסך הנעילה.</string>
+  <string name="ui_theme" formatted="false">ערכת נושא</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">שליחה בדוא״ל (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">דוא״ל הנמען</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">פתיחת Gmail לאחר הארכוב</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">כפתור JPEG בוחר קובצי .jpg/.jpeg; תמונות אחרות אפשר לסמן בנפרד או לבחור עם כל הקבצים.</string>
+  <string name="ui_delete_source_files" formatted="false">למחוק את קובצי המקור?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">לאחר יצירת הארכיון ואימותו, התמונות וקובצי ה‑PDF המקוריים יימחקו לצמיתות.</string>
+  <string name="ui_continue" formatted="false">המשך</string>
+  <string name="ui_send_to_gmail" formatted="false">שליחה ל‑Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">ריק בינתיים. רשומות יופיעו אחרי העיבוד הראשון.</string>
+  <string name="ui_clear_statistics" formatted="false">לנקות את הסטטיסטיקה?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">כל הרשומות יימחקו. הארכיונים עצמם לא ייפגעו.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">בחירת רזולוציה אוטומטית</string>
+  <string name="ui_cleaning_paper_background" formatted="false">מנקה את רקע הנייר</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">הושגה מגבלת ה‑PDF. השלימו את המסמך או מחקו את הטיוטה.</string>
+  <string name="ui_reset" formatted="false">איפוס</string>
+  <string name="ui_diagnostics" formatted="false">אבחון</string>
+  <string name="ui_focus_manual" formatted="false">מיקוד: ידני ✕</string>
+  <string name="ui_camera_quality" formatted="false">איכות המצלמה</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">בתוך המסגרת נמצא המסמך. הפינה הימנית התחתונה משנה גודל מהמרכז; הסמן התחתון משנה גובה.</string>
+  <string name="ui_camera_permission_required" formatted="false">נדרשת הרשאת מצלמה</string>
+  <string name="ui_delete_draft_pdf" formatted="false">למחוק את טיוטת ה‑PDF?</string>
+  <string name="ui_delete_pages" formatted="false">מחיקת הדפים</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">ה‑PDF עדיין לא נשמר</string>
+  <string name="ui_save_and_exit" formatted="false">שמירה ויציאה</string>
+  <string name="ui_delete_and_exit" formatted="false">מחיקה ויציאה</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">ההגדרות נעולות עד להשלמת ה‑PDF מרובה הדפים.</string>
+  <string name="ui_done" formatted="false">סיום</string>
+  <string name="ui_caption_on_the_photo" formatted="false">כיתוב על התמונה</string>
+  <string name="ui_stamp_into_photo" formatted="false">הטבעה בתמונה</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">כשמופעל, הטקסט הופך לחלק מהתמונה ונשאר בה גם אחרי דחיסה או שליחה.</string>
+  <string name="ui_date_and_time" formatted="false">תאריך ושעה</string>
+  <string name="ui_add_first_and_last_name" formatted="false">הוספת שם פרטי ומשפחה</string>
+  <string name="ui_first_and_last_name" formatted="false">שם פרטי ומשפחה</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">השם נשמר במכשיר; כשהכיתוב פעיל הוא נראה בתמונות.</string>
+  <string name="ui_location" formatted="false">מיקום</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">ההגדרות חלות על תמונות חדשות מהמצלמה המובנית.</string>
+  <string name="ui_image_resolution" formatted="false">רזולוציית תמונה</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">גודל מותאם… (כל יחס)</string>
+  <string name="ui_custom_size" formatted="false">גודל מותאם</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">המסגרת נחתכת במרכז ליחס הרצוי ומוקטנת. לא ניתן לקבל יותר ממה שבמסגרת.</string>
+  <string name="ui_width" formatted="false">רוחב</string>
+  <string name="ui_height" formatted="false">גובה</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">יחסים (הצלע הארוכה נשמרת):</string>
+  <string name="ui_apply" formatted="false">החלה</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">החלקה: דפדוף · הקשה כפולה: הגדלה</string>
+  <string name="ui_delete_the_photo" formatted="false">למחוק את התמונה?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">הקובץ יימחק מהתיקייה.</string>
+  <string name="ui_copy" formatted="false">העתקה</string>
+  <string name="ui_camera_diagnostics" formatted="false">אבחון מצלמה</string>
+  <string name="ui_page" formatted="false">דף ◀</string>
+  <string name="ui_page_2" formatted="false">▶ דף</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">החליקו לדפדוף · הקשה כפולה להגדלה</string>
+  <string name="camera_mode_label">מצב: %1$s</string>
+  <string name="camera_mode_photo">תמונה</string>
+  <string name="camera_mode_pdf_single">PDF · דף אחד</string>
+  <string name="camera_mode_pdf_multi">PDF · כמה דפים</string>
+  <string name="camera_scan_enabled">סריקה: פועלת</string>
+  <string name="camera_scan_disabled">סריקה: כבויה</string>
+  <string name="camera_profile_label">פרופיל: %1$s</string>
+  <string name="camera_profile_screen">מסך · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">מסך</string>
+  <string name="camera_profile_standard">רגיל · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">רגיל</string>
+  <string name="camera_profile_print">הדפסה · 2400 px / 1.2 MB</string>
+  <string name="camera_profile_print_short">הדפסה</string>
+  <string name="camera_format_label">פורמט: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP עם איבוד</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">לא ניתן לפענח את התמונה עבור %1$s</string>
+  <string name="camera_error_prepare_format">לא ניתן להכין את התמונה עבור %1$s</string>
+  <string name="diag_device">מכשיר: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">מצלמות (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ מצלמה פיזית %1$s (בתוך ID %2$s)"</string>
+  <string name="diag_hidden_check">--- בדיקת ID נסתרים 2–9 ---</string>
+  <string name="diag_hidden_id">ID נסתר %1$s</string>
+  <string name="diag_no_hidden_cameras">לא נמצאו מצלמות נסתרות.</string>
+  <string name="diag_no_data">אין נתונים</string>
+  <string name="diag_unavailable">%1$s: לא זמינה (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">קדמית</string>
+  <string name="diag_facing_rear">אחורית</string>
+  <string name="diag_facing_external">חיצונית</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">אזור פעיל: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">כיוון החיישן: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">שגיאת מצלמה (קוד %1$d)</string>
+  <string name="camera_error_open_camera">לא ניתן לפתוח את המצלמה: %1$s</string>
+  <string name="camera_error_start_preview">לא ניתן להפעיל תצוגה מקדימה: %1$s</string>
+  <string name="camera_error_configure_camera">לא ניתן להגדיר את המצלמה. ייתכן ששילוב העדשה והגודל אינו נתמך; בחרו גודל אחר.</string>
+  <string name="camera_error_create_session">לא ניתן ליצור הפעלת מצלמה: %1$s</string>
+  <string name="camera_error_focus">לא ניתן למקד: %1$s</string>
+  <string name="camera_error_capture_code">הצילום נכשל (קוד %1$d)</string>
+  <string name="camera_error_take_photo">לא ניתן לצלם: %1$s</string>
+  <string name="camera_error_read_frame">לא ניתן לקרוא את פריים המצלמה: %1$s</string>
+  <string name="camera_error_start_processing">לא ניתן להתחיל את עיבוד התמונה: %1$s</string>
+  <string name="camera_error_process_document">לא ניתן לעבד את המסמך: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · הרקע לא נוקה"</string>
+  <string name="camera_status_size_target_missed">"יעד הגודל לא הושג · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">אין מספיק זיכרון לסריקה · הפריים המקורי נשמר ללא חיתוך</string>
+  <string name="camera_status_scan_failed">הסריקה נכשלה · הפריים המקורי נשמר ללא חיתוך</string>
+  <string name="camera_error_memory_photo">אין מספיק זיכרון לעיבוד התמונה. הקובץ לא נשמר.</string>
+  <string name="camera_pdf_decode_failed">לא ניתן לפענח את תמונת המצלמה ל‑PDF</string>
+  <string name="camera_pdf_bitmap_failed">לא ניתן להכין את מפת הסיביות של דף ה‑PDF</string>
+  <string name="camera_status_paper_cleaned">" · הרקע אוחד"</string>
+  <string name="camera_status_pdf_page">דף PDF %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">לא ניתן לפתוח את תיקיית התמונות</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">לא ניתן לעבד את התמונה: %1$s</string>
+  <string name="camera_android_version_required">נדרשת גרסת Android חדשה יותר</string>
+  <string name="camera_pdf_page_count">דפים במסמך: %1$d</string>
+  <string name="camera_pdf_finalizing">בונה PDF…</string>
+  <string name="camera_pdf_finish">סיום ה‑PDF</string>
+  <string name="camera_hide_settings">הסתרת הגדרות המצלמה</string>
+  <string name="camera_show_settings">הצגת הגדרות המצלמה</string>
+  <string name="camera_stamp_enabled">כיתוב: פועל</string>
+  <string name="camera_stamp_disabled">כיתוב: כבוי</string>
+  <string name="camera_no_cameras">לא נמצאו מצלמות</string>
+  <string name="camera_flash_enabled">מבזק: פועל</string>
+  <string name="camera_flash_disabled">מבזק: כבוי</string>
+  <string name="camera_crop_label">, חיתוך</string>
+  <string name="camera_photo_size">תמונה: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">צילום %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">דף PDF</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">אוטומטי: %1$s · טקסט קטן %2$s px</string>
+  <string name="camera_auto_profile_default">אוטומטי: מנתח את הטקסט במסגרת הירוקה · פרופיל ברירת מחדל: רגיל</string>
+  <string name="camera_photo_folder_label">תיקיית תמונות: %1$s</string>
+  <string name="camera_pdf_folder_label">תיקיית PDF: %1$s</string>
+  <string name="camera_photo_folder_not_selected">לא נבחרה תיקיית תמונות: פתחו את הגדרות Persistor</string>
+  <string name="camera_pdf_folder_not_selected">לא נבחרה תיקיית PDF: פתחו את הגדרות Persistor</string>
+  <string name="camera_saved_count">נשמר: %1$s · סה״כ: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">נעילת הכיוון פועלת</string>
+  <string name="camera_orientation_lock_disabled">נעילת הכיוון כבויה</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">כל %1$d הדפים הזמניים יימחקו. לא ייווצר PDF.</string>
+  <string name="camera_pdf_exit_message">במסמך %1$d דפים. שמרו אותו או מחקו את הטיוטה לפני היציאה.</string>
+  <string name="camera_caption_font_size">גודל גופן: %1$d sp</string>
+  <string name="camera_position_top_left">למעלה משמאל</string>
+  <string name="camera_position_top_center">למעלה במרכז</string>
+  <string name="camera_position_top_right">למעלה מימין</string>
+  <string name="camera_position_center_left">באמצע משמאל</string>
+  <string name="camera_position_center">מרכז</string>
+  <string name="camera_position_center_right">באמצע מימין</string>
+  <string name="camera_position_bottom_left">למטה משמאל</string>
+  <string name="camera_position_bottom_center">למטה במרכז</string>
+  <string name="camera_position_bottom_right">למטה מימין</string>
+  <string name="camera_lens_type_ultrawide">רחבה במיוחד</string>
+  <string name="camera_lens_type_main">ראשית</string>
+  <string name="camera_lens_type_tele">טלה</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · מצלמה לוגית"</string>
+  <string name="camera_on">פועל</string>
+  <string name="camera_off">כבוי</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">בהירה</string>
+  <string name="theme_dark" formatted="false">כהה</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">נדרשים Android 10+ וקודק HEVC נתמך.</string>
+  <string name="format_hint_avif" formatted="false">נדרשים Android 14+ וקודק AV1 נתמך.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">הפלט הוא ‎.jxl; ספריית היישום מאמתת אותו, אך גלריות ומציגים ישנים עלולים לא לפתוח אותו.</string>
+  <string name="format_hint_ssim" formatted="false">בפורמטים צבעוניים האיכות נבחרת לפי SSIM; התוצאה תלויה בקודק.</string>
+  <string name="timer_permission_status" formatted="false">התראות: %1$s · שעון מדויק: %2$s · חלון מסך נעילה: %3$s</string>
+  <string name="permission_allowed" formatted="false">מותר</string>
+  <string name="permission_denied" formatted="false">לא מותר</string>
+  <string name="preview_pdf_page" formatted="false">דף %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">הקובץ הקודם</string>
+  <string name="preview_next_file" formatted="false">הקובץ הבא</string>
+  <string name="preview_pdf_low_memory" formatted="false">אין מספיק זיכרון לתצוגה מקדימה של הדף</string>
+  <string name="preview_pdf_open_failed" formatted="false">לא ניתן לפתוח את ה‑PDF</string>
+  <string name="preview_pdf_page_content" formatted="false">דף PDF</string>
+  <string name="notification_processing_title" formatted="false">Persistor: בעיבוד</string>
+  <string name="notification_ready_title" formatted="false">מוכן: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, קבצים: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">שגיאת עיבוד</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · עיבוד בעוד</string>
+  <string name="notification_alarm_text" formatted="false">כל הקבצים יעובדו. הקישו ביטול לעצירת הטיימר.</string>
+  <string name="camera_pdf_g4">PDF: שחור‑לבן G4</string>
+  <string name="camera_logs">יומני מצלמה</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">שחור‑לבן: פריים מרבי %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">הגדרות PDF</string>
+  <string name="camera_bw_g4_label">מסמך שחור‑לבן (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">מחיקת המקור פעילה: הטיימר ימחק מקורות רק לאחר אימות הארכיון.</string>
+  <string name="timer_originals_disabled">מחיקת המקור כבויה; הטיימר יחיל את ההגדרה שבזמן ההפעלה.</string>
+  <string name="subject_default">מסמכים {date}</string>
+  <string name="processing_copy_pdf">מעתיק PDF</string>
+  <string name="processing_compress">דחיסה</string>
+  <string name="camera_pdf_page_limit">הושגה מגבלת %1$d דפים ב‑PDF אחד</string>
+  <string name="camera_pdf_size_limit">הדף יחרוג ממגבלת 256 MB ל‑PDF</string>
+  <string name="camera_pdf_page_added">הדף נוסף ל‑PDF · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">הדף נוסף ל‑PDF</string>
+  <string name="camera_pdf_memory_encoding">אין מספיק זיכרון לקידוד דף ה‑PDF.</string>
+  <string name="camera_pdf_save_failed">לא ניתן לשמור את ה‑PDF: %1$s</string>
+  <string name="camera_wait_page_processing">המתינו לסיום עיבוד דף ה‑PDF.</string>
+  <string name="camera_wait_capture_processing">המתינו לסיום שמירת הצילום.</string>
+  <string name="camera_pdf_build_memory">אין מספיק זיכרון לבניית ה‑PDF. הדפים נשמרו כטיוטה.</string>
+  <string name="archive_notification_unavailable">הארכיון כבר לא זמין לשליחה מההתראה. חפשו בתיקיית ZIP.</string>
+  <string name="timer_schedule_failed">לא ניתן לתזמן את העיבוד</string>
+  <string name="delete_file_failed">לא ניתן למחוק את %1$s</string>
+  <string name="stats_archive_name">ארכיון: %1$s</string>
+  <string name="stats_file_count">קבצים: %1$d</string>
+  <string name="stats_size_change">לפני: %1$s → ארכיון: %2$s</string>
+  <string name="stats_deleted_originals">קובצי מקור שנמחקו: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ הארכיון גדול מ‑17 MB; ייתכן ש‑Gmail ידחה אותו.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">מתחיל…</string>
+  <string name="processing_scheduled_preparing">מכין עיבוד מתוזמן…</string>
+  <string name="processing_create_archive">יוצר ארכיון…</string>
+  <string name="processing_verify_archive">מאמת ארכיון…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">אין קבצים לעיבוד.</string>
+  <string name="processing_folder_access_failed">לא ניתן לכתוב לתיקיות הפלט או הארכיון. בחרו אותן שוב בהגדרות.</string>
+  <string name="processing_create_folder_failed">לא ניתן ליצור את תיקיית הפלט.</string>
+  <string name="processing_create_file_failed">לא ניתן ליצור קובץ פלט.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: כבר מיטבי; הועתק ללא שינוי.</string>
+  <string name="processing_warning_ssim">%1$s: יעד ה‑SSIM לא הושג; נעשה שימוש באיכות 95.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">לא נבחרה תיקיית פלט.</string>
+  <string name="processing_archive_folder_missing">לא נבחרה תיקיית ארכיון ZIP.</string>
+  <string name="processing_channel_progress">מעבד</string>
+  <string name="processing_channel_result">תוצאת העיבוד</string>
+  <string name="timer_error_notifications">אפשרו התראות Persistor לספירה במסך הנעילה.</string>
+  <string name="timer_error_exact_alarm">אפשרו שעונים מדויקים לתזמון העיבוד.</string>
+  <string name="timer_error_save_schedule">לא ניתן לשמור את התזמון.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">לא ניתן להתחיל ספירה. בדקו את הרשאות הטיימר.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">העיבוד כבר רץ; ההרצה המתוזמנת בוטלה.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">שירות השעון אינו זמין.</string>
+  <string name="timer_channel_title">טיימר עיבוד</string>
+  <string name="timer_channel_description">ספירה לאחור הניתנת לביטול לפני עיבוד אוטומטי.</string>
+  <string name="timer_stopped_title">Persistor: הטיימר נעצר</string>
+  <string name="camera_error_size_list_unavailable">המצלמה לא דיווחה על גדלים זמינים.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">אין למצלמה גדלי JPEG.</string>
+  <string name="camera_error_preview_sizes_unavailable">אין למצלמה גדלי תצוגה מקדימה.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">מצב צילום PDF לא תקין.</string>
+  <string name="camera_pdf_folder_open_failed">לא ניתן לפתוח את תיקיית ה‑PDF.</string>
+  <string name="camera_pdf_create_failed">לא ניתן ליצור PDF בתיקייה שנבחרה.</string>
+  <string name="camera_pdf_file_open_failed">לא ניתן לפתוח את ה‑PDF לכתיבה.</string>
+  <string name="email_send_archive">שליחת הארכיון</string>
+  <string name="camera_log_capture_started">הצילום התחיל</string>
+  <string name="camera_log_capture_metadata">מצב: %1$s · סגנון PDF: %2$s · OpenCV נטען: %3$s · גודל צילום: %4$s</string>
+  <string name="camera_log_focus_started">מיקוד אוטומטי התחיל; זווית: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">המצלמה או הפעלת הצילום אינן זמינות.</string>
+  <string name="camera_log_capture_failed">הצילום נכשל, קוד: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader לא החזיר פריים.</string>
+  <string name="camera_log_read_frame_failed">לא ניתן לקרוא פריים: %1$s</string>
+  <string name="camera_log_frame_received">התקבל פריים: %1$d בתים</string>
+  <string name="camera_log_processing_start_failed">לא ניתן להתחיל עיבוד: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">החלה הכנת מפת הסיביות של דף ה‑PDF.</string>
+  <string name="camera_log_pdf_bitmap_ready">מפת הסיביות של הדף מוכנה: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">שלב הצילום הושלם תוך %1$d ms.</string>
+  <string name="camera_log_photo_processing_started">עיבוד התמונה התחיל.</string>
+  <string name="camera_log_photo_saved">התמונה נשמרה: %1$d בתים; העיבוד ארך %2$d ms.</string>
+  <string name="camera_log_memory_error">אין מספיק זיכרון: %1$s</string>
+  <string name="camera_log_processing_error">שגיאת עיבוד: %1$s</string>
+  <string name="camera_log_photo_folder_missing">לא נבחרה תיקיית תמונות.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">לא ניתן לפתוח את הקובץ %1$s לכתיבה.</string>
+  <string name="camera_log_pdf_page_encoding_started">קידוד דף ה‑PDF התחיל (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">דף PDF קודד: %1$d בתים, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">הרכבת PDF בן דף אחד התחילה.</string>
+  <string name="camera_log_pdf_saved">PDF נשמר: %1$s, %2$d בתים; הרכבה ושמירה %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">נוסף דף ל‑PDF מרובה דפים: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">אין מספיק זיכרון לקידוד ה‑PDF.</string>
+  <string name="camera_log_pdf_page_save_failed">לא ניתן לשמור את דף ה‑PDF: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">טיוטת ה‑PDF נמחקה; דפים: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">הרכבת PDF מרובה דפים התחילה; דפים: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">PDF מרובה דפים נשמר: %1$s, %2$d בתים, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">אין מספיק זיכרון להרכבת PDF מרובה דפים.</string>
+  <string name="camera_log_multipage_pdf_save_failed">לא ניתן לשמור PDF מרובה דפים: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">PDF שחור‑לבן: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">לא ניתן לפתוח את הקובץ שנבחר</string>
+  <string name="x_copy_all">העתקת הכול</string>
+  <string name="x_clear_all">ניקוי הכול</string>
+  <string name="x_zip_dir">תיקייה לא צפויה בארכיון: %1$s</string>
+  <string name="x_zip_extra">קובץ לא צפוי או לא מוכר %1$s</string>
+  <string name="x_zip_dup">קובץ כפול %1$s</string>
+  <string name="x_zip_size">גודל %1$s: צפוי %2$s, התקבל %3$s</string>
+  <string name="x_zip_header">גודל כותרת ZIP אינו תואם עבור %1$s</string>
+  <string name="x_zip_crc">CRC אינו תואם עבור %1$s</string>
+  <string name="x_zip_read">שגיאת קריאת ZIP/CRC: %1$s</string>
+  <string name="x_zip_missing">חסרים בארכיון: %1$s</string>
+  <string name="x_pick_pdf_folder">בחרו תיקייה לשמירת ה‑PDF.</string>
+  <string name="x_bw_auto">רזולוציה אוטומטית לשחור‑לבן</string>
+  <string name="x_resolution">רזולוציה: %1$s · %2$s px</string>
+  <string name="x_hide">הסתרה</string>
+  <string name="x_no_cameras">אין מצלמות</string>
+  <string name="x_bw_auto_line">PDF שחור‑לבן: אוטומטי · %1$s · %2$s px</string>
+  <string name="x_bw_line">PDF שחור‑לבן: %1$s · %2$s px</string>
+  <string name="x_stay">להישאר</string>
+  <string name="x_bw_desc">OpenCV-Otsu, אוטומטי/ידני 1200–2400 px בצלע הארוכה; דף CCITT G4 בסיבית אחת.</string>
+  <string name="x_matrix">יומן Matrix במסך הנעילה</string>
+  <string name="x_matrix_hint">אם הטלפון נעול, יומן העיבוד מוצג לאחר הספירה. בסיום חוזר מסך הנעילה.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">קובצי PDF מאורכבים ללא שינוי.</string>
+  <string name="x_pdf_empty">אין דפים ב‑PDF</string>
+  <string name="x_pdf_decode">לא ניתן לפענח את התמונה ל‑PDF</string>
+  <string name="x_pdf_codec">הקודק לא החזיר JPEG תקין</string>
+  <string name="x_pdf_page_jpeg">Android JPEG לא הצליח לדחוס את הדף</string>
+  <string name="x_pdf_ssim_range">יעד ה‑SSIM חייב להיות 0.90–0.99</string>
+  <string name="x_pdf_tmp">לא ניתן ליצור תיקיית PDF זמנית</string>
+  <string name="x_pdf_open">לא ניתן לפתוח את ה‑PDF %1$s</string>
+  <string name="x_pdf_pages">ב‑PDF %1$s דפים; נתמכים עד %2$s</string>
+  <string name="x_pdf_check">לא ניתן לאמת את דף ה‑JPEG</string>
+  <string name="x_pdf_bad_size">גודל דף PDF לא תקין</string>
+  <string name="x_read_photo">לא ניתן לקרוא את התמונה</string>
+  <string name="x_stamp_decode">לא ניתן לפענח את התמונה לכיתוב</string>
+  <string name="x_stamp_prepare">לא ניתן להכין את התמונה לכיתוב</string>
+  <string name="x_stamp_save">לא ניתן לשמור את התמונה עם הכיתוב</string>
+  <string name="x_form_fail">לא ניתן ליצור את קובץ התמונה</string>
+  <string name="x_bitmap_fail">לא ניתן להכין מפת סיביות</string>
+  <string name="x_create_file_named">לא ניתן ליצור את הקובץ %1$s</string>
+  <string name="x_timer_log">יומן טיימר העיבוד</string>
+  <string name="x_alarm_hint">העיבוד יתחיל אחרי הספירה. הקישו ביטול לעצירה. אם מסך מלא אינו זמין, פתחו את ההתראה.</string>
+  <string name="x_wait_log">ממתין ליומן העיבוד...</string>
+  <string name="x_matrix_closed">מסך Matrix נסגר בסיום</string>
+  <string name="x_fgs_start">מפעיל שירות חזית</string>
+  <string name="x_fgs_log_fail">לא ניתן ליצור את יומן השירות</string>
+  <string name="x_prepare_fail">לא ניתן להכין את העיבוד: %1$s</string>
+  <string name="x_error">שגיאה: %1$s</string>
+  <string name="x_no_supported">אין קבצים נתמכים בתיקיות שנבחרו</string>
+  <string name="x_of">%1$s · %2$s מתוך %3$s</string>
+  <string name="x_run_start">העיבוד התחיל: קבצים=%1$s</string>
+  <string name="x_stage">שלב: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">הושלם: ZIP=%1$s, גודל=%2$s בתים, קבצים=%3$s, זמן=%4$sms</string>
+  <string name="x_run_err">העיבוד נכשל: %1$s; זמן=%2$sms</string>
+  <string name="x_run_cancel">העיבוד בוטל; זמן=%1$sms</string>
+  <string name="x_settings_log">הגדרות: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">נוצרה תיקיית תוצאות: %1$s</string>
+  <string name="x_pdf_log">PDF הועתק ללא שינוי: %1$s → %2$s, גודל=%3$s בתים</string>
+  <string name="x_img_log">Processor: תמונה %1$s קודדה, גודל=%2$s בתים, פורמט=%3$s, זמן=%4$sms</string>
+  <string name="x_write_in">לא ניתן ליצור את %1$s בתיקייה %2$s</string>
+  <string name="x_write">לא ניתן לכתוב את %1$s</string>
+  <string name="x_zip_create">לא ניתן ליצור את הארכיון %1$s</string>
+  <string name="x_zip_write">לא ניתן לכתוב את הארכיון %1$s</string>
+  <string name="x_zip_input">לא ניתן לקרוא את %1$s לארכיון</string>
+  <string name="x_zip_made">ZIP נוצר: %1$s, גודל=%2$s בתים, זמן=%3$sms</string>
+  <string name="x_zip_check_open">לא ניתן לפתוח את הארכיון לבדיקה</string>
+  <string name="x_zip_bad">בדיקת ה‑ZIP נכשלה: %1$s</string>
+  <string name="x_zip_bad_long">בדיקת הארכיון נכשלה: %1$s. המקור לא שונה; הקבצים הדחוסים נשארו ב‑%2$s.</string>
+  <string name="x_zip_ok">ZIP/CRC אומת תוך %1$sms</string>
+  <string name="x_cleanup">הניקוי הושלם: תיקיית תוצאות נמחקה=%1$s, מקורות שנמחקו=%2$s</string>
+  <string name="x_open">לא ניתן לפתוח את %1$s</string>
+  <string name="x_empty">%1$s ריק</string>
+  <string name="x_read">לא ניתן לקרוא את %1$s</string>
+  <string name="x_mem_untouched">אין מספיק זיכרון. המקור לא שונה.</string>
+  <string name="x_err_untouched">שגיאה: %1$s. המקור לא שונה.</string>
+  <string name="x_service_fail">לא ניתן להתחיל עיבוד: %1$s. פתחו את Persistor ובדקו את התיקיות.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"כיוון: "</string>
+  <string name="x_hw">"רמת HW: "</string>
+  <string name="x_caps">"יכולות: "</string>
+  <string name="x_focal">"אורך מוקד, mm: "</string>
+  <string name="x_sensor" formatted="false">חיישן, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (שקול ≈%.0f mm)"</string>
+  <string name="x_flash">"מבזק: "</string>
+  <string name="x_jpeg_big">"JPEG הגדולים: "</string>
+  <string name="x_jpeg_max">"JPEG, מצב רזולוציה מרבית: "</string>
+  <string name="x_no">אין</string>
+  <string name="x_nr">"הפחתת רעש: "</string>
+  <string name="x_edge">"חידוד קצוות: "</string>
+  <string name="x_aber">"סטייה כרומטית: "</string>
+  <string name="x_af">"מיקוד אוטומטי: "</string>
+  <string name="x_ois">"ייצוב (OIS): "</string>
+  <string name="cat_folders">תיקיות</string>
+  <string name="cat_compression">דחיסה</string>
+  <string name="cat_timer">טיימר</string>
+  <string name="cat_mail">דוא״ל</string>
+  <string name="cat_appearance">מראה</string>
+  <string name="cat_mode">מצב ופורמט</string>
+  <string name="cat_scan">סריקת מסמכים</string>
+  <string name="cat_camera">עדשה וכיתוב</string>
+  <string name="cat_pdf_draft">טיוטת PDF</string>
+  <string name="cat_info">רזולוציה ומידע</string>
+  <string name="camera_settings_title">הגדרות מצלמה</string>
+  <string name="search_settings">חיפוש בהגדרות</string>
+  <string name="select_files">בחירה</string>
+  <string name="photo_count">תמונות: %1$s</string>
+  <string name="about_title">אודות</string>
+  <string name="about_text">Persistor הוא יישום לסריקת מסמכים בשטח. הוא משתמש בטכנולוגיות מתקדמות לצילום ולעיבוד התמונות, אורז אותן לארכיון ומאפשר לשלוח אותו בדוא״ל.</string>
+  <string name="about_developer">מפתח: Oleg Spivakov (Spealberg1969), קייב, אוקראינה, 2026.</string>
+  <string name="about_site">אתר:</string>
+  <string name="about_email">דוא״ל:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

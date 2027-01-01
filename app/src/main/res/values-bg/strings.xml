@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Дневници на обработката</string>
+  <string name="log_save_all">Запазване на всички</string>
+  <string name="log_empty">Още няма дневници.</string>
+  <string name="log_save">Запазване</string>
+  <string name="log_clear_title">Да се изчистят ли всички дневници?</string>
+  <string name="log_clear_confirmation">Ще бъдат изтрити %1$s файла с дневници.</string>
+  <string name="log_saved">Дневникът е запазен</string>
+  <string name="log_save_failed">Дневникът не беше запазен: %1$s</string>
+  <string name="log_copied">Копирано</string>
+  <string name="log_clear_failed">Дневниците не бяха изчистени: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Файлът на дневника %1$s не беше създаден</string>
+  <string name="log_latest_missing">Няма дневник %1$s за резултата от екрана Matrix</string>
+  <string name="log_delete_failed">Файлът на дневника %1$s не беше изтрит</string>
+  <string name="log_directory_failed">Папката за дневници %1$s не беше създадена</string>
+  <string name="choose_language">Изберете език</string>
+  <string name="language_setting">Език</string>
+  <string name="settings">Настройки</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Статистика</string>
+  <string name="source_folders">Изходни папки</string>
+  <string name="remove">Премахване</string>
+  <string name="add_folder">+ Добавяне на папка</string>
+  <string name="capture_folders">Папки за снимане</string>
+  <string name="camera_photo_folder">Снимки от камерата (JPEG и други формати)</string>
+  <string name="camera_pdf_folder">PDF снимки от камерата</string>
+  <string name="camera_folders_hint">Тези папки се добавят автоматично към списъка с файлове за преглед и обработка.</string>
+  <string name="compressed_folder">Компресирани файлове (вътре се създава папка с дата)</string>
+  <string name="zip_folder">Папка за ZIP</string>
+  <string name="image_format">Формат на изображението</string>
+  <string name="no_files">Няма файлове. Отворете Настройки, за да изберете папки.</string>
+  <string name="process_background">Можете да минимизирате приложението, докато обработката върви във фонов режим</string>
+  <string name="select_all">Избиране на всички</string>
+  <string name="deselect_all">Изчистване на избора</string>
+  <string name="process_selected">Обработка (%1$d)</string>
+  <string name="choose_folder">Избор</string>
+  <string name="not_selected">Не е избрано</string>
+  <string name="back">← Назад</string>
+  <string name="cancel">Отказ</string>
+  <string name="delete">Изтриване</string>
+  <string name="delete_file_title">Да се изтрие ли файлът?</string>
+  <string name="delete_file_message">%1$s ще бъде изтрит от папката.</string>
+  <string name="clear">Изчистване</string>
+  <string name="close">Затваряне</string>
+  <string name="target_ssim">Целево SSIM качество на снимките: %1$.2f</string>
+  <string name="timer_scheduled">Насрочено: %1$s</string>
+  <string name="timer_countdown">Отброяване: обработката започва след %1$d сек</string>
+  <string name="file_count">Файлове (изображения и PDF): %1$d, избрани: %2$d</string>
+  <string name="only_jpeg">Само JPEG (%1$d)</string>
+  <string name="only_pdf">Само PDF (%1$d)</string>
+  <string name="archive_stats">Архиви: %1$d · общ размер: %2$s · изпратени през Gmail: %3$d</string>
+  <string name="archive_size">Размер: %1$s · снимки: %2$d</string>
+  <string name="archive_recipient">До: %1$s</string>
+  <string name="gmail_opened_at">Gmail е отворен: %1$s</string>
+  <string name="gmail_not_sent">Не е изпратено към Gmail</string>
+  <string name="recipient_not_specified">Не е посочено</string>
+  <string name="choose_time">Избор на час</string>
+  <string name="change_time">Промяна на часа</string>
+  <string name="allow_lock_screen">Разрешаване на показване на заключен екран</string>
+  <string name="request_missing_permissions">Заявяване на липсващите разрешения</string>
+  <string name="email_subject_hint" formatted="false">Тема на имейла ({date} = дата на архива)</string>
+  <string name="error_title">Грешка</string>
+  <string name="countdown_title">Автоматична обработка</string>
+  <string name="countdown_starts_in">Старт след</string>
+  <string name="countdown_seconds">секунди</string>
+  <string name="countdown_cancel">Отмяна на стартирането</string>
+  <string name="ui_ssim_presets" formatted="false">Готови стойности на SSIM</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Изтриване на папката с компресирани файлове след архивиране</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Изтриване на оригиналните снимки и PDF след успешно архивиране</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Стартиране на обработката с таймер</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Еднократен старт по местно време. Тогава се появява 10-секундно отброяване, което може да се отмени, след което всички файлове се обработват и се създава ZIP.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Таймерът не е зададен</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">С достъп до цял екран отброяването се показва над заключения екран и го събужда. Ако Android или магазинът блокират това, се показва обикновено известие; видимостта му зависи и от настройките на заключения екран.</string>
+  <string name="ui_theme" formatted="false">Тема</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Изпращане по имейл (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Имейл на получателя</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Отваряне на Gmail след архивиране</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">Бутонът JPEG избира файловете .jpg/.jpeg; другите изображения могат да се отбележат поотделно или заедно с всички файлове.</string>
+  <string name="ui_delete_source_files" formatted="false">Да се изтрият ли изходните файлове?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">След създаване и проверка на архива оригиналните изображения и PDF ще бъдат изтрити завинаги.</string>
+  <string name="ui_continue" formatted="false">Продължаване</string>
+  <string name="ui_send_to_gmail" formatted="false">Изпращане към Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Засега е празно. Записите се появяват след първата обработка.</string>
+  <string name="ui_clear_statistics" formatted="false">Да се изчисти ли статистиката?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Всички записи ще бъдат изтрити. Самите архиви не се засягат.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Автоматичен избор на резолюция</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Почистване на фона на хартията</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">Достигнат е лимитът на PDF сесията. Довършете документа или отхвърлете черновата.</string>
+  <string name="ui_reset" formatted="false">Нулиране</string>
+  <string name="ui_diagnostics" formatted="false">Диагностика</string>
+  <string name="ui_focus_manual" formatted="false">Фокус: ръчен ✕</string>
+  <string name="ui_camera_quality" formatted="false">Качество на камерата</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">В рамката е документът. Долният десен ъгъл мащабира от центъра; долният маркер променя височината.</string>
+  <string name="ui_camera_permission_required" formatted="false">Нужно е разрешение за камерата</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Да се изтрие ли PDF черновата?</string>
+  <string name="ui_delete_pages" formatted="false">Изтриване на страниците</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF още не е запазен</string>
+  <string name="ui_save_and_exit" formatted="false">Запазване и изход</string>
+  <string name="ui_delete_and_exit" formatted="false">Изтриване и изход</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Настройките са заключени, докато многостраничният PDF не бъде завършен.</string>
+  <string name="ui_done" formatted="false">Готово</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Надпис върху снимката</string>
+  <string name="ui_stamp_into_photo" formatted="false">Отпечатване върху снимката</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Когато е включено, текстът става част от изображението и остава след компресиране или изпращане.</string>
+  <string name="ui_date_and_time" formatted="false">Дата и час</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Добавяне на име и фамилия</string>
+  <string name="ui_first_and_last_name" formatted="false">Име и фамилия</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Името се пази в устройството; при включен надпис се вижда на снимките.</string>
+  <string name="ui_location" formatted="false">Позиция</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Настройките важат за новите снимки от вградената камера.</string>
+  <string name="ui_image_resolution" formatted="false">Резолюция на изображението</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Свой размер… (всяко съотношение)</string>
+  <string name="ui_custom_size" formatted="false">Свой размер</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Кадърът се изрязва в средата по избраното съотношение и се смалява. Не може да се получи повече от наличното в кадъра.</string>
+  <string name="ui_width" formatted="false">Ширина</string>
+  <string name="ui_height" formatted="false">Височина</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Пропорции (дългата страна се запазва):</string>
+  <string name="ui_apply" formatted="false">Прилагане</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Плъзгане: превъртане · двойно докосване: мащаб</string>
+  <string name="ui_delete_the_photo" formatted="false">Да се изтрие ли снимката?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Файлът ще бъде изтрит от папката.</string>
+  <string name="ui_copy" formatted="false">Копиране</string>
+  <string name="ui_camera_diagnostics" formatted="false">Диагностика на камерата</string>
+  <string name="ui_page" formatted="false">Страница ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Страница</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Плъзнете за преглед на файловете · докоснете два пъти за мащабиране</string>
+  <string name="camera_mode_label">Режим: %1$s</string>
+  <string name="camera_mode_photo">Снимка</string>
+  <string name="camera_mode_pdf_single">PDF · 1 страница</string>
+  <string name="camera_mode_pdf_multi">PDF · няколко страници</string>
+  <string name="camera_scan_enabled">Сканиране: вкл.</string>
+  <string name="camera_scan_disabled">Сканиране: изкл.</string>
+  <string name="camera_profile_label">Профил: %1$s</string>
+  <string name="camera_profile_screen">Екран · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Екран</string>
+  <string name="camera_profile_standard">Стандартен · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Стандартен</string>
+  <string name="camera_profile_print">Печат · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Печат</string>
+  <string name="camera_format_label">Формат: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP със загуби</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Изображението за %1$s не беше декодирано</string>
+  <string name="camera_error_prepare_format">Изображението за %1$s не беше подготвено</string>
+  <string name="diag_device">Устройство: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Камери (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ физическа камера %1$s (в ID %2$s)"</string>
+  <string name="diag_hidden_check">--- Проверка на скритите ID 2–9 ---</string>
+  <string name="diag_hidden_id">СКРИТО ID %1$s</string>
+  <string name="diag_no_hidden_cameras">Не са намерени скрити камери.</string>
+  <string name="diag_no_data">няма данни</string>
+  <string name="diag_unavailable">%1$s: недостъпна (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">предна</string>
+  <string name="diag_facing_rear">задна</string>
+  <string name="diag_facing_external">външна</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Активна област: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Ориентация на сензора: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Грешка на камерата (код %1$d)</string>
+  <string name="camera_error_open_camera">Камерата не беше отворена: %1$s</string>
+  <string name="camera_error_start_preview">Прегледът не беше стартиран: %1$s</string>
+  <string name="camera_error_configure_camera">Камерата не беше настроена. Тази комбинация от обектив и размер може да не се поддържа; изберете друг размер.</string>
+  <string name="camera_error_create_session">Сесията на камерата не беше създадена: %1$s</string>
+  <string name="camera_error_focus">Неуспешно фокусиране: %1$s</string>
+  <string name="camera_error_capture_code">Неуспешно снимане (код %1$d)</string>
+  <string name="camera_error_take_photo">Снимката не беше направена: %1$s</string>
+  <string name="camera_error_read_frame">Кадърът от камерата не беше прочетен: %1$s</string>
+  <string name="camera_error_start_processing">Обработката на снимката не започна: %1$s</string>
+  <string name="camera_error_process_document">Документът не беше обработен: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · фонът не е почистен"</string>
+  <string name="camera_status_size_target_missed">"целевият размер не е достигнат · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Няма достатъчно памет за сканиране · оригиналният кадър е запазен без изрязване</string>
+  <string name="camera_status_scan_failed">Сканирането е неуспешно · оригиналният кадър е запазен без изрязване</string>
+  <string name="camera_error_memory_photo">Няма достатъчно памет за снимката. Файлът не е запазен.</string>
+  <string name="camera_pdf_decode_failed">Изображението от камерата не беше декодирано за PDF</string>
+  <string name="camera_pdf_bitmap_failed">Растерът на PDF страницата не беше подготвен</string>
+  <string name="camera_status_paper_cleaned">" · фонът е изравнен"</string>
+  <string name="camera_status_pdf_page">PDF страница %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Папката за снимки не беше отворена</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Снимката не беше обработена: %1$s</string>
+  <string name="camera_android_version_required">нужна е по-нова версия на Android</string>
+  <string name="camera_pdf_page_count">Страници в документа: %1$d</string>
+  <string name="camera_pdf_finalizing">Създаване на PDF…</string>
+  <string name="camera_pdf_finish">Завършване на PDF</string>
+  <string name="camera_hide_settings">Скриване на настройките на камерата</string>
+  <string name="camera_show_settings">Показване на настройките на камерата</string>
+  <string name="camera_stamp_enabled">Надпис: вкл.</string>
+  <string name="camera_stamp_disabled">Надпис: изкл.</string>
+  <string name="camera_no_cameras">Не са намерени камери</string>
+  <string name="camera_flash_enabled">Светкавица: вкл.</string>
+  <string name="camera_flash_disabled">Светкавица: изкл.</string>
+  <string name="camera_crop_label">, изрязване</string>
+  <string name="camera_photo_size">Снимка: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Кадър %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF страница</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Авто: %1$s · дребен текст %2$s px</string>
+  <string name="camera_auto_profile_default">Авто: анализ на текста в зелената рамка · профил по подразбиране: Стандартен</string>
+  <string name="camera_photo_folder_label">Папка за снимки: %1$s</string>
+  <string name="camera_pdf_folder_label">Папка за PDF: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Не е избрана папка за снимки: отворете настройките на Persistor</string>
+  <string name="camera_pdf_folder_not_selected">Не е избрана папка за PDF: отворете настройките на Persistor</string>
+  <string name="camera_saved_count">Запазено: %1$s · общо: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Заключването на ориентацията е включено</string>
+  <string name="camera_orientation_lock_disabled">Заключването на ориентацията е изключено</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Всички временни страници (%1$d) ще бъдат изтрити. PDF няма да бъде създаден.</string>
+  <string name="camera_pdf_exit_message">Документът има %1$d страници. Запазете го или изтрийте черновата преди изход.</string>
+  <string name="camera_caption_font_size">Размер на шрифта: %1$d sp</string>
+  <string name="camera_position_top_left">Горе вляво</string>
+  <string name="camera_position_top_center">Горе в средата</string>
+  <string name="camera_position_top_right">Горе вдясно</string>
+  <string name="camera_position_center_left">В средата вляво</string>
+  <string name="camera_position_center">Център</string>
+  <string name="camera_position_center_right">В средата вдясно</string>
+  <string name="camera_position_bottom_left">Долу вляво</string>
+  <string name="camera_position_bottom_center">Долу в средата</string>
+  <string name="camera_position_bottom_right">Долу вдясно</string>
+  <string name="camera_lens_type_ultrawide">ултраширока</string>
+  <string name="camera_lens_type_main">основна</string>
+  <string name="camera_lens_type_tele">телефото</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · логическа камера"</string>
+  <string name="camera_on">ВКЛ.</string>
+  <string name="camera_off">ИЗКЛ.</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Светла</string>
+  <string name="theme_dark" formatted="false">Тъмна</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Нужни са Android 10+ и поддържан HEVC кодек.</string>
+  <string name="format_hint_avif" formatted="false">Нужни са Android 14+ и поддържан AV1 кодек.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Резултатът е .jxl; библиотеката на приложението го проверява, но галерии и по-стари програми може да не го отворят.</string>
+  <string name="format_hint_ssim" formatted="false">При цветните формати качеството се избира по SSIM; резултатът зависи от кодека.</string>
+  <string name="timer_permission_status" formatted="false">Известия: %1$s · точна аларма: %2$s · прозорец на заключен екран: %3$s</string>
+  <string name="permission_allowed" formatted="false">разрешено</string>
+  <string name="permission_denied" formatted="false">не е разрешено</string>
+  <string name="preview_pdf_page" formatted="false">Страница %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Предишен файл</string>
+  <string name="preview_next_file" formatted="false">Следващ файл</string>
+  <string name="preview_pdf_low_memory" formatted="false">Няма достатъчно памет за преглед на страницата</string>
+  <string name="preview_pdf_open_failed" formatted="false">PDF не беше отворен</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF страница</string>
+  <string name="notification_processing_title" formatted="false">Persistor: обработка</string>
+  <string name="notification_ready_title" formatted="false">Готово: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, файлове: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Грешка при обработката</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · обработка след</string>
+  <string name="notification_alarm_text" formatted="false">Ще бъдат обработени всички файлове. Докоснете Отказ, за да спрете таймера.</string>
+  <string name="camera_pdf_g4">PDF: ч/б G4</string>
+  <string name="camera_logs">Дневници на камерата</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">Ч/б: макс. кадър %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">Настройки на PDF</string>
+  <string name="camera_bw_g4_label">Черно-бял документ (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Изтриването на оригиналите е включено: таймерът ги изтрива само след проверка на архива.</string>
+  <string name="timer_originals_disabled">Изтриването на оригиналите е изключено; таймерът прилага настройката към момента на старта.</string>
+  <string name="subject_default">Документи {date}</string>
+  <string name="processing_copy_pdf">Копиране на PDF</string>
+  <string name="processing_compress">Компресиране</string>
+  <string name="camera_pdf_page_limit">Достигнат е лимитът от %1$d страници в един PDF</string>
+  <string name="camera_pdf_size_limit">Тази страница би надхвърлила лимита от 256 MB за PDF</string>
+  <string name="camera_pdf_page_added">Страницата е добавена към PDF · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Страницата е добавена към PDF</string>
+  <string name="camera_pdf_memory_encoding">Няма достатъчно памет за кодиране на PDF страницата.</string>
+  <string name="camera_pdf_save_failed">PDF не беше запазен: %1$s</string>
+  <string name="camera_wait_page_processing">Изчакайте обработката на PDF страницата.</string>
+  <string name="camera_wait_capture_processing">Изчакайте запазването на кадъра.</string>
+  <string name="camera_pdf_build_memory">Няма достатъчно памет за PDF. Страниците са запазени като чернова.</string>
+  <string name="archive_notification_unavailable">Архивът вече не може да се изпрати от известието. Намерете го в папката за ZIP.</string>
+  <string name="timer_schedule_failed">Обработката не беше насрочена</string>
+  <string name="delete_file_failed">%1$s не беше изтрит</string>
+  <string name="stats_archive_name">Архив: %1$s</string>
+  <string name="stats_file_count">Файлове: %1$d</string>
+  <string name="stats_size_change">Преди: %1$s → архив: %2$s</string>
+  <string name="stats_deleted_originals">Изтрити оригинали: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Архивът надхвърля 17 MB; Gmail може да го отхвърли.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Стартиране…</string>
+  <string name="processing_scheduled_preparing">Подготовка на насрочената обработка…</string>
+  <string name="processing_create_archive">Създаване на архив…</string>
+  <string name="processing_verify_archive">Проверка на архива…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Няма файлове за обработка.</string>
+  <string name="processing_folder_access_failed">Не може да се записва в папката за резултати или архив. Изберете ги отново в Настройки.</string>
+  <string name="processing_create_folder_failed">Папката за резултати не беше създадена.</string>
+  <string name="processing_create_file_failed">Изходният файл не беше създаден.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: вече е оптимален; копиран без промяна.</string>
+  <string name="processing_warning_ssim">%1$s: целевият SSIM не е достигнат; използвано е качество 95.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Не е избрана папка за резултати.</string>
+  <string name="processing_archive_folder_missing">Не е избрана папка за ZIP архиви.</string>
+  <string name="processing_channel_progress">Обработка</string>
+  <string name="processing_channel_result">Резултат от обработката</string>
+  <string name="timer_error_notifications">Разрешете известията на Persistor за отброяване на заключен екран.</string>
+  <string name="timer_error_exact_alarm">Разрешете точни аларми, за да насрочвате обработка.</string>
+  <string name="timer_error_save_schedule">Графикът не беше запазен.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Отброяването не започна. Проверете разрешенията на таймера.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Обработката вече върви; насроченото стартиране е отменено.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Услугата за аларми не е достъпна.</string>
+  <string name="timer_channel_title">Таймер за обработка</string>
+  <string name="timer_channel_description">Отменяемо отброяване преди автоматичната обработка.</string>
+  <string name="timer_stopped_title">Persistor: таймерът е спрян</string>
+  <string name="camera_error_size_list_unavailable">Камерата не съобщи налични размери.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Камерата няма JPEG размери.</string>
+  <string name="camera_error_preview_sizes_unavailable">Камерата няма размери за преглед.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Невалиден PDF режим.</string>
+  <string name="camera_pdf_folder_open_failed">Папката за PDF не беше отворена.</string>
+  <string name="camera_pdf_create_failed">PDF не беше създаден в избраната папка.</string>
+  <string name="camera_pdf_file_open_failed">PDF не беше отворен за запис.</string>
+  <string name="email_send_archive">Изпращане на архива</string>
+  <string name="camera_log_capture_started">Снимането започна</string>
+  <string name="camera_log_capture_metadata">Режим: %1$s · PDF стил: %2$s · OpenCV зареден: %3$s · размер: %4$s</string>
+  <string name="camera_log_focus_started">Автофокусът започна; ъгъл: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Камерата или сесията за снимане не са достъпни.</string>
+  <string name="camera_log_capture_failed">Неуспешен кадър, код: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader не върна кадър.</string>
+  <string name="camera_log_read_frame_failed">Кадърът не беше прочетен: %1$s</string>
+  <string name="camera_log_frame_received">Получен кадър: %1$d байта</string>
+  <string name="camera_log_processing_start_failed">Обработката не започна: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">Започна подготовка на растера на PDF страницата.</string>
+  <string name="camera_log_pdf_bitmap_ready">Растерът на PDF страницата е готов: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Етапът на снимане приключи за %1$d ms.</string>
+  <string name="camera_log_photo_processing_started">Обработката на снимката започна.</string>
+  <string name="camera_log_photo_saved">Снимката е запазена: %1$d байта; обработката отне %2$d ms.</string>
+  <string name="camera_log_memory_error">Няма достатъчно памет: %1$s</string>
+  <string name="camera_log_processing_error">Грешка при обработката: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Не е избрана папка за снимки.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Файлът %1$s не беше отворен за запис.</string>
+  <string name="camera_log_pdf_page_encoding_started">Започна кодиране на PDF страницата (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF страницата е кодирана: %1$d байта, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Започна сглобяване на PDF с една страница.</string>
+  <string name="camera_log_pdf_saved">PDF е запазен: %1$s, %2$d байта; сглобяване и запис %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Добавена страница към многостраничен PDF: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">Няма достатъчно памет за кодиране на PDF.</string>
+  <string name="camera_log_pdf_page_save_failed">PDF страницата не беше запазена: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF черновата е отхвърлена; страници: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Започна сглобяване на многостраничен PDF; страници: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">Многостраничният PDF е запазен: %1$s, %2$d байта, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Няма достатъчно памет за многостраничен PDF.</string>
+  <string name="camera_log_multipage_pdf_save_failed">Многостраничният PDF не беше запазен: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">Ч/б PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Избраният файл не беше отворен</string>
+  <string name="x_copy_all">Копиране на всичко</string>
+  <string name="x_clear_all">Изчистване на всичко</string>
+  <string name="x_zip_dir">неочаквана папка в архива: %1$s</string>
+  <string name="x_zip_extra">неочакван или непознат файл %1$s</string>
+  <string name="x_zip_dup">дублиран файл %1$s</string>
+  <string name="x_zip_size">размер на %1$s: очакван %2$s, получен %3$s</string>
+  <string name="x_zip_header">размерът в ZIP заглавието не съвпада за %1$s</string>
+  <string name="x_zip_crc">CRC не съвпада за %1$s</string>
+  <string name="x_zip_read">грешка при четене на ZIP/CRC: %1$s</string>
+  <string name="x_zip_missing">липсват в архива: %1$s</string>
+  <string name="x_pick_pdf_folder">Изберете папка за запазване на PDF.</string>
+  <string name="x_bw_auto">Автоматична резолюция за ч/б</string>
+  <string name="x_resolution">Резолюция: %1$s · %2$s px</string>
+  <string name="x_hide">Скриване</string>
+  <string name="x_no_cameras">няма камери</string>
+  <string name="x_bw_auto_line">Ч/б PDF: авто · %1$s · %2$s px</string>
+  <string name="x_bw_line">Ч/б PDF: %1$s · %2$s px</string>
+  <string name="x_stay">Оставане</string>
+  <string name="x_bw_desc">OpenCV-Otsu, авто/ръчно 1200–2400 px по дългата страна; 1-битова страница CCITT G4.</string>
+  <string name="x_matrix">Matrix дневник на заключен екран</string>
+  <string name="x_matrix_hint">Ако телефонът е заключен, след отброяването се показва дневникът на обработката. Накрая заключеният екран се връща.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF файловете се архивират без промяна.</string>
+  <string name="x_pdf_empty">PDF няма страници</string>
+  <string name="x_pdf_decode">Снимката не беше декодирана за PDF</string>
+  <string name="x_pdf_codec">Кодекът не върна валиден JPEG</string>
+  <string name="x_pdf_page_jpeg">Android JPEG не компресира PDF страницата</string>
+  <string name="x_pdf_ssim_range">Целевият SSIM трябва да е 0,90–0,99</string>
+  <string name="x_pdf_tmp">Временната PDF папка не беше създадена</string>
+  <string name="x_pdf_open">PDF %1$s не беше отворен</string>
+  <string name="x_pdf_pages">PDF има %1$s страници; поддържат се най-много %2$s</string>
+  <string name="x_pdf_check">JPEG страницата не беше проверена</string>
+  <string name="x_pdf_bad_size">Невалиден размер на PDF страница</string>
+  <string name="x_read_photo">Снимката не беше прочетена</string>
+  <string name="x_stamp_decode">Снимката не беше декодирана за надписа</string>
+  <string name="x_stamp_prepare">Снимката не беше подготвена за надписа</string>
+  <string name="x_stamp_save">Снимката с надпис не беше запазена</string>
+  <string name="x_form_fail">Файлът с изображение не беше създаден</string>
+  <string name="x_bitmap_fail">Растерът не беше подготвен</string>
+  <string name="x_create_file_named">Файлът %1$s не беше създаден</string>
+  <string name="x_timer_log">Дневник на таймера</string>
+  <string name="x_alarm_hint">Обработката започва след отброяването. Докоснете Отказ за спиране. Ако цял екран не е достъпен, отворете известието.</string>
+  <string name="x_wait_log">Изчакване на дневника...</string>
+  <string name="x_matrix_closed">Екранът Matrix е затворен след приключване</string>
+  <string name="x_fgs_start">Стартиране на услугата на преден план</string>
+  <string name="x_fgs_log_fail">Дневникът на услугата не беше създаден</string>
+  <string name="x_prepare_fail">Обработката не беше подготвена: %1$s</string>
+  <string name="x_error">Грешка: %1$s</string>
+  <string name="x_no_supported">Няма поддържани файлове в избраните папки</string>
+  <string name="x_of">%1$s · %2$s от %3$s</string>
+  <string name="x_run_start">Обработката започна: файлове=%1$s</string>
+  <string name="x_stage">Етап: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Готово: ZIP=%1$s, размер=%2$s байта, файлове=%3$s, време=%4$sms</string>
+  <string name="x_run_err">Обработката е неуспешна: %1$s; време=%2$sms</string>
+  <string name="x_run_cancel">Обработката е отменена; време=%1$sms</string>
+  <string name="x_settings_log">Настройки: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Създадена папка с резултати: %1$s</string>
+  <string name="x_pdf_log">PDF е копиран без промяна: %1$s → %2$s, размер=%3$s байта</string>
+  <string name="x_img_log">Processor: изображение %1$s е кодирано, размер=%2$s байта, формат=%3$s, време=%4$sms</string>
+  <string name="x_write_in">%1$s не беше създаден в папка %2$s</string>
+  <string name="x_write">%1$s не беше записан</string>
+  <string name="x_zip_create">Архивът %1$s не беше създаден</string>
+  <string name="x_zip_write">Архивът %1$s не беше записан</string>
+  <string name="x_zip_input">%1$s не беше прочетен за архива</string>
+  <string name="x_zip_made">ZIP е създаден: %1$s, размер=%2$s байта, време=%3$sms</string>
+  <string name="x_zip_check_open">Архивът не беше отворен за проверка</string>
+  <string name="x_zip_bad">Проверката на ZIP е неуспешна: %1$s</string>
+  <string name="x_zip_bad_long">Проверката на архива е неуспешна: %1$s. Оригиналите не са засегнати; компресираните файлове остават в %2$s.</string>
+  <string name="x_zip_ok">ZIP/CRC проверени за %1$sms</string>
+  <string name="x_cleanup">Почистването приключи: изтрита папка с резултати=%1$s, изтрити оригинали=%2$s</string>
+  <string name="x_open">%1$s не беше отворен</string>
+  <string name="x_empty">%1$s е празен</string>
+  <string name="x_read">%1$s не беше прочетен</string>
+  <string name="x_mem_untouched">Няма достатъчно памет. Оригиналите не са засегнати.</string>
+  <string name="x_err_untouched">Грешка: %1$s. Оригиналите не са засегнати.</string>
+  <string name="x_service_fail">Обработката не започна: %1$s. Отворете Persistor и проверете папките.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Страна: "</string>
+  <string name="x_hw">"HW ниво: "</string>
+  <string name="x_caps">"Възможности: "</string>
+  <string name="x_focal">"Фокусно разстояние, mm: "</string>
+  <string name="x_sensor" formatted="false">Сензор, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (екв. ≈%.0f mm)"</string>
+  <string name="x_flash">"Светкавица: "</string>
+  <string name="x_jpeg_big">"Най-големи JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, максимална резолюция: "</string>
+  <string name="x_no">няма</string>
+  <string name="x_nr">"Намаляване на шума: "</string>
+  <string name="x_edge">"Изостряне на контурите: "</string>
+  <string name="x_aber">"Хроматична аберация: "</string>
+  <string name="x_af">"Автофокус: "</string>
+  <string name="x_ois">"Стабилизация (OIS): "</string>
+  <string name="cat_folders">Папки</string>
+  <string name="cat_compression">Компресиране</string>
+  <string name="cat_timer">Таймер</string>
+  <string name="cat_mail">Поща</string>
+  <string name="cat_appearance">Изглед</string>
+  <string name="cat_mode">Режим и формат</string>
+  <string name="cat_scan">Сканиране на документи</string>
+  <string name="cat_camera">Обектив и надпис</string>
+  <string name="cat_pdf_draft">PDF чернова</string>
+  <string name="cat_info">Резолюция и информация</string>
+  <string name="camera_settings_title">Настройки на камерата</string>
+  <string name="search_settings">Търсене в настройките</string>
+  <string name="select_files">Маркиране</string>
+  <string name="photo_count">Снимки: %1$s</string>
+  <string name="about_title">Относно</string>
+  <string name="about_text">Persistor е приложение за сканиране на документи на терен. То използва съвременни технологии за заснемане и последваща обработка, събира изображенията в архив и позволява изпращането му по имейл.</string>
+  <string name="about_developer">Разработчик: Oleg Spivakov (Spealberg1969), Киев, Украйна, 2026.</string>
+  <string name="about_site">Уебсайт:</string>
+  <string name="about_email">Имейл:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

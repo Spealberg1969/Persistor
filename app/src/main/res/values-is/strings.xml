@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Vinnsluskrár</string>
+  <string name="log_save_all">Vista allt</string>
+  <string name="log_empty">Engar skrár enn.</string>
+  <string name="log_save">Vista</string>
+  <string name="log_clear_title">Hreinsa allar atburðaskrár?</string>
+  <string name="log_clear_confirmation">%1$s atburðaskrám verður eytt.</string>
+  <string name="log_saved">Skrá vistuð</string>
+  <string name="log_save_failed">Ekki tókst að vista skrána: %1$s</string>
+  <string name="log_copied">Afritað</string>
+  <string name="log_clear_failed">Ekki tókst að hreinsa skrár: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Ekki tókst að búa til skrána %1$s</string>
+  <string name="log_latest_missing">Engin %1$s-skrá fyrir niðurstöðu Matrix-skjásins</string>
+  <string name="log_delete_failed">Ekki tókst að eyða skránni %1$s</string>
+  <string name="log_directory_failed">Ekki tókst að búa til skrámöppuna %1$s</string>
+  <string name="choose_language">Veldu tungumál</string>
+  <string name="language_setting">Tungumál</string>
+  <string name="settings">Stillingar</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Tölfræði</string>
+  <string name="source_folders">Upprunamöppur</string>
+  <string name="remove">Fjarlægja</string>
+  <string name="add_folder">+ Bæta við möppu</string>
+  <string name="capture_folders">Myndatökumöppur</string>
+  <string name="camera_photo_folder">Myndir úr myndavél (JPEG og önnur snið)</string>
+  <string name="camera_pdf_folder">PDF-tökur myndavélar</string>
+  <string name="camera_folders_hint">Þessum möppum er sjálfkrafa bætt við lista yfir skrár til skoðunar og vinnslu.</string>
+  <string name="compressed_folder">Þjappaðar skrár (dagsett mappa búin til inni)</string>
+  <string name="zip_folder">ZIP-mappa</string>
+  <string name="image_format">Myndsnið</string>
+  <string name="no_files">Engar skrár. Opnaðu Stillingar til að velja möppur.</string>
+  <string name="process_background">Þú mátt smækka forritið á meðan vinnslan keyrir í bakgrunni</string>
+  <string name="select_all">Velja allt</string>
+  <string name="deselect_all">Hreinsa val</string>
+  <string name="process_selected">Vinna (%1$d)</string>
+  <string name="choose_folder">Velja</string>
+  <string name="not_selected">Ekki valið</string>
+  <string name="back">← Til baka</string>
+  <string name="cancel">Hætta við</string>
+  <string name="delete">Eyða</string>
+  <string name="delete_file_title">Eyða skránni?</string>
+  <string name="delete_file_message">%1$s verður eytt úr möppunni.</string>
+  <string name="clear">Hreinsa</string>
+  <string name="close">Loka</string>
+  <string name="target_ssim">Markgæði SSIM fyrir myndir: %1$.2f</string>
+  <string name="timer_scheduled">Áætlað: %1$s</string>
+  <string name="timer_countdown">Niðurtalning: vinnsla hefst eftir %1$d sek.</string>
+  <string name="file_count">Skrár (myndir og PDF): %1$d, valdar: %2$d</string>
+  <string name="only_jpeg">Aðeins JPEG (%1$d)</string>
+  <string name="only_pdf">Aðeins PDF (%1$d)</string>
+  <string name="archive_stats">Safnskrár: %1$d · heildarstærð: %2$s · sendar með Gmail: %3$d</string>
+  <string name="archive_size">Stærð: %1$s · myndir: %2$d</string>
+  <string name="archive_recipient">Til: %1$s</string>
+  <string name="gmail_opened_at">Gmail opnað: %1$s</string>
+  <string name="gmail_not_sent">Ekki sent í Gmail</string>
+  <string name="recipient_not_specified">Ótilgreint</string>
+  <string name="choose_time">Velja tíma</string>
+  <string name="change_time">Breyta tíma</string>
+  <string name="allow_lock_screen">Leyfa birtingu á lásskjá</string>
+  <string name="request_missing_permissions">Biðja um heimildir sem vantar</string>
+  <string name="email_subject_hint" formatted="false">Efni tölvupósts ({date} = dagsetning safns)</string>
+  <string name="error_title">Villa</string>
+  <string name="countdown_title">Sjálfvirk vinnsla</string>
+  <string name="countdown_starts_in">Hefst eftir</string>
+  <string name="countdown_seconds">sekúndur</string>
+  <string name="countdown_cancel">Hætta við keyrslu</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM-forstillingar</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Eyða möppu með þjöppuðum skrám eftir söfnun</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Eyða upprunalegum myndum og PDF eftir vel heppnaða söfnun</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Hefja vinnslu með tímastilli</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Ein ræsing að staðartíma. Þá birtist 10 sekúndna niðurtalning sem hægt er að hætta við, svo eru allar skrár unnar og ZIP búið til.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Enginn tímastillir</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Með heimild fyrir allan skjáinn birtist niðurtalningin yfir lásskjánum og vekur skjáinn. Ef Android eða forritaverslunin lokar á það birtist venjuleg tilkynning; sýnileiki fer líka eftir stillingum lásskjás.</string>
+  <string name="ui_theme" formatted="false">Þema</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Senda í tölvupósti (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Netfang viðtakanda</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Opna Gmail eftir söfnun</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">JPEG-hnappurinn velur .jpg/.jpeg-skrár; aðrar myndir má merkja stakar eða velja með öllum skrám.</string>
+  <string name="ui_delete_source_files" formatted="false">Eyða upprunaskrám?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Þegar safnið hefur verið búið til og staðfest verður upprunalegum myndum og PDF eytt varanlega.</string>
+  <string name="ui_continue" formatted="false">Halda áfram</string>
+  <string name="ui_send_to_gmail" formatted="false">Senda í Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Tómt enn sem komið er. Færslur birtast eftir fyrstu vinnslu.</string>
+  <string name="ui_clear_statistics" formatted="false">Hreinsa tölfræði?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Öllum færslum verður eytt. Söfnin sjálf haldast.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Sjálfvirkt val á upplausn</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Hreinsa bakgrunn blaðs</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">Hámarki PDF-lotu náð. Ljúktu skjalinu eða fleygðu drögunum.</string>
+  <string name="ui_reset" formatted="false">Endurstilla</string>
+  <string name="ui_diagnostics" formatted="false">Greining</string>
+  <string name="ui_focus_manual" formatted="false">Fókus: handvirkur ✕</string>
+  <string name="ui_camera_quality" formatted="false">Gæði myndavélar</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Innan rammans er skjalið. Hægra neðra hornið kvarðar frá miðju; neðra merkið breytir hæð.</string>
+  <string name="ui_camera_permission_required" formatted="false">Myndavélarheimild nauðsynleg</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Eyða PDF-drögum?</string>
+  <string name="ui_delete_pages" formatted="false">Eyða síðum</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF ekki vistað enn</string>
+  <string name="ui_save_and_exit" formatted="false">Vista og hætta</string>
+  <string name="ui_delete_and_exit" formatted="false">Eyða og hætta</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Stillingar eru læstar þar til margsíðna PDF er lokið.</string>
+  <string name="ui_done" formatted="false">Lokið</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Texti á mynd</string>
+  <string name="ui_stamp_into_photo" formatted="false">Stimpla í myndina</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Þegar kveikt er verður textinn hluti af myndinni og helst eftir þjöppun eða sendingu.</string>
+  <string name="ui_date_and_time" formatted="false">Dagsetning og tími</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Bæta við fornafni og eftirnafni</string>
+  <string name="ui_first_and_last_name" formatted="false">Fornafn og eftirnafn</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Nafnið er geymt í tækinu; þegar texti er virkur sést það á myndunum.</string>
+  <string name="ui_location" formatted="false">Staðsetning</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Þessar stillingar gilda um nýjar myndir úr innbyggðu myndavélinni.</string>
+  <string name="ui_image_resolution" formatted="false">Upplausn myndar</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Sérsniðin stærð… (hvaða hlutfall sem er)</string>
+  <string name="ui_custom_size" formatted="false">Sérsniðin stærð</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Ramminn er skorinn um miðju í valið hlutfall og minnkaður. Ekki fæst meira en er í rammanum.</string>
+  <string name="ui_width" formatted="false">Breidd</string>
+  <string name="ui_height" formatted="false">Hæð</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Hlutföll (lengri hlið haldið):</string>
+  <string name="ui_apply" formatted="false">Nota</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Strjúktu: fletta · tvípikkaðu: aðdráttur</string>
+  <string name="ui_delete_the_photo" formatted="false">Eyða myndinni?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Skránni verður eytt úr möppunni.</string>
+  <string name="ui_copy" formatted="false">Afrita</string>
+  <string name="ui_camera_diagnostics" formatted="false">Greining myndavélar</string>
+  <string name="ui_page" formatted="false">Síða ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Síða</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Strjúktu til að fletta skrám · tvípikkaðu til að stækka</string>
+  <string name="camera_mode_label">Hamur: %1$s</string>
+  <string name="camera_mode_photo">Mynd</string>
+  <string name="camera_mode_pdf_single">PDF · 1 síða</string>
+  <string name="camera_mode_pdf_multi">PDF · margar síður</string>
+  <string name="camera_scan_enabled">Skönnun: á</string>
+  <string name="camera_scan_disabled">Skönnun: af</string>
+  <string name="camera_profile_label">Snið: %1$s</string>
+  <string name="camera_profile_screen">Skjár · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Skjár</string>
+  <string name="camera_profile_standard">Staðlað · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Staðlað</string>
+  <string name="camera_profile_print">Prentun · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Prentun</string>
+  <string name="camera_format_label">Skráarsnið: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP með tapi</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Ekki tókst að afkóða myndina fyrir %1$s</string>
+  <string name="camera_error_prepare_format">Ekki tókst að undirbúa myndina fyrir %1$s</string>
+  <string name="diag_device">Tæki: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Myndavélar (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ efnisleg myndavél %1$s (innan ID %2$s)"</string>
+  <string name="diag_hidden_check">--- Athuga falin ID 2–9 ---</string>
+  <string name="diag_hidden_id">FALIÐ ID %1$s</string>
+  <string name="diag_no_hidden_cameras">Engar faldar myndavélar fundust.</string>
+  <string name="diag_no_data">engin gögn</string>
+  <string name="diag_unavailable">%1$s: ekki tiltæk (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">fremri</string>
+  <string name="diag_facing_rear">aftari</string>
+  <string name="diag_facing_external">ytri</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Virkt svæði: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Stefna skynjara: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Villa í myndavél (kóði %1$d)</string>
+  <string name="camera_error_open_camera">Ekki tókst að opna myndavélina: %1$s</string>
+  <string name="camera_error_start_preview">Ekki tókst að ræsa forskoðun: %1$s</string>
+  <string name="camera_error_configure_camera">Ekki tókst að stilla myndavélina. Þessi samsetning linsu og stærðar er ef til vill ekki studd; veldu aðra stærð.</string>
+  <string name="camera_error_create_session">Ekki tókst að búa til myndavélarlotu: %1$s</string>
+  <string name="camera_error_focus">Ekki tókst að stilla fókus: %1$s</string>
+  <string name="camera_error_capture_code">Myndataka mistókst (kóði %1$d)</string>
+  <string name="camera_error_take_photo">Ekki tókst að taka mynd: %1$s</string>
+  <string name="camera_error_read_frame">Ekki tókst að lesa ramma myndavélar: %1$s</string>
+  <string name="camera_error_start_processing">Ekki tókst að hefja vinnslu myndar: %1$s</string>
+  <string name="camera_error_process_document">Ekki tókst að vinna skjalið: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · bakgrunnur ekki hreinsaður"</string>
+  <string name="camera_status_size_target_missed">"markstærð náðist ekki · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Ekki nóg minni til að skanna · upprunaleg mynd vistuð óskorin</string>
+  <string name="camera_status_scan_failed">Skönnun mistókst · upprunaleg mynd vistuð óskorin</string>
+  <string name="camera_error_memory_photo">Ekki nóg minni til að vinna myndina. Skráin var ekki vistuð.</string>
+  <string name="camera_pdf_decode_failed">Ekki tókst að afkóða myndavélarmynd fyrir PDF</string>
+  <string name="camera_pdf_bitmap_failed">Ekki tókst að undirbúa punktamynd PDF-síðu</string>
+  <string name="camera_status_paper_cleaned">" · bakgrunnur jafnaður"</string>
+  <string name="camera_status_pdf_page">PDF-síða %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Ekki tókst að opna myndamöppuna</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Ekki tókst að vinna myndina: %1$s</string>
+  <string name="camera_android_version_required">krefst nýrri útgáfu af Android</string>
+  <string name="camera_pdf_page_count">Síður í skjali: %1$d</string>
+  <string name="camera_pdf_finalizing">Bý til PDF…</string>
+  <string name="camera_pdf_finish">Ljúka PDF</string>
+  <string name="camera_hide_settings">Fela stillingar myndavélar</string>
+  <string name="camera_show_settings">Sýna stillingar myndavélar</string>
+  <string name="camera_stamp_enabled">Texti: á</string>
+  <string name="camera_stamp_disabled">Texti: af</string>
+  <string name="camera_no_cameras">Engar myndavélar fundust</string>
+  <string name="camera_flash_enabled">Flass: á</string>
+  <string name="camera_flash_disabled">Flass: af</string>
+  <string name="camera_crop_label">, skurður</string>
+  <string name="camera_photo_size">Mynd: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Taka %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF-síða</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Sjálfvirkt: %1$s · smár texti %2$s px</string>
+  <string name="camera_auto_profile_default">Sjálfvirkt: greini texta í græna rammanum · sjálfgefið snið: Staðlað</string>
+  <string name="camera_photo_folder_label">Myndamappa: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF-mappa: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Engin myndamappa valin: opnaðu stillingar Persistor</string>
+  <string name="camera_pdf_folder_not_selected">Engin PDF-mappa valin: opnaðu stillingar Persistor</string>
+  <string name="camera_saved_count">Vistað: %1$s · alls: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Stefnulás á</string>
+  <string name="camera_orientation_lock_disabled">Stefnulás af</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Öllum %1$d bráðabirgðasíðum verður eytt. Ekkert PDF verður til.</string>
+  <string name="camera_pdf_exit_message">Skjalið er %1$d síður. Vistaðu það eða eyddu drögunum áður en þú hættir.</string>
+  <string name="camera_caption_font_size">Leturstærð: %1$d sp</string>
+  <string name="camera_position_top_left">Efst til vinstri</string>
+  <string name="camera_position_top_center">Efst fyrir miðju</string>
+  <string name="camera_position_top_right">Efst til hægri</string>
+  <string name="camera_position_center_left">Miðja vinstra megin</string>
+  <string name="camera_position_center">Miðja</string>
+  <string name="camera_position_center_right">Miðja hægra megin</string>
+  <string name="camera_position_bottom_left">Neðst til vinstri</string>
+  <string name="camera_position_bottom_center">Neðst fyrir miðju</string>
+  <string name="camera_position_bottom_right">Neðst til hægri</string>
+  <string name="camera_lens_type_ultrawide">ofurvíð</string>
+  <string name="camera_lens_type_main">aðal</string>
+  <string name="camera_lens_type_tele">aðdráttarlinsa</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · rökleg myndavél"</string>
+  <string name="camera_on">Á</string>
+  <string name="camera_off">AF</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Ljóst</string>
+  <string name="theme_dark" formatted="false">Dökkt</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Krefst Android 10+ og studds HEVC-kóðara.</string>
+  <string name="format_hint_avif" formatted="false">Krefst Android 14+ og studds AV1-kóðara.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Úttakið er .jxl; safn forritsins staðfestir það, en myndasöfn og eldri skoðarar geta ef til vill ekki opnað skrána.</string>
+  <string name="format_hint_ssim" formatted="false">Fyrir litasnið eru gæði valin með SSIM; útkoman fer eftir kóðaranum.</string>
+  <string name="timer_permission_status" formatted="false">Tilkynningar: %1$s · nákvæm vekjaraklukka: %2$s · gluggi á lásskjá: %3$s</string>
+  <string name="permission_allowed" formatted="false">leyft</string>
+  <string name="permission_denied" formatted="false">ekki leyft</string>
+  <string name="preview_pdf_page" formatted="false">Síða %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Fyrri skrá</string>
+  <string name="preview_next_file" formatted="false">Næsta skrá</string>
+  <string name="preview_pdf_low_memory" formatted="false">Ekki nóg minni til að forskoða síðuna</string>
+  <string name="preview_pdf_open_failed" formatted="false">Ekki tókst að opna PDF</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF-síða</string>
+  <string name="notification_processing_title" formatted="false">Persistor: vinnsla</string>
+  <string name="notification_ready_title" formatted="false">Tilbúið: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, skrár: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Villa í vinnslu</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · vinnsla eftir</string>
+  <string name="notification_alarm_text" formatted="false">Allar skrár verða unnar. Ýttu á Hætta við til að stöðva tímastillinn.</string>
+  <string name="camera_pdf_g4">PDF: S/H G4</string>
+  <string name="camera_logs">Skrár myndavélar</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">S/H: hámarksrammi %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF-stillingar</string>
+  <string name="camera_bw_g4_label">Svarthvítt skjal (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Eyðing frumskráa er virk: tímastillirinn eyðir þeim aðeins eftir að safnið er staðfest.</string>
+  <string name="timer_originals_disabled">Eyðing frumskráa er óvirk; tímastillirinn notar stillinguna við ræsingu.</string>
+  <string name="subject_default">Skjöl {date}</string>
+  <string name="processing_copy_pdf">Afrita PDF</string>
+  <string name="processing_compress">Þjöppun</string>
+  <string name="camera_pdf_page_limit">Hámarki %1$d síðna í einu PDF náð</string>
+  <string name="camera_pdf_size_limit">Síðan færi yfir 256 MB hámark PDF</string>
+  <string name="camera_pdf_page_added">Síðu bætt við PDF · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Síðu bætt við PDF</string>
+  <string name="camera_pdf_memory_encoding">Ekki nóg minni til að kóða PDF-síðuna.</string>
+  <string name="camera_pdf_save_failed">Ekki tókst að vista PDF: %1$s</string>
+  <string name="camera_wait_page_processing">Bíddu þar til PDF-síðan hefur verið unnin.</string>
+  <string name="camera_wait_capture_processing">Bíddu þar til takan hefur verið vistuð.</string>
+  <string name="camera_pdf_build_memory">Ekki nóg minni til að búa til PDF. Síðurnar eru geymdar sem drög.</string>
+  <string name="archive_notification_unavailable">Ekki er lengur hægt að senda safnið úr tilkynningunni. Það er í ZIP-möppunni.</string>
+  <string name="timer_schedule_failed">Ekki tókst að áætla vinnslu</string>
+  <string name="delete_file_failed">Ekki tókst að eyða %1$s</string>
+  <string name="stats_archive_name">Safn: %1$s</string>
+  <string name="stats_file_count">Skrár: %1$d</string>
+  <string name="stats_size_change">Fyrir: %1$s → safn: %2$s</string>
+  <string name="stats_deleted_originals">Eyddar frumskrár: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Safnið er yfir 17 MB; Gmail gæti hafnað því.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Ræsi…</string>
+  <string name="processing_scheduled_preparing">Undirbý áætlaða vinnslu…</string>
+  <string name="processing_create_archive">Bý til safn…</string>
+  <string name="processing_verify_archive">Staðfesti safn…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Engar skrár til að vinna.</string>
+  <string name="processing_folder_access_failed">Ekki er hægt að skrifa í úttaks- eða safnmöppu. Veldu báðar aftur í Stillingum.</string>
+  <string name="processing_create_folder_failed">Ekki tókst að búa til úttaksmöppu.</string>
+  <string name="processing_create_file_failed">Ekki tókst að búa til úttaksskrá.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: þegar í besta lagi; afrituð óbreytt.</string>
+  <string name="processing_warning_ssim">%1$s: markgildi SSIM náðist ekki; gæði 95 notuð.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Engin úttaksmappa valin.</string>
+  <string name="processing_archive_folder_missing">Engin ZIP-safnmappa valin.</string>
+  <string name="processing_channel_progress">Vinn</string>
+  <string name="processing_channel_result">Niðurstaða vinnslu</string>
+  <string name="timer_error_notifications">Leyfðu tilkynningar Persistor fyrir niðurtalningu á lásskjá.</string>
+  <string name="timer_error_exact_alarm">Leyfðu nákvæmar vekjaraklukkur til að áætla vinnslu.</string>
+  <string name="timer_error_save_schedule">Ekki tókst að vista áætlunina.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Ekki tókst að hefja niðurtalningu. Athugaðu heimildir tímastillis.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Vinnsla er þegar í gangi; áætlaðri keyrslu var aflýst.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Vekjaraþjónustan er ekki tiltæk.</string>
+  <string name="timer_channel_title">Tímastillir vinnslu</string>
+  <string name="timer_channel_description">Niðurtalning sem hægt er að stöðva fyrir sjálfvirka vinnslu.</string>
+  <string name="timer_stopped_title">Persistor: tímastillir stöðvaður</string>
+  <string name="camera_error_size_list_unavailable">Myndavélin gaf ekki upp tiltækar stærðir.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Myndavélin býður engar JPEG-stærðir.</string>
+  <string name="camera_error_preview_sizes_unavailable">Myndavélin býður engar forskoðunarstærðir.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Ógildur PDF-hamur.</string>
+  <string name="camera_pdf_folder_open_failed">Ekki tókst að opna PDF-möppuna.</string>
+  <string name="camera_pdf_create_failed">Ekki tókst að búa til PDF í valinni möppu.</string>
+  <string name="camera_pdf_file_open_failed">Ekki tókst að opna PDF til skriftar.</string>
+  <string name="email_send_archive">Senda safnið</string>
+  <string name="camera_log_capture_started">Myndataka hafin</string>
+  <string name="camera_log_capture_metadata">Hamur: %1$s · PDF-stíll: %2$s · OpenCV hlaðið: %3$s · stærð töku: %4$s</string>
+  <string name="camera_log_focus_started">Sjálfvirkur fókus hafinn; horn: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Myndavél eða tökulota ekki tiltæk.</string>
+  <string name="camera_log_capture_failed">Taka mistókst, kóði: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader skilaði engum ramma.</string>
+  <string name="camera_log_read_frame_failed">Ekki tókst að lesa ramma: %1$s</string>
+  <string name="camera_log_frame_received">Rammi móttekinn: %1$d bæti</string>
+  <string name="camera_log_processing_start_failed">Ekki tókst að hefja vinnslu: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">Undirbúningur punktamyndar PDF-síðu hafinn.</string>
+  <string name="camera_log_pdf_bitmap_ready">Punktamynd PDF-síðu tilbúin: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Tökuþrepi lokið á %1$d ms.</string>
+  <string name="camera_log_photo_processing_started">Vinnsla myndar hafin.</string>
+  <string name="camera_log_photo_saved">Mynd vistuð: %1$d bæti; vinnslan tók %2$d ms.</string>
+  <string name="camera_log_memory_error">Ekki nóg minni: %1$s</string>
+  <string name="camera_log_processing_error">Villa í vinnslu: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Engin myndamappa valin.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Ekki tókst að opna skrána %1$s til skriftar.</string>
+  <string name="camera_log_pdf_page_encoding_started">Kóðun PDF-síðu hafin (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF-síða kóðuð: %1$d bæti, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Samsetning einnar síðu PDF hafin.</string>
+  <string name="camera_log_pdf_saved">PDF vistað: %1$s, %2$d bæti; samsetning og vistun %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Síðu bætt við margsíðna PDF: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">Ekki nóg minni til að kóða PDF.</string>
+  <string name="camera_log_pdf_page_save_failed">Ekki tókst að vista PDF-síðu: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF-drögum fleygt; síður: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Samsetning margsíðna PDF hafin; síður: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">Margsíðna PDF vistað: %1$s, %2$d bæti, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Ekki nóg minni til að setja saman margsíðna PDF.</string>
+  <string name="camera_log_multipage_pdf_save_failed">Ekki tókst að vista margsíðna PDF: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">S/H PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Ekki tókst að opna valda skrá</string>
+  <string name="x_copy_all">Afrita allt</string>
+  <string name="x_clear_all">Hreinsa allt</string>
+  <string name="x_zip_dir">óvænt mappa í safni: %1$s</string>
+  <string name="x_zip_extra">óvænt eða óþekkt skrá %1$s</string>
+  <string name="x_zip_dup">tvítekin skrá %1$s</string>
+  <string name="x_zip_size">stærð %1$s: vænst %2$s, fékkst %3$s</string>
+  <string name="x_zip_header">stærð í ZIP-haus stemmir ekki fyrir %1$s</string>
+  <string name="x_zip_crc">CRC stemmir ekki fyrir %1$s</string>
+  <string name="x_zip_read">lestrarvilla ZIP/CRC: %1$s</string>
+  <string name="x_zip_missing">vantar í safnið: %1$s</string>
+  <string name="x_pick_pdf_folder">Veldu möppu til að vista PDF.</string>
+  <string name="x_bw_auto">Sjálfvirk upplausn fyrir S/H</string>
+  <string name="x_resolution">Upplausn: %1$s · %2$s px</string>
+  <string name="x_hide">Fela</string>
+  <string name="x_no_cameras">engar myndavélar</string>
+  <string name="x_bw_auto_line">S/H PDF: sjálfvirkt · %1$s · %2$s px</string>
+  <string name="x_bw_line">S/H PDF: %1$s · %2$s px</string>
+  <string name="x_stay">Vera áfram</string>
+  <string name="x_bw_desc">OpenCV-Otsu, sjálfvirkt/handvirkt 1200–2400 px á lengri hlið; 1 bita CCITT G4 síða.</string>
+  <string name="x_matrix">Matrix-skrá á lásskjá</string>
+  <string name="x_matrix_hint">Ef síminn er læstur birtist vinnsluskráin eftir niðurtalningu. Lásskjárinn kemur aftur þegar lýkur.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF-skrár eru settar óbreyttar í safn.</string>
+  <string name="x_pdf_empty">PDF hefur engar síður</string>
+  <string name="x_pdf_decode">Ekki tókst að afkóða myndina fyrir PDF</string>
+  <string name="x_pdf_codec">Kóðarinn skilaði ekki gildri JPEG</string>
+  <string name="x_pdf_page_jpeg">Android JPEG gat ekki þjappað PDF-síðunni</string>
+  <string name="x_pdf_ssim_range">Markgildi SSIM verður að vera 0,90–0,99</string>
+  <string name="x_pdf_tmp">Ekki tókst að búa til bráðabirgðamöppu fyrir PDF</string>
+  <string name="x_pdf_open">Ekki tókst að opna PDF %1$s</string>
+  <string name="x_pdf_pages">PDF hefur %1$s síður; mest %2$s studdar</string>
+  <string name="x_pdf_check">Ekki tókst að staðfesta JPEG-síðu</string>
+  <string name="x_pdf_bad_size">Ógild síðustærð PDF</string>
+  <string name="x_read_photo">Ekki tókst að lesa myndina</string>
+  <string name="x_stamp_decode">Ekki tókst að afkóða mynd fyrir texta</string>
+  <string name="x_stamp_prepare">Ekki tókst að undirbúa mynd fyrir texta</string>
+  <string name="x_stamp_save">Ekki tókst að vista mynd með texta</string>
+  <string name="x_form_fail">Ekki tókst að búa til myndaskrá</string>
+  <string name="x_bitmap_fail">Ekki tókst að undirbúa punktamynd</string>
+  <string name="x_create_file_named">Ekki tókst að búa til skrána %1$s</string>
+  <string name="x_timer_log">Skrá tímastillis</string>
+  <string name="x_alarm_hint">Vinnsla hefst eftir niðurtalningu. Ýttu á Hætta við til að stöðva. Ef allur skjárinn er ekki í boði, opnaðu tilkynninguna.</string>
+  <string name="x_wait_log">Bíð eftir vinnsluskrá...</string>
+  <string name="x_matrix_closed">Matrix-skjá lokað eftir að lauk</string>
+  <string name="x_fgs_start">Ræsi forgrunnsþjónustu</string>
+  <string name="x_fgs_log_fail">Ekki tókst að búa til skrá þjónustunnar</string>
+  <string name="x_prepare_fail">Ekki tókst að undirbúa vinnslu: %1$s</string>
+  <string name="x_error">Villa: %1$s</string>
+  <string name="x_no_supported">Engar studdar skrár í völdum möppum</string>
+  <string name="x_of">%1$s · %2$s af %3$s</string>
+  <string name="x_run_start">Vinnsla hafin: skrár=%1$s</string>
+  <string name="x_stage">Þrep: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Lokið: ZIP=%1$s, stærð=%2$s bæti, skrár=%3$s, tími=%4$sms</string>
+  <string name="x_run_err">Vinnsla mistókst: %1$s; tími=%2$sms</string>
+  <string name="x_run_cancel">Hætt við vinnslu; tími=%1$sms</string>
+  <string name="x_settings_log">Stillingar: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Niðurstöðumappa búin til: %1$s</string>
+  <string name="x_pdf_log">PDF afritað óbreytt: %1$s → %2$s, stærð=%3$s bæti</string>
+  <string name="x_img_log">Processor: mynd %1$s kóðuð, stærð=%2$s bæti, snið=%3$s, tími=%4$sms</string>
+  <string name="x_write_in">Ekki tókst að búa til %1$s í möppunni %2$s</string>
+  <string name="x_write">Ekki tókst að skrifa %1$s</string>
+  <string name="x_zip_create">Ekki tókst að búa til safnið %1$s</string>
+  <string name="x_zip_write">Ekki tókst að skrifa safnið %1$s</string>
+  <string name="x_zip_input">Ekki tókst að lesa %1$s fyrir safnið</string>
+  <string name="x_zip_made">ZIP búið til: %1$s, stærð=%2$s bæti, tími=%3$sms</string>
+  <string name="x_zip_check_open">Ekki tókst að opna safnið til athugunar</string>
+  <string name="x_zip_bad">ZIP-athugun mistókst: %1$s</string>
+  <string name="x_zip_bad_long">Athugun safns mistókst: %1$s. Frumskrár eru ósnertar; þjappaðar skrár eru enn í %2$s.</string>
+  <string name="x_zip_ok">ZIP/CRC staðfest á %1$sms</string>
+  <string name="x_cleanup">Hreinsun lokið: niðurstöðumöppu eytt=%1$s, frumskrám eytt=%2$s</string>
+  <string name="x_open">Ekki tókst að opna %1$s</string>
+  <string name="x_empty">%1$s er tóm</string>
+  <string name="x_read">Ekki tókst að lesa %1$s</string>
+  <string name="x_mem_untouched">Ekki nóg minni. Frumskrár eru ósnertar.</string>
+  <string name="x_err_untouched">Villa: %1$s. Frumskrár eru ósnertar.</string>
+  <string name="x_service_fail">Ekki tókst að hefja vinnslu: %1$s. Opnaðu Persistor og athugaðu möppurnar.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Snýr: "</string>
+  <string name="x_hw">"HW-stig: "</string>
+  <string name="x_caps">"Eiginleikar: "</string>
+  <string name="x_focal">"Brennivídd, mm: "</string>
+  <string name="x_sensor" formatted="false">Skynjari, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (jafng. ≈%.0f mm)"</string>
+  <string name="x_flash">"Flass: "</string>
+  <string name="x_jpeg_big">"Stærstu JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, hámarksupplausn: "</string>
+  <string name="x_no">ekkert</string>
+  <string name="x_nr">"Suðminnkun: "</string>
+  <string name="x_edge">"Skerping brúna: "</string>
+  <string name="x_aber">"Litvilla: "</string>
+  <string name="x_af">"Sjálfvirkur fókus: "</string>
+  <string name="x_ois">"Hristivörn (OIS): "</string>
+  <string name="cat_folders">Möppur</string>
+  <string name="cat_compression">Þjöppun</string>
+  <string name="cat_timer">Tímastillir</string>
+  <string name="cat_mail">Póstur</string>
+  <string name="cat_appearance">Útlit</string>
+  <string name="cat_mode">Hamur og snið</string>
+  <string name="cat_scan">Skönnun skjala</string>
+  <string name="cat_camera">Linsa og texti</string>
+  <string name="cat_pdf_draft">PDF-drög</string>
+  <string name="cat_info">Upplausn og upplýsingar</string>
+  <string name="camera_settings_title">Stillingar myndavélar</string>
+  <string name="search_settings">Leita í stillingum</string>
+  <string name="select_files">Val</string>
+  <string name="photo_count">Myndir: %1$s</string>
+  <string name="about_title">Um forritið</string>
+  <string name="about_text">Persistor er forrit til að skanna skjöl á vettvangi. Það notar háþróaða tækni til að taka og vinna myndir, pakkar þeim í safn og gerir þér kleift að senda það í tölvupósti.</string>
+  <string name="about_developer">Höfundur: Oleg Spivakov (Spealberg1969), Kyiv, Úkraínu, 2026.</string>
+  <string name="about_site">Vefsíða:</string>
+  <string name="about_email">Netfang:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Apstrādes žurnāli</string>
+  <string name="log_save_all">Saglabāt visus</string>
+  <string name="log_empty">Žurnālu vēl nav.</string>
+  <string name="log_save">Saglabāt</string>
+  <string name="log_clear_title">Notīrīt visus žurnālus?</string>
+  <string name="log_clear_confirmation">Tiks dzēsti žurnāla faili: %1$s.</string>
+  <string name="log_saved">Žurnāls saglabāts</string>
+  <string name="log_save_failed">Neizdevās saglabāt žurnālu: %1$s</string>
+  <string name="log_copied">Nokopēts</string>
+  <string name="log_clear_failed">Neizdevās notīrīt žurnālus: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Neizdevās izveidot žurnāla failu %1$s</string>
+  <string name="log_latest_missing">Nav %1$s žurnāla Matrix ekrāna rezultātam</string>
+  <string name="log_delete_failed">Neizdevās dzēst žurnāla failu %1$s</string>
+  <string name="log_directory_failed">Neizdevās izveidot žurnālu mapi %1$s</string>
+  <string name="choose_language">Izvēlieties valodu</string>
+  <string name="language_setting">Valoda</string>
+  <string name="settings">Iestatījumi</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Statistika</string>
+  <string name="source_folders">Avota mapes</string>
+  <string name="remove">Noņemt</string>
+  <string name="add_folder">+ Pievienot mapi</string>
+  <string name="capture_folders">Uzņemšanas mapes</string>
+  <string name="camera_photo_folder">Kameras foto (JPEG un citi formāti)</string>
+  <string name="camera_pdf_folder">Kameras PDF uzņēmumi</string>
+  <string name="camera_folders_hint">Šīs mapes automātiski pievieno skatāmo un apstrādājamo failu sarakstam.</string>
+  <string name="compressed_folder">Saspiestie faili (iekšā izveido datētu mapi)</string>
+  <string name="zip_folder">ZIP mape</string>
+  <string name="image_format">Attēla formāts</string>
+  <string name="no_files">Nav failu. Atveriet Iestatījumus, lai izvēlētos mapes.</string>
+  <string name="process_background">Varat minimizēt lietotni, kamēr apstrāde notiek fonā</string>
+  <string name="select_all">Atlasīt visu</string>
+  <string name="deselect_all">Notīrīt atlasi</string>
+  <string name="process_selected">Apstrādāt (%1$d)</string>
+  <string name="choose_folder">Izvēlēties</string>
+  <string name="not_selected">Nav izvēlēts</string>
+  <string name="back">← Atpakaļ</string>
+  <string name="cancel">Atcelt</string>
+  <string name="delete">Dzēst</string>
+  <string name="delete_file_title">Dzēst failu?</string>
+  <string name="delete_file_message">%1$s tiks dzēsts no mapes.</string>
+  <string name="clear">Notīrīt</string>
+  <string name="close">Aizvērt</string>
+  <string name="target_ssim">Foto mērķa SSIM kvalitāte: %1$.2f</string>
+  <string name="timer_scheduled">Ieplānots: %1$s</string>
+  <string name="timer_countdown">Atskaite: apstrāde sāksies pēc %1$d s</string>
+  <string name="file_count">Faili (attēli un PDF): %1$d, atlasīti: %2$d</string>
+  <string name="only_jpeg">Tikai JPEG (%1$d)</string>
+  <string name="only_pdf">Tikai PDF (%1$d)</string>
+  <string name="archive_stats">Arhīvi: %1$d · kopējais lielums: %2$s · nosūtīti ar Gmail: %3$d</string>
+  <string name="archive_size">Lielums: %1$s · foto: %2$d</string>
+  <string name="archive_recipient">Kam: %1$s</string>
+  <string name="gmail_opened_at">Gmail atvērts: %1$s</string>
+  <string name="gmail_not_sent">Nav nosūtīts uz Gmail</string>
+  <string name="recipient_not_specified">Nav norādīts</string>
+  <string name="choose_time">Izvēlēties laiku</string>
+  <string name="change_time">Mainīt laiku</string>
+  <string name="allow_lock_screen">Atļaut rādīšanu bloķēšanas ekrānā</string>
+  <string name="request_missing_permissions">Pieprasīt trūkstošās atļaujas</string>
+  <string name="email_subject_hint" formatted="false">E-pasta temats ({date} = arhīva datums)</string>
+  <string name="error_title">Kļūda</string>
+  <string name="countdown_title">Automātiska apstrāde</string>
+  <string name="countdown_starts_in">Sāksies pēc</string>
+  <string name="countdown_seconds">sekundēm</string>
+  <string name="countdown_cancel">Atcelt palaišanu</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM iepriekšiestatījumi</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Pēc arhivēšanas dzēst saspiesto failu mapi</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Pēc sekmīgas arhivēšanas dzēst oriģinālos foto un PDF</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Sākt apstrādi ar taimeri</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Vienreizēja palaišana pēc vietējā laika. Tad parādīsies atceļama 10 sekunžu atskaite, pēc tam apstrādās visus failus un izveidos ZIP.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Taimeris nav iestatīts</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Ar pilnekrāna atļauju atskaite parādās virs bloķēšanas ekrāna un pamodina ekrānu. Ja Android vai veikals to bloķē, rāda parastu paziņojumu; tā redzamība atkarīga arī no bloķēšanas ekrāna iestatījumiem.</string>
+  <string name="ui_theme" formatted="false">Motīvs</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Sūtīt pa e-pastu (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Saņēmēja e-pasts</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Pēc arhivēšanas atvērt Gmail</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">Poga JPEG atlasa .jpg/.jpeg failus; citus attēlus var atzīmēt atsevišķi vai kopā ar visiem failiem.</string>
+  <string name="ui_delete_source_files" formatted="false">Dzēst avota failus?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Kad arhīvs būs izveidots un pārbaudīts, oriģinālie attēli un PDF tiks neatgriezeniski dzēsti.</string>
+  <string name="ui_continue" formatted="false">Turpināt</string>
+  <string name="ui_send_to_gmail" formatted="false">Sūtīt uz Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Pagaidām tukšs. Ieraksti parādīsies pēc pirmās apstrādes.</string>
+  <string name="ui_clear_statistics" formatted="false">Notīrīt statistiku?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Visi ieraksti tiks dzēsti. Arhīvus tas neskar.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Automātiska izšķirtspējas izvēle</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Papīra fona tīrīšana</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">Sasniegts PDF sesijas ierobežojums. Pabeidziet dokumentu vai atmetiet melnrakstu.</string>
+  <string name="ui_reset" formatted="false">Atiestatīt</string>
+  <string name="ui_diagnostics" formatted="false">Diagnostika</string>
+  <string name="ui_focus_manual" formatted="false">Fokuss: manuāls ✕</string>
+  <string name="ui_camera_quality" formatted="false">Kameras kvalitāte</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Rāmī ir dokuments. Apakšējais labais stūris maina mērogu no centra; apakšējā atzīme maina augstumu.</string>
+  <string name="ui_camera_permission_required" formatted="false">Nepieciešama kameras atļauja</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Dzēst PDF melnrakstu?</string>
+  <string name="ui_delete_pages" formatted="false">Dzēst lapas</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF vēl nav saglabāts</string>
+  <string name="ui_save_and_exit" formatted="false">Saglabāt un iziet</string>
+  <string name="ui_delete_and_exit" formatted="false">Dzēst un iziet</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Iestatījumi ir bloķēti, līdz pabeigts vairāku lapu PDF.</string>
+  <string name="ui_done" formatted="false">Gatavs</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Uzraksts uz foto</string>
+  <string name="ui_stamp_into_photo" formatted="false">Iespiest fotoattēlā</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Ieslēdzot teksts kļūst par attēla daļu un saglabājas pēc saspiešanas vai nosūtīšanas.</string>
+  <string name="ui_date_and_time" formatted="false">Datums un laiks</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Pievienot vārdu un uzvārdu</string>
+  <string name="ui_first_and_last_name" formatted="false">Vārds un uzvārds</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Vārdu glabā ierīcē; ja uzraksts ieslēgts, tas redzams attēlos.</string>
+  <string name="ui_location" formatted="false">Novietojums</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Iestatījumi attiecas uz jauniem foto ar iebūvēto kameru.</string>
+  <string name="ui_image_resolution" formatted="false">Attēla izšķirtspēja</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Pielāgots izmērs… (jebkura malu attiecība)</string>
+  <string name="ui_custom_size" formatted="false">Pielāgots izmērs</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Kadru apgriež centrā vajadzīgajās proporcijās un samazina. Vairāk par kadrā esošo iegūt nevar.</string>
+  <string name="ui_width" formatted="false">Platums</string>
+  <string name="ui_height" formatted="false">Augstums</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Proporcijas (garā mala saglabāta):</string>
+  <string name="ui_apply" formatted="false">Lietot</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Velciet: ritināt · dubultskāriens: tuvināt</string>
+  <string name="ui_delete_the_photo" formatted="false">Dzēst foto?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Fails tiks dzēsts no mapes.</string>
+  <string name="ui_copy" formatted="false">Kopēt</string>
+  <string name="ui_camera_diagnostics" formatted="false">Kameras diagnostika</string>
+  <string name="ui_page" formatted="false">Lapa ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Lapa</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Velciet, lai pārlūkotu failus · dubultskāriens tuvina</string>
+  <string name="camera_mode_label">Režīms: %1$s</string>
+  <string name="camera_mode_photo">Foto</string>
+  <string name="camera_mode_pdf_single">PDF · 1 lapa</string>
+  <string name="camera_mode_pdf_multi">PDF · vairākas lapas</string>
+  <string name="camera_scan_enabled">Skenēšana: iesl.</string>
+  <string name="camera_scan_disabled">Skenēšana: izsl.</string>
+  <string name="camera_profile_label">Profils: %1$s</string>
+  <string name="camera_profile_screen">Ekrāns · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Ekrāns</string>
+  <string name="camera_profile_standard">Standarta · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Standarta</string>
+  <string name="camera_profile_print">Druka · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Druka</string>
+  <string name="camera_format_label">Formāts: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP ar zudumiem</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Neizdevās atkodēt attēlu formātam %1$s</string>
+  <string name="camera_error_prepare_format">Neizdevās sagatavot attēlu formātam %1$s</string>
+  <string name="diag_device">Ierīce: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Kameras (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ fiziskā kamera %1$s (ID %2$s ietvaros)"</string>
+  <string name="diag_hidden_check">--- Slēpto ID 2–9 pārbaude ---</string>
+  <string name="diag_hidden_id">SLĒPTS ID %1$s</string>
+  <string name="diag_no_hidden_cameras">Slēptas kameras nav atrastas.</string>
+  <string name="diag_no_data">nav datu</string>
+  <string name="diag_unavailable">%1$s: nav pieejama (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">priekšējā</string>
+  <string name="diag_facing_rear">aizmugurējā</string>
+  <string name="diag_facing_external">ārējā</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Aktīvais laukums: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Sensora orientācija: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Kameras kļūda (kods %1$d)</string>
+  <string name="camera_error_open_camera">Neizdevās atvērt kameru: %1$s</string>
+  <string name="camera_error_start_preview">Neizdevās sākt priekšskatījumu: %1$s</string>
+  <string name="camera_error_configure_camera">Neizdevās konfigurēt kameru. Šī objektīva un izmēra kombinācija var nebūt atbalstīta; izvēlieties citu izmēru.</string>
+  <string name="camera_error_create_session">Neizdevās izveidot kameras sesiju: %1$s</string>
+  <string name="camera_error_focus">Neizdevās fokusēt: %1$s</string>
+  <string name="camera_error_capture_code">Fotografēšana neizdevās (kods %1$d)</string>
+  <string name="camera_error_take_photo">Neizdevās uzņemt foto: %1$s</string>
+  <string name="camera_error_read_frame">Neizdevās nolasīt kameras kadru: %1$s</string>
+  <string name="camera_error_start_processing">Neizdevās sākt foto apstrādi: %1$s</string>
+  <string name="camera_error_process_document">Neizdevās apstrādāt dokumentu: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · fons nav notīrīts"</string>
+  <string name="camera_status_size_target_missed">"mērķa lielums nav sasniegts · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Nepietiek atmiņas skenēšanai · oriģinālais kadrs saglabāts bez apgriešanas</string>
+  <string name="camera_status_scan_failed">Skenēšana neizdevās · oriģinālais kadrs saglabāts bez apgriešanas</string>
+  <string name="camera_error_memory_photo">Nepietiek atmiņas foto apstrādei. Fails nav saglabāts.</string>
+  <string name="camera_pdf_decode_failed">Neizdevās atkodēt kameras attēlu PDF failam</string>
+  <string name="camera_pdf_bitmap_failed">Neizdevās sagatavot PDF lapas bitkarti</string>
+  <string name="camera_status_paper_cleaned">" · fons izlīdzināts"</string>
+  <string name="camera_status_pdf_page">PDF lapa %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Neizdevās atvērt foto mapi</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Neizdevās apstrādāt foto: %1$s</string>
+  <string name="camera_android_version_required">nepieciešama jaunāka Android versija</string>
+  <string name="camera_pdf_page_count">Lapas dokumentā: %1$d</string>
+  <string name="camera_pdf_finalizing">Veido PDF…</string>
+  <string name="camera_pdf_finish">Pabeigt PDF</string>
+  <string name="camera_hide_settings">Slēpt kameras iestatījumus</string>
+  <string name="camera_show_settings">Rādīt kameras iestatījumus</string>
+  <string name="camera_stamp_enabled">Uzraksts: iesl.</string>
+  <string name="camera_stamp_disabled">Uzraksts: izsl.</string>
+  <string name="camera_no_cameras">Kameras nav atrastas</string>
+  <string name="camera_flash_enabled">Zibspuldze: iesl.</string>
+  <string name="camera_flash_disabled">Zibspuldze: izsl.</string>
+  <string name="camera_crop_label">, apgriešana</string>
+  <string name="camera_photo_size">Foto: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Uzņēmums %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF lapa</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Auto: %1$s · sīks teksts %2$s px</string>
+  <string name="camera_auto_profile_default">Auto: analizē tekstu zaļajā rāmī · noklusējuma profils: Standarta</string>
+  <string name="camera_photo_folder_label">Foto mape: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF mape: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Foto mape nav izvēlēta: atveriet Persistor iestatījumus</string>
+  <string name="camera_pdf_folder_not_selected">PDF mape nav izvēlēta: atveriet Persistor iestatījumus</string>
+  <string name="camera_saved_count">Saglabāts: %1$s · kopā: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Orientācijas bloķēšana ieslēgta</string>
+  <string name="camera_orientation_lock_disabled">Orientācijas bloķēšana izslēgta</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Tiks dzēstas visas pagaidu lapas (%1$d). PDF netiks izveidots.</string>
+  <string name="camera_pdf_exit_message">Dokumentā ir %1$d lapas. Pirms iziešanas saglabājiet to vai dzēsiet melnrakstu.</string>
+  <string name="camera_caption_font_size">Fonta lielums: %1$d sp</string>
+  <string name="camera_position_top_left">Augšā pa kreisi</string>
+  <string name="camera_position_top_center">Augšā centrā</string>
+  <string name="camera_position_top_right">Augšā pa labi</string>
+  <string name="camera_position_center_left">Vidū pa kreisi</string>
+  <string name="camera_position_center">Centrā</string>
+  <string name="camera_position_center_right">Vidū pa labi</string>
+  <string name="camera_position_bottom_left">Apakšā pa kreisi</string>
+  <string name="camera_position_bottom_center">Apakšā centrā</string>
+  <string name="camera_position_bottom_right">Apakšā pa labi</string>
+  <string name="camera_lens_type_ultrawide">īpaši plata</string>
+  <string name="camera_lens_type_main">galvenā</string>
+  <string name="camera_lens_type_tele">teleobjektīvs</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · loģiskā kamera"</string>
+  <string name="camera_on">IESL.</string>
+  <string name="camera_off">IZSL.</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Gaišs</string>
+  <string name="theme_dark" formatted="false">Tumšs</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Nepieciešams Android 10+ un atbalstīts HEVC kodeks.</string>
+  <string name="format_hint_avif" formatted="false">Nepieciešams Android 14+ un atbalstīts AV1 kodeks.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Rezultāts ir .jxl; lietotnes bibliotēka to pārbauda, bet galerijas un vecāki skatītāji to var neatvērt.</string>
+  <string name="format_hint_ssim" formatted="false">Krāsu formātiem kvalitāti izvēlas pēc SSIM; rezultāts atkarīgs no kodeka.</string>
+  <string name="timer_permission_status" formatted="false">Paziņojumi: %1$s · precīzs modinātājs: %2$s · bloķēšanas ekrāna logs: %3$s</string>
+  <string name="permission_allowed" formatted="false">atļauts</string>
+  <string name="permission_denied" formatted="false">nav atļauts</string>
+  <string name="preview_pdf_page" formatted="false">Lapa %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Iepriekšējais fails</string>
+  <string name="preview_next_file" formatted="false">Nākamais fails</string>
+  <string name="preview_pdf_low_memory" formatted="false">Nepietiek atmiņas lapas priekšskatījumam</string>
+  <string name="preview_pdf_open_failed" formatted="false">Neizdevās atvērt PDF</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF lapa</string>
+  <string name="notification_processing_title" formatted="false">Persistor: apstrāde</string>
+  <string name="notification_ready_title" formatted="false">Gatavs: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, faili: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Apstrādes kļūda</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · apstrāde pēc</string>
+  <string name="notification_alarm_text" formatted="false">Tiks apstrādāti visi faili. Pieskarieties Atcelt, lai apturētu taimeri.</string>
+  <string name="camera_pdf_g4">PDF: M/B G4</string>
+  <string name="camera_logs">Kameras žurnāli</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">M/B: maks. kadrs %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF iestatījumi</string>
+  <string name="camera_bw_g4_label">Melnbalts dokuments (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Oriģinālu dzēšana ieslēgta: taimeris avotus dzēsīs tikai pēc arhīva pārbaudes.</string>
+  <string name="timer_originals_disabled">Oriģinālu dzēšana izslēgta; taimeris izmantos palaišanas brīža iestatījumu.</string>
+  <string name="subject_default">Dokumenti {date}</string>
+  <string name="processing_copy_pdf">Kopē PDF</string>
+  <string name="processing_compress">Saspiešana</string>
+  <string name="camera_pdf_page_limit">Sasniegts %1$d lapu ierobežojums vienā PDF</string>
+  <string name="camera_pdf_size_limit">Šī lapa pārsniegtu PDF 256 MB ierobežojumu</string>
+  <string name="camera_pdf_page_added">Lapa pievienota PDF · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Lapa pievienota PDF</string>
+  <string name="camera_pdf_memory_encoding">Nepietiek atmiņas PDF lapas kodēšanai.</string>
+  <string name="camera_pdf_save_failed">Neizdevās saglabāt PDF: %1$s</string>
+  <string name="camera_wait_page_processing">Uzgaidiet, līdz PDF lapa ir apstrādāta.</string>
+  <string name="camera_wait_capture_processing">Uzgaidiet, līdz uzņēmums ir saglabāts.</string>
+  <string name="camera_pdf_build_memory">Nepietiek atmiņas PDF izveidei. Lapas saglabātas kā melnraksts.</string>
+  <string name="archive_notification_unavailable">Arhīvu vairs nevar nosūtīt no paziņojuma. Atrodiet to ZIP mapē.</string>
+  <string name="timer_schedule_failed">Neizdevās ieplānot apstrādi</string>
+  <string name="delete_file_failed">Neizdevās dzēst %1$s</string>
+  <string name="stats_archive_name">Arhīvs: %1$s</string>
+  <string name="stats_file_count">Faili: %1$d</string>
+  <string name="stats_size_change">Pirms: %1$s → arhīvs: %2$s</string>
+  <string name="stats_deleted_originals">Dzēsti oriģinālie faili: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Arhīvs pārsniedz 17 MB; Gmail var to noraidīt.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Sāk…</string>
+  <string name="processing_scheduled_preparing">Gatavo ieplānoto apstrādi…</string>
+  <string name="processing_create_archive">Veido arhīvu…</string>
+  <string name="processing_verify_archive">Pārbauda arhīvu…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Nav apstrādājamu failu.</string>
+  <string name="processing_folder_access_failed">Nevar rakstīt izvades vai arhīva mapē. Izvēlieties abas vēlreiz Iestatījumos.</string>
+  <string name="processing_create_folder_failed">Neizdevās izveidot izvades mapi.</string>
+  <string name="processing_create_file_failed">Neizdevās izveidot izvades failu.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: jau optimāls; nokopēts bez izmaiņām.</string>
+  <string name="processing_warning_ssim">%1$s: mērķa SSIM nav sasniegts; izmantota kvalitāte 95.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Izvades mape nav izvēlēta.</string>
+  <string name="processing_archive_folder_missing">ZIP arhīva mape nav izvēlēta.</string>
+  <string name="processing_channel_progress">Apstrādā</string>
+  <string name="processing_channel_result">Apstrādes rezultāts</string>
+  <string name="timer_error_notifications">Atļaujiet Persistor paziņojumus atskaitei bloķēšanas ekrānā.</string>
+  <string name="timer_error_exact_alarm">Atļaujiet precīzus modinātājus apstrādes plānošanai.</string>
+  <string name="timer_error_save_schedule">Neizdevās saglabāt grafiku.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Neizdevās sākt atskaiti. Pārbaudiet taimera atļaujas.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Apstrāde jau notiek; ieplānotā palaišana atcelta.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Modinātāja pakalpojums nav pieejams.</string>
+  <string name="timer_channel_title">Apstrādes taimeris</string>
+  <string name="timer_channel_description">Atceļama atskaite pirms automātiskas apstrādes.</string>
+  <string name="timer_stopped_title">Persistor: taimeris apturēts</string>
+  <string name="camera_error_size_list_unavailable">Kamera nenorādīja pieejamos izmērus.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Kamerai nav JPEG izmēru.</string>
+  <string name="camera_error_preview_sizes_unavailable">Kamerai nav priekšskatījuma izmēru.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Nederīgs PDF režīms.</string>
+  <string name="camera_pdf_folder_open_failed">Neizdevās atvērt PDF mapi.</string>
+  <string name="camera_pdf_create_failed">Neizdevās izveidot PDF izvēlētajā mapē.</string>
+  <string name="camera_pdf_file_open_failed">Neizdevās atvērt PDF rakstīšanai.</string>
+  <string name="email_send_archive">Sūtīt arhīvu</string>
+  <string name="camera_log_capture_started">Uzņemšana sākta</string>
+  <string name="camera_log_capture_metadata">Režīms: %1$s · PDF stils: %2$s · OpenCV ielādēts: %3$s · izmērs: %4$s</string>
+  <string name="camera_log_focus_started">Autofokuss sākts; leņķis: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Kamera vai uzņemšanas sesija nav pieejama.</string>
+  <string name="camera_log_capture_failed">Uzņemšana neizdevās, kods: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader neatdeva kadru.</string>
+  <string name="camera_log_read_frame_failed">Neizdevās nolasīt kadru: %1$s</string>
+  <string name="camera_log_frame_received">Saņemts kadrs: %1$d baiti</string>
+  <string name="camera_log_processing_start_failed">Neizdevās sākt apstrādi: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">Sākta PDF lapas bitkartes sagatavošana.</string>
+  <string name="camera_log_pdf_bitmap_ready">PDF lapas bitkarte gatava: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Uzņemšanas posms pabeigts %1$d ms laikā.</string>
+  <string name="camera_log_photo_processing_started">Foto apstrāde sākta.</string>
+  <string name="camera_log_photo_saved">Foto saglabāts: %1$d baiti; apstrāde ilga %2$d ms.</string>
+  <string name="camera_log_memory_error">Nepietiek atmiņas: %1$s</string>
+  <string name="camera_log_processing_error">Apstrādes kļūda: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Foto mape nav izvēlēta.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Neizdevās atvērt failu %1$s rakstīšanai.</string>
+  <string name="camera_log_pdf_page_encoding_started">Sākta PDF lapas kodēšana (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF lapa kodēta: %1$d baiti, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Sākta vienas lapas PDF salikšana.</string>
+  <string name="camera_log_pdf_saved">PDF saglabāts: %1$s, %2$d baiti; salikšana un saglabāšana %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Lapa pievienota vairāku lapu PDF: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">Nepietiek atmiņas PDF kodēšanai.</string>
+  <string name="camera_log_pdf_page_save_failed">Neizdevās saglabāt PDF lapu: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF melnraksts atmests; lapas: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Sākta vairāku lapu PDF salikšana; lapas: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">Vairāku lapu PDF saglabāts: %1$s, %2$d baiti, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Nepietiek atmiņas vairāku lapu PDF salikšanai.</string>
+  <string name="camera_log_multipage_pdf_save_failed">Neizdevās saglabāt vairāku lapu PDF: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">M/B PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Neizdevās atvērt izvēlēto failu</string>
+  <string name="x_copy_all">Kopēt visu</string>
+  <string name="x_clear_all">Notīrīt visu</string>
+  <string name="x_zip_dir">negaidīta mape arhīvā: %1$s</string>
+  <string name="x_zip_extra">negaidīts vai nezināms fails %1$s</string>
+  <string name="x_zip_dup">dublēts fails %1$s</string>
+  <string name="x_zip_size">%1$s lielums: gaidīts %2$s, saņemts %3$s</string>
+  <string name="x_zip_header">ZIP galvenes lielums nesakrīt: %1$s</string>
+  <string name="x_zip_crc">CRC nesakrīt: %1$s</string>
+  <string name="x_zip_read">ZIP/CRC lasīšanas kļūda: %1$s</string>
+  <string name="x_zip_missing">arhīvā trūkst: %1$s</string>
+  <string name="x_pick_pdf_folder">Izvēlieties mapi PDF saglabāšanai.</string>
+  <string name="x_bw_auto">Automātiska M/B izšķirtspēja</string>
+  <string name="x_resolution">Izšķirtspēja: %1$s · %2$s px</string>
+  <string name="x_hide">Slēpt</string>
+  <string name="x_no_cameras">nav kameru</string>
+  <string name="x_bw_auto_line">M/B PDF: auto · %1$s · %2$s px</string>
+  <string name="x_bw_line">M/B PDF: %1$s · %2$s px</string>
+  <string name="x_stay">Palikt</string>
+  <string name="x_bw_desc">OpenCV-Otsu, auto/manuāli 1200–2400 px garajā malā; 1 bita CCITT G4 lapa.</string>
+  <string name="x_matrix">Matrix žurnāls bloķēšanas ekrānā</string>
+  <string name="x_matrix_hint">Ja tālrunis ir bloķēts, pēc atskaites rāda apstrādes žurnālu. Beigās atgriežas bloķēšanas ekrāns.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF failus arhivē bez izmaiņām.</string>
+  <string name="x_pdf_empty">PDF failā nav lapu</string>
+  <string name="x_pdf_decode">Neizdevās atkodēt foto PDF failam</string>
+  <string name="x_pdf_codec">Kodeks neatdeva derīgu JPEG</string>
+  <string name="x_pdf_page_jpeg">Android JPEG nevarēja saspiest PDF lapu</string>
+  <string name="x_pdf_ssim_range">Mērķa SSIM jābūt 0,90–0,99</string>
+  <string name="x_pdf_tmp">Neizdevās izveidot pagaidu PDF mapi</string>
+  <string name="x_pdf_open">Neizdevās atvērt PDF %1$s</string>
+  <string name="x_pdf_pages">PDF ir %1$s lapas; atbalsta ne vairāk kā %2$s</string>
+  <string name="x_pdf_check">Neizdevās pārbaudīt JPEG lapu</string>
+  <string name="x_pdf_bad_size">Nederīgs PDF lapas izmērs</string>
+  <string name="x_read_photo">Neizdevās nolasīt foto</string>
+  <string name="x_stamp_decode">Neizdevās atkodēt foto uzrakstam</string>
+  <string name="x_stamp_prepare">Neizdevās sagatavot foto uzrakstam</string>
+  <string name="x_stamp_save">Neizdevās saglabāt foto ar uzrakstu</string>
+  <string name="x_form_fail">Neizdevās izveidot attēla failu</string>
+  <string name="x_bitmap_fail">Neizdevās sagatavot bitkarti</string>
+  <string name="x_create_file_named">Neizdevās izveidot failu %1$s</string>
+  <string name="x_timer_log">Taimera žurnāls</string>
+  <string name="x_alarm_hint">Apstrāde sāksies pēc atskaites. Lai apturētu, pieskarieties Atcelt. Ja pilnekrāns nav pieejams, atveriet paziņojumu.</string>
+  <string name="x_wait_log">Gaida apstrādes žurnālu...</string>
+  <string name="x_matrix_closed">Matrix ekrāns aizvērts pēc pabeigšanas</string>
+  <string name="x_fgs_start">Palaiž priekšplāna pakalpojumu</string>
+  <string name="x_fgs_log_fail">Neizdevās izveidot pakalpojuma žurnālu</string>
+  <string name="x_prepare_fail">Neizdevās sagatavot apstrādi: %1$s</string>
+  <string name="x_error">Kļūda: %1$s</string>
+  <string name="x_no_supported">Izvēlētajās mapēs nav atbalstītu failu</string>
+  <string name="x_of">%1$s · %2$s no %3$s</string>
+  <string name="x_run_start">Apstrāde sākta: faili=%1$s</string>
+  <string name="x_stage">Posms: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Gatavs: ZIP=%1$s, lielums=%2$s baiti, faili=%3$s, laiks=%4$sms</string>
+  <string name="x_run_err">Apstrāde neizdevās: %1$s; laiks=%2$sms</string>
+  <string name="x_run_cancel">Apstrāde atcelta; laiks=%1$sms</string>
+  <string name="x_settings_log">Iestatījumi: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Izveidota rezultātu mape: %1$s</string>
+  <string name="x_pdf_log">PDF nokopēts bez izmaiņām: %1$s → %2$s, lielums=%3$s baiti</string>
+  <string name="x_img_log">Processor: attēls %1$s kodēts, lielums=%2$s baiti, formāts=%3$s, laiks=%4$sms</string>
+  <string name="x_write_in">Neizdevās izveidot %1$s mapē %2$s</string>
+  <string name="x_write">Neizdevās ierakstīt %1$s</string>
+  <string name="x_zip_create">Neizdevās izveidot arhīvu %1$s</string>
+  <string name="x_zip_write">Neizdevās ierakstīt arhīvu %1$s</string>
+  <string name="x_zip_input">Neizdevās nolasīt %1$s arhīvam</string>
+  <string name="x_zip_made">ZIP izveidots: %1$s, lielums=%2$s baiti, laiks=%3$sms</string>
+  <string name="x_zip_check_open">Neizdevās atvērt arhīvu pārbaudei</string>
+  <string name="x_zip_bad">ZIP pārbaude neizdevās: %1$s</string>
+  <string name="x_zip_bad_long">Arhīva pārbaude neizdevās: %1$s. Oriģināli nav skarti; saspiestie faili palika mapē %2$s.</string>
+  <string name="x_zip_ok">ZIP/CRC pārbaudīts %1$sms laikā</string>
+  <string name="x_cleanup">Tīrīšana pabeigta: rezultātu mape dzēsta=%1$s, dzēsti oriģināli=%2$s</string>
+  <string name="x_open">Neizdevās atvērt %1$s</string>
+  <string name="x_empty">%1$s ir tukšs</string>
+  <string name="x_read">Neizdevās nolasīt %1$s</string>
+  <string name="x_mem_untouched">Nepietiek atmiņas. Oriģināli nav skarti.</string>
+  <string name="x_err_untouched">Kļūda: %1$s. Oriģināli nav skarti.</string>
+  <string name="x_service_fail">Neizdevās sākt apstrādi: %1$s. Atveriet Persistor un pārbaudiet mapes.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Virziens: "</string>
+  <string name="x_hw">"HW līmenis: "</string>
+  <string name="x_caps">"Iespējas: "</string>
+  <string name="x_focal">"Fokusa attālums, mm: "</string>
+  <string name="x_sensor" formatted="false">Sensors, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (ekv. ≈%.0f mm)"</string>
+  <string name="x_flash">"Zibspuldze: "</string>
+  <string name="x_jpeg_big">"Lielākie JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, maks. izšķirtspēja: "</string>
+  <string name="x_no">nav</string>
+  <string name="x_nr">"Trokšņu mazināšana: "</string>
+  <string name="x_edge">"Malu asināšana: "</string>
+  <string name="x_aber">"Hromatiskā aberācija: "</string>
+  <string name="x_af">"Autofokuss: "</string>
+  <string name="x_ois">"Stabilizācija (OIS): "</string>
+  <string name="cat_folders">Mapes</string>
+  <string name="cat_compression">Saspiešana</string>
+  <string name="cat_timer">Taimeris</string>
+  <string name="cat_mail">Pasts</string>
+  <string name="cat_appearance">Izskats</string>
+  <string name="cat_mode">Režīms un formāts</string>
+  <string name="cat_scan">Dokumentu skenēšana</string>
+  <string name="cat_camera">Objektīvs un uzraksts</string>
+  <string name="cat_pdf_draft">PDF melnraksts</string>
+  <string name="cat_info">Izšķirtspēja un informācija</string>
+  <string name="camera_settings_title">Kameras iestatījumi</string>
+  <string name="search_settings">Meklēt iestatījumos</string>
+  <string name="select_files">Atlase</string>
+  <string name="photo_count">Foto: %1$s</string>
+  <string name="about_title">Par lietotni</string>
+  <string name="about_text">Persistor ir lietotne dokumentu skenēšanai uz vietas. Tā izmanto modernas tehnoloģijas attēlu uzņemšanai un pēcapstrādei, iepako tos arhīvā un ļauj to nosūtīt pa e-pastu.</string>
+  <string name="about_developer">Izstrādātājs: Oleg Spivakov (Spealberg1969), Kijiva, Ukraina, 2026.</string>
+  <string name="about_site">Vietne:</string>
+  <string name="about_email">E-pasts:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">प्रोसेसिंग लॉग</string>
+  <string name="log_save_all">सभी सहेजें</string>
+  <string name="log_empty">अभी कोई लॉग नहीं है।</string>
+  <string name="log_save">सहेजें</string>
+  <string name="log_clear_title">सभी लॉग मिटाएँ?</string>
+  <string name="log_clear_confirmation">%1$s लॉग फ़ाइलें मिटाई जाएँगी।</string>
+  <string name="log_saved">लॉग सहेजा गया</string>
+  <string name="log_save_failed">लॉग सहेजा नहीं जा सका: %1$s</string>
+  <string name="log_copied">कॉपी किया गया</string>
+  <string name="log_clear_failed">लॉग साफ़ नहीं हो सके: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">लॉग फ़ाइल %1$s नहीं बन सकी</string>
+  <string name="log_latest_missing">Matrix स्क्रीन का परिणाम दर्ज करने के लिए %1$s लॉग नहीं है</string>
+  <string name="log_delete_failed">लॉग फ़ाइल %1$s मिटाई नहीं जा सकी</string>
+  <string name="log_directory_failed">लॉग फ़ोल्डर %1$s नहीं बन सका</string>
+  <string name="choose_language">भाषा चुनें</string>
+  <string name="language_setting">भाषा</string>
+  <string name="settings">सेटिंग</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">आँकड़े</string>
+  <string name="source_folders">स्रोत फ़ोल्डर</string>
+  <string name="remove">हटाएँ</string>
+  <string name="add_folder">+ फ़ोल्डर जोड़ें</string>
+  <string name="capture_folders">कैप्चर फ़ोल्डर</string>
+  <string name="camera_photo_folder">कैमरा फ़ोटो (JPEG और अन्य फ़ॉर्मैट)</string>
+  <string name="camera_pdf_folder">कैमरा PDF कैप्चर</string>
+  <string name="camera_folders_hint">ये फ़ोल्डर देखने और प्रोसेस करने की फ़ाइल सूची में अपने-आप जुड़ जाते हैं।</string>
+  <string name="compressed_folder">कंप्रेस्ड फ़ाइलें (अंदर तारीख वाला फ़ोल्डर बनता है)</string>
+  <string name="zip_folder">ZIP फ़ोल्डर</string>
+  <string name="image_format">इमेज फ़ॉर्मैट</string>
+  <string name="no_files">कोई फ़ाइल नहीं। फ़ोल्डर चुनने के लिए सेटिंग खोलें।</string>
+  <string name="process_background">बैकग्राउंड में प्रोसेसिंग के दौरान आप ऐप को छोटा कर सकते हैं</string>
+  <string name="select_all">सभी चुनें</string>
+  <string name="deselect_all">चयन हटाएँ</string>
+  <string name="process_selected">प्रोसेस करें (%1$d)</string>
+  <string name="choose_folder">चुनें</string>
+  <string name="not_selected">नहीं चुना</string>
+  <string name="back">← वापस</string>
+  <string name="cancel">रद्द करें</string>
+  <string name="delete">मिटाएँ</string>
+  <string name="delete_file_title">फ़ाइल मिटाएँ?</string>
+  <string name="delete_file_message">%1$s फ़ोल्डर से मिटा दी जाएगी।</string>
+  <string name="clear">साफ़ करें</string>
+  <string name="close">बंद करें</string>
+  <string name="target_ssim">फ़ोटो के लिए लक्ष्य SSIM गुणवत्ता: %1$.2f</string>
+  <string name="timer_scheduled">निर्धारित: %1$s</string>
+  <string name="timer_countdown">उलटी गिनती: %1$d से. में प्रोसेसिंग शुरू होगी</string>
+  <string name="file_count">फ़ाइलें (इमेज और PDF): %1$d, चुनी गईं: %2$d</string>
+  <string name="only_jpeg">सिर्फ़ JPEG (%1$d)</string>
+  <string name="only_pdf">सिर्फ़ PDF (%1$d)</string>
+  <string name="archive_stats">आर्काइव: %1$d · कुल आकार: %2$s · Gmail से भेजे: %3$d</string>
+  <string name="archive_size">आकार: %1$s · फ़ोटो: %2$d</string>
+  <string name="archive_recipient">प्रति: %1$s</string>
+  <string name="gmail_opened_at">Gmail खुला: %1$s</string>
+  <string name="gmail_not_sent">Gmail पर नहीं भेजा</string>
+  <string name="recipient_not_specified">निर्दिष्ट नहीं</string>
+  <string name="choose_time">समय चुनें</string>
+  <string name="change_time">समय बदलें</string>
+  <string name="allow_lock_screen">लॉक स्क्रीन पर दिखाने दें</string>
+  <string name="request_missing_permissions">बाकी अनुमतियाँ माँगें</string>
+  <string name="email_subject_hint" formatted="false">ईमेल विषय ({date} = आर्काइव तारीख)</string>
+  <string name="error_title">गड़बड़ी</string>
+  <string name="countdown_title">स्वचालित प्रोसेसिंग</string>
+  <string name="countdown_starts_in">शुरू होने में</string>
+  <string name="countdown_seconds">सेकंड</string>
+  <string name="countdown_cancel">रन रद्द करें</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM प्रीसेट</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">आर्काइव के बाद कंप्रेस्ड फ़ाइलों का फ़ोल्डर मिटाएँ</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">सफल आर्काइव के बाद मूल फ़ोटो और PDF मिटाएँ</string>
+  <string name="ui_start_processing_by_timer" formatted="false">टाइमर से प्रोसेसिंग शुरू करें</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">स्थानीय समय पर एक बार का लॉन्च। समय होने पर 10 सेकंड की रद्द करने योग्य उलटी गिनती दिखेगी, फिर सभी फ़ाइलें प्रोसेस होकर ZIP बनेगा।</string>
+  <string name="ui_timer_not_assigned" formatted="false">टाइमर सेट नहीं</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">फ़ुल-स्क्रीन अनुमति होने पर उलटी गिनती लॉक स्क्रीन के ऊपर दिखती है और स्क्रीन जगाती है। Android या ऐप स्टोर इसे रोके तो सामान्य सूचना दिखेगी; उसका दिखना लॉक स्क्रीन सेटिंग पर भी निर्भर है।</string>
+  <string name="ui_theme" formatted="false">थीम</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">मेल से भेजें (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">प्राप्तकर्ता का ईमेल</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">आर्काइव के बाद Gmail खोलें</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">JPEG बटन .jpg/.jpeg फ़ाइलें चुनता है; अन्य इमेज अलग से या सभी फ़ाइलों के साथ चुनी जा सकती हैं।</string>
+  <string name="ui_delete_source_files" formatted="false">स्रोत फ़ाइलें मिटाएँ?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">आर्काइव बनने और जाँच के बाद मूल इमेज और PDF हमेशा के लिए मिटा दी जाएँगी।</string>
+  <string name="ui_continue" formatted="false">जारी रखें</string>
+  <string name="ui_send_to_gmail" formatted="false">Gmail पर भेजें</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">अभी खाली है। पहली प्रोसेसिंग के बाद प्रविष्टियाँ दिखेंगी।</string>
+  <string name="ui_clear_statistics" formatted="false">आँकड़े साफ़ करें?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">सभी प्रविष्टियाँ मिटेंगी। आर्काइव पर असर नहीं होगा।</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">रिज़ॉल्यूशन का स्वतः चयन</string>
+  <string name="ui_cleaning_paper_background" formatted="false">कागज़ की पृष्ठभूमि साफ़ हो रही है</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">PDF सत्र की सीमा पूरी। दस्तावेज़ पूरा करें या ड्राफ़्ट हटाएँ।</string>
+  <string name="ui_reset" formatted="false">रीसेट</string>
+  <string name="ui_diagnostics" formatted="false">जाँच</string>
+  <string name="ui_focus_manual" formatted="false">फ़ोकस: मैन्युअल ✕</string>
+  <string name="ui_camera_quality" formatted="false">कैमरा गुणवत्ता</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">फ़्रेम के अंदर दस्तावेज़ है। निचला दायाँ कोना केंद्र से आकार बदलता है; निचला निशान ऊँचाई बदलता है।</string>
+  <string name="ui_camera_permission_required" formatted="false">कैमरा अनुमति ज़रूरी है</string>
+  <string name="ui_delete_draft_pdf" formatted="false">PDF ड्राफ़्ट मिटाएँ?</string>
+  <string name="ui_delete_pages" formatted="false">पेज मिटाएँ</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF अभी सहेजा नहीं गया</string>
+  <string name="ui_save_and_exit" formatted="false">सहेजकर बाहर निकलें</string>
+  <string name="ui_delete_and_exit" formatted="false">मिटाकर बाहर निकलें</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">मौजूदा कई-पेज PDF पूरा होने तक सेटिंग लॉक हैं।</string>
+  <string name="ui_done" formatted="false">हो गया</string>
+  <string name="ui_caption_on_the_photo" formatted="false">फ़ोटो पर लेख</string>
+  <string name="ui_stamp_into_photo" formatted="false">फ़ोटो पर छापें</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">चालू होने पर लेख इमेज का हिस्सा बन जाता है और कंप्रेस या भेजने के बाद भी रहता है।</string>
+  <string name="ui_date_and_time" formatted="false">तारीख और समय</string>
+  <string name="ui_add_first_and_last_name" formatted="false">नाम और उपनाम जोड़ें</string>
+  <string name="ui_first_and_last_name" formatted="false">नाम और उपनाम</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">नाम डिवाइस पर रहता है; लेख चालू होने पर फ़ोटो में दिखेगा।</string>
+  <string name="ui_location" formatted="false">स्थान</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">ये सेटिंग इन-बिल्ट कैमरे की नई फ़ोटो पर लागू होती हैं।</string>
+  <string name="ui_image_resolution" formatted="false">इमेज रिज़ॉल्यूशन</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">मनचाहा आकार… (कोई भी अनुपात)</string>
+  <string name="ui_custom_size" formatted="false">मनचाहा आकार</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">फ़्रेम बीच से मनचाहे अनुपात में काटकर छोटा किया जाता है। फ़्रेम से ज़्यादा नहीं मिल सकता।</string>
+  <string name="ui_width" formatted="false">चौड़ाई</string>
+  <string name="ui_height" formatted="false">ऊँचाई</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">अनुपात (लंबी भुजा वही):</string>
+  <string name="ui_apply" formatted="false">लागू करें</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">स्वाइप: आगे-पीछे · दो बार टैप: ज़ूम</string>
+  <string name="ui_delete_the_photo" formatted="false">फ़ोटो मिटाएँ?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">फ़ाइल फ़ोल्डर से मिटा दी जाएगी।</string>
+  <string name="ui_copy" formatted="false">कॉपी करें</string>
+  <string name="ui_camera_diagnostics" formatted="false">कैमरा जाँच</string>
+  <string name="ui_page" formatted="false">पेज ◀</string>
+  <string name="ui_page_2" formatted="false">▶ पेज</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">फ़ाइलें देखने के लिए स्वाइप करें · ज़ूम के लिए दो बार टैप करें</string>
+  <string name="camera_mode_label">मोड: %1$s</string>
+  <string name="camera_mode_photo">फ़ोटो</string>
+  <string name="camera_mode_pdf_single">PDF · 1 पेज</string>
+  <string name="camera_mode_pdf_multi">PDF · कई पेज</string>
+  <string name="camera_scan_enabled">स्कैन: चालू</string>
+  <string name="camera_scan_disabled">स्कैन: बंद</string>
+  <string name="camera_profile_label">प्रोफ़ाइल: %1$s</string>
+  <string name="camera_profile_screen">स्क्रीन · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">स्क्रीन</string>
+  <string name="camera_profile_standard">मानक · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">मानक</string>
+  <string name="camera_profile_print">प्रिंट · 2400 px / 1.2 MB</string>
+  <string name="camera_profile_print_short">प्रिंट</string>
+  <string name="camera_format_label">फ़ॉर्मैट: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP लॉसी</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">%1$s के लिए इमेज डिकोड नहीं हो सकी</string>
+  <string name="camera_error_prepare_format">%1$s के लिए इमेज तैयार नहीं हो सकी</string>
+  <string name="diag_device">डिवाइस: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">कैमरे (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ भौतिक कैमरा %1$s (ID %2$s के अंदर)"</string>
+  <string name="diag_hidden_check">--- छिपे ID 2–9 की जाँच ---</string>
+  <string name="diag_hidden_id">छिपा ID %1$s</string>
+  <string name="diag_no_hidden_cameras">कोई छिपा कैमरा नहीं मिला।</string>
+  <string name="diag_no_data">डेटा नहीं</string>
+  <string name="diag_unavailable">%1$s: उपलब्ध नहीं (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">आगे का</string>
+  <string name="diag_facing_rear">पीछे का</string>
+  <string name="diag_facing_external">बाहरी</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">सक्रिय क्षेत्र: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">सेंसर दिशा: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">कैमरा गड़बड़ी (कोड %1$d)</string>
+  <string name="camera_error_open_camera">कैमरा नहीं खुला: %1$s</string>
+  <string name="camera_error_start_preview">प्रीव्यू शुरू नहीं हुआ: %1$s</string>
+  <string name="camera_error_configure_camera">कैमरा कॉन्फ़िगर नहीं हुआ। शायद यह लेंस और आकार समर्थित नहीं; दूसरा आकार चुनें।</string>
+  <string name="camera_error_create_session">कैमरा सत्र नहीं बना: %1$s</string>
+  <string name="camera_error_focus">फ़ोकस नहीं हुआ: %1$s</string>
+  <string name="camera_error_capture_code">फ़ोटो लेना विफल (कोड %1$d)</string>
+  <string name="camera_error_take_photo">फ़ोटो नहीं ली जा सकी: %1$s</string>
+  <string name="camera_error_read_frame">कैमरा फ़्रेम पढ़ा नहीं गया: %1$s</string>
+  <string name="camera_error_start_processing">फ़ोटो प्रोसेसिंग शुरू नहीं हुई: %1$s</string>
+  <string name="camera_error_process_document">दस्तावेज़ प्रोसेस नहीं हुआ: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · पृष्ठभूमि साफ़ नहीं हुई"</string>
+  <string name="camera_status_size_target_missed">"आकार का लक्ष्य पूरा नहीं · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">स्कैन के लिए मेमोरी कम · मूल फ़्रेम बिना काटे सहेजा</string>
+  <string name="camera_status_scan_failed">स्कैन विफल · मूल फ़्रेम बिना काटे सहेजा</string>
+  <string name="camera_error_memory_photo">फ़ोटो प्रोसेस करने के लिए मेमोरी कम है। फ़ाइल नहीं सहेजी गई।</string>
+  <string name="camera_pdf_decode_failed">PDF के लिए कैमरा इमेज डिकोड नहीं हुई</string>
+  <string name="camera_pdf_bitmap_failed">PDF पेज का बिटमैप तैयार नहीं हुआ</string>
+  <string name="camera_status_paper_cleaned">" · पृष्ठभूमि एकसमान की"</string>
+  <string name="camera_status_pdf_page">PDF पेज %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">फ़ोटो फ़ोल्डर नहीं खुला</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">फ़ोटो प्रोसेस नहीं हुई: %1$s</string>
+  <string name="camera_android_version_required">नया Android संस्करण ज़रूरी</string>
+  <string name="camera_pdf_page_count">दस्तावेज़ में पेज: %1$d</string>
+  <string name="camera_pdf_finalizing">PDF बन रहा है…</string>
+  <string name="camera_pdf_finish">PDF पूरा करें</string>
+  <string name="camera_hide_settings">कैमरा सेटिंग छिपाएँ</string>
+  <string name="camera_show_settings">कैमरा सेटिंग दिखाएँ</string>
+  <string name="camera_stamp_enabled">लेख: चालू</string>
+  <string name="camera_stamp_disabled">लेख: बंद</string>
+  <string name="camera_no_cameras">कोई कैमरा नहीं मिला</string>
+  <string name="camera_flash_enabled">फ़्लैश: चालू</string>
+  <string name="camera_flash_disabled">फ़्लैश: बंद</string>
+  <string name="camera_crop_label">, क्रॉप</string>
+  <string name="camera_photo_size">फ़ोटो: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">कैप्चर %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF पेज</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">स्वतः: %1$s · छोटा पाठ %2$s px</string>
+  <string name="camera_auto_profile_default">स्वतः: हरे फ़्रेम के पाठ का विश्लेषण · डिफ़ॉल्ट प्रोफ़ाइल: मानक</string>
+  <string name="camera_photo_folder_label">फ़ोटो फ़ोल्डर: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF फ़ोल्डर: %1$s</string>
+  <string name="camera_photo_folder_not_selected">फ़ोटो फ़ोल्डर नहीं चुना: Persistor सेटिंग खोलें</string>
+  <string name="camera_pdf_folder_not_selected">PDF फ़ोल्डर नहीं चुना: Persistor सेटिंग खोलें</string>
+  <string name="camera_saved_count">सहेजा: %1$s · कुल: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">दिशा लॉक चालू</string>
+  <string name="camera_orientation_lock_disabled">दिशा लॉक बंद</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">सभी %1$d अस्थायी पेज मिटेंगे। PDF नहीं बनेगा।</string>
+  <string name="camera_pdf_exit_message">दस्तावेज़ में %1$d पेज हैं। बाहर निकलने से पहले सहेजें या ड्राफ़्ट मिटाएँ।</string>
+  <string name="camera_caption_font_size">अक्षर आकार: %1$d sp</string>
+  <string name="camera_position_top_left">ऊपर बाएँ</string>
+  <string name="camera_position_top_center">ऊपर बीच</string>
+  <string name="camera_position_top_right">ऊपर दाएँ</string>
+  <string name="camera_position_center_left">बीच बाएँ</string>
+  <string name="camera_position_center">बीच</string>
+  <string name="camera_position_center_right">बीच दाएँ</string>
+  <string name="camera_position_bottom_left">नीचे बाएँ</string>
+  <string name="camera_position_bottom_center">नीचे बीच</string>
+  <string name="camera_position_bottom_right">नीचे दाएँ</string>
+  <string name="camera_lens_type_ultrawide">अल्ट्रा-वाइड</string>
+  <string name="camera_lens_type_main">मुख्य</string>
+  <string name="camera_lens_type_tele">टेलीफ़ोटो</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · लॉजिकल कैमरा"</string>
+  <string name="camera_on">चालू</string>
+  <string name="camera_off">बंद</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">हल्की</string>
+  <string name="theme_dark" formatted="false">गहरी</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Android 10+ और समर्थित HEVC कोडेक ज़रूरी है।</string>
+  <string name="format_hint_avif" formatted="false">Android 14+ और समर्थित AV1 कोडेक ज़रूरी है।</string>
+  <string name="format_hint_jpeg_xl" formatted="false">आउटपुट .jxl है; ऐप लाइब्रेरी इसे जाँचती है, पर गैलरी और पुराने व्यूअर शायद न खोलें।</string>
+  <string name="format_hint_ssim" formatted="false">रंगीन फ़ॉर्मैट में गुणवत्ता SSIM से चुनी जाती है; परिणाम कोडेक पर निर्भर है।</string>
+  <string name="timer_permission_status" formatted="false">सूचनाएँ: %1$s · सटीक अलार्म: %2$s · लॉक स्क्रीन विंडो: %3$s</string>
+  <string name="permission_allowed" formatted="false">अनुमति है</string>
+  <string name="permission_denied" formatted="false">अनुमति नहीं</string>
+  <string name="preview_pdf_page" formatted="false">पेज %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">पिछली फ़ाइल</string>
+  <string name="preview_next_file" formatted="false">अगली फ़ाइल</string>
+  <string name="preview_pdf_low_memory" formatted="false">इस पेज के प्रीव्यू के लिए मेमोरी कम है</string>
+  <string name="preview_pdf_open_failed" formatted="false">PDF नहीं खुला</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF पेज</string>
+  <string name="notification_processing_title" formatted="false">Persistor: प्रोसेसिंग</string>
+  <string name="notification_ready_title" formatted="false">तैयार: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, फ़ाइलें: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">प्रोसेसिंग गड़बड़ी</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · प्रोसेसिंग होने में</string>
+  <string name="notification_alarm_text" formatted="false">सभी फ़ाइलें प्रोसेस होंगी। टाइमर रोकने के लिए रद्द करें दबाएँ।</string>
+  <string name="camera_pdf_g4">PDF: श्वेत-श्याम G4</string>
+  <string name="camera_logs">कैमरा लॉग</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">श्वेत-श्याम: अधिकतम फ़्रेम %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF सेटिंग</string>
+  <string name="camera_bw_g4_label">श्वेत-श्याम दस्तावेज़ (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">मूल फ़ाइलें मिटाना चालू है: टाइमर आर्काइव की जाँच के बाद ही स्रोत मिटाएगा।</string>
+  <string name="timer_originals_disabled">मूल फ़ाइलें मिटाना बंद है; टाइमर लॉन्च के समय की सेटिंग लागू करेगा।</string>
+  <string name="subject_default">दस्तावेज़ {date}</string>
+  <string name="processing_copy_pdf">PDF कॉपी हो रहा है</string>
+  <string name="processing_compress">कंप्रेशन</string>
+  <string name="camera_pdf_page_limit">एक PDF में %1$d पेज की सीमा पूरी</string>
+  <string name="camera_pdf_size_limit">यह पेज 256 MB की PDF सत्र सीमा पार करेगा</string>
+  <string name="camera_pdf_page_added">पेज PDF में जुड़ा · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">पेज PDF में जुड़ा</string>
+  <string name="camera_pdf_memory_encoding">PDF पेज एन्कोड करने के लिए मेमोरी कम है।</string>
+  <string name="camera_pdf_save_failed">PDF सहेजा नहीं गया: %1$s</string>
+  <string name="camera_wait_page_processing">मौजूदा PDF पेज पूरा होने तक रुकें।</string>
+  <string name="camera_wait_capture_processing">मौजूदा कैप्चर सहेजे जाने तक रुकें।</string>
+  <string name="camera_pdf_build_memory">PDF बनाने के लिए मेमोरी कम है। पेज ड्राफ़्ट में सहेजे गए।</string>
+  <string name="archive_notification_unavailable">सूचना से आर्काइव अब नहीं भेजा जा सकता। ZIP फ़ोल्डर में देखें।</string>
+  <string name="timer_schedule_failed">प्रोसेसिंग निर्धारित नहीं हुई</string>
+  <string name="delete_file_failed">%1$s मिटाया नहीं गया</string>
+  <string name="stats_archive_name">आर्काइव: %1$s</string>
+  <string name="stats_file_count">फ़ाइलें: %1$d</string>
+  <string name="stats_size_change">पहले: %1$s → आर्काइव: %2$s</string>
+  <string name="stats_deleted_originals">मिटाई गई मूल फ़ाइलें: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ आर्काइव 17 MB से बड़ा है; Gmail इसे अस्वीकार कर सकता है।</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">शुरू हो रहा है…</string>
+  <string name="processing_scheduled_preparing">निर्धारित प्रोसेसिंग की तैयारी…</string>
+  <string name="processing_create_archive">आर्काइव बन रहा है…</string>
+  <string name="processing_verify_archive">आर्काइव की जाँच…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">प्रोसेस करने को कोई फ़ाइल नहीं।</string>
+  <string name="processing_folder_access_failed">आउटपुट या आर्काइव फ़ोल्डर में लिख नहीं सकते। सेटिंग में दोनों फ़ोल्डर फिर चुनें।</string>
+  <string name="processing_create_folder_failed">आउटपुट फ़ोल्डर नहीं बना।</string>
+  <string name="processing_create_file_failed">आउटपुट फ़ाइल नहीं बनी।</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: पहले से अनुकूल; बिना बदले कॉपी की।</string>
+  <string name="processing_warning_ssim">%1$s: लक्ष्य SSIM नहीं मिला; गुणवत्ता 95 ली गई।</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">आउटपुट फ़ोल्डर नहीं चुना गया।</string>
+  <string name="processing_archive_folder_missing">ZIP आर्काइव फ़ोल्डर नहीं चुना गया।</string>
+  <string name="processing_channel_progress">प्रोसेसिंग</string>
+  <string name="processing_channel_result">प्रोसेसिंग परिणाम</string>
+  <string name="timer_error_notifications">लॉक स्क्रीन उलटी गिनती के लिए Persistor सूचनाओं की अनुमति दें।</string>
+  <string name="timer_error_exact_alarm">प्रोसेसिंग निर्धारित करने के लिए सटीक अलार्म की अनुमति दें।</string>
+  <string name="timer_error_save_schedule">शेड्यूल सहेजा नहीं गया।</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">उलटी गिनती शुरू नहीं हुई। टाइमर अनुमतियाँ जाँचें।</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">प्रोसेसिंग पहले से चल रही है; निर्धारित रन रद्द हुआ।</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">अलार्म सेवा उपलब्ध नहीं।</string>
+  <string name="timer_channel_title">प्रोसेसिंग टाइमर</string>
+  <string name="timer_channel_description">स्वचालित फ़ाइल प्रोसेसिंग से पहले रद्द करने योग्य उलटी गिनती।</string>
+  <string name="timer_stopped_title">Persistor: टाइमर रुका</string>
+  <string name="camera_error_size_list_unavailable">कैमरे ने उपलब्ध आकार नहीं बताए।</string>
+  <string name="camera_error_jpeg_sizes_unavailable">कैमरे में कोई JPEG आकार नहीं।</string>
+  <string name="camera_error_preview_sizes_unavailable">कैमरे में कोई प्रीव्यू आकार नहीं।</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">अमान्य PDF कैप्चर मोड।</string>
+  <string name="camera_pdf_folder_open_failed">PDF फ़ोल्डर नहीं खुला।</string>
+  <string name="camera_pdf_create_failed">चुने फ़ोल्डर में PDF नहीं बना।</string>
+  <string name="camera_pdf_file_open_failed">PDF लिखने के लिए नहीं खुला।</string>
+  <string name="email_send_archive">आर्काइव भेजें</string>
+  <string name="camera_log_capture_started">कैप्चर शुरू</string>
+  <string name="camera_log_capture_metadata">मोड: %1$s · PDF शैली: %2$s · OpenCV लोड: %3$s · कैप्चर आकार: %4$s</string>
+  <string name="camera_log_focus_started">ऑटोफ़ोकस शुरू; कोण: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">कैमरा या कैप्चर सत्र उपलब्ध नहीं।</string>
+  <string name="camera_log_capture_failed">कैप्चर विफल, कोड: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader ने फ़्रेम नहीं लौटाया।</string>
+  <string name="camera_log_read_frame_failed">फ़्रेम पढ़ा नहीं गया: %1$s</string>
+  <string name="camera_log_frame_received">फ़्रेम मिला: %1$d बाइट</string>
+  <string name="camera_log_processing_start_failed">प्रोसेसिंग शुरू नहीं हुई: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">PDF पेज बिटमैप की तैयारी शुरू।</string>
+  <string name="camera_log_pdf_bitmap_ready">PDF पेज बिटमैप तैयार: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">कैप्चर चरण %1$d ms में पूरा।</string>
+  <string name="camera_log_photo_processing_started">फ़ोटो प्रोसेसिंग शुरू।</string>
+  <string name="camera_log_photo_saved">फ़ोटो सहेजी: %1$d बाइट; प्रोसेसिंग %2$d ms।</string>
+  <string name="camera_log_memory_error">मेमोरी कम: %1$s</string>
+  <string name="camera_log_processing_error">प्रोसेसिंग गड़बड़ी: %1$s</string>
+  <string name="camera_log_photo_folder_missing">फ़ोटो फ़ोल्डर नहीं चुना गया।</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">फ़ाइल %1$s लिखने के लिए नहीं खुली।</string>
+  <string name="camera_log_pdf_page_encoding_started">PDF पेज एन्कोडिंग शुरू (%1$s)।</string>
+  <string name="camera_log_pdf_page_encoded">PDF पेज एन्कोड: %1$d बाइट, %2$d ms।</string>
+  <string name="camera_log_single_pdf_assembly_started">एक-पेज PDF बनना शुरू।</string>
+  <string name="camera_log_pdf_saved">PDF सहेजा: %1$s, %2$d बाइट; बनाने और सहेजने में %3$d ms।</string>
+  <string name="camera_log_pdf_page_added">कई-पेज PDF में पेज जुड़ा: %1$d।</string>
+  <string name="camera_log_pdf_memory_encoding">PDF एन्कोड करने के लिए मेमोरी कम।</string>
+  <string name="camera_log_pdf_page_save_failed">PDF पेज सहेजा नहीं गया: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF ड्राफ़्ट हटाया; पेज: %1$d।</string>
+  <string name="camera_log_multipage_assembly_started">कई-पेज PDF बनना शुरू; पेज: %1$d।</string>
+  <string name="camera_log_multipage_pdf_saved">कई-पेज PDF सहेजा: %1$s, %2$d बाइट, %3$d ms।</string>
+  <string name="camera_log_pdf_memory_assembly">कई-पेज PDF बनाने के लिए मेमोरी कम।</string>
+  <string name="camera_log_multipage_pdf_save_failed">कई-पेज PDF सहेजा नहीं गया: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">श्वेत-श्याम PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">चुनी फ़ाइल नहीं खुली</string>
+  <string name="x_copy_all">सभी कॉपी करें</string>
+  <string name="x_clear_all">सभी साफ़ करें</string>
+  <string name="x_zip_dir">आर्काइव में अनपेक्षित फ़ोल्डर: %1$s</string>
+  <string name="x_zip_extra">अनपेक्षित या अज्ञात फ़ाइल %1$s</string>
+  <string name="x_zip_dup">दोहरी फ़ाइल %1$s</string>
+  <string name="x_zip_size">%1$s का आकार: अपेक्षित %2$s, मिला %3$s</string>
+  <string name="x_zip_header">%1$s का ZIP हेडर आकार मेल नहीं खाता</string>
+  <string name="x_zip_crc">%1$s का CRC मेल नहीं खाता</string>
+  <string name="x_zip_read">ZIP/CRC पढ़ने में गड़बड़ी: %1$s</string>
+  <string name="x_zip_missing">आर्काइव में नहीं: %1$s</string>
+  <string name="x_pick_pdf_folder">PDF सहेजने के लिए फ़ोल्डर चुनें।</string>
+  <string name="x_bw_auto">श्वेत-श्याम के लिए स्वतः रिज़ॉल्यूशन</string>
+  <string name="x_resolution">रिज़ॉल्यूशन: %1$s · %2$s px</string>
+  <string name="x_hide">छिपाएँ</string>
+  <string name="x_no_cameras">कोई कैमरा नहीं</string>
+  <string name="x_bw_auto_line">श्वेत-श्याम PDF: स्वतः · %1$s · %2$s px</string>
+  <string name="x_bw_line">श्वेत-श्याम PDF: %1$s · %2$s px</string>
+  <string name="x_stay">रुकें</string>
+  <string name="x_bw_desc">OpenCV-Otsu, लंबी भुजा पर स्वतः/मैन्युअल 1200–2400 px; 1-बिट CCITT G4 पेज।</string>
+  <string name="x_matrix">लॉक स्क्रीन पर Matrix लॉग</string>
+  <string name="x_matrix_hint">फ़ोन लॉक हो तो उलटी गिनती के बाद प्रोसेसिंग लॉग दिखता है। पूरा होने पर लॉक स्क्रीन लौटती है।</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF बिना बदले आर्काइव होते हैं।</string>
+  <string name="x_pdf_empty">PDF में कोई पेज नहीं</string>
+  <string name="x_pdf_decode">PDF के लिए फ़ोटो डिकोड नहीं हुई</string>
+  <string name="x_pdf_codec">कोडेक ने मान्य JPEG नहीं लौटाया</string>
+  <string name="x_pdf_page_jpeg">Android JPEG PDF पेज कंप्रेस नहीं कर सका</string>
+  <string name="x_pdf_ssim_range">लक्ष्य SSIM 0.90–0.99 होना चाहिए</string>
+  <string name="x_pdf_tmp">अस्थायी PDF फ़ोल्डर नहीं बना</string>
+  <string name="x_pdf_open">PDF %1$s नहीं खुला</string>
+  <string name="x_pdf_pages">PDF में %1$s पेज; अधिकतम %2$s समर्थित</string>
+  <string name="x_pdf_check">JPEG पेज की जाँच नहीं हुई</string>
+  <string name="x_pdf_bad_size">अमान्य PDF पेज आकार</string>
+  <string name="x_read_photo">फ़ोटो पढ़ी नहीं गई</string>
+  <string name="x_stamp_decode">लेख के लिए फ़ोटो डिकोड नहीं हुई</string>
+  <string name="x_stamp_prepare">लेख के लिए फ़ोटो तैयार नहीं हुई</string>
+  <string name="x_stamp_save">लेख वाली फ़ोटो सहेजी नहीं गई</string>
+  <string name="x_form_fail">इमेज फ़ाइल नहीं बनी</string>
+  <string name="x_bitmap_fail">बिटमैप तैयार नहीं हुआ</string>
+  <string name="x_create_file_named">फ़ाइल %1$s नहीं बनी</string>
+  <string name="x_timer_log">प्रोसेसिंग टाइमर लॉग</string>
+  <string name="x_alarm_hint">उलटी गिनती के बाद प्रोसेसिंग शुरू होगी। रोकने के लिए रद्द करें दबाएँ। फ़ुल स्क्रीन न हो तो सूचना खोलें।</string>
+  <string name="x_wait_log">प्रोसेसिंग लॉग का इंतज़ार...</string>
+  <string name="x_matrix_closed">पूरा होने पर Matrix स्क्रीन बंद हुई</string>
+  <string name="x_fgs_start">फ़ोरग्राउंड सेवा शुरू हो रही है</string>
+  <string name="x_fgs_log_fail">सेवा लॉग नहीं बना</string>
+  <string name="x_prepare_fail">प्रोसेसिंग तैयार नहीं हुई: %1$s</string>
+  <string name="x_error">गड़बड़ी: %1$s</string>
+  <string name="x_no_supported">चुने फ़ोल्डरों में कोई समर्थित फ़ाइल नहीं</string>
+  <string name="x_of">%1$s · %3$s में से %2$s</string>
+  <string name="x_run_start">प्रोसेसिंग शुरू: फ़ाइलें=%1$s</string>
+  <string name="x_stage">चरण: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">पूरा: ZIP=%1$s, आकार=%2$s बाइट, फ़ाइलें=%3$s, समय=%4$sms</string>
+  <string name="x_run_err">प्रोसेसिंग विफल: %1$s; समय=%2$sms</string>
+  <string name="x_run_cancel">प्रोसेसिंग रद्द; समय=%1$sms</string>
+  <string name="x_settings_log">सेटिंग: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">परिणाम फ़ोल्डर बना: %1$s</string>
+  <string name="x_pdf_log">PDF बिना बदले कॉपी: %1$s → %2$s, आकार=%3$s बाइट</string>
+  <string name="x_img_log">Processor: इमेज %1$s एन्कोड, आकार=%2$s बाइट, फ़ॉर्मैट=%3$s, समय=%4$sms</string>
+  <string name="x_write_in">फ़ोल्डर %2$s में %1$s नहीं बना</string>
+  <string name="x_write">%1$s लिखा नहीं गया</string>
+  <string name="x_zip_create">आर्काइव %1$s नहीं बना</string>
+  <string name="x_zip_write">आर्काइव %1$s लिखा नहीं गया</string>
+  <string name="x_zip_input">आर्काइव के लिए %1$s पढ़ा नहीं गया</string>
+  <string name="x_zip_made">ZIP बना: %1$s, आकार=%2$s बाइट, समय=%3$sms</string>
+  <string name="x_zip_check_open">जाँच के लिए आर्काइव नहीं खुला</string>
+  <string name="x_zip_bad">ZIP जाँच विफल: %1$s</string>
+  <string name="x_zip_bad_long">आर्काइव जाँच विफल: %1$s। मूल फ़ाइलें सुरक्षित हैं; कंप्रेस्ड फ़ाइलें %2$s में हैं।</string>
+  <string name="x_zip_ok">ZIP/CRC %1$sms में सत्यापित</string>
+  <string name="x_cleanup">सफ़ाई पूरी: परिणाम फ़ोल्डर मिटा=%1$s, मूल मिटीं=%2$s</string>
+  <string name="x_open">%1$s नहीं खुला</string>
+  <string name="x_empty">%1$s खाली है</string>
+  <string name="x_read">%1$s पढ़ा नहीं गया</string>
+  <string name="x_mem_untouched">मेमोरी कम है। मूल फ़ाइलें सुरक्षित हैं।</string>
+  <string name="x_err_untouched">गड़बड़ी: %1$s। मूल फ़ाइलें सुरक्षित हैं।</string>
+  <string name="x_service_fail">प्रोसेसिंग शुरू नहीं हुई: %1$s। Persistor खोलकर फ़ोल्डर जाँचें।</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"दिशा: "</string>
+  <string name="x_hw">"HW स्तर: "</string>
+  <string name="x_caps">"क्षमताएँ: "</string>
+  <string name="x_focal">"फ़ोकल लंबाई, mm: "</string>
+  <string name="x_sensor" formatted="false">सेंसर, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (समतुल्य ≈%.0f mm)"</string>
+  <string name="x_flash">"फ़्लैश: "</string>
+  <string name="x_jpeg_big">"सबसे बड़े JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, अधिकतम रिज़ॉल्यूशन मोड: "</string>
+  <string name="x_no">कोई नहीं</string>
+  <string name="x_nr">"शोर में कमी: "</string>
+  <string name="x_edge">"किनारा तीक्ष्णता: "</string>
+  <string name="x_aber">"वर्ण विपथन: "</string>
+  <string name="x_af">"ऑटोफ़ोकस: "</string>
+  <string name="x_ois">"स्थिरीकरण (OIS): "</string>
+  <string name="cat_folders">फ़ोल्डर</string>
+  <string name="cat_compression">कंप्रेशन</string>
+  <string name="cat_timer">टाइमर</string>
+  <string name="cat_mail">मेल</string>
+  <string name="cat_appearance">रंग-रूप</string>
+  <string name="cat_mode">मोड और फ़ॉर्मैट</string>
+  <string name="cat_scan">दस्तावेज़ स्कैनिंग</string>
+  <string name="cat_camera">लेंस और लेख</string>
+  <string name="cat_pdf_draft">PDF ड्राफ़्ट</string>
+  <string name="cat_info">रिज़ॉल्यूशन और जानकारी</string>
+  <string name="camera_settings_title">कैमरा सेटिंग</string>
+  <string name="search_settings">सेटिंग में खोजें</string>
+  <string name="select_files">चयन</string>
+  <string name="photo_count">फ़ोटो: %1$s</string>
+  <string name="about_title">ऐप के बारे में</string>
+  <string name="about_text">Persistor मौके पर दस्तावेज़ स्कैन करने का ऐप है। यह उन्नत तकनीक से तस्वीरें लेता और सुधारता है, आर्काइव बनाता है और उसे ईमेल से भेजने देता है।</string>
+  <string name="about_developer">डेवलपर: Oleg Spivakov (Spealberg1969), कीव, यूक्रेन, 2026।</string>
+  <string name="about_site">वेबसाइट:</string>
+  <string name="about_email">ई-मेल:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

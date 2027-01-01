@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Işleme žurnallary</string>
+  <string name="log_save_all">Hemmesini saklamak</string>
+  <string name="log_empty">Häzirlikçe žurnal ýok.</string>
+  <string name="log_save">Saklamak</string>
+  <string name="log_clear_title">Ähli žurnallar arassalansynmy?</string>
+  <string name="log_clear_confirmation">%1$s žurnal faýly pozular.</string>
+  <string name="log_saved">Žurnal saklandy</string>
+  <string name="log_save_failed">Žurnal saklanmady: %1$s</string>
+  <string name="log_copied">Göçürildi</string>
+  <string name="log_clear_failed">Žurnallar arassalanmady: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">%1$s žurnal faýlyny döredip bolmady</string>
+  <string name="log_latest_missing">Matrix ekranynyň netijesi üçin %1$s žurnaly ýok</string>
+  <string name="log_delete_failed">%1$s žurnal faýlyny pozup bolmady</string>
+  <string name="log_directory_failed">%1$s žurnal bukjasyny döredip bolmady</string>
+  <string name="choose_language">Dili saýlaň</string>
+  <string name="language_setting">Dil</string>
+  <string name="settings">Sazlamalar</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Statistika</string>
+  <string name="source_folders">Çeşme bukjalary</string>
+  <string name="remove">Aýyrmak</string>
+  <string name="add_folder">+ Bukja goşmak</string>
+  <string name="capture_folders">Surata düşürme bukjalary</string>
+  <string name="camera_photo_folder">Kamera suratlary (JPEG we beýleki formatlar)</string>
+  <string name="camera_pdf_folder">Kameranyň PDF suratlary</string>
+  <string name="camera_folders_hint">Bu bukjalar görmek we işlemek sanawyna awtomatik goşulýar.</string>
+  <string name="compressed_folder">Gysylan faýllar (içinde senesi bolan bukja döredilýär)</string>
+  <string name="zip_folder">ZIP bukjasy</string>
+  <string name="image_format">Surat formaty</string>
+  <string name="no_files">Faýl ýok. Bukja saýlamak üçin Sazlamalary açyň.</string>
+  <string name="process_background">Işleme fonda gidýärkä programmany kiçeldip bilersiňiz</string>
+  <string name="select_all">Hemmesini saýlamak</string>
+  <string name="deselect_all">Saýlawy aýyrmak</string>
+  <string name="process_selected">Işlemek (%1$d)</string>
+  <string name="choose_folder">Saýlamak</string>
+  <string name="not_selected">Saýlanmadyk</string>
+  <string name="back">← Yza</string>
+  <string name="cancel">Ýatyrmak</string>
+  <string name="delete">Pozmak</string>
+  <string name="delete_file_title">Faýl pozulsynmy?</string>
+  <string name="delete_file_message">%1$s bukjadan pozular.</string>
+  <string name="clear">Arassalamak</string>
+  <string name="close">Ýapmak</string>
+  <string name="target_ssim">Suratlar üçin maksat SSIM hili: %1$.2f</string>
+  <string name="timer_scheduled">Meýilleşdirildi: %1$s</string>
+  <string name="timer_countdown">Tersine sanaw: işleme %1$d sek soň başlar</string>
+  <string name="file_count">Faýllar (surat we PDF): %1$d, saýlanan: %2$d</string>
+  <string name="only_jpeg">Diňe JPEG (%1$d)</string>
+  <string name="only_pdf">Diňe PDF (%1$d)</string>
+  <string name="archive_stats">Arhiwler: %1$d · umumy ölçeg: %2$s · Gmail bilen iberilen: %3$d</string>
+  <string name="archive_size">Ölçegi: %1$s · surat: %2$d</string>
+  <string name="archive_recipient">Kime: %1$s</string>
+  <string name="gmail_opened_at">Gmail açyldy: %1$s</string>
+  <string name="gmail_not_sent">Gmail-e iberilmedik</string>
+  <string name="recipient_not_specified">Görkezilmedik</string>
+  <string name="choose_time">Wagt saýlamak</string>
+  <string name="change_time">Wagty üýtgetmek</string>
+  <string name="allow_lock_screen">Gulp ekranynda görkezmäge rugsat bermek</string>
+  <string name="request_missing_permissions">Ýetmeýän rugsatlary soramak</string>
+  <string name="email_subject_hint" formatted="false">Hatyň temasy ({date} = arhiwiň senesi)</string>
+  <string name="error_title">Ýalňyşlyk</string>
+  <string name="countdown_title">Awtomatik işleme</string>
+  <string name="countdown_starts_in">Başlamagyna</string>
+  <string name="countdown_seconds">sekunt</string>
+  <string name="countdown_cancel">Işe girizmegi ýatyrmak</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM taýýar bahalary</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Arhiwlemekden soň gysylan faýllaryň bukjasyny pozmak</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Üstünlikli arhiwlemekden soň asyl suratlary we PDF-leri pozmak</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Işlemäni taýmer bilen başlamak</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Ýerli wagt boýunça bir gezeklik işe girizme. Wagty gelende ýatyryp bolýan 10 sekuntlyk sanaw çykýar, soň ähli faýllar işlenip, ZIP döredilýär.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Taýmer goýulmadyk</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Doly ekran rugsady bilen sanaw gulp ekranynyň üstünde görünýär we ekrany oýarýar. Android ýa-da dükan muny gadagan etse, adaty duýduryş çykýar; onuň görünmegi gulp ekranynyň sazlamalaryna-da bagly.</string>
+  <string name="ui_theme" formatted="false">Tema</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Poçta bilen ibermek (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Alyjynyň email salgysy</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Arhiwlemekden soň Gmail açmak</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">JPEG düwmesi .jpg/.jpeg faýllaryny saýlaýar; beýleki suratlary aýratyn ýa-da ähli faýllar bilen belläp bolýar.</string>
+  <string name="ui_delete_source_files" formatted="false">Çeşme faýllary pozulsynmy?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Arhiw döredilip barlanandan soň asyl suratlar we PDF-ler hemişelik pozular.</string>
+  <string name="ui_continue" formatted="false">Dowam etmek</string>
+  <string name="ui_send_to_gmail" formatted="false">Gmail-e ibermek</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Häzirlikçe boş. Ýazgylar ilkinji işlemeden soň peýda bolar.</string>
+  <string name="ui_clear_statistics" formatted="false">Statistika arassalansynmy?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Ähli ýazgylar pozular. Arhiwleriň özüne degilmeýär.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Aýdyňlygy awtomatik saýlamak</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Kagyzyň fony arassalanýar</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">PDF sessiýasynyň çägine ýetildi. Resminamany tamamlaň ýa-da garalamany taşlaň.</string>
+  <string name="ui_reset" formatted="false">Dikeltmek</string>
+  <string name="ui_diagnostics" formatted="false">Anyklaýyş</string>
+  <string name="ui_focus_manual" formatted="false">Fokus: el bilen ✕</string>
+  <string name="ui_camera_quality" formatted="false">Kamera hili</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Çarçuwanyň içi resminama. Aşaky sag burç merkezden ulaldyp-kiçeldýär; aşaky bellik beýikligi üýtgedýär.</string>
+  <string name="ui_camera_permission_required" formatted="false">Kamera rugsady gerek</string>
+  <string name="ui_delete_draft_pdf" formatted="false">PDF garalamasy pozulsynmy?</string>
+  <string name="ui_delete_pages" formatted="false">Sahypalary pozmak</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF entek saklanmadyk</string>
+  <string name="ui_save_and_exit" formatted="false">Saklap çykmak</string>
+  <string name="ui_delete_and_exit" formatted="false">Pozup çykmak</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Köp sahypaly PDF tamamlanýança sazlamalar gulply.</string>
+  <string name="ui_done" formatted="false">Taýýar</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Suratdaky ýazgy</string>
+  <string name="ui_stamp_into_photo" formatted="false">Surata basmak</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Açyk bolsa tekst suratyň bir bölegine öwrülýär we gysylandan ýa-da iberilenden soň hem galýar.</string>
+  <string name="ui_date_and_time" formatted="false">Sene we wagt</string>
+  <string name="ui_add_first_and_last_name" formatted="false">At we familiýa goşmak</string>
+  <string name="ui_first_and_last_name" formatted="false">At we familiýa</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">At enjamda saklanýar; ýazgy açyk bolsa suratlarda görünýär.</string>
+  <string name="ui_location" formatted="false">Ýerleşişi</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Bu sazlamalar içki kameranyň täze suratlaryna degişli.</string>
+  <string name="ui_image_resolution" formatted="false">Suratyň aýdyňlygy</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Öz ölçegiň… (islendik gatnaşyk)</string>
+  <string name="ui_custom_size" formatted="false">Öz ölçegiň</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Kadr ortadan gerekli gatnaşykda kesilip kiçeldilýär. Kadrdakydan köp alyp bolmaýar.</string>
+  <string name="ui_width" formatted="false">Ini</string>
+  <string name="ui_height" formatted="false">Beýikligi</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Gatnaşyklar (uzyn tarapy saklanýar):</string>
+  <string name="ui_apply" formatted="false">Ulanmak</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Süýşürmek: geçmek · iki gezek degmek: ulaltmak</string>
+  <string name="ui_delete_the_photo" formatted="false">Surat pozulsynmy?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Faýl bukjadan pozular.</string>
+  <string name="ui_copy" formatted="false">Göçürmek</string>
+  <string name="ui_camera_diagnostics" formatted="false">Kamera anyklaýşy</string>
+  <string name="ui_page" formatted="false">Sahypa ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Sahypa</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Faýllary geçmek üçin süýşüriň · ulaltmak üçin iki gezek degiň</string>
+  <string name="camera_mode_label">Režim: %1$s</string>
+  <string name="camera_mode_photo">Surat</string>
+  <string name="camera_mode_pdf_single">PDF · 1 sahypa</string>
+  <string name="camera_mode_pdf_multi">PDF · köp sahypa</string>
+  <string name="camera_scan_enabled">Skan: açyk</string>
+  <string name="camera_scan_disabled">Skan: ýapyk</string>
+  <string name="camera_profile_label">Profil: %1$s</string>
+  <string name="camera_profile_screen">Ekran · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Ekran</string>
+  <string name="camera_profile_standard">Adaty · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Adaty</string>
+  <string name="camera_profile_print">Çap · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Çap</string>
+  <string name="camera_format_label">Format: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">Ýitgili WebP</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">%1$s üçin suraty dekodirläp bolmady</string>
+  <string name="camera_error_prepare_format">%1$s üçin suraty taýýarlap bolmady</string>
+  <string name="diag_device">Enjam: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Kameralar (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ fiziki kamera %1$s (ID %2$s içinde)"</string>
+  <string name="diag_hidden_check">--- Gizlin ID 2–9 barlanýar ---</string>
+  <string name="diag_hidden_id">GIZLIN ID %1$s</string>
+  <string name="diag_no_hidden_cameras">Gizlin kamera tapylmady.</string>
+  <string name="diag_no_data">maglumat ýok</string>
+  <string name="diag_unavailable">%1$s: elýeterli däl (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">öň</string>
+  <string name="diag_facing_rear">arka</string>
+  <string name="diag_facing_external">daşarky</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Işjeň meýdan: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Sensoryň ugry: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Kamera ýalňyşlygy (kod %1$d)</string>
+  <string name="camera_error_open_camera">Kamerany açyp bolmady: %1$s</string>
+  <string name="camera_error_start_preview">Deslapky görnüşi başlap bolmady: %1$s</string>
+  <string name="camera_error_configure_camera">Kamerany sazlap bolmady. Bu obýektiw we ölçeg goldanylman biler; başga ölçeg saýlaň.</string>
+  <string name="camera_error_create_session">Kamera sessiýasyny döredip bolmady: %1$s</string>
+  <string name="camera_error_focus">Fokuslap bolmady: %1$s</string>
+  <string name="camera_error_capture_code">Surata düşürmek başartmady (kod %1$d)</string>
+  <string name="camera_error_take_photo">Surat alyp bolmady: %1$s</string>
+  <string name="camera_error_read_frame">Kamera kadryny okap bolmady: %1$s</string>
+  <string name="camera_error_start_processing">Suraty işlemäni başlap bolmady: %1$s</string>
+  <string name="camera_error_process_document">Resminamany işläp bolmady: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · fon arassalanmady"</string>
+  <string name="camera_status_size_target_missed">"maksat ölçege ýetilmedi · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Skan üçin ýat ýetmedi · asyl kadr kesilmän saklandy</string>
+  <string name="camera_status_scan_failed">Skan başartmady · asyl kadr kesilmän saklandy</string>
+  <string name="camera_error_memory_photo">Suraty işlemäge ýat ýetmedi. Faýl saklanmady.</string>
+  <string name="camera_pdf_decode_failed">Kamera suratyny PDF üçin dekodirläp bolmady</string>
+  <string name="camera_pdf_bitmap_failed">PDF sahypasynyň bitmapyny taýýarlap bolmady</string>
+  <string name="camera_status_paper_cleaned">" · fon tekizlendi"</string>
+  <string name="camera_status_pdf_page">PDF sahypasy %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Surat bukjasyny açyp bolmady</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Suraty işläp bolmady: %1$s</string>
+  <string name="camera_android_version_required">has täze Android wersiýasy gerek</string>
+  <string name="camera_pdf_page_count">Resminamadaky sahypa: %1$d</string>
+  <string name="camera_pdf_finalizing">PDF döredilýär…</string>
+  <string name="camera_pdf_finish">PDF tamamlamak</string>
+  <string name="camera_hide_settings">Kamera sazlamalaryny gizlemek</string>
+  <string name="camera_show_settings">Kamera sazlamalaryny görkezmek</string>
+  <string name="camera_stamp_enabled">Ýazgy: açyk</string>
+  <string name="camera_stamp_disabled">Ýazgy: ýapyk</string>
+  <string name="camera_no_cameras">Kamera tapylmady</string>
+  <string name="camera_flash_enabled">Ýalpyldy: açyk</string>
+  <string name="camera_flash_disabled">Ýalpyldy: ýapyk</string>
+  <string name="camera_crop_label">, kesmek</string>
+  <string name="camera_photo_size">Surat: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Kadr %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF sahypasy</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Awto: %1$s · ownuk tekst %2$s px</string>
+  <string name="camera_auto_profile_default">Awto: ýaşyl çarçuwadaky tekst seljerilýär · deslapky profil: Adaty</string>
+  <string name="camera_photo_folder_label">Surat bukjasy: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF bukjasy: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Surat bukjasy saýlanmadyk: Persistor sazlamalaryny açyň</string>
+  <string name="camera_pdf_folder_not_selected">PDF bukjasy saýlanmadyk: Persistor sazlamalaryny açyň</string>
+  <string name="camera_saved_count">Saklandy: %1$s · jemi: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Ugur gulpy açyk</string>
+  <string name="camera_orientation_lock_disabled">Ugur gulpy ýapyk</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Ähli wagtlaýyn sahypalar (%1$d) pozular. PDF döredilmez.</string>
+  <string name="camera_pdf_exit_message">Resminamada %1$d sahypa bar. Çykmazdan öň saklaň ýa-da garalamany pozuň.</string>
+  <string name="camera_caption_font_size">Şrift ölçegi: %1$d sp</string>
+  <string name="camera_position_top_left">Ýokary çep</string>
+  <string name="camera_position_top_center">Ýokary orta</string>
+  <string name="camera_position_top_right">Ýokary sag</string>
+  <string name="camera_position_center_left">Orta çep</string>
+  <string name="camera_position_center">Merkez</string>
+  <string name="camera_position_center_right">Orta sag</string>
+  <string name="camera_position_bottom_left">Aşaky çep</string>
+  <string name="camera_position_bottom_center">Aşaky orta</string>
+  <string name="camera_position_bottom_right">Aşaky sag</string>
+  <string name="camera_lens_type_ultrawide">örän giň</string>
+  <string name="camera_lens_type_main">esasy</string>
+  <string name="camera_lens_type_tele">telefoto</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · logiki kamera"</string>
+  <string name="camera_on">AÇYK</string>
+  <string name="camera_off">ÝAPYK</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Açyk</string>
+  <string name="theme_dark" formatted="false">Garaňky</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Android 10+ we goldanylýan HEVC kodek gerek.</string>
+  <string name="format_hint_avif" formatted="false">Android 14+ we goldanylýan AV1 kodek gerek.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Netije .jxl bolýar; programmanyň kitaphanasy ony barlaýar, ýöne galereýalar we köne programmalar açyp bilmezligi mümkin.</string>
+  <string name="format_hint_ssim" formatted="false">Reňkli formatlarda hil SSIM boýunça saýlanýar; netije kodege bagly.</string>
+  <string name="timer_permission_status" formatted="false">Duýduryşlar: %1$s · takyk oýaryjy: %2$s · gulp ekrany penjiresi: %3$s</string>
+  <string name="permission_allowed" formatted="false">rugsat berlen</string>
+  <string name="permission_denied" formatted="false">rugsat berilmedik</string>
+  <string name="preview_pdf_page" formatted="false">Sahypa %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Öňki faýl</string>
+  <string name="preview_next_file" formatted="false">Indiki faýl</string>
+  <string name="preview_pdf_low_memory" formatted="false">Sahypany görkezmäge ýat ýetmeýär</string>
+  <string name="preview_pdf_open_failed" formatted="false">PDF açyp bolmady</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF sahypasy</string>
+  <string name="notification_processing_title" formatted="false">Persistor: işlenýär</string>
+  <string name="notification_ready_title" formatted="false">Taýýar: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, faýl: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Işleme ýalňyşlygy</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · işlemä çenli</string>
+  <string name="notification_alarm_text" formatted="false">Ähli faýllar işlener. Taýmeri duruzmak üçin Ýatyrmak düwmesine basyň.</string>
+  <string name="camera_pdf_g4">PDF: A/G G4</string>
+  <string name="camera_logs">Kamera žurnallary</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">A/G: iň uly kadr %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF sazlamalary</string>
+  <string name="camera_bw_g4_label">Ak-gara resminama (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Asyl faýllary pozmak açyk: taýmer olary diňe arhiw barlanandan soň pozýar.</string>
+  <string name="timer_originals_disabled">Asyl faýllary pozmak ýapyk; taýmer işe girizilen pursatdaky sazlamany ulanýar.</string>
+  <string name="subject_default">Resminamalar {date}</string>
+  <string name="processing_copy_pdf">PDF göçürilýär</string>
+  <string name="processing_compress">Gysmak</string>
+  <string name="camera_pdf_page_limit">Bir PDF-de %1$d sahypa çägine ýetildi</string>
+  <string name="camera_pdf_size_limit">Bu sahypa PDF-iň 256 MB çäginden geçer</string>
+  <string name="camera_pdf_page_added">Sahypa PDF-e goşuldy · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Sahypa PDF-e goşuldy</string>
+  <string name="camera_pdf_memory_encoding">PDF sahypasyny kodlamaga ýat ýetmedi.</string>
+  <string name="camera_pdf_save_failed">PDF saklanmady: %1$s</string>
+  <string name="camera_wait_page_processing">PDF sahypasynyň işlenmegine garaşyň.</string>
+  <string name="camera_wait_capture_processing">Häzirki kadryň saklanmagyna garaşyň.</string>
+  <string name="camera_pdf_build_memory">PDF üçin ýat ýetmedi. Sahypalar garalama saklandy.</string>
+  <string name="archive_notification_unavailable">Arhiwi indi duýduryşdan iberip bolmaýar. Ony ZIP bukjasyndan tapyň.</string>
+  <string name="timer_schedule_failed">Işlemäni meýilleşdirip bolmady</string>
+  <string name="delete_file_failed">%1$s pozulmady</string>
+  <string name="stats_archive_name">Arhiw: %1$s</string>
+  <string name="stats_file_count">Faýllar: %1$d</string>
+  <string name="stats_size_change">Öň: %1$s → arhiw: %2$s</string>
+  <string name="stats_deleted_originals">Pozulan asyl faýllar: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Arhiw 17 MB-dan uly; Gmail ret edip biler.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Başlanýar…</string>
+  <string name="processing_scheduled_preparing">Meýilleşdirilen işleme taýýarlanýar…</string>
+  <string name="processing_create_archive">Arhiw döredilýär…</string>
+  <string name="processing_verify_archive">Arhiw barlanýar…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Işlemäge faýl ýok.</string>
+  <string name="processing_folder_access_failed">Netije ýa-da arhiw bukjasyna ýazyp bolmaýar. Ikisini hem Sazlamalarda täzeden saýlaň.</string>
+  <string name="processing_create_folder_failed">Netije bukjasyny döredip bolmady.</string>
+  <string name="processing_create_file_failed">Netije faýlyny döredip bolmady.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: eýýäm amatly, üýtgedilmän göçürildi.</string>
+  <string name="processing_warning_ssim">%1$s: maksat SSIM-e ýetilmedi, 95 hil ulanyldy.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Netije bukjasy saýlanmadyk.</string>
+  <string name="processing_archive_folder_missing">ZIP arhiw bukjasy saýlanmadyk.</string>
+  <string name="processing_channel_progress">Işlenýär</string>
+  <string name="processing_channel_result">Işlemäniň netijesi</string>
+  <string name="timer_error_notifications">Gulp ekranyndaky sanaw üçin Persistor duýduryşlaryna rugsat beriň.</string>
+  <string name="timer_error_exact_alarm">Meýilleşdirmek üçin takyk oýaryjylara rugsat beriň.</string>
+  <string name="timer_error_save_schedule">Meýilnama saklanmady.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Sanawy başlap bolmady. Taýmer rugsatlaryny barlaň.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Işleme eýýäm gidýär; meýilleşdirilen işe girizme ýatyryldy.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Oýaryjy hyzmaty elýeterli däl.</string>
+  <string name="timer_channel_title">Işleme taýmeri</string>
+  <string name="timer_channel_description">Awtomatik işlemeden öň ýatyryp bolýan sanaw.</string>
+  <string name="timer_stopped_title">Persistor: taýmer durdy</string>
+  <string name="camera_error_size_list_unavailable">Kamera elýeterli ölçegleri habar bermedi.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Kamerada JPEG ölçegi ýok.</string>
+  <string name="camera_error_preview_sizes_unavailable">Kamerada deslapky görnüş ölçegi ýok.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Nädogry PDF režimi.</string>
+  <string name="camera_pdf_folder_open_failed">PDF bukjasyny açyp bolmady.</string>
+  <string name="camera_pdf_create_failed">Saýlanan bukjada PDF döredip bolmady.</string>
+  <string name="camera_pdf_file_open_failed">PDF-i ýazmak üçin açyp bolmady.</string>
+  <string name="email_send_archive">Arhiwi ibermek</string>
+  <string name="camera_log_capture_started">Surata düşürme başlandy</string>
+  <string name="camera_log_capture_metadata">Režim: %1$s · PDF stili: %2$s · OpenCV ýüklendi: %3$s · ölçeg: %4$s</string>
+  <string name="camera_log_focus_started">Awtofokus başlandy; burç: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Kamera ýa-da surata düşürme sessiýasy elýeterli däl.</string>
+  <string name="camera_log_capture_failed">Surata düşürme başartmady, kod: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader kadr gaýtarmady.</string>
+  <string name="camera_log_read_frame_failed">Kadry okap bolmady: %1$s</string>
+  <string name="camera_log_frame_received">Kadr alyndy: %1$d baýt</string>
+  <string name="camera_log_processing_start_failed">Işlemäni başlap bolmady: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">PDF sahypasynyň bitmapyny taýýarlamak başlandy.</string>
+  <string name="camera_log_pdf_bitmap_ready">PDF sahypasynyň bitmapy taýýar: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Surata düşürme tapgyry %1$d ms içinde tamamlandy.</string>
+  <string name="camera_log_photo_processing_started">Suraty işlemek başlandy.</string>
+  <string name="camera_log_photo_saved">Surat saklandy: %1$d baýt; işleme %2$d ms.</string>
+  <string name="camera_log_memory_error">Ýat ýetmedi: %1$s</string>
+  <string name="camera_log_processing_error">Işleme ýalňyşlygy: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Surat bukjasy saýlanmadyk.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">%1$s faýlyny ýazmak üçin açyp bolmady.</string>
+  <string name="camera_log_pdf_page_encoding_started">PDF sahypasyny kodlamak başlandy (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF sahypasy kodlandy: %1$d baýt, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Bir sahypaly PDF ýygnamak başlandy.</string>
+  <string name="camera_log_pdf_saved">PDF saklandy: %1$s, %2$d baýt; ýygnamak we saklamak %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Köp sahypaly PDF-e sahypa goşuldy: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">PDF kodlamaga ýat ýetmedi.</string>
+  <string name="camera_log_pdf_page_save_failed">PDF sahypasy saklanmady: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF garalamasy taşlandy; sahypa: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Köp sahypaly PDF ýygnamak başlandy; sahypa: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">Köp sahypaly PDF saklandy: %1$s, %2$d baýt, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Köp sahypaly PDF üçin ýat ýetmedi.</string>
+  <string name="camera_log_multipage_pdf_save_failed">Köp sahypaly PDF saklanmady: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">A/G PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Saýlanan faýly açyp bolmady</string>
+  <string name="x_copy_all">Hemmesini göçürmek</string>
+  <string name="x_clear_all">Hemmesini arassalamak</string>
+  <string name="x_zip_dir">arhiwde garaşylmadyk bukja: %1$s</string>
+  <string name="x_zip_extra">artykmaç ýa-da näbelli faýl %1$s</string>
+  <string name="x_zip_dup">gaýtalanýan faýl %1$s</string>
+  <string name="x_zip_size">%1$s ölçegi: garaşylan %2$s, alnan %3$s</string>
+  <string name="x_zip_header">%1$s üçin ZIP sözbaşysyndaky ölçeg gabat gelmeýär</string>
+  <string name="x_zip_crc">%1$s üçin CRC gabat gelmeýär</string>
+  <string name="x_zip_read">ZIP/CRC okamak ýalňyşlygy: %1$s</string>
+  <string name="x_zip_missing">arhiwde ýok: %1$s</string>
+  <string name="x_pick_pdf_folder">PDF saklamak üçin bukja saýlaň.</string>
+  <string name="x_bw_auto">A/G üçin awtomatik aýdyňlyk</string>
+  <string name="x_resolution">Aýdyňlyk: %1$s · %2$s px</string>
+  <string name="x_hide">Gizlemek</string>
+  <string name="x_no_cameras">kamera ýok</string>
+  <string name="x_bw_auto_line">A/G PDF: awto · %1$s · %2$s px</string>
+  <string name="x_bw_line">A/G PDF: %1$s · %2$s px</string>
+  <string name="x_stay">Galmak</string>
+  <string name="x_bw_desc">OpenCV-Otsu, uzyn tarapda awto/el bilen 1200–2400 px; 1 bitlik CCITT G4 sahypa.</string>
+  <string name="x_matrix">Gulp ekranynda Matrix žurnaly</string>
+  <string name="x_matrix_hint">Telefon gulply bolsa, sanawdan soň işleme žurnaly görkezilýär. Soňunda gulp ekrany gaýdyp gelýär.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF-ler üýtgedilmän arhiwlenýär.</string>
+  <string name="x_pdf_empty">PDF-de sahypa ýok</string>
+  <string name="x_pdf_decode">Suraty PDF üçin dekodirläp bolmady</string>
+  <string name="x_pdf_codec">Kodek dogry JPEG gaýtarmady</string>
+  <string name="x_pdf_page_jpeg">Android JPEG PDF sahypasyny gysyp bilmedi</string>
+  <string name="x_pdf_ssim_range">Maksat SSIM 0,90–0,99 bolmaly</string>
+  <string name="x_pdf_tmp">Wagtlaýyn PDF bukjasyny döredip bolmady</string>
+  <string name="x_pdf_open">%1$s PDF açyp bolmady</string>
+  <string name="x_pdf_pages">PDF-de %1$s sahypa bar; iň köpi %2$s goldanylýar</string>
+  <string name="x_pdf_check">JPEG sahypasyny barlap bolmady</string>
+  <string name="x_pdf_bad_size">PDF sahypa ölçegi nädogry</string>
+  <string name="x_read_photo">Suraty okap bolmady</string>
+  <string name="x_stamp_decode">Ýazgy üçin suraty dekodirläp bolmady</string>
+  <string name="x_stamp_prepare">Ýazgy üçin suraty taýýarlap bolmady</string>
+  <string name="x_stamp_save">Ýazgyly suraty saklap bolmady</string>
+  <string name="x_form_fail">Surat faýlyny döredip bolmady</string>
+  <string name="x_bitmap_fail">Bitmapy taýýarlap bolmady</string>
+  <string name="x_create_file_named">%1$s faýlyny döredip bolmady</string>
+  <string name="x_timer_log">Işleme taýmeriniň žurnaly</string>
+  <string name="x_alarm_hint">Işleme sanawdan soň başlar. Duruzmak üçin Ýatyrmak düwmesine basyň. Doly ekran ýok bolsa, duýduryşy açyň.</string>
+  <string name="x_wait_log">Işleme žurnalyna garaşylýar...</string>
+  <string name="x_matrix_closed">Matrix ekrany tamamlanandan soň ýapyldy</string>
+  <string name="x_fgs_start">Öň plan hyzmaty işe girizilýär</string>
+  <string name="x_fgs_log_fail">Hyzmat žurnalyny döredip bolmady</string>
+  <string name="x_prepare_fail">Işlemäni taýýarlap bolmady: %1$s</string>
+  <string name="x_error">Ýalňyşlyk: %1$s</string>
+  <string name="x_no_supported">Saýlanan bukjalarda goldanylýan faýl ýok</string>
+  <string name="x_of">%1$s · %2$s/%3$s</string>
+  <string name="x_run_start">Işleme başlandy: faýl=%1$s</string>
+  <string name="x_stage">Tapgyr: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Taýýar: ZIP=%1$s, ölçeg=%2$s baýt, faýl=%3$s, wagt=%4$sms</string>
+  <string name="x_run_err">Işleme başartmady: %1$s; wagt=%2$sms</string>
+  <string name="x_run_cancel">Işleme ýatyryldy; wagt=%1$sms</string>
+  <string name="x_settings_log">Sazlamalar: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Netije bukjasy döredildi: %1$s</string>
+  <string name="x_pdf_log">PDF üýtgedilmän göçürildi: %1$s → %2$s, ölçeg=%3$s baýt</string>
+  <string name="x_img_log">Processor: %1$s suraty kodlandy, ölçeg=%2$s baýt, format=%3$s, wagt=%4$sms</string>
+  <string name="x_write_in">%2$s bukjasynda %1$s döredip bolmady</string>
+  <string name="x_write">%1$s ýazylmady</string>
+  <string name="x_zip_create">%1$s arhiwini döredip bolmady</string>
+  <string name="x_zip_write">%1$s arhiwini ýazyp bolmady</string>
+  <string name="x_zip_input">%1$s faýlyny arhiw üçin okap bolmady</string>
+  <string name="x_zip_made">ZIP döredildi: %1$s, ölçeg=%2$s baýt, wagt=%3$sms</string>
+  <string name="x_zip_check_open">Arhiwi barlamak üçin açyp bolmady</string>
+  <string name="x_zip_bad">ZIP barlagy geçmedi: %1$s</string>
+  <string name="x_zip_bad_long">Arhiw barlagy geçmedi: %1$s. Asyl faýllara degilmedi; gysylan faýllar %2$s içinde galdy.</string>
+  <string name="x_zip_ok">ZIP/CRC %1$sms içinde barlandy</string>
+  <string name="x_cleanup">Arassalaýyş tamamlandy: netije bukjasy pozuldy=%1$s, pozulan asyl faýl=%2$s</string>
+  <string name="x_open">%1$s açylmady</string>
+  <string name="x_empty">%1$s boş</string>
+  <string name="x_read">%1$s okalmady</string>
+  <string name="x_mem_untouched">Ýat ýetmedi. Asyl faýllara degilmedi.</string>
+  <string name="x_err_untouched">Ýalňyşlyk: %1$s. Asyl faýllara degilmedi.</string>
+  <string name="x_service_fail">Işlemäni başlap bolmady: %1$s. Persistor-y açyp bukjalary barlaň.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Tarapy: "</string>
+  <string name="x_hw">"HW derejesi: "</string>
+  <string name="x_caps">"Mümkinçilikler: "</string>
+  <string name="x_focal">"Fokus aralygy, mm: "</string>
+  <string name="x_sensor" formatted="false">Sensor, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (ekw. ≈%.0f mm)"</string>
+  <string name="x_flash">"Ýalpyldy: "</string>
+  <string name="x_jpeg_big">"Iň uly JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, iň ýokary aýdyňlyk: "</string>
+  <string name="x_no">ýok</string>
+  <string name="x_nr">"Şowhuny azaltmak: "</string>
+  <string name="x_edge">"Gyralaryň ýitiligi: "</string>
+  <string name="x_aber">"Hrom. aberrasiýa: "</string>
+  <string name="x_af">"Awtofokus: "</string>
+  <string name="x_ois">"Durnuklaşdyrma (OIS): "</string>
+  <string name="cat_folders">Bukjalar</string>
+  <string name="cat_compression">Gysmak</string>
+  <string name="cat_timer">Taýmer</string>
+  <string name="cat_mail">Poçta</string>
+  <string name="cat_appearance">Daşky görnüş</string>
+  <string name="cat_mode">Režim we format</string>
+  <string name="cat_scan">Resminama skanirlemek</string>
+  <string name="cat_camera">Obýektiw we ýazgy</string>
+  <string name="cat_pdf_draft">PDF garalamasy</string>
+  <string name="cat_info">Aýdyňlyk we maglumat</string>
+  <string name="camera_settings_title">Kamera sazlamalary</string>
+  <string name="search_settings">Sazlamalardan gözlemek</string>
+  <string name="select_files">Saýlamak</string>
+  <string name="photo_count">Surat: %1$s</string>
+  <string name="about_title">Programma barada</string>
+  <string name="about_text">Persistor resminamalary meýdan şertlerinde skanirlemek üçin programma. Ol surata düşürmekde we işlemekde öňdebaryjy tehnologiýalary ulanýar, suratlary arhiwe ýygnaýar we email arkaly ibermäge mümkinçilik berýär.</string>
+  <string name="about_developer">Işläp düzüji: Oleg Spivakov (Spealberg1969), Kiýew, Ukraina, 2026.</string>
+  <string name="about_site">Sahypa:</string>
+  <string name="about_email">Email:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

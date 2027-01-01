@@ -1,0 +1,554 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">确定</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">处理日志</string>
+  <string name="log_save_all">全部保存</string>
+  <string name="log_empty">暂无日志。</string>
+  <string name="log_save">保存</string>
+  <string name="log_clear_title">清除所有日志？</string>
+  <string name="log_clear_confirmation">将删除 %1$s 的日志文件。</string>
+  <string name="log_saved">日志已保存</string>
+  <string name="log_save_failed">无法保存日志：%1$s</string>
+  <string name="log_copied">已复制</string>
+  <string name="log_clear_failed">无法清除日志：%1$s</string>
+  <string name="log_file_open_failed">无法打开所选文件进行写入</string>
+  <string name="log_create_failed">无法创建日志文件 %1$s</string>
+  <string name="log_latest_missing">没有 %1$s 日志可记录 Matrix 屏幕结果</string>
+  <string name="log_delete_failed">无法删除日志文件 %1$s</string>
+  <string name="log_directory_failed">无法创建日志目录 %1$s</string>
+  <string name="choose_language">选择语言</string>
+  <string name="language_setting">语言</string>
+  <string name="settings">设置</string>
+  <string name="hide_settings">隐藏设置</string>
+  <string name="statistics">统计</string>
+  <string name="source_folders">源文件夹</string>
+  <string name="remove">移除</string>
+  <string name="add_folder">+ 添加文件夹</string>
+  <string name="capture_folders">拍摄文件夹</string>
+  <string name="camera_photo_folder">相机照片（JPEG 及其他格式）</string>
+  <string name="camera_pdf_folder">相机 PDF 扫描件</string>
+  <string name="camera_folders_hint">这些文件夹会自动添加到可查看和处理的文件列表中。</string>
+  <string name="compressed_folder">压缩文件（将在其中创建日期文件夹）</string>
+  <string name="zip_folder">ZIP 文件夹</string>
+  <string name="image_format">图像格式</string>
+  <string name="no_files">没有文件。请打开“设置”并选择文件夹。</string>
+  <string name="process_background">处理会在后台运行，可以最小化应用</string>
+  <string name="select_all">全选</string>
+  <string name="deselect_all">取消全选</string>
+  <string name="process_selected">处理（%1$d）</string>
+  <string name="choose_folder">选择</string>
+  <string name="not_selected">未选择</string>
+  <string name="back">← 返回</string>
+  <string name="cancel">取消</string>
+  <string name="delete">删除</string>
+  <string name="delete_file_title">删除文件？</string>
+  <string name="delete_file_message">%1$s 将从文件夹中删除。</string>
+  <string name="clear">清除</string>
+  <string name="close">关闭</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM 预设</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">归档后删除包含压缩文件的文件夹</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">成功存档后删除原始照片和 PDF</string>
+  <string name="ui_start_processing_by_timer" formatted="false">通过定时器开始处理</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">当地时间一次性启动。触发后，将出现可取消的 10 秒倒计时，然后将处理所有可用文件并创建 ZIP。</string>
+  <string name="ui_timer_not_assigned" formatted="false">定时器未分配</string>
+  <string name="ui_cancel" formatted="false">取消</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">当允许全屏访问时，倒计时将在锁上打开并唤醒屏幕。如果 Android 或商店拒绝此访问，则通常的通知将保留；通知的可见性还取决于您的阻止设置。</string>
+  <string name="ui_theme" formatted="false">主题</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">通过邮件发送（Gmail）</string>
+  <string name="ui_recipient_s_email" formatted="false">收件人的电子邮件</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">存档后打开 Gmail</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">JPEG 按钮选择 .jpg/.jpeg 文件；其他图像可以单独标记或与所有文件一起选择。</string>
+  <string name="ui_delete_source_files" formatted="false">删除源文件？</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">创建并验证存档后，原始图像和 PDF 将被永久删除。</string>
+  <string name="ui_continue" formatted="false">继续</string>
+  <string name="ui_send_to_gmail" formatted="false">发送至 Gmail</string>
+  <string name="ui_statistics" formatted="false">统计数据</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">暂时空着。条目将在第一次处理后出现。</string>
+  <string name="ui_clear_statistics" formatted="false">清除统计数据？</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">所有条目都将被删除。档案本身不会受到影响。</string>
+  <string name="ui_clear" formatted="false">清除</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">自动分辨率选择</string>
+  <string name="ui_cleaning_paper_background" formatted="false">清洁纸背景</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">已达到 PDF 会话限制。完成文档或丢弃草稿。</string>
+  <string name="ui_reset" formatted="false">重置</string>
+  <string name="ui_diagnostics" formatted="false">诊断</string>
+  <string name="ui_focus_manual" formatted="false">对焦：手动 ✕</string>
+  <string name="ui_camera_quality" formatted="false">相机质量</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">框架内有一份文档。右下角从中心开始改变比例；底部标签改变高度。</string>
+  <string name="ui_camera_permission_required" formatted="false">需要相机许可</string>
+  <string name="ui_delete_draft_pdf" formatted="false">删除草稿 PDF？</string>
+  <string name="ui_delete_pages" formatted="false">删除页面</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF 尚未保存</string>
+  <string name="ui_save_and_exit" formatted="false">保存并退出</string>
+  <string name="ui_delete_and_exit" formatted="false">删除并退出</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">设置将被冻结，直到当前多页 PDF 完成。</string>
+  <string name="ui_done" formatted="false">完成</string>
+  <string name="ui_caption_on_the_photo" formatted="false">照片上的说明文字</string>
+  <string name="ui_stamp_into_photo" formatted="false">印入照片</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">启用后，文本将成为图像的一部分，并在压缩或发送后保留在照片上。</string>
+  <string name="ui_date_and_time" formatted="false">日期和时间</string>
+  <string name="ui_add_first_and_last_name" formatted="false">添加名字和姓氏</string>
+  <string name="ui_first_and_last_name" formatted="false">名字和姓氏</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">名称存储在本地；当字幕打开时，它将在图片中可见。</string>
+  <string name="ui_location" formatted="false">地点</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">这些设置适用于使用内置相机拍摄的新照片。</string>
+  <string name="ui_image_resolution" formatted="false">图像分辨率</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">自定义尺寸…（任意宽高比）</string>
+  <string name="ui_custom_size" formatted="false">自定义尺寸</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">框架在中心被裁剪为所需的比例并缩小到尺寸。它不会比框架中的内容更有效。</string>
+  <string name="ui_width" formatted="false">宽度</string>
+  <string name="ui_height" formatted="false">身高</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">比例（保留长边）：</string>
+  <string name="ui_apply" formatted="false">申请</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">滑动：滚动·双击：缩放</string>
+  <string name="ui_delete_the_photo" formatted="false">删除照片？</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">该文件将从文件夹中删除。</string>
+  <string name="ui_copy" formatted="false">复制</string>
+  <string name="ui_camera_diagnostics" formatted="false">相机诊断</string>
+  <string name="ui_page" formatted="false">页◀</string>
+  <string name="ui_page_2" formatted="false">▶ 页码</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">滑动浏览文件 · 双击放大</string>
+  <string name="target_ssim">照片的目标 SSIM 质量：%1$.2f</string>
+  <string name="timer_scheduled">已计划：%1$s</string>
+  <string name="timer_countdown">倒计时：%1$d 秒后开始处理</string>
+  <string name="file_count">文件（图像和 PDF）：%1$d，已选：%2$d</string>
+  <string name="only_jpeg">仅 JPEG（%1$d）</string>
+  <string name="only_pdf">仅 PDF（%1$d）</string>
+  <string name="archive_stats">压缩包：%1$d · 总大小：%2$s · 已通过 Gmail 发送：%3$d</string>
+  <string name="archive_size">大小：%1$s · 照片：%2$d</string>
+  <string name="archive_recipient">收件人：%1$s</string>
+  <string name="gmail_opened_at">已打开 Gmail：%1$s</string>
+  <string name="gmail_not_sent">未发送到 Gmail</string>
+  <string name="recipient_not_specified">未指定</string>
+  <string name="choose_time">选择时间</string>
+  <string name="change_time">更改时间</string>
+  <string name="allow_lock_screen">允许在锁定屏幕上显示</string>
+  <string name="request_missing_permissions">请求缺少的权限</string>
+  <string name="email_subject_hint" formatted="false">邮件主题（{date} = 压缩包日期）</string>
+  <string name="error_title">错误</string>
+  <string name="countdown_title">自动处理</string>
+  <string name="countdown_starts_in">开始倒计时</string>
+  <string name="countdown_seconds">秒</string>
+  <string name="countdown_cancel">取消运行</string>
+  <string name="camera_mode_label">模式：%1$s</string>
+  <string name="camera_mode_photo">照片</string>
+  <string name="camera_mode_pdf_single">PDF · 1 页</string>
+  <string name="camera_mode_pdf_multi">PDF · 多页</string>
+  <string name="camera_scan_enabled">扫描：开启</string>
+  <string name="camera_scan_disabled">扫描：关闭</string>
+  <string name="camera_profile_label">配置：%1$s</string>
+  <string name="camera_profile_screen">屏幕 · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">屏幕</string>
+  <string name="camera_profile_standard">标准 · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">标准</string>
+  <string name="camera_profile_print">打印 · 2400 px / 1.2 MB</string>
+  <string name="camera_profile_print_short">打印</string>
+  <string name="camera_format_label">格式：%1$s</string>
+  <string name="camera_format_android">JPEG（Android）</string>
+  <string name="camera_format_jpegli">JPEGli（JPEG）</string>
+  <string name="camera_format_mozjpeg">MozJPEG（JPEG）</string>
+  <string name="camera_format_webp">WebP 有损</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">无法解码 %1$s 图像</string>
+  <string name="camera_error_prepare_format">无法准备 %1$s 图像</string>
+  <string name="diag_device">设备：%1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s（API %2$d）</string>
+  <string name="diag_camera_ids">摄像头（cameraIdList）：%1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ 物理摄像头 %1$s（位于 ID %2$s 中）"</string>
+  <string name="diag_hidden_check">--- 检查隐藏 ID 2–9 ---</string>
+  <string name="diag_hidden_id">隐藏 ID %1$s</string>
+  <string name="diag_no_hidden_cameras">未找到隐藏摄像头。</string>
+  <string name="diag_no_data">无数据</string>
+  <string name="diag_unavailable">%1$s：不可用（%2$s）</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">镜头方向：%1$s</string>
+  <string name="diag_facing_front">前置</string>
+  <string name="diag_facing_rear">后置</string>
+  <string name="diag_facing_external">外置</string>
+  <string name="diag_hardware_level">硬件级别：%1$s</string>
+  <string name="diag_capabilities">功能：%1$s</string>
+  <string name="diag_focal_length">焦距，毫米：%1$s</string>
+  <string name="diag_sensor_size">传感器尺寸，毫米：%1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" （等效焦距约 %1$.0f 毫米）"</string>
+  <string name="diag_active_array">有效区域：%1$d×%2$d</string>
+  <string name="diag_sensor_orientation">传感器方向：%1$d°</string>
+  <string name="diag_flash">闪光灯：%1$s</string>
+  <string name="diag_jpeg_largest">最大 JPEG 尺寸：%1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG 最大分辨率模式：%1$s</string>
+  <string name="diag_noise_reduction">降噪：%1$s</string>
+  <string name="diag_sharpness">边缘锐化：%1$s</string>
+  <string name="diag_chromatic_aberration">色差校正：%1$s</string>
+  <string name="diag_autofocus">自动对焦：%1$s</string>
+  <string name="diag_stabilization">光学防抖（OIS）：%1$s</string>
+  <string name="camera_error_camera_code">摄像头错误（代码 %1$d）</string>
+  <string name="camera_error_open_camera">无法打开摄像头：%1$s</string>
+  <string name="camera_error_start_preview">无法启动预览：%1$s</string>
+  <string name="camera_error_configure_camera">无法配置摄像头。此镜头与尺寸组合可能不受支持，请选择其他尺寸。</string>
+  <string name="camera_error_create_session">无法创建摄像头会话：%1$s</string>
+  <string name="camera_error_focus">无法对焦：%1$s</string>
+  <string name="camera_error_capture_code">拍摄失败（代码 %1$d）</string>
+  <string name="camera_error_take_photo">无法拍照：%1$s</string>
+  <string name="camera_error_read_frame">无法读取摄像头画面：%1$s</string>
+  <string name="camera_error_start_processing">无法开始处理照片：%1$s</string>
+  <string name="camera_error_process_document">无法处理文档：%1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · 背景未清理"</string>
+  <string name="camera_status_size_target_missed">"未达到目标大小 · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">扫描内存不足 · 已保存未裁剪的原始画面</string>
+  <string name="camera_status_scan_failed">扫描失败 · 已保存未裁剪的原始画面</string>
+  <string name="camera_error_memory_photo">处理照片时内存不足，文件未保存。</string>
+  <string name="camera_pdf_decode_failed">无法解码用于 PDF 的摄像头图像</string>
+  <string name="camera_pdf_bitmap_failed">无法准备 PDF 页面位图</string>
+  <string name="camera_status_paper_cleaned">" · 背景已均匀化"</string>
+  <string name="camera_status_pdf_page">PDF 页面 %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">无法打开照片文件夹</string>
+  <string name="camera_error_create_photo_file">无法在文件夹中创建文件 %1$s</string>
+  <string name="camera_error_write_photo_file">无法写入文件 %1$s</string>
+  <string name="camera_error_process_photo">无法处理照片：%1$s</string>
+  <string name="camera_android_version_required">需要更新版本的 Android</string>
+  <string name="camera_pdf_page_count">文档页数：%1$d</string>
+  <string name="camera_pdf_finalizing">正在生成 PDF…</string>
+  <string name="camera_pdf_finish">完成 PDF</string>
+  <string name="camera_hide_settings">隐藏相机设置</string>
+  <string name="camera_show_settings">显示相机设置</string>
+  <string name="camera_stamp_enabled">照片文字：开启</string>
+  <string name="camera_stamp_disabled">照片文字：关闭</string>
+  <string name="camera_no_cameras">未找到相机</string>
+  <string name="camera_flash_enabled">闪光灯：开启</string>
+  <string name="camera_flash_disabled">闪光灯：关闭</string>
+  <string name="camera_crop_label">，裁剪</string>
+  <string name="camera_photo_size">照片：%1$d×%2$d（%3$s MP%4$s）▾</string>
+  <string name="camera_select_photo_size">选择照片分辨率：%1$d × %2$d</string>
+  <string name="camera_document_output">拍摄 %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF 页面</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">自动：%1$s · 小字 %2$s px</string>
+  <string name="camera_auto_profile_default">自动：正在分析绿色框中的文字 · 默认配置：标准</string>
+  <string name="camera_photo_folder_label">照片文件夹：%1$s</string>
+  <string name="camera_pdf_folder_label">PDF 文件夹：%1$s</string>
+  <string name="camera_photo_folder_not_selected">未选择照片文件夹：打开 Persistor 设置</string>
+  <string name="camera_pdf_folder_not_selected">未选择 PDF 文件夹：打开 Persistor 设置</string>
+  <string name="camera_saved_count">已保存：%1$s · 共 %2$d 张</string>
+  <string name="camera_take_picture">拍照</string>
+  <string name="camera_orientation_lock_enabled">方向锁定已开启</string>
+  <string name="camera_orientation_lock_disabled">方向锁定已关闭</string>
+  <string name="camera_open_latest_photo">打开最近的照片</string>
+  <string name="camera_no_latest_photo">暂无最近照片</string>
+  <string name="camera_pdf_discard_message">将删除全部 %1$d 个临时页面，不会创建 PDF。</string>
+  <string name="camera_pdf_exit_message">文档有 %1$d 页。退出前请保存或删除草稿。</string>
+  <string name="camera_caption_font_size">字体大小：%1$d sp</string>
+  <string name="camera_position_top_left">左上</string>
+  <string name="camera_position_top_center">顶部居中</string>
+  <string name="camera_position_top_right">右上</string>
+  <string name="camera_position_center_left">左侧居中</string>
+  <string name="camera_position_center">居中</string>
+  <string name="camera_position_center_right">右侧居中</string>
+  <string name="camera_position_bottom_left">左下</string>
+  <string name="camera_position_bottom_center">底部居中</string>
+  <string name="camera_position_bottom_right">右下</string>
+  <string name="camera_lens_type_ultrawide">超广角</string>
+  <string name="camera_lens_type_main">主摄</string>
+  <string name="camera_lens_type_tele">长焦</string>
+  <string name="camera_lens_type_unknown">未知</string>
+  <string name="camera_lens_focal_length">≈%1$d 毫米，%2$s</string>
+  <string name="camera_lens_focal_length_unknown">焦距未知</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · 逻辑相机"</string>
+  <string name="camera_on">开</string>
+  <string name="camera_off">关</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">已复制</string>
+  <string name="theme_light" formatted="false">浅色</string>
+  <string name="theme_dark" formatted="false">深色</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">需要 Android 10+ 和可用的 HEVC 编解码器。</string>
+  <string name="format_hint_avif" formatted="false">需要 Android 14+ 和可用的 AV1 编解码器。</string>
+  <string name="format_hint_jpeg_xl" formatted="false">输出为 .jxl；应用会通过其库进行验证，但相册和旧版查看器可能无法打开该文件。</string>
+  <string name="format_hint_ssim" formatted="false">彩色格式使用 SSIM 选择质量；结果取决于所选编解码器。</string>
+  <string name="timer_permission_status" formatted="false">通知：%1$s · 精确闹钟：%2$s · 锁屏窗口：%3$s</string>
+  <string name="permission_allowed" formatted="false">已允许</string>
+  <string name="permission_denied" formatted="false">未允许</string>
+  <string name="preview_pdf_page" formatted="false">第 %1$d 页 / 共 %2$d 页</string>
+  <string name="preview_previous_file" formatted="false">上一个文件</string>
+  <string name="preview_next_file" formatted="false">下一个文件</string>
+  <string name="preview_pdf_low_memory" formatted="false">内存不足，无法预览此页面</string>
+  <string name="preview_pdf_open_failed" formatted="false">无法打开 PDF</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF 页面</string>
+  <string name="notification_processing_title" formatted="false">Persistor：处理</string>
+  <string name="notification_ready_title" formatted="false">已完成：%1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s，文件：%2$d</string>
+  <string name="notification_send_gmail" formatted="false">发送至 Gmail</string>
+  <string name="notification_error_title" formatted="false">处理错误</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · 处理倒计时</string>
+  <string name="notification_alarm_text" formatted="false">将处理所有可用文件。点击“取消”停止计时器。</string>
+  <string name="camera_pdf_g4">PDF：黑白 G4</string>
+  <string name="camera_logs">相机日志</string>
+  <string name="camera_bw_auto_disabled">已关闭黑白自动分辨率选择</string>
+  <string name="camera_bw_pdf_description">黑白 PDF：CCITT G4，OpenCV-Otsu 阈值，最长边最大 1200 像素</string>
+  <string name="camera_bw_photo_size">黑白：最大画面 %1$d×%2$d（%3$s MP%4$s）</string>
+  <string name="camera_pdf_settings">PDF 设置</string>
+  <string name="camera_bw_g4_label">黑白文档（CCITT G4）</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu，长边最大 1200 像素；页面为 1 位 CCITT G4。</string>
+  <string name="timer_originals_enabled">当前已启用删除原件：定时启动时，只有在归档验证成功后才会删除源文件。</string>
+  <string name="timer_originals_disabled">当前已关闭删除原件；定时任务启动时将采用当前设置。</string>
+  <string name="subject_default">文档 {date}</string>
+  <string name="processing_copy_pdf">正在复制 PDF</string>
+  <string name="processing_compress">压缩</string>
+  <string name="camera_pdf_page_limit">单个 PDF 已达到 %1$d 页限制</string>
+  <string name="camera_pdf_size_limit">添加此页面会超过 256 MB 的 PDF 会话限制</string>
+  <string name="camera_pdf_page_added">已将页面添加到 PDF · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">已将页面添加到 PDF</string>
+  <string name="camera_pdf_memory_encoding">内存不足，无法编码 PDF 页面。</string>
+  <string name="camera_pdf_save_failed">无法保存 PDF：%1$s</string>
+  <string name="camera_wait_page_processing">请等待当前 PDF 页面处理完成。</string>
+  <string name="camera_wait_capture_processing">请等待当前拍摄内容保存完成。</string>
+  <string name="camera_pdf_build_memory">内存不足，无法生成 PDF。页面已保存为草稿。</string>
+  <string name="archive_notification_unavailable">此归档已无法通过通知发送，请到 ZIP 文件夹中获取。</string>
+  <string name="timer_schedule_failed">无法安排处理</string>
+  <string name="delete_file_failed">无法删除 %1$s</string>
+  <string name="stats_archive_name">归档：%1$s</string>
+  <string name="stats_file_count">文件：%1$d</string>
+  <string name="stats_size_change">原大小：%1$s → 归档：%2$s</string>
+  <string name="stats_deleted_originals">已删除原始文件：%1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ 归档超过 17 MB，Gmail 可能无法接收。</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF：%1$s</string>
+  <string name="processing_starting">正在启动…</string>
+  <string name="processing_scheduled_preparing">正在准备定时处理…</string>
+  <string name="processing_create_archive">正在创建压缩包…</string>
+  <string name="processing_verify_archive">正在验证压缩包…</string>
+  <string name="processing_failed_generic">处理失败。原始文件未更改。</string>
+  <string name="processing_failed_memory">内存不足，无法处理文件。原始文件未更改。</string>
+  <string name="processing_failed_start">无法启动处理。</string>
+  <string name="processing_no_files">没有可处理的文件。</string>
+  <string name="processing_folder_access_failed">无法写入输出或压缩包文件夹。请在设置中重新选择这两个文件夹。</string>
+  <string name="processing_create_folder_failed">无法创建输出文件夹。</string>
+  <string name="processing_create_file_failed">无法创建输出文件。</string>
+  <string name="processing_create_zip_failed">无法创建 ZIP 压缩包。</string>
+  <string name="processing_archive_verification_failed">压缩包验证失败。原始文件未更改。</string>
+  <string name="processing_warning_unchanged">%1$s：已是最佳状态，未更改直接复制。</string>
+  <string name="processing_warning_ssim">%1$s：未达到目标 SSIM，已使用 95 质量。</string>
+  <string name="processing_warning_temp_folder">无法删除临时文件夹 %1$s。</string>
+  <string name="processing_warning_delete_original">无法删除原始文件 %1$s。</string>
+  <string name="processing_output_folder_missing">未选择输出文件夹。</string>
+  <string name="processing_archive_folder_missing">未选择 ZIP 压缩包文件夹。</string>
+  <string name="processing_channel_progress">处理中</string>
+  <string name="processing_channel_result">处理结果</string>
+  <string name="timer_error_notifications">请允许 Persistor 通知，以便在锁屏上显示倒计时。</string>
+  <string name="timer_error_exact_alarm">请允许精确闹钟以安排处理任务。</string>
+  <string name="timer_error_save_schedule">无法保存计划。</string>
+  <string name="timer_error_exact_alarm_revoked">计时器已停止：Android 撤销了精确闹钟权限。请恢复权限并重新设置计时器。</string>
+  <string name="timer_error_countdown_permission">倒计时未启动：缺少通知或精确闹钟权限。</string>
+  <string name="timer_error_countdown_start">无法启动倒计时。请检查计时器权限。</string>
+  <string name="timer_error_run_permission_revoked">处理未启动：倒计时期间通知或精确闹钟权限被撤销。</string>
+  <string name="timer_error_finish_save">无法保存倒计时完成状态。处理未启动。</string>
+  <string name="timer_error_already_running">处理已在运行；已取消定时启动。</string>
+  <string name="timer_error_service_start">无法启动定时处理。请打开 Persistor 并检查文件夹设置。</string>
+  <string name="timer_error_alarm_manager">闹钟服务不可用。</string>
+  <string name="timer_channel_title">处理计时器</string>
+  <string name="timer_channel_description">自动处理文件前可取消的倒计时。</string>
+  <string name="timer_stopped_title">Persistor：计时器已停止</string>
+  <string name="camera_error_size_list_unavailable">相机未提供可用尺寸。</string>
+  <string name="camera_error_jpeg_sizes_unavailable">相机未提供 JPEG 尺寸。</string>
+  <string name="camera_error_preview_sizes_unavailable">相机未提供预览尺寸。</string>
+  <string name="camera_error_custom_pdf_size">PDF 尺寸必须为正数。</string>
+  <string name="camera_error_invalid_pdf_mode">PDF 拍摄模式无效。</string>
+  <string name="camera_pdf_folder_open_failed">无法打开 PDF 文件夹。</string>
+  <string name="camera_pdf_create_failed">无法在所选文件夹中创建 PDF。</string>
+  <string name="camera_pdf_file_open_failed">无法打开 PDF 以写入。</string>
+  <string name="email_send_archive">发送压缩包</string>
+  <string name="camera_log_capture_started">开始拍摄</string>
+  <string name="camera_log_capture_metadata">模式：%1$s · PDF 样式：%2$s · OpenCV 已加载：%3$s · 拍摄尺寸：%4$s</string>
+  <string name="camera_log_focus_started">开始对焦；角度：%1$d°</string>
+  <string name="camera_log_focus_failed">无法对焦：%1$s</string>
+  <string name="camera_log_camera_unavailable">相机或拍摄会话不可用。</string>
+  <string name="camera_log_capture_failed">拍摄失败，代码：%1$d</string>
+  <string name="camera_log_take_photo_failed">无法拍摄照片：%1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader 未返回图像。</string>
+  <string name="camera_log_read_frame_failed">无法读取图像：%1$s</string>
+  <string name="camera_log_frame_received">已接收图像：%1$d 字节</string>
+  <string name="camera_log_processing_start_failed">无法启动处理：%1$s</string>
+  <string name="camera_log_pdf_bitmap_start">开始准备 PDF 页面位图。</string>
+  <string name="camera_log_pdf_bitmap_ready">PDF 页面位图已就绪：%1$d × %2$d</string>
+  <string name="camera_log_capture_completed">拍摄阶段耗时 %1$d 毫秒。</string>
+  <string name="camera_log_photo_processing_started">开始处理照片。</string>
+  <string name="camera_log_photo_saved">照片已保存：%1$d 字节；处理耗时 %2$d 毫秒。</string>
+  <string name="camera_log_memory_error">内存不足：%1$s</string>
+  <string name="camera_log_processing_error">处理错误：%1$s</string>
+  <string name="camera_log_photo_folder_missing">未选择照片文件夹。</string>
+  <string name="camera_log_photo_folder_open_failed">无法打开照片文件夹。</string>
+  <string name="camera_log_photo_file_create_failed">无法创建文件 %1$s。</string>
+  <string name="camera_log_photo_file_open_failed">无法打开文件 %1$s 以写入。</string>
+  <string name="camera_log_pdf_page_encoding_started">开始编码 PDF 页面（%1$s）。</string>
+  <string name="camera_log_pdf_page_encoded">PDF 页面已编码：%1$d 字节，%2$d 毫秒。</string>
+  <string name="camera_log_single_pdf_assembly_started">开始组装单页 PDF。</string>
+  <string name="camera_log_pdf_saved">PDF 已保存：%1$s，%2$d 字节；组装和保存耗时 %3$d 毫秒。</string>
+  <string name="camera_log_pdf_page_added">已添加页面到多页 PDF：%1$d。</string>
+  <string name="camera_log_pdf_memory_encoding">内存不足，无法编码 PDF。</string>
+  <string name="camera_log_pdf_page_save_failed">无法保存 PDF 页面：%1$s</string>
+  <string name="camera_log_pdf_draft_discarded">已丢弃 PDF 草稿；页面数：%1$d。</string>
+  <string name="camera_log_multipage_assembly_started">开始组装多页 PDF；页面数：%1$d。</string>
+  <string name="camera_log_multipage_pdf_saved">多页 PDF 已保存：%1$s，%2$d 字节，%3$d 毫秒。</string>
+  <string name="camera_log_pdf_memory_assembly">内存不足，无法组装多页 PDF。</string>
+  <string name="camera_log_multipage_pdf_save_failed">无法保存多页 PDF：%1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">黑白 PDF：%1$s</string>
+  <string name="camera_report_clip_label">相机报告</string>
+  <string name="x_log_open">无法打开所选文件</string>
+  <string name="x_copy_all">全部复制</string>
+  <string name="x_clear_all">全部清除</string>
+  <string name="x_zip_dir">压缩包中有多余文件夹 %1$s</string>
+  <string name="x_zip_extra">多余或未知文件 %1$s</string>
+  <string name="x_zip_dup">重复文件 %1$s</string>
+  <string name="x_zip_size">%1$s 大小：应为 %2$s，实际 %3$s</string>
+  <string name="x_zip_header">%1$s 的 ZIP 头部大小不符</string>
+  <string name="x_zip_crc">%1$s 的 CRC 不符</string>
+  <string name="x_zip_read">ZIP/CRC 读取错误：%1$s</string>
+  <string name="x_zip_missing">压缩包中缺少：%1$s</string>
+  <string name="x_pick_pdf_folder">请选择保存 PDF 的文件夹。</string>
+  <string name="x_bw_auto">黑白自动分辨率</string>
+  <string name="x_resolution">分辨率：%1$s · %2$s px</string>
+  <string name="x_hide">隐藏</string>
+  <string name="x_no_cameras">无摄像头</string>
+  <string name="x_bw_auto_line">黑白 PDF：自动 · %1$s · %2$s px</string>
+  <string name="x_bw_line">黑白 PDF：%1$s · %2$s px</string>
+  <string name="x_stay">留下</string>
+  <string name="x_bw_desc">OpenCV-Otsu，长边 1200–2400 px（自动/手动）；页面为 1 位 CCITT G4。</string>
+  <string name="x_matrix">锁屏 Matrix 日志</string>
+  <string name="x_matrix_hint">若手机已锁定，倒计时后显示处理日志。处理结束后返回锁屏。</string>
+  <string name="x_logs">日志</string>
+  <string name="x_pdf_copied">PDF 原样存入压缩包。</string>
+  <string name="x_pdf_empty">PDF 没有页面</string>
+  <string name="x_pdf_decode">无法解码用于 PDF 的照片</string>
+  <string name="x_pdf_codec">编解码器未返回有效的 JPEG</string>
+  <string name="x_pdf_page_jpeg">Android JPEG 无法压缩 PDF 页面</string>
+  <string name="x_pdf_ssim_range">目标 SSIM 须在 0.90–0.99</string>
+  <string name="x_pdf_tmp">无法创建 PDF 临时文件夹</string>
+  <string name="x_pdf_open">无法打开 PDF %1$s</string>
+  <string name="x_pdf_pages">PDF 有 %1$s 页，最多支持 %2$s 页</string>
+  <string name="x_pdf_check">无法校验 JPEG 页面</string>
+  <string name="x_pdf_bad_size">PDF 页面尺寸无效</string>
+  <string name="x_read_photo">无法读取照片</string>
+  <string name="x_stamp_decode">无法解码照片以添加文字</string>
+  <string name="x_stamp_prepare">无法准备照片以添加文字</string>
+  <string name="x_stamp_save">无法保存带文字的照片</string>
+  <string name="x_form_fail">无法生成图像文件</string>
+  <string name="x_bitmap_fail">无法准备位图</string>
+  <string name="x_create_file_named">无法创建文件 %1$s</string>
+  <string name="x_timer_log">定时处理日志</string>
+  <string name="x_alarm_hint">倒计时结束后开始处理。点按“取消”停止定时器。若无法全屏，请手动打开通知。</string>
+  <string name="x_wait_log">正在等待处理日志…</string>
+  <string name="x_matrix_closed">完成后已关闭 Matrix 屏幕</string>
+  <string name="x_fgs_start">启动前台服务</string>
+  <string name="x_fgs_log_fail">无法创建服务日志</string>
+  <string name="x_prepare_fail">无法准备处理：%1$s</string>
+  <string name="x_error">错误：%1$s</string>
+  <string name="x_no_supported">所选文件夹中没有支持的文件</string>
+  <string name="x_of">%1$s · %2$s/%3$s</string>
+  <string name="x_run_start">开始处理：文件数=%1$s</string>
+  <string name="x_stage">阶段：%1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">完成：ZIP=%1$s，大小=%2$s 字节，文件=%3$s，耗时=%4$sms</string>
+  <string name="x_run_err">处理失败：%1$s；耗时=%2$sms</string>
+  <string name="x_run_cancel">处理已取消；耗时=%1$sms</string>
+  <string name="x_settings_log">设置：编码器=%1$s，SSIM=%2$s</string>
+  <string name="x_folder_made">已创建结果文件夹：%1$s</string>
+  <string name="x_pdf_log">PDF 原样复制：%1$s → %2$s，%3$s 字节</string>
+  <string name="x_img_log">Processor：图像 %1$s 已编码，%2$s 字节，格式=%3$s，%4$sms</string>
+  <string name="x_write_in">无法在文件夹 %2$s 中创建 %1$s</string>
+  <string name="x_write">无法写入 %1$s</string>
+  <string name="x_zip_create">无法创建压缩包 %1$s</string>
+  <string name="x_zip_write">无法写入压缩包 %1$s</string>
+  <string name="x_zip_input">无法读取 %1$s 以打包</string>
+  <string name="x_zip_made">已创建 ZIP：%1$s，%2$s 字节，%3$sms</string>
+  <string name="x_zip_check_open">无法打开压缩包进行校验</string>
+  <string name="x_zip_bad">ZIP 校验失败：%1$s</string>
+  <string name="x_zip_bad_long">压缩包校验失败：%1$s。原文件未改动，压缩文件保留在 %2$s。</string>
+  <string name="x_zip_ok">ZIP/CRC 校验通过，用时 %1$sms</string>
+  <string name="x_cleanup">清理完成：结果文件夹已删除=%1$s，删除原文件=%2$s</string>
+  <string name="x_open">无法打开 %1$s</string>
+  <string name="x_empty">%1$s 为空</string>
+  <string name="x_read">无法读取 %1$s</string>
+  <string name="x_mem_untouched">内存不足，原文件未改动。</string>
+  <string name="x_err_untouched">错误：%1$s。原文件未改动。</string>
+  <string name="x_service_fail">无法启动处理：%1$s。请打开 Persistor 检查文件夹。</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">朝向：</string>
+  <string name="x_hw">硬件级别：</string>
+  <string name="x_caps">功能：</string>
+  <string name="x_focal">焦距（毫米）：</string>
+  <string name="x_sensor" formatted="false">传感器（毫米）：%.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (等效≈%.0f mm)"</string>
+  <string name="x_flash">闪光灯：</string>
+  <string name="x_jpeg_big">最大 JPEG：</string>
+  <string name="x_jpeg_max">JPEG 最高分辨率模式：</string>
+  <string name="x_no">无</string>
+  <string name="x_nr">降噪：</string>
+  <string name="x_edge">锐化：</string>
+  <string name="x_aber">色差：</string>
+  <string name="x_af">自动对焦：</string>
+  <string name="x_ois">光学防抖：</string>
+  <string name="cat_folders">文件夹</string>
+  <string name="cat_compression">压缩</string>
+  <string name="cat_timer">定时</string>
+  <string name="cat_mail">邮件</string>
+  <string name="cat_appearance">外观</string>
+  <string name="cat_mode">模式与格式</string>
+  <string name="cat_scan">文档扫描</string>
+  <string name="cat_camera">镜头与文字</string>
+  <string name="cat_pdf_draft">PDF 草稿</string>
+  <string name="cat_info">分辨率与信息</string>
+  <string name="camera_settings_title">相机设置</string>
+  <string name="search_settings">搜索设置</string>
+  <string name="select_files">选择</string>
+  <string name="photo_count">照片：%1$s</string>
+  <string name="about_title">关于</string>
+  <string name="about_text">Persistor 是一款用于在现场扫描文档的应用。它运用先进技术拍摄图像并进行后期处理，将图像打包成压缩档案，并支持通过电子邮件发送。</string>
+  <string name="about_developer">开发者：奥列格·斯皮瓦科夫 (Oleg Spivakov) (Spealberg1969)，乌克兰基辅，2026 年。</string>
+  <string name="about_site">网站：</string>
+  <string name="about_email">电子邮箱：</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

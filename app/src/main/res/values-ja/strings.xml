@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">処理ログ</string>
+  <string name="log_save_all">すべて保存</string>
+  <string name="log_empty">ログはまだありません。</string>
+  <string name="log_save">保存</string>
+  <string name="log_clear_title">すべてのログを消去しますか？</string>
+  <string name="log_clear_confirmation">%1$s件のログファイルが削除されます。</string>
+  <string name="log_saved">ログを保存しました</string>
+  <string name="log_save_failed">ログを保存できませんでした: %1$s</string>
+  <string name="log_copied">コピーしました</string>
+  <string name="log_clear_failed">ログを消去できませんでした: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">ログファイル%1$sを作成できませんでした</string>
+  <string name="log_latest_missing">Matrix画面の結果を記録する%1$sログがありません</string>
+  <string name="log_delete_failed">ログファイル%1$sを削除できませんでした</string>
+  <string name="log_directory_failed">ログフォルダ%1$sを作成できませんでした</string>
+  <string name="choose_language">言語を選択</string>
+  <string name="language_setting">言語</string>
+  <string name="settings">設定</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">統計</string>
+  <string name="source_folders">元フォルダ</string>
+  <string name="remove">削除</string>
+  <string name="add_folder">+ フォルダを追加</string>
+  <string name="capture_folders">撮影フォルダ</string>
+  <string name="camera_photo_folder">カメラ写真（JPEGほか）</string>
+  <string name="camera_pdf_folder">カメラのPDF撮影</string>
+  <string name="camera_folders_hint">これらのフォルダは、表示・処理するファイル一覧に自動追加されます。</string>
+  <string name="compressed_folder">圧縮ファイル（中に日付フォルダを作成）</string>
+  <string name="zip_folder">ZIPフォルダ</string>
+  <string name="image_format">画像形式</string>
+  <string name="no_files">ファイルがありません。設定でフォルダを選んでください。</string>
+  <string name="process_background">バックグラウンド処理中はアプリを最小化できます</string>
+  <string name="select_all">すべて選択</string>
+  <string name="deselect_all">選択を解除</string>
+  <string name="process_selected">処理 (%1$d)</string>
+  <string name="choose_folder">選択</string>
+  <string name="not_selected">未選択</string>
+  <string name="back">← 戻る</string>
+  <string name="cancel">キャンセル</string>
+  <string name="delete">削除</string>
+  <string name="delete_file_title">ファイルを削除しますか？</string>
+  <string name="delete_file_message">%1$sはフォルダから削除されます。</string>
+  <string name="clear">消去</string>
+  <string name="close">閉じる</string>
+  <string name="target_ssim">写真の目標SSIM品質: %1$.2f</string>
+  <string name="timer_scheduled">予約済み: %1$s</string>
+  <string name="timer_countdown">カウントダウン: %1$d秒後に処理開始</string>
+  <string name="file_count">ファイル（画像とPDF）: %1$d、選択: %2$d</string>
+  <string name="only_jpeg">JPEGのみ (%1$d)</string>
+  <string name="only_pdf">PDFのみ (%1$d)</string>
+  <string name="archive_stats">アーカイブ: %1$d · 合計サイズ: %2$s · Gmail送信: %3$d</string>
+  <string name="archive_size">サイズ: %1$s · 写真: %2$d</string>
+  <string name="archive_recipient">宛先: %1$s</string>
+  <string name="gmail_opened_at">Gmailを開きました: %1$s</string>
+  <string name="gmail_not_sent">Gmailに未送信</string>
+  <string name="recipient_not_specified">指定なし</string>
+  <string name="choose_time">時刻を選択</string>
+  <string name="change_time">時刻を変更</string>
+  <string name="allow_lock_screen">ロック画面への表示を許可</string>
+  <string name="request_missing_permissions">不足している権限を要求</string>
+  <string name="email_subject_hint" formatted="false">メールの件名（{date} = アーカイブ日付）</string>
+  <string name="error_title">エラー</string>
+  <string name="countdown_title">自動処理</string>
+  <string name="countdown_starts_in">開始まで</string>
+  <string name="countdown_seconds">秒</string>
+  <string name="countdown_cancel">実行を中止</string>
+  <string name="ui_ssim_presets" formatted="false">SSIMプリセット</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">アーカイブ後に圧縮ファイルのフォルダを削除</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">アーカイブ成功後に元の写真とPDFを削除</string>
+  <string name="ui_start_processing_by_timer" formatted="false">タイマーで処理を開始</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">現地時刻で1回だけ実行します。時刻になるとキャンセル可能な10秒のカウントダウンが表示され、その後すべてのファイルを処理してZIPを作成します。</string>
+  <string name="ui_timer_not_assigned" formatted="false">タイマー未設定</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">全画面の許可があると、カウントダウンはロック画面の上に表示され画面が点灯します。Androidやストアがこれをブロックする場合は通常の通知になり、表示はロック画面の設定にも左右されます。</string>
+  <string name="ui_theme" formatted="false">テーマ</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">メールで送信（Gmail）</string>
+  <string name="ui_recipient_s_email" formatted="false">宛先メールアドレス</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">アーカイブ後にGmailを開く</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">JPEGボタンは.jpg/.jpegファイルを選択します。他の画像は個別に、または全ファイルと一緒に選択できます。</string>
+  <string name="ui_delete_source_files" formatted="false">元ファイルを削除しますか？</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">アーカイブの作成と検証の後、元の画像とPDFは完全に削除されます。</string>
+  <string name="ui_continue" formatted="false">続行</string>
+  <string name="ui_send_to_gmail" formatted="false">Gmailに送る</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">まだ何もありません。最初の処理後に記録されます。</string>
+  <string name="ui_clear_statistics" formatted="false">統計を消去しますか？</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">すべての記録が削除されます。アーカイブ自体は残ります。</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">解像度の自動選択</string>
+  <string name="ui_cleaning_paper_background" formatted="false">用紙の背景を補正中</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">PDFセッションの上限に達しました。文書を完成させるか下書きを破棄してください。</string>
+  <string name="ui_reset" formatted="false">リセット</string>
+  <string name="ui_diagnostics" formatted="false">診断</string>
+  <string name="ui_focus_manual" formatted="false">フォーカス: 手動 ✕</string>
+  <string name="ui_camera_quality" formatted="false">カメラ品質</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">枠内が書類です。右下の角は中心基準で拡大縮小、下の目印は高さを変えます。</string>
+  <string name="ui_camera_permission_required" formatted="false">カメラの権限が必要です</string>
+  <string name="ui_delete_draft_pdf" formatted="false">PDFの下書きを削除しますか？</string>
+  <string name="ui_delete_pages" formatted="false">ページを削除</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDFは未保存です</string>
+  <string name="ui_save_and_exit" formatted="false">保存して終了</string>
+  <string name="ui_delete_and_exit" formatted="false">削除して終了</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">複数ページPDFが完成するまで設定は固定されます。</string>
+  <string name="ui_done" formatted="false">完了</string>
+  <string name="ui_caption_on_the_photo" formatted="false">写真上の文字</string>
+  <string name="ui_stamp_into_photo" formatted="false">写真に焼き込む</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">有効にすると文字は画像の一部になり、圧縮や送信の後も残ります。</string>
+  <string name="ui_date_and_time" formatted="false">日付と時刻</string>
+  <string name="ui_add_first_and_last_name" formatted="false">氏名を追加</string>
+  <string name="ui_first_and_last_name" formatted="false">氏名</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">名前は端末に保存され、文字表示が有効なら写真に写ります。</string>
+  <string name="ui_location" formatted="false">位置</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">この設定は内蔵カメラで撮る新しい写真に適用されます。</string>
+  <string name="ui_image_resolution" formatted="false">画像の解像度</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">カスタムサイズ…（任意の比率）</string>
+  <string name="ui_custom_size" formatted="false">カスタムサイズ</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">枠を中央で指定の比率に切り抜いて縮小します。枠内より大きくはできません。</string>
+  <string name="ui_width" formatted="false">幅</string>
+  <string name="ui_height" formatted="false">高さ</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">比率（長辺を維持）:</string>
+  <string name="ui_apply" formatted="false">適用</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">スワイプ: 移動 · ダブルタップ: 拡大</string>
+  <string name="ui_delete_the_photo" formatted="false">写真を削除しますか？</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">ファイルはフォルダから削除されます。</string>
+  <string name="ui_copy" formatted="false">コピー</string>
+  <string name="ui_camera_diagnostics" formatted="false">カメラ診断</string>
+  <string name="ui_page" formatted="false">ページ ◀</string>
+  <string name="ui_page_2" formatted="false">▶ ページ</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">スワイプでファイル切替 · ダブルタップで拡大</string>
+  <string name="camera_mode_label">モード: %1$s</string>
+  <string name="camera_mode_photo">写真</string>
+  <string name="camera_mode_pdf_single">PDF · 1ページ</string>
+  <string name="camera_mode_pdf_multi">PDF · 複数ページ</string>
+  <string name="camera_scan_enabled">スキャン: オン</string>
+  <string name="camera_scan_disabled">スキャン: オフ</string>
+  <string name="camera_profile_label">プロファイル: %1$s</string>
+  <string name="camera_profile_screen">画面 · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">画面</string>
+  <string name="camera_profile_standard">標準 · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">標準</string>
+  <string name="camera_profile_print">印刷 · 2400 px / 1.2 MB</string>
+  <string name="camera_profile_print_short">印刷</string>
+  <string name="camera_format_label">形式: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP非可逆</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">%1$s用の画像をデコードできませんでした</string>
+  <string name="camera_error_prepare_format">%1$s用の画像を準備できませんでした</string>
+  <string name="diag_device">端末: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">カメラ（cameraIdList）: %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ 物理カメラ %1$s（ID %2$s内）"</string>
+  <string name="diag_hidden_check">--- 隠しID 2–9を確認中 ---</string>
+  <string name="diag_hidden_id">隠しID %1$s</string>
+  <string name="diag_no_hidden_cameras">隠しカメラは見つかりません。</string>
+  <string name="diag_no_data">データなし</string>
+  <string name="diag_unavailable">%1$s: 使用不可 (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">前面</string>
+  <string name="diag_facing_rear">背面</string>
+  <string name="diag_facing_external">外付け</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">有効領域: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">センサーの向き: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">カメラエラー（コード %1$d）</string>
+  <string name="camera_error_open_camera">カメラを開けませんでした: %1$s</string>
+  <string name="camera_error_start_preview">プレビューを開始できませんでした: %1$s</string>
+  <string name="camera_error_configure_camera">カメラを設定できませんでした。このレンズとサイズの組み合わせは非対応の可能性があります。別のサイズを選んでください。</string>
+  <string name="camera_error_create_session">カメラセッションを作成できませんでした: %1$s</string>
+  <string name="camera_error_focus">ピントを合わせられませんでした: %1$s</string>
+  <string name="camera_error_capture_code">撮影に失敗しました（コード %1$d）</string>
+  <string name="camera_error_take_photo">撮影できませんでした: %1$s</string>
+  <string name="camera_error_read_frame">カメラのフレームを読み取れませんでした: %1$s</string>
+  <string name="camera_error_start_processing">写真の処理を開始できませんでした: %1$s</string>
+  <string name="camera_error_process_document">書類を処理できませんでした: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · 背景未補正"</string>
+  <string name="camera_status_size_target_missed">"目標サイズ未達 · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">スキャンのメモリ不足 · 元のフレームを切り抜かずに保存しました</string>
+  <string name="camera_status_scan_failed">スキャン失敗 · 元のフレームを切り抜かずに保存しました</string>
+  <string name="camera_error_memory_photo">写真処理のメモリが不足しています。ファイルは保存されていません。</string>
+  <string name="camera_pdf_decode_failed">PDF用のカメラ画像をデコードできませんでした</string>
+  <string name="camera_pdf_bitmap_failed">PDFページのビットマップを準備できませんでした</string>
+  <string name="camera_status_paper_cleaned">" · 背景を均一化"</string>
+  <string name="camera_status_pdf_page">PDFページ %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">写真フォルダを開けませんでした</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">写真を処理できませんでした: %1$s</string>
+  <string name="camera_android_version_required">より新しいAndroidが必要です</string>
+  <string name="camera_pdf_page_count">文書のページ数: %1$d</string>
+  <string name="camera_pdf_finalizing">PDFを作成中…</string>
+  <string name="camera_pdf_finish">PDFを完成</string>
+  <string name="camera_hide_settings">カメラ設定を隠す</string>
+  <string name="camera_show_settings">カメラ設定を表示</string>
+  <string name="camera_stamp_enabled">文字: オン</string>
+  <string name="camera_stamp_disabled">文字: オフ</string>
+  <string name="camera_no_cameras">カメラが見つかりません</string>
+  <string name="camera_flash_enabled">フラッシュ: オン</string>
+  <string name="camera_flash_disabled">フラッシュ: オフ</string>
+  <string name="camera_crop_label">、切り抜き</string>
+  <string name="camera_photo_size">写真: %1$d×%2$d（%3$s MP%4$s）▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">撮影 %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDFページ</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">自動: %1$s · 小さい文字 %2$s px</string>
+  <string name="camera_auto_profile_default">自動: 緑の枠内の文字を解析中 · 既定プロファイル: 標準</string>
+  <string name="camera_photo_folder_label">写真フォルダ: %1$s</string>
+  <string name="camera_pdf_folder_label">PDFフォルダ: %1$s</string>
+  <string name="camera_photo_folder_not_selected">写真フォルダ未選択: Persistorの設定を開いてください</string>
+  <string name="camera_pdf_folder_not_selected">PDFフォルダ未選択: Persistorの設定を開いてください</string>
+  <string name="camera_saved_count">保存しました: %1$s · 合計: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">向きの固定: オン</string>
+  <string name="camera_orientation_lock_disabled">向きの固定: オフ</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">一時ページ%1$d件がすべて削除されます。PDFは作成されません。</string>
+  <string name="camera_pdf_exit_message">文書は%1$dページです。終了前に保存するか下書きを削除してください。</string>
+  <string name="camera_caption_font_size">文字サイズ: %1$d sp</string>
+  <string name="camera_position_top_left">左上</string>
+  <string name="camera_position_top_center">上中央</string>
+  <string name="camera_position_top_right">右上</string>
+  <string name="camera_position_center_left">左中央</string>
+  <string name="camera_position_center">中央</string>
+  <string name="camera_position_center_right">右中央</string>
+  <string name="camera_position_bottom_left">左下</string>
+  <string name="camera_position_bottom_center">下中央</string>
+  <string name="camera_position_bottom_right">右下</string>
+  <string name="camera_lens_type_ultrawide">超広角</string>
+  <string name="camera_lens_type_main">標準</string>
+  <string name="camera_lens_type_tele">望遠</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm、%2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · 論理カメラ"</string>
+  <string name="camera_on">オン</string>
+  <string name="camera_off">オフ</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">ライト</string>
+  <string name="theme_dark" formatted="false">ダーク</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Android 10以上と対応するHEVCコーデックが必要です。</string>
+  <string name="format_hint_avif" formatted="false">Android 14以上と対応するAV1コーデックが必要です。</string>
+  <string name="format_hint_jpeg_xl" formatted="false">出力は.jxlです。アプリのライブラリで検証しますが、ギャラリーや古いビューアでは開けない場合があります。</string>
+  <string name="format_hint_ssim" formatted="false">カラー形式の品質はSSIMで選択します。結果はコーデックに依存します。</string>
+  <string name="timer_permission_status" formatted="false">通知: %1$s · 正確なアラーム: %2$s · ロック画面ウィンドウ: %3$s</string>
+  <string name="permission_allowed" formatted="false">許可</string>
+  <string name="permission_denied" formatted="false">不許可</string>
+  <string name="preview_pdf_page" formatted="false">ページ %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">前のファイル</string>
+  <string name="preview_next_file" formatted="false">次のファイル</string>
+  <string name="preview_pdf_low_memory" formatted="false">このページをプレビューするメモリが不足しています</string>
+  <string name="preview_pdf_open_failed" formatted="false">PDFを開けませんでした</string>
+  <string name="preview_pdf_page_content" formatted="false">PDFページ</string>
+  <string name="notification_processing_title" formatted="false">Persistor: 処理中</string>
+  <string name="notification_ready_title" formatted="false">完了: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s、ファイル: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">処理エラー</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · 処理まで</string>
+  <string name="notification_alarm_text" formatted="false">すべてのファイルを処理します。タイマーを止めるにはキャンセルをタップしてください。</string>
+  <string name="camera_pdf_g4">PDF: 白黒 G4</string>
+  <string name="camera_logs">カメラログ</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">白黒: 最大フレーム %1$d×%2$d（%3$s MP%4$s）</string>
+  <string name="camera_pdf_settings">PDF設定</string>
+  <string name="camera_bw_g4_label">白黒文書（CCITT G4）</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">元ファイルの削除が有効です。タイマーはアーカイブ検証後にのみ削除します。</string>
+  <string name="timer_originals_disabled">元ファイルの削除は無効です。タイマーは開始時点の設定を使います。</string>
+  <string name="subject_default">書類 {date}</string>
+  <string name="processing_copy_pdf">PDFをコピー中</string>
+  <string name="processing_compress">圧縮</string>
+  <string name="camera_pdf_page_limit">1つのPDFの上限%1$dページに達しました</string>
+  <string name="camera_pdf_size_limit">このページを追加するとPDFの上限256 MBを超えます</string>
+  <string name="camera_pdf_page_added">PDFにページを追加 · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">PDFにページを追加しました</string>
+  <string name="camera_pdf_memory_encoding">PDFページをエンコードするメモリが不足しています。</string>
+  <string name="camera_pdf_save_failed">PDFを保存できませんでした: %1$s</string>
+  <string name="camera_wait_page_processing">現在のPDFページの処理が終わるまでお待ちください。</string>
+  <string name="camera_wait_capture_processing">現在の撮影の保存が終わるまでお待ちください。</string>
+  <string name="camera_pdf_build_memory">PDFを作成するメモリが不足しています。ページは下書きに保存されました。</string>
+  <string name="archive_notification_unavailable">通知からは送信できなくなりました。ZIPフォルダを確認してください。</string>
+  <string name="timer_schedule_failed">処理を予約できませんでした</string>
+  <string name="delete_file_failed">%1$sを削除できませんでした</string>
+  <string name="stats_archive_name">アーカイブ: %1$s</string>
+  <string name="stats_file_count">ファイル: %1$d</string>
+  <string name="stats_size_change">処理前: %1$s → アーカイブ: %2$s</string>
+  <string name="stats_deleted_originals">削除した元ファイル: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ アーカイブが17 MBを超えています。Gmailに拒否される場合があります。</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">開始中…</string>
+  <string name="processing_scheduled_preparing">予約処理を準備中…</string>
+  <string name="processing_create_archive">アーカイブを作成中…</string>
+  <string name="processing_verify_archive">アーカイブを検証中…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">処理するファイルがありません。</string>
+  <string name="processing_folder_access_failed">出力先またはアーカイブのフォルダに書き込めません。設定で選び直してください。</string>
+  <string name="processing_create_folder_failed">出力フォルダを作成できませんでした。</string>
+  <string name="processing_create_file_failed">出力ファイルを作成できませんでした。</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: すでに最適なため、そのままコピーしました。</string>
+  <string name="processing_warning_ssim">%1$s: 目標SSIMに達せず、品質95を使用しました。</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">出力フォルダが未選択です。</string>
+  <string name="processing_archive_folder_missing">ZIPアーカイブのフォルダが未選択です。</string>
+  <string name="processing_channel_progress">処理中</string>
+  <string name="processing_channel_result">処理結果</string>
+  <string name="timer_error_notifications">ロック画面のカウントダウンにPersistorの通知を許可してください。</string>
+  <string name="timer_error_exact_alarm">処理の予約に正確なアラームを許可してください。</string>
+  <string name="timer_error_save_schedule">予約を保存できませんでした。</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">カウントダウンを開始できませんでした。タイマーの権限を確認してください。</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">処理は実行中のため、予約実行を中止しました。</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">アラームサービスを利用できません。</string>
+  <string name="timer_channel_title">処理タイマー</string>
+  <string name="timer_channel_description">自動処理前のキャンセル可能なカウントダウン。</string>
+  <string name="timer_stopped_title">Persistor: タイマー停止</string>
+  <string name="camera_error_size_list_unavailable">カメラが利用可能なサイズを返しませんでした。</string>
+  <string name="camera_error_jpeg_sizes_unavailable">カメラにJPEGサイズがありません。</string>
+  <string name="camera_error_preview_sizes_unavailable">カメラにプレビューサイズがありません。</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">無効なPDF撮影モードです。</string>
+  <string name="camera_pdf_folder_open_failed">PDFフォルダを開けませんでした。</string>
+  <string name="camera_pdf_create_failed">選択したフォルダにPDFを作成できませんでした。</string>
+  <string name="camera_pdf_file_open_failed">PDFを書き込み用に開けませんでした。</string>
+  <string name="email_send_archive">アーカイブを送信</string>
+  <string name="camera_log_capture_started">撮影を開始しました</string>
+  <string name="camera_log_capture_metadata">モード: %1$s · PDFスタイル: %2$s · OpenCV読込: %3$s · 撮影サイズ: %4$s</string>
+  <string name="camera_log_focus_started">オートフォーカス開始、角度: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">カメラまたは撮影セッションを利用できません。</string>
+  <string name="camera_log_capture_failed">撮影失敗、コード: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReaderがフレームを返しませんでした。</string>
+  <string name="camera_log_read_frame_failed">フレームを読み取れません: %1$s</string>
+  <string name="camera_log_frame_received">フレーム受信: %1$dバイト</string>
+  <string name="camera_log_processing_start_failed">処理を開始できません: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">PDFページのビットマップ準備を開始しました。</string>
+  <string name="camera_log_pdf_bitmap_ready">PDFページのビットマップ準備完了: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">撮影段階は%1$d msで完了しました。</string>
+  <string name="camera_log_photo_processing_started">写真の処理を開始しました。</string>
+  <string name="camera_log_photo_saved">写真を保存: %1$dバイト、処理 %2$d ms。</string>
+  <string name="camera_log_memory_error">メモリ不足: %1$s</string>
+  <string name="camera_log_processing_error">処理エラー: %1$s</string>
+  <string name="camera_log_photo_folder_missing">写真フォルダが未選択です。</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">ファイル%1$sを書き込み用に開けませんでした。</string>
+  <string name="camera_log_pdf_page_encoding_started">PDFページのエンコードを開始（%1$s）。</string>
+  <string name="camera_log_pdf_page_encoded">PDFページをエンコード: %1$dバイト、%2$d ms。</string>
+  <string name="camera_log_single_pdf_assembly_started">1ページPDFの組み立てを開始。</string>
+  <string name="camera_log_pdf_saved">PDFを保存: %1$s、%2$dバイト、組み立てと保存 %3$d ms。</string>
+  <string name="camera_log_pdf_page_added">複数ページPDFにページを追加: %1$d。</string>
+  <string name="camera_log_pdf_memory_encoding">PDFをエンコードするメモリが不足しています。</string>
+  <string name="camera_log_pdf_page_save_failed">PDFページを保存できません: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF下書きを破棄、ページ: %1$d。</string>
+  <string name="camera_log_multipage_assembly_started">複数ページPDFの組み立てを開始、ページ: %1$d。</string>
+  <string name="camera_log_multipage_pdf_saved">複数ページPDFを保存: %1$s、%2$dバイト、%3$d ms。</string>
+  <string name="camera_log_pdf_memory_assembly">複数ページPDFを組み立てるメモリが不足しています。</string>
+  <string name="camera_log_multipage_pdf_save_failed">複数ページPDFを保存できません: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">白黒PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">選択したファイルを開けませんでした</string>
+  <string name="x_copy_all">すべてコピー</string>
+  <string name="x_clear_all">すべて消去</string>
+  <string name="x_zip_dir">アーカイブに想定外のフォルダ: %1$s</string>
+  <string name="x_zip_extra">想定外または不明なファイル %1$s</string>
+  <string name="x_zip_dup">重複ファイル %1$s</string>
+  <string name="x_zip_size">%1$sのサイズ: 期待 %2$s、実際 %3$s</string>
+  <string name="x_zip_header">%1$sのZIPヘッダーのサイズが一致しません</string>
+  <string name="x_zip_crc">%1$sのCRCが一致しません</string>
+  <string name="x_zip_read">ZIP/CRC読み取りエラー: %1$s</string>
+  <string name="x_zip_missing">アーカイブに不足: %1$s</string>
+  <string name="x_pick_pdf_folder">PDFを保存するフォルダを選んでください。</string>
+  <string name="x_bw_auto">白黒の自動解像度</string>
+  <string name="x_resolution">解像度: %1$s · %2$s px</string>
+  <string name="x_hide">隠す</string>
+  <string name="x_no_cameras">カメラなし</string>
+  <string name="x_bw_auto_line">白黒PDF: 自動 · %1$s · %2$s px</string>
+  <string name="x_bw_line">白黒PDF: %1$s · %2$s px</string>
+  <string name="x_stay">とどまる</string>
+  <string name="x_bw_desc">OpenCV-Otsu、長辺1200–2400 px（自動/手動）、1ビットCCITT G4ページ。</string>
+  <string name="x_matrix">ロック画面のMatrixログ</string>
+  <string name="x_matrix_hint">端末がロック中の場合、カウントダウン後に処理ログを表示します。終了するとロック画面に戻ります。</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDFは変更せずにアーカイブします。</string>
+  <string name="x_pdf_empty">PDFにページがありません</string>
+  <string name="x_pdf_decode">PDF用の写真をデコードできません</string>
+  <string name="x_pdf_codec">コーデックが有効なJPEGを返しませんでした</string>
+  <string name="x_pdf_page_jpeg">Android JPEGでPDFページを圧縮できませんでした</string>
+  <string name="x_pdf_ssim_range">目標SSIMは0.90–0.99にしてください</string>
+  <string name="x_pdf_tmp">一時PDFフォルダを作成できません</string>
+  <string name="x_pdf_open">PDF %1$sを開けません</string>
+  <string name="x_pdf_pages">PDFは%1$sページです。上限は%2$sページです</string>
+  <string name="x_pdf_check">JPEGページを検証できません</string>
+  <string name="x_pdf_bad_size">無効なPDFページサイズ</string>
+  <string name="x_read_photo">写真を読み取れません</string>
+  <string name="x_stamp_decode">文字入れ用の写真をデコードできません</string>
+  <string name="x_stamp_prepare">文字入れ用の写真を準備できません</string>
+  <string name="x_stamp_save">文字入り写真を保存できません</string>
+  <string name="x_form_fail">画像ファイルを作成できません</string>
+  <string name="x_bitmap_fail">ビットマップを準備できません</string>
+  <string name="x_create_file_named">ファイル%1$sを作成できません</string>
+  <string name="x_timer_log">処理タイマーのログ</string>
+  <string name="x_alarm_hint">カウントダウン後に処理が始まります。止めるにはキャンセルをタップしてください。全画面にできない場合は通知を開いてください。</string>
+  <string name="x_wait_log">処理ログを待っています...</string>
+  <string name="x_matrix_closed">完了後にMatrix画面を閉じました</string>
+  <string name="x_fgs_start">フォアグラウンドサービスを開始</string>
+  <string name="x_fgs_log_fail">サービスのログを作成できません</string>
+  <string name="x_prepare_fail">処理を準備できませんでした: %1$s</string>
+  <string name="x_error">エラー: %1$s</string>
+  <string name="x_no_supported">選択したフォルダに対応ファイルがありません</string>
+  <string name="x_of">%1$s · %2$s/%3$s</string>
+  <string name="x_run_start">処理開始: ファイル=%1$s</string>
+  <string name="x_stage">段階: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">完了: ZIP=%1$s、サイズ=%2$sバイト、ファイル=%3$s、時間=%4$sms</string>
+  <string name="x_run_err">処理失敗: %1$s、時間=%2$sms</string>
+  <string name="x_run_cancel">処理をキャンセル、時間=%1$sms</string>
+  <string name="x_settings_log">設定: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">結果フォルダを作成: %1$s</string>
+  <string name="x_pdf_log">PDFを変更せずコピー: %1$s → %2$s、サイズ=%3$sバイト</string>
+  <string name="x_img_log">Processor: 画像%1$sをエンコード、サイズ=%2$sバイト、形式=%3$s、時間=%4$sms</string>
+  <string name="x_write_in">フォルダ%2$sに%1$sを作成できません</string>
+  <string name="x_write">%1$sを書き込めません</string>
+  <string name="x_zip_create">アーカイブ%1$sを作成できません</string>
+  <string name="x_zip_write">アーカイブ%1$sを書き込めません</string>
+  <string name="x_zip_input">アーカイブ用の%1$sを読み取れません</string>
+  <string name="x_zip_made">ZIP作成: %1$s、サイズ=%2$sバイト、時間=%3$sms</string>
+  <string name="x_zip_check_open">検査するアーカイブを開けません</string>
+  <string name="x_zip_bad">ZIP検査に失敗: %1$s</string>
+  <string name="x_zip_bad_long">アーカイブ検査に失敗: %1$s。元ファイルはそのままで、圧縮ファイルは%2$sに残っています。</string>
+  <string name="x_zip_ok">ZIP/CRCを%1$smsで検証しました</string>
+  <string name="x_cleanup">整理完了: 結果フォルダ削除=%1$s、元ファイル削除=%2$s</string>
+  <string name="x_open">%1$sを開けません</string>
+  <string name="x_empty">%1$sは空です</string>
+  <string name="x_read">%1$sを読み取れません</string>
+  <string name="x_mem_untouched">メモリ不足です。元ファイルはそのままです。</string>
+  <string name="x_err_untouched">エラー: %1$s。元ファイルはそのままです。</string>
+  <string name="x_service_fail">処理を開始できません: %1$s。Persistorを開いてフォルダを確認してください。</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"向き: "</string>
+  <string name="x_hw">"HWレベル: "</string>
+  <string name="x_caps">"機能: "</string>
+  <string name="x_focal">"焦点距離、mm: "</string>
+  <string name="x_sensor" formatted="false">センサー、mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (換算 ≈%.0f mm)"</string>
+  <string name="x_flash">"フラッシュ: "</string>
+  <string name="x_jpeg_big">"最大のJPEG: "</string>
+  <string name="x_jpeg_max">"JPEG、最大解像度モード: "</string>
+  <string name="x_no">なし</string>
+  <string name="x_nr">"ノイズ低減: "</string>
+  <string name="x_edge">"輪郭強調: "</string>
+  <string name="x_aber">"色収差: "</string>
+  <string name="x_af">"オートフォーカス: "</string>
+  <string name="x_ois">"手ぶれ補正（OIS）: "</string>
+  <string name="cat_folders">フォルダ</string>
+  <string name="cat_compression">圧縮</string>
+  <string name="cat_timer">タイマー</string>
+  <string name="cat_mail">メール</string>
+  <string name="cat_appearance">外観</string>
+  <string name="cat_mode">モードと形式</string>
+  <string name="cat_scan">書類スキャン</string>
+  <string name="cat_camera">レンズと文字</string>
+  <string name="cat_pdf_draft">PDFの下書き</string>
+  <string name="cat_info">解像度と情報</string>
+  <string name="camera_settings_title">カメラ設定</string>
+  <string name="search_settings">設定を検索</string>
+  <string name="select_files">選択</string>
+  <string name="photo_count">写真: %1$s</string>
+  <string name="about_title">このアプリについて</string>
+  <string name="about_text">Persistorは現場で書類をスキャンするためのアプリです。先進的な技術で撮影と後処理を行い、アーカイブにまとめてメールで送信できます。</string>
+  <string name="about_developer">開発者: Oleg Spivakov (Spealberg1969)、ウクライナ・キーウ、2026年。</string>
+  <string name="about_site">ウェブサイト:</string>
+  <string name="about_email">メール:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

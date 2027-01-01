@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Regjistrat e përpunimit</string>
+  <string name="log_save_all">Ruaj të gjitha</string>
+  <string name="log_empty">Ende s’ka regjistra.</string>
+  <string name="log_save">Ruaj</string>
+  <string name="log_clear_title">Të fshihen të gjithë regjistrat?</string>
+  <string name="log_clear_confirmation">Do të fshihen %1$s skedarë regjistri.</string>
+  <string name="log_saved">Regjistri u ruajt</string>
+  <string name="log_save_failed">Regjistri nuk u ruajt: %1$s</string>
+  <string name="log_copied">U kopjua</string>
+  <string name="log_clear_failed">Regjistrat nuk u pastruan: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Skedari i regjistrit %1$s nuk u krijua</string>
+  <string name="log_latest_missing">S’ka regjistër %1$s për të shënuar rezultatin e ekranit Matrix</string>
+  <string name="log_delete_failed">Skedari i regjistrit %1$s nuk u fshi</string>
+  <string name="log_directory_failed">Dosja e regjistrave %1$s nuk u krijua</string>
+  <string name="choose_language">Zgjidhni gjuhën</string>
+  <string name="language_setting">Gjuha</string>
+  <string name="settings">Cilësimet</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Statistikat</string>
+  <string name="source_folders">Dosjet burim</string>
+  <string name="remove">Hiq</string>
+  <string name="add_folder">+ Shto dosje</string>
+  <string name="capture_folders">Dosjet e shkrepjeve</string>
+  <string name="camera_photo_folder">Fotot e kamerës (JPEG dhe formate të tjera)</string>
+  <string name="camera_pdf_folder">Shkrepjet PDF të kamerës</string>
+  <string name="camera_folders_hint">Këto dosje shtohen automatikisht te lista e skedarëve për shikim dhe përpunim.</string>
+  <string name="compressed_folder">Skedarët e ngjeshur (brenda krijohet një dosje me datë)</string>
+  <string name="zip_folder">Dosja ZIP</string>
+  <string name="image_format">Formati i imazhit</string>
+  <string name="no_files">S’ka skedarë. Hapni Cilësimet për të zgjedhur dosjet.</string>
+  <string name="process_background">Mund ta minimizoni aplikacionin ndërsa përpunimi vazhdon në sfond</string>
+  <string name="select_all">Zgjidh të gjitha</string>
+  <string name="deselect_all">Hiq përzgjedhjen</string>
+  <string name="process_selected">Përpuno (%1$d)</string>
+  <string name="choose_folder">Zgjidh</string>
+  <string name="not_selected">Pa zgjedhur</string>
+  <string name="back">← Mbrapa</string>
+  <string name="cancel">Anulo</string>
+  <string name="delete">Fshi</string>
+  <string name="delete_file_title">Të fshihet skedari?</string>
+  <string name="delete_file_message">%1$s do të fshihet nga dosja.</string>
+  <string name="clear">Pastro</string>
+  <string name="close">Mbyll</string>
+  <string name="target_ssim">Cilësia e synuar SSIM për fotot: %1$.2f</string>
+  <string name="timer_scheduled">Planifikuar: %1$s</string>
+  <string name="timer_countdown">Numërimi mbrapsht: përpunimi nis pas %1$d s</string>
+  <string name="file_count">Skedarë (imazhe dhe PDF): %1$d, zgjedhur: %2$d</string>
+  <string name="only_jpeg">Vetëm JPEG (%1$d)</string>
+  <string name="only_pdf">Vetëm PDF (%1$d)</string>
+  <string name="archive_stats">Arkiva: %1$d · madhësia totale: %2$s · dërguar me Gmail: %3$d</string>
+  <string name="archive_size">Madhësia: %1$s · foto: %2$d</string>
+  <string name="archive_recipient">Për: %1$s</string>
+  <string name="gmail_opened_at">Gmail u hap: %1$s</string>
+  <string name="gmail_not_sent">Nuk u dërgua te Gmail</string>
+  <string name="recipient_not_specified">E papërcaktuar</string>
+  <string name="choose_time">Zgjidh orën</string>
+  <string name="change_time">Ndrysho orën</string>
+  <string name="allow_lock_screen">Lejo shfaqjen në ekranin e kyçur</string>
+  <string name="request_missing_permissions">Kërko lejet që mungojnë</string>
+  <string name="email_subject_hint" formatted="false">Tema e emailit ({date} = data e arkivit)</string>
+  <string name="error_title">Gabim</string>
+  <string name="countdown_title">Përpunim automatik</string>
+  <string name="countdown_starts_in">Nis pas</string>
+  <string name="countdown_seconds">sekonda</string>
+  <string name="countdown_cancel">Anulo nisjen</string>
+  <string name="ui_ssim_presets" formatted="false">Vlerat e gatshme SSIM</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Fshi dosjen e skedarëve të ngjeshur pas arkivimit</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Fshi fotot dhe PDF-të origjinale pas arkivimit të suksesshëm</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Nis përpunimin me kohëmatës</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Nisje një herë sipas orës lokale. Në atë çast shfaqet një numërim 10-sekondësh që mund të anulohet, pastaj përpunohen të gjithë skedarët dhe krijohet ZIP.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Kohëmatësi nuk është caktuar</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Me lejen për ekran të plotë, numërimi shfaqet mbi ekranin e kyçur dhe e ndez ekranin. Nëse Android ose dyqani e bllokon, shfaqet një njoftim i zakonshëm; dukshmëria varet edhe nga cilësimet e ekranit të kyçur.</string>
+  <string name="ui_theme" formatted="false">Tema</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Dërgo me email (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Emaili i marrësit</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Hap Gmail pas arkivimit</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">Butoni JPEG zgjedh skedarët .jpg/.jpeg; imazhet e tjera mund të shënohen veçmas ose të zgjidhen bashkë me të gjithë skedarët.</string>
+  <string name="ui_delete_source_files" formatted="false">Të fshihen skedarët burim?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Pasi arkivi të krijohet dhe verifikohet, imazhet dhe PDF-të origjinale do të fshihen përgjithmonë.</string>
+  <string name="ui_continue" formatted="false">Vazhdo</string>
+  <string name="ui_send_to_gmail" formatted="false">Dërgo te Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Bosh për momentin. Regjistrimet shfaqen pas përpunimit të parë.</string>
+  <string name="ui_clear_statistics" formatted="false">Të pastrohen statistikat?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Të gjitha regjistrimet do të fshihen. Arkivat nuk preken.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Zgjedhje automatike e rezolucionit</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Po pastrohet sfondi i letrës</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">U arrit kufiri i sesionit PDF. Përfundoni dokumentin ose hidhni draftin.</string>
+  <string name="ui_reset" formatted="false">Rivendos</string>
+  <string name="ui_diagnostics" formatted="false">Diagnostikë</string>
+  <string name="ui_focus_manual" formatted="false">Fokusi: manual ✕</string>
+  <string name="ui_camera_quality" formatted="false">Cilësia e kamerës</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Brenda kornizës është dokumenti. Këndi poshtë djathtas ndryshon shkallën nga qendra; shenja poshtë ndryshon lartësinë.</string>
+  <string name="ui_camera_permission_required" formatted="false">Kërkohet leja e kamerës</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Të fshihet drafti PDF?</string>
+  <string name="ui_delete_pages" formatted="false">Fshi faqet</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF ende nuk është ruajtur</string>
+  <string name="ui_save_and_exit" formatted="false">Ruaj dhe dil</string>
+  <string name="ui_delete_and_exit" formatted="false">Fshi dhe dil</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Cilësimet janë të ngrira derisa të përfundojë PDF-ja me shumë faqe.</string>
+  <string name="ui_done" formatted="false">U krye</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Mbishkrimi mbi foto</string>
+  <string name="ui_stamp_into_photo" formatted="false">Vulos mbi foto</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Kur aktivizohet, teksti bëhet pjesë e imazhit dhe mbetet edhe pas ngjeshjes ose dërgimit.</string>
+  <string name="ui_date_and_time" formatted="false">Data dhe ora</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Shto emrin dhe mbiemrin</string>
+  <string name="ui_first_and_last_name" formatted="false">Emri dhe mbiemri</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Emri ruhet në pajisje; kur mbishkrimi është aktiv, shihet në foto.</string>
+  <string name="ui_location" formatted="false">Pozicioni</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Këto cilësime vlejnë për fotot e reja nga kamera e integruar.</string>
+  <string name="ui_image_resolution" formatted="false">Rezolucioni i imazhit</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Madhësi e personalizuar… (çdo raport)</string>
+  <string name="ui_custom_size" formatted="false">Madhësi e personalizuar</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Korniza pritet në qendër sipas raportit dhe zvogëlohet. Nuk mund të merret më shumë se ç’ka korniza.</string>
+  <string name="ui_width" formatted="false">Gjerësia</string>
+  <string name="ui_height" formatted="false">Lartësia</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Raportet (ruhet brinja e gjatë):</string>
+  <string name="ui_apply" formatted="false">Zbato</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Rrëshqit: lëviz · prek dy herë: zmadho</string>
+  <string name="ui_delete_the_photo" formatted="false">Të fshihet fotoja?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Skedari do të fshihet nga dosja.</string>
+  <string name="ui_copy" formatted="false">Kopjo</string>
+  <string name="ui_camera_diagnostics" formatted="false">Diagnostika e kamerës</string>
+  <string name="ui_page" formatted="false">Faqja ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Faqja</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Rrëshqit për të shfletuar skedarët · prek dy herë për zmadhim</string>
+  <string name="camera_mode_label">Mënyra: %1$s</string>
+  <string name="camera_mode_photo">Foto</string>
+  <string name="camera_mode_pdf_single">PDF · 1 faqe</string>
+  <string name="camera_mode_pdf_multi">PDF · disa faqe</string>
+  <string name="camera_scan_enabled">Skanimi: aktiv</string>
+  <string name="camera_scan_disabled">Skanimi: joaktiv</string>
+  <string name="camera_profile_label">Profili: %1$s</string>
+  <string name="camera_profile_screen">Ekran · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Ekran</string>
+  <string name="camera_profile_standard">Standard · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Standard</string>
+  <string name="camera_profile_print">Printim · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Printim</string>
+  <string name="camera_format_label">Formati: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP me humbje</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Imazhi për %1$s nuk u dekodua</string>
+  <string name="camera_error_prepare_format">Imazhi për %1$s nuk u përgatit</string>
+  <string name="diag_device">Pajisja: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Kamerat (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ kamera fizike %1$s (brenda ID %2$s)"</string>
+  <string name="diag_hidden_check">--- Kontrolli i ID-ve të fshehura 2–9 ---</string>
+  <string name="diag_hidden_id">ID E FSHEHUR %1$s</string>
+  <string name="diag_no_hidden_cameras">Nuk u gjetën kamera të fshehura.</string>
+  <string name="diag_no_data">pa të dhëna</string>
+  <string name="diag_unavailable">%1$s: e padisponueshme (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">e përparme</string>
+  <string name="diag_facing_rear">e pasme</string>
+  <string name="diag_facing_external">e jashtme</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Zona aktive: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Orientimi i sensorit: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Gabim i kamerës (kodi %1$d)</string>
+  <string name="camera_error_open_camera">Kamera nuk u hap: %1$s</string>
+  <string name="camera_error_start_preview">Pamja paraprake nuk nisi: %1$s</string>
+  <string name="camera_error_configure_camera">Kamera nuk u konfigurua. Ky kombinim lenteje dhe madhësie mund të mos mbështetet; zgjidhni madhësi tjetër.</string>
+  <string name="camera_error_create_session">Sesioni i kamerës nuk u krijua: %1$s</string>
+  <string name="camera_error_focus">Fokusimi dështoi: %1$s</string>
+  <string name="camera_error_capture_code">Shkrepja dështoi (kodi %1$d)</string>
+  <string name="camera_error_take_photo">Fotoja nuk u shkrep: %1$s</string>
+  <string name="camera_error_read_frame">Kuadri i kamerës nuk u lexua: %1$s</string>
+  <string name="camera_error_start_processing">Përpunimi i fotos nuk nisi: %1$s</string>
+  <string name="camera_error_process_document">Dokumenti nuk u përpunua: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · sfondi nuk u pastrua"</string>
+  <string name="camera_status_size_target_missed">"madhësia e synuar nuk u arrit · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Memorie e pamjaftueshme për skanim · u ruajt kuadri origjinal pa prerje</string>
+  <string name="camera_status_scan_failed">Skanimi dështoi · u ruajt kuadri origjinal pa prerje</string>
+  <string name="camera_error_memory_photo">Memorie e pamjaftueshme për foton. Skedari nuk u ruajt.</string>
+  <string name="camera_pdf_decode_failed">Imazhi i kamerës për PDF nuk u dekodua</string>
+  <string name="camera_pdf_bitmap_failed">Bitmapi i faqes PDF nuk u përgatit</string>
+  <string name="camera_status_paper_cleaned">" · sfondi u njëtrajtësua"</string>
+  <string name="camera_status_pdf_page">Faqe PDF %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Dosja e fotove nuk u hap</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Fotoja nuk u përpunua: %1$s</string>
+  <string name="camera_android_version_required">kërkon një version më të ri Android</string>
+  <string name="camera_pdf_page_count">Faqe në dokument: %1$d</string>
+  <string name="camera_pdf_finalizing">Po krijohet PDF…</string>
+  <string name="camera_pdf_finish">Përfundo PDF</string>
+  <string name="camera_hide_settings">Fshih cilësimet e kamerës</string>
+  <string name="camera_show_settings">Shfaq cilësimet e kamerës</string>
+  <string name="camera_stamp_enabled">Mbishkrimi: aktiv</string>
+  <string name="camera_stamp_disabled">Mbishkrimi: joaktiv</string>
+  <string name="camera_no_cameras">Nuk u gjetën kamera</string>
+  <string name="camera_flash_enabled">Blici: ndezur</string>
+  <string name="camera_flash_disabled">Blici: fikur</string>
+  <string name="camera_crop_label">, prerje</string>
+  <string name="camera_photo_size">Foto: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Shkrepje %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">Faqe PDF</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Auto: %1$s · teksti i vogël %2$s px</string>
+  <string name="camera_auto_profile_default">Auto: po analizohet teksti në kornizën e gjelbër · profili i parazgjedhur: Standard</string>
+  <string name="camera_photo_folder_label">Dosja e fotove: %1$s</string>
+  <string name="camera_pdf_folder_label">Dosja PDF: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Dosja e fotove nuk është zgjedhur: hapni Cilësimet e Persistor</string>
+  <string name="camera_pdf_folder_not_selected">Dosja PDF nuk është zgjedhur: hapni Cilësimet e Persistor</string>
+  <string name="camera_saved_count">U ruajt: %1$s · gjithsej: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Kyçja e orientimit aktive</string>
+  <string name="camera_orientation_lock_disabled">Kyçja e orientimit joaktive</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Do të fshihen të gjitha %1$d faqet e përkohshme. PDF nuk do të krijohet.</string>
+  <string name="camera_pdf_exit_message">Dokumenti ka %1$d faqe. Ruajeni ose fshini draftin para daljes.</string>
+  <string name="camera_caption_font_size">Madhësia e shkronjave: %1$d sp</string>
+  <string name="camera_position_top_left">Lart majtas</string>
+  <string name="camera_position_top_center">Lart në mes</string>
+  <string name="camera_position_top_right">Lart djathtas</string>
+  <string name="camera_position_center_left">Mes majtas</string>
+  <string name="camera_position_center">Qendër</string>
+  <string name="camera_position_center_right">Mes djathtas</string>
+  <string name="camera_position_bottom_left">Poshtë majtas</string>
+  <string name="camera_position_bottom_center">Poshtë në mes</string>
+  <string name="camera_position_bottom_right">Poshtë djathtas</string>
+  <string name="camera_lens_type_ultrawide">ultra e gjerë</string>
+  <string name="camera_lens_type_main">kryesore</string>
+  <string name="camera_lens_type_tele">telefoto</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · kamerë logjike"</string>
+  <string name="camera_on">NDEZ</string>
+  <string name="camera_off">FIKUR</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">E çelët</string>
+  <string name="theme_dark" formatted="false">E errët</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Kërkohet Android 10+ dhe kodek HEVC i mbështetur.</string>
+  <string name="format_hint_avif" formatted="false">Kërkohet Android 14+ dhe kodek AV1 i mbështetur.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Rezultati është .jxl; biblioteka e aplikacionit e verifikon, por galeritë dhe shikuesit e vjetër mund të mos e hapin.</string>
+  <string name="format_hint_ssim" formatted="false">Për formatet me ngjyra cilësia zgjidhet me SSIM; rezultati varet nga kodeku.</string>
+  <string name="timer_permission_status" formatted="false">Njoftimet: %1$s · alarmi i saktë: %2$s · dritarja e ekranit të kyçur: %3$s</string>
+  <string name="permission_allowed" formatted="false">lejuar</string>
+  <string name="permission_denied" formatted="false">pa leje</string>
+  <string name="preview_pdf_page" formatted="false">Faqja %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Skedari i mëparshëm</string>
+  <string name="preview_next_file" formatted="false">Skedari tjetër</string>
+  <string name="preview_pdf_low_memory" formatted="false">Memorie e pamjaftueshme për të parë këtë faqe</string>
+  <string name="preview_pdf_open_failed" formatted="false">PDF nuk u hap</string>
+  <string name="preview_pdf_page_content" formatted="false">Faqe PDF</string>
+  <string name="notification_processing_title" formatted="false">Persistor: po përpunon</string>
+  <string name="notification_ready_title" formatted="false">Gati: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, skedarë: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Gabim përpunimi</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · përpunimi pas</string>
+  <string name="notification_alarm_text" formatted="false">Do të përpunohen të gjithë skedarët. Prekni Anulo për të ndalur kohëmatësin.</string>
+  <string name="camera_pdf_g4">PDF: B/Z G4</string>
+  <string name="camera_logs">Regjistrat e kamerës</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">B/Z: kuadri maks. %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">Cilësimet PDF</string>
+  <string name="camera_bw_g4_label">Dokument bardh e zi (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Fshirja e origjinaleve është aktive: kohëmatësi i fshin burimet vetëm pasi arkivi të verifikohet.</string>
+  <string name="timer_originals_disabled">Fshirja e origjinaleve është joaktive; kohëmatësi zbaton cilësimin në çastin e nisjes.</string>
+  <string name="subject_default">Dokumente {date}</string>
+  <string name="processing_copy_pdf">Po kopjohet PDF</string>
+  <string name="processing_compress">Ngjeshja</string>
+  <string name="camera_pdf_page_limit">U arrit kufiri prej %1$d faqesh në një PDF</string>
+  <string name="camera_pdf_size_limit">Kjo faqe do të tejkalonte kufirin 256 MB të sesionit PDF</string>
+  <string name="camera_pdf_page_added">Faqja u shtua në PDF · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Faqja u shtua në PDF</string>
+  <string name="camera_pdf_memory_encoding">Memorie e pamjaftueshme për kodimin e faqes PDF.</string>
+  <string name="camera_pdf_save_failed">PDF nuk u ruajt: %1$s</string>
+  <string name="camera_wait_page_processing">Prisni të përfundojë përpunimi i faqes PDF.</string>
+  <string name="camera_wait_capture_processing">Prisni të ruhet shkrepja aktuale.</string>
+  <string name="camera_pdf_build_memory">Memorie e pamjaftueshme për PDF. Faqet u ruajtën si draft.</string>
+  <string name="archive_notification_unavailable">Arkivi nuk mund të dërgohet më nga njoftimi. Gjejeni te dosja ZIP.</string>
+  <string name="timer_schedule_failed">Përpunimi nuk u planifikua</string>
+  <string name="delete_file_failed">%1$s nuk u fshi</string>
+  <string name="stats_archive_name">Arkivi: %1$s</string>
+  <string name="stats_file_count">Skedarë: %1$d</string>
+  <string name="stats_size_change">Para: %1$s → arkivi: %2$s</string>
+  <string name="stats_deleted_originals">Skedarë origjinalë të fshirë: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Arkivi kalon 17 MB; Gmail mund ta refuzojë.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Po niset…</string>
+  <string name="processing_scheduled_preparing">Po përgatitet përpunimi i planifikuar…</string>
+  <string name="processing_create_archive">Po krijohet arkivi…</string>
+  <string name="processing_verify_archive">Po verifikohet arkivi…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">S’ka skedarë për përpunim.</string>
+  <string name="processing_folder_access_failed">Nuk mund të shkruhet në dosjet e daljes ose arkivit. Zgjidhini përsëri te Cilësimet.</string>
+  <string name="processing_create_folder_failed">Dosja e daljes nuk u krijua.</string>
+  <string name="processing_create_file_failed">Skedari i daljes nuk u krijua.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: tashmë optimal; u kopjua pa ndryshim.</string>
+  <string name="processing_warning_ssim">%1$s: SSIM i synuar nuk u arrit; u përdor cilësia 95.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Dosja e daljes nuk është zgjedhur.</string>
+  <string name="processing_archive_folder_missing">Dosja e arkivit ZIP nuk është zgjedhur.</string>
+  <string name="processing_channel_progress">Po përpunohet</string>
+  <string name="processing_channel_result">Rezultati i përpunimit</string>
+  <string name="timer_error_notifications">Lejoni njoftimet e Persistor për numërimin në ekranin e kyçur.</string>
+  <string name="timer_error_exact_alarm">Lejoni alarmet e sakta për të planifikuar përpunimin.</string>
+  <string name="timer_error_save_schedule">Plani nuk u ruajt.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Numërimi nuk nisi. Kontrolloni lejet e kohëmatësit.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Përpunimi po vazhdon; nisja e planifikuar u anulua.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Shërbimi i alarmit nuk është i disponueshëm.</string>
+  <string name="timer_channel_title">Kohëmatësi i përpunimit</string>
+  <string name="timer_channel_description">Numërim i anulueshëm para përpunimit automatik.</string>
+  <string name="timer_stopped_title">Persistor: kohëmatësi u ndal</string>
+  <string name="camera_error_size_list_unavailable">Kamera nuk raportoi madhësi të disponueshme.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Kamera s’ka madhësi JPEG.</string>
+  <string name="camera_error_preview_sizes_unavailable">Kamera s’ka madhësi për pamje paraprake.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Mënyrë e pavlefshme e shkrepjes PDF.</string>
+  <string name="camera_pdf_folder_open_failed">Dosja PDF nuk u hap.</string>
+  <string name="camera_pdf_create_failed">PDF nuk u krijua në dosjen e zgjedhur.</string>
+  <string name="camera_pdf_file_open_failed">PDF nuk u hap për shkrim.</string>
+  <string name="email_send_archive">Dërgo arkivin</string>
+  <string name="camera_log_capture_started">Shkrepja filloi</string>
+  <string name="camera_log_capture_metadata">Mënyra: %1$s · stili PDF: %2$s · OpenCV i ngarkuar: %3$s · madhësia: %4$s</string>
+  <string name="camera_log_focus_started">Autofokusi filloi; këndi: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Kamera ose sesioni i shkrepjes nuk është i disponueshëm.</string>
+  <string name="camera_log_capture_failed">Shkrepja dështoi, kodi: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader nuk ktheu kuadër.</string>
+  <string name="camera_log_read_frame_failed">Kuadri nuk u lexua: %1$s</string>
+  <string name="camera_log_frame_received">U mor kuadri: %1$d bajte</string>
+  <string name="camera_log_processing_start_failed">Përpunimi nuk nisi: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">Filloi përgatitja e bitmapit të faqes PDF.</string>
+  <string name="camera_log_pdf_bitmap_ready">Bitmapi i faqes PDF gati: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Faza e shkrepjes përfundoi për %1$d ms.</string>
+  <string name="camera_log_photo_processing_started">Filloi përpunimi i fotos.</string>
+  <string name="camera_log_photo_saved">Fotoja u ruajt: %1$d bajte; përpunimi zgjati %2$d ms.</string>
+  <string name="camera_log_memory_error">Memorie e pamjaftueshme: %1$s</string>
+  <string name="camera_log_processing_error">Gabim përpunimi: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Dosja e fotove nuk është zgjedhur.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Skedari %1$s nuk u hap për shkrim.</string>
+  <string name="camera_log_pdf_page_encoding_started">Filloi kodimi i faqes PDF (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">Faqja PDF u kodua: %1$d bajte, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Filloi montimi i PDF me një faqe.</string>
+  <string name="camera_log_pdf_saved">PDF u ruajt: %1$s, %2$d bajte; montimi dhe ruajtja %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Faqe e shtuar në PDF me shumë faqe: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">Memorie e pamjaftueshme për kodimin e PDF.</string>
+  <string name="camera_log_pdf_page_save_failed">Faqja PDF nuk u ruajt: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">Drafti PDF u hodh; faqe: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Filloi montimi i PDF me shumë faqe; faqe: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">PDF me shumë faqe u ruajt: %1$s, %2$d bajte, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Memorie e pamjaftueshme për montimin e PDF me shumë faqe.</string>
+  <string name="camera_log_multipage_pdf_save_failed">PDF me shumë faqe nuk u ruajt: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">PDF B/Z: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Skedari i zgjedhur nuk u hap</string>
+  <string name="x_copy_all">Kopjo të gjitha</string>
+  <string name="x_clear_all">Pastro të gjitha</string>
+  <string name="x_zip_dir">dosje e papritur në arkiv: %1$s</string>
+  <string name="x_zip_extra">skedar i papritur ose i panjohur %1$s</string>
+  <string name="x_zip_dup">skedar i dyfishtë %1$s</string>
+  <string name="x_zip_size">madhësia e %1$s: pritej %2$s, u mor %3$s</string>
+  <string name="x_zip_header">madhësia në kokën ZIP nuk përputhet për %1$s</string>
+  <string name="x_zip_crc">CRC nuk përputhet për %1$s</string>
+  <string name="x_zip_read">gabim leximi ZIP/CRC: %1$s</string>
+  <string name="x_zip_missing">mungojnë në arkiv: %1$s</string>
+  <string name="x_pick_pdf_folder">Zgjidhni një dosje për të ruajtur PDF.</string>
+  <string name="x_bw_auto">Rezolucion automatik për B/Z</string>
+  <string name="x_resolution">Rezolucioni: %1$s · %2$s px</string>
+  <string name="x_hide">Fshih</string>
+  <string name="x_no_cameras">s’ka kamera</string>
+  <string name="x_bw_auto_line">PDF B/Z: auto · %1$s · %2$s px</string>
+  <string name="x_bw_line">PDF B/Z: %1$s · %2$s px</string>
+  <string name="x_stay">Qëndro</string>
+  <string name="x_bw_desc">OpenCV-Otsu, auto/manual 1200–2400 px në brinjën e gjatë; faqe CCITT G4 1-bit.</string>
+  <string name="x_matrix">Regjistri Matrix në ekranin e kyçur</string>
+  <string name="x_matrix_hint">Nëse telefoni është i kyçur, pas numërimit shfaqet regjistri i përpunimit. Kur mbaron, kthehet ekrani i kyçur.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF-të arkivohen pa ndryshime.</string>
+  <string name="x_pdf_empty">PDF s’ka faqe</string>
+  <string name="x_pdf_decode">Fotoja për PDF nuk u dekodua</string>
+  <string name="x_pdf_codec">Kodeku nuk ktheu JPEG të vlefshëm</string>
+  <string name="x_pdf_page_jpeg">Android JPEG nuk e ngjeshi faqen PDF</string>
+  <string name="x_pdf_ssim_range">SSIM i synuar duhet të jetë 0,90–0,99</string>
+  <string name="x_pdf_tmp">Dosja e përkohshme PDF nuk u krijua</string>
+  <string name="x_pdf_open">PDF %1$s nuk u hap</string>
+  <string name="x_pdf_pages">PDF ka %1$s faqe; mbështeten deri në %2$s</string>
+  <string name="x_pdf_check">Faqja JPEG nuk u verifikua</string>
+  <string name="x_pdf_bad_size">Madhësi e pavlefshme e faqes PDF</string>
+  <string name="x_read_photo">Fotoja nuk u lexua</string>
+  <string name="x_stamp_decode">Fotoja për mbishkrim nuk u dekodua</string>
+  <string name="x_stamp_prepare">Fotoja për mbishkrim nuk u përgatit</string>
+  <string name="x_stamp_save">Fotoja me mbishkrim nuk u ruajt</string>
+  <string name="x_form_fail">Skedari i imazhit nuk u krijua</string>
+  <string name="x_bitmap_fail">Bitmapi nuk u përgatit</string>
+  <string name="x_create_file_named">Skedari %1$s nuk u krijua</string>
+  <string name="x_timer_log">Regjistri i kohëmatësit</string>
+  <string name="x_alarm_hint">Përpunimi nis pas numërimit. Prekni Anulo për ta ndalur. Nëse ekrani i plotë s’është i disponueshëm, hapni njoftimin.</string>
+  <string name="x_wait_log">Në pritje të regjistrit...</string>
+  <string name="x_matrix_closed">Ekrani Matrix u mbyll pas përfundimit</string>
+  <string name="x_fgs_start">Po niset shërbimi në plan të parë</string>
+  <string name="x_fgs_log_fail">Regjistri i shërbimit nuk u krijua</string>
+  <string name="x_prepare_fail">Përpunimi nuk u përgatit: %1$s</string>
+  <string name="x_error">Gabim: %1$s</string>
+  <string name="x_no_supported">S’ka skedarë të mbështetur në dosjet e zgjedhura</string>
+  <string name="x_of">%1$s · %2$s nga %3$s</string>
+  <string name="x_run_start">Përpunimi filloi: skedarë=%1$s</string>
+  <string name="x_stage">Faza: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">U krye: ZIP=%1$s, madhësia=%2$s bajte, skedarë=%3$s, koha=%4$sms</string>
+  <string name="x_run_err">Përpunimi dështoi: %1$s; koha=%2$sms</string>
+  <string name="x_run_cancel">Përpunimi u anulua; koha=%1$sms</string>
+  <string name="x_settings_log">Cilësimet: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">U krijua dosja e rezultateve: %1$s</string>
+  <string name="x_pdf_log">PDF u kopjua pa ndryshim: %1$s → %2$s, madhësia=%3$s bajte</string>
+  <string name="x_img_log">Processor: imazhi %1$s u kodua, madhësia=%2$s bajte, formati=%3$s, koha=%4$sms</string>
+  <string name="x_write_in">%1$s nuk u krijua në dosjen %2$s</string>
+  <string name="x_write">%1$s nuk u shkrua</string>
+  <string name="x_zip_create">Arkivi %1$s nuk u krijua</string>
+  <string name="x_zip_write">Arkivi %1$s nuk u shkrua</string>
+  <string name="x_zip_input">%1$s nuk u lexua për arkivin</string>
+  <string name="x_zip_made">ZIP u krijua: %1$s, madhësia=%2$s bajte, koha=%3$sms</string>
+  <string name="x_zip_check_open">Arkivi nuk u hap për kontroll</string>
+  <string name="x_zip_bad">Kontrolli ZIP dështoi: %1$s</string>
+  <string name="x_zip_bad_long">Kontrolli i arkivit dështoi: %1$s. Origjinalet nuk u prekën; skedarët e ngjeshur mbetën te %2$s.</string>
+  <string name="x_zip_ok">ZIP/CRC u verifikua për %1$sms</string>
+  <string name="x_cleanup">Pastrimi përfundoi: dosja e rezultateve u fshi=%1$s, origjinale të fshira=%2$s</string>
+  <string name="x_open">%1$s nuk u hap</string>
+  <string name="x_empty">%1$s është bosh</string>
+  <string name="x_read">%1$s nuk u lexua</string>
+  <string name="x_mem_untouched">Memorie e pamjaftueshme. Origjinalet nuk u prekën.</string>
+  <string name="x_err_untouched">Gabim: %1$s. Origjinalet nuk u prekën.</string>
+  <string name="x_service_fail">Përpunimi nuk nisi: %1$s. Hapni Persistor dhe kontrolloni dosjet.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Drejtimi: "</string>
+  <string name="x_hw">"Niveli HW: "</string>
+  <string name="x_caps">"Aftësitë: "</string>
+  <string name="x_focal">"Gjatësia fokale, mm: "</string>
+  <string name="x_sensor" formatted="false">Sensori, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (ekv. ≈%.0f mm)"</string>
+  <string name="x_flash">"Blici: "</string>
+  <string name="x_jpeg_big">"JPEG më të mëdhenj: "</string>
+  <string name="x_jpeg_max">"JPEG, rezolucioni maksimal: "</string>
+  <string name="x_no">asnjë</string>
+  <string name="x_nr">"Ulja e zhurmës: "</string>
+  <string name="x_edge">"Mprehja e skajeve: "</string>
+  <string name="x_aber">"Aberacioni kromatik: "</string>
+  <string name="x_af">"Autofokusi: "</string>
+  <string name="x_ois">"Stabilizimi (OIS): "</string>
+  <string name="cat_folders">Dosjet</string>
+  <string name="cat_compression">Ngjeshja</string>
+  <string name="cat_timer">Kohëmatësi</string>
+  <string name="cat_mail">Posta</string>
+  <string name="cat_appearance">Pamja</string>
+  <string name="cat_mode">Mënyra dhe formati</string>
+  <string name="cat_scan">Skanimi i dokumenteve</string>
+  <string name="cat_camera">Lentja dhe mbishkrimi</string>
+  <string name="cat_pdf_draft">Drafti PDF</string>
+  <string name="cat_info">Rezolucioni dhe info</string>
+  <string name="camera_settings_title">Cilësimet e kamerës</string>
+  <string name="search_settings">Kërko te cilësimet</string>
+  <string name="select_files">Përzgjedhje</string>
+  <string name="photo_count">Foto: %1$s</string>
+  <string name="about_title">Rreth aplikacionit</string>
+  <string name="about_text">Persistor është një aplikacion për skanimin e dokumenteve në terren. Përdor teknologji të përparuara për të shkrepur dhe përpunuar imazhet, i paketon në një arkiv dhe ju lejon ta dërgoni me email.</string>
+  <string name="about_developer">Zhvilluesi: Oleg Spivakov (Spealberg1969), Kiev, Ukrainë, 2026.</string>
+  <string name="about_site">Faqja web:</string>
+  <string name="about_email">Email:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Töötlemislogid</string>
+  <string name="log_save_all">Salvesta kõik</string>
+  <string name="log_empty">Logisid veel pole.</string>
+  <string name="log_save">Salvesta</string>
+  <string name="log_clear_title">Kas kustutada kõik logid?</string>
+  <string name="log_clear_confirmation">Kustutatakse %1$s logifaili.</string>
+  <string name="log_saved">Logi salvestatud</string>
+  <string name="log_save_failed">Logi ei saanud salvestada: %1$s</string>
+  <string name="log_copied">Kopeeritud</string>
+  <string name="log_clear_failed">Logisid ei saanud kustutada: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Logifaili %1$s ei saanud luua</string>
+  <string name="log_latest_missing">Matrix-ekraani tulemuse jaoks puudub %1$s logi</string>
+  <string name="log_delete_failed">Logifaili %1$s ei saanud kustutada</string>
+  <string name="log_directory_failed">Logikausta %1$s ei saanud luua</string>
+  <string name="choose_language">Vali keel</string>
+  <string name="language_setting">Keel</string>
+  <string name="settings">Seaded</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Statistika</string>
+  <string name="source_folders">Lähtekaustad</string>
+  <string name="remove">Eemalda</string>
+  <string name="add_folder">+ Lisa kaust</string>
+  <string name="capture_folders">Pildistamise kaustad</string>
+  <string name="camera_photo_folder">Kaamera fotod (JPEG ja muud vormingud)</string>
+  <string name="camera_pdf_folder">Kaamera PDF-jäädvustused</string>
+  <string name="camera_folders_hint">Need kaustad lisatakse automaatselt vaadatavate ja töödeldavate failide loendisse.</string>
+  <string name="compressed_folder">Tihendatud failid (sisse luuakse kuupäevaga kaust)</string>
+  <string name="zip_folder">ZIP-kaust</string>
+  <string name="image_format">Pildivorming</string>
+  <string name="no_files">Faile pole. Kaustade valimiseks avage Seaded.</string>
+  <string name="process_background">Võite rakenduse minimeerida, kui töötlemine käib taustal</string>
+  <string name="select_all">Vali kõik</string>
+  <string name="deselect_all">Tühista valik</string>
+  <string name="process_selected">Töötle (%1$d)</string>
+  <string name="choose_folder">Vali</string>
+  <string name="not_selected">Pole valitud</string>
+  <string name="back">← Tagasi</string>
+  <string name="cancel">Tühista</string>
+  <string name="delete">Kustuta</string>
+  <string name="delete_file_title">Kas kustutada fail?</string>
+  <string name="delete_file_message">%1$s kustutatakse kaustast.</string>
+  <string name="clear">Tühjenda</string>
+  <string name="close">Sulge</string>
+  <string name="target_ssim">Fotode SSIM-i sihtkvaliteet: %1$.2f</string>
+  <string name="timer_scheduled">Ajastatud: %1$s</string>
+  <string name="timer_countdown">Loendus: töötlemine algab %1$d s pärast</string>
+  <string name="file_count">Failid (pildid ja PDF): %1$d, valitud: %2$d</string>
+  <string name="only_jpeg">Ainult JPEG (%1$d)</string>
+  <string name="only_pdf">Ainult PDF (%1$d)</string>
+  <string name="archive_stats">Arhiive: %1$d · kogumaht: %2$s · saadetud Gmailiga: %3$d</string>
+  <string name="archive_size">Suurus: %1$s · fotosid: %2$d</string>
+  <string name="archive_recipient">Saaja: %1$s</string>
+  <string name="gmail_opened_at">Gmail avatud: %1$s</string>
+  <string name="gmail_not_sent">Gmaili pole saadetud</string>
+  <string name="recipient_not_specified">Määramata</string>
+  <string name="choose_time">Vali aeg</string>
+  <string name="change_time">Muuda aega</string>
+  <string name="allow_lock_screen">Luba kuvamine lukustuskuval</string>
+  <string name="request_missing_permissions">Küsi puuduvaid lube</string>
+  <string name="email_subject_hint" formatted="false">E-kirja teema ({date} = arhiivi kuupäev)</string>
+  <string name="error_title">Viga</string>
+  <string name="countdown_title">Automaatne töötlemine</string>
+  <string name="countdown_starts_in">Algab</string>
+  <string name="countdown_seconds">sekundit</string>
+  <string name="countdown_cancel">Tühista käivitus</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM-i eelseaded</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Kustuta tihendatud failide kaust pärast arhiveerimist</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Kustuta originaalfotod ja PDF-id pärast edukat arhiveerimist</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Käivita töötlemine taimeriga</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Ühekordne käivitus kohaliku aja järgi. Siis kuvatakse tühistatav 10-sekundiline loendus, seejärel töödeldakse kõik failid ja luuakse ZIP.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Taimer pole määratud</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Täisekraani loaga kuvatakse loendus lukustuskuva kohal ja ekraan ärkab. Kui Android või rakendustepood selle blokeerib, kuvatakse tavaline teavitus; nähtavus sõltub ka lukustuskuva seadetest.</string>
+  <string name="ui_theme" formatted="false">Teema</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Saada e-postiga (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Saaja e-post</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Ava Gmail pärast arhiveerimist</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">JPEG-nupp valib .jpg/.jpeg-failid; muid pilte saab märkida eraldi või koos kõigi failidega.</string>
+  <string name="ui_delete_source_files" formatted="false">Kas kustutada lähtefailid?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Kui arhiiv on loodud ja kontrollitud, kustutatakse originaalpildid ja PDF-id jäädavalt.</string>
+  <string name="ui_continue" formatted="false">Jätka</string>
+  <string name="ui_send_to_gmail" formatted="false">Saada Gmaili</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Praegu tühi. Kirjed ilmuvad pärast esimest töötlemist.</string>
+  <string name="ui_clear_statistics" formatted="false">Kas tühjendada statistika?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Kõik kirjed kustutatakse. Arhiive see ei mõjuta.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Automaatne eraldusvõime valik</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Paberi tausta puhastamine</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">PDF-i seansi piir on täis. Lõpetage dokument või loobuge mustandist.</string>
+  <string name="ui_reset" formatted="false">Lähtesta</string>
+  <string name="ui_diagnostics" formatted="false">Diagnostika</string>
+  <string name="ui_focus_manual" formatted="false">Fookus: käsitsi ✕</string>
+  <string name="ui_camera_quality" formatted="false">Kaamera kvaliteet</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Raami sees on dokument. Parem alumine nurk muudab mõõtu keskelt; alumine märk muudab kõrgust.</string>
+  <string name="ui_camera_permission_required" formatted="false">Vajalik on kaamera luba</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Kas kustutada PDF-i mustand?</string>
+  <string name="ui_delete_pages" formatted="false">Kustuta lehed</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF pole veel salvestatud</string>
+  <string name="ui_save_and_exit" formatted="false">Salvesta ja välju</string>
+  <string name="ui_delete_and_exit" formatted="false">Kustuta ja välju</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Seaded on lukus, kuni mitmeleheline PDF on valmis.</string>
+  <string name="ui_done" formatted="false">Valmis</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Tekst fotol</string>
+  <string name="ui_stamp_into_photo" formatted="false">Tembelda fotole</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Sisselülitatuna saab tekst pildi osaks ja jääb alles pärast tihendamist või saatmist.</string>
+  <string name="ui_date_and_time" formatted="false">Kuupäev ja kellaaeg</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Lisa ees- ja perekonnanimi</string>
+  <string name="ui_first_and_last_name" formatted="false">Ees- ja perekonnanimi</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Nimi salvestatakse seadmes; sisselülitatud teksti korral on see piltidel näha.</string>
+  <string name="ui_location" formatted="false">Asukoht</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Seaded kehtivad sisseehitatud kaameraga tehtud uutele fotodele.</string>
+  <string name="ui_image_resolution" formatted="false">Pildi eraldusvõime</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Kohandatud suurus… (mis tahes kuvasuhe)</string>
+  <string name="ui_custom_size" formatted="false">Kohandatud suurus</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Raam kärbitakse keskelt soovitud suhtesse ja vähendatakse. Raamis olevast rohkem ei saa.</string>
+  <string name="ui_width" formatted="false">Laius</string>
+  <string name="ui_height" formatted="false">Kõrgus</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Proportsioonid (pikk külg säilib):</string>
+  <string name="ui_apply" formatted="false">Rakenda</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Pühkige: kerimine · topeltpuudutus: suum</string>
+  <string name="ui_delete_the_photo" formatted="false">Kas kustutada foto?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Fail kustutatakse kaustast.</string>
+  <string name="ui_copy" formatted="false">Kopeeri</string>
+  <string name="ui_camera_diagnostics" formatted="false">Kaamera diagnostika</string>
+  <string name="ui_page" formatted="false">Leht ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Leht</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Failide sirvimiseks pühkige · suumimiseks topeltpuudutage</string>
+  <string name="camera_mode_label">Režiim: %1$s</string>
+  <string name="camera_mode_photo">Foto</string>
+  <string name="camera_mode_pdf_single">PDF · 1 leht</string>
+  <string name="camera_mode_pdf_multi">PDF · mitu lehte</string>
+  <string name="camera_scan_enabled">Skannimine: sees</string>
+  <string name="camera_scan_disabled">Skannimine: väljas</string>
+  <string name="camera_profile_label">Profiil: %1$s</string>
+  <string name="camera_profile_screen">Ekraan · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Ekraan</string>
+  <string name="camera_profile_standard">Tavaline · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Tavaline</string>
+  <string name="camera_profile_print">Print · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Print</string>
+  <string name="camera_format_label">Vorming: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP kadudega</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Pilti ei saanud vormingu %1$s jaoks dekodeerida</string>
+  <string name="camera_error_prepare_format">Pilti ei saanud vormingu %1$s jaoks ette valmistada</string>
+  <string name="diag_device">Seade: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Kaamerad (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ füüsiline kaamera %1$s (ID %2$s sees)"</string>
+  <string name="diag_hidden_check">--- Peidetud ID-de 2–9 kontroll ---</string>
+  <string name="diag_hidden_id">PEIDETUD ID %1$s</string>
+  <string name="diag_no_hidden_cameras">Peidetud kaameraid ei leitud.</string>
+  <string name="diag_no_data">andmed puuduvad</string>
+  <string name="diag_unavailable">%1$s: pole saadaval (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">esikaamera</string>
+  <string name="diag_facing_rear">tagakaamera</string>
+  <string name="diag_facing_external">väline</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Aktiivne ala: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Sensori suund: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Kaamera viga (kood %1$d)</string>
+  <string name="camera_error_open_camera">Kaamerat ei saanud avada: %1$s</string>
+  <string name="camera_error_start_preview">Eelvaadet ei saanud käivitada: %1$s</string>
+  <string name="camera_error_configure_camera">Kaamerat ei saanud seadistada. Objektiivi ja suuruse kombinatsiooni ei pruugita toetada; valige muu suurus.</string>
+  <string name="camera_error_create_session">Kaamera seanssi ei saanud luua: %1$s</string>
+  <string name="camera_error_focus">Fokuseerimine nurjus: %1$s</string>
+  <string name="camera_error_capture_code">Pildistamine nurjus (kood %1$d)</string>
+  <string name="camera_error_take_photo">Fotot ei saanud teha: %1$s</string>
+  <string name="camera_error_read_frame">Kaamera kaadrit ei saanud lugeda: %1$s</string>
+  <string name="camera_error_start_processing">Foto töötlemist ei saanud alustada: %1$s</string>
+  <string name="camera_error_process_document">Dokumenti ei saanud töödelda: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · taust puhastamata"</string>
+  <string name="camera_status_size_target_missed">"sihtsuurust ei saavutatud · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Skannimiseks pole piisavalt mälu · originaalkaader salvestatud kärpimata</string>
+  <string name="camera_status_scan_failed">Skannimine nurjus · originaalkaader salvestatud kärpimata</string>
+  <string name="camera_error_memory_photo">Foto töötlemiseks pole piisavalt mälu. Faili ei salvestatud.</string>
+  <string name="camera_pdf_decode_failed">Kaamera pilti ei saanud PDF-i jaoks dekodeerida</string>
+  <string name="camera_pdf_bitmap_failed">PDF-lehe bittkaarti ei saanud ette valmistada</string>
+  <string name="camera_status_paper_cleaned">" · taust ühtlustatud"</string>
+  <string name="camera_status_pdf_page">PDF-leht %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Fotokausta ei saanud avada</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Fotot ei saanud töödelda: %1$s</string>
+  <string name="camera_android_version_required">vajab uuemat Androidi versiooni</string>
+  <string name="camera_pdf_page_count">Lehti dokumendis: %1$d</string>
+  <string name="camera_pdf_finalizing">PDF-i loomine…</string>
+  <string name="camera_pdf_finish">Lõpeta PDF</string>
+  <string name="camera_hide_settings">Peida kaamera seaded</string>
+  <string name="camera_show_settings">Näita kaamera seadeid</string>
+  <string name="camera_stamp_enabled">Tekst: sees</string>
+  <string name="camera_stamp_disabled">Tekst: väljas</string>
+  <string name="camera_no_cameras">Kaameraid ei leitud</string>
+  <string name="camera_flash_enabled">Välk: sees</string>
+  <string name="camera_flash_disabled">Välk: väljas</string>
+  <string name="camera_crop_label">, kärbe</string>
+  <string name="camera_photo_size">Foto: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Võte %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF-leht</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Auto: %1$s · väike tekst %2$s px</string>
+  <string name="camera_auto_profile_default">Auto: rohelise raami teksti analüüs · vaikeprofiil: Tavaline</string>
+  <string name="camera_photo_folder_label">Fotokaust: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF-kaust: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Fotokaust valimata: avage Persistori seaded</string>
+  <string name="camera_pdf_folder_not_selected">PDF-kaust valimata: avage Persistori seaded</string>
+  <string name="camera_saved_count">Salvestatud: %1$s · kokku: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Suunalukk sees</string>
+  <string name="camera_orientation_lock_disabled">Suunalukk väljas</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Kõik %1$d ajutist lehte kustutatakse. PDF-i ei looda.</string>
+  <string name="camera_pdf_exit_message">Dokumendis on %1$d lehte. Enne väljumist salvestage see või kustutage mustand.</string>
+  <string name="camera_caption_font_size">Kirja suurus: %1$d sp</string>
+  <string name="camera_position_top_left">Üleval vasakul</string>
+  <string name="camera_position_top_center">Üleval keskel</string>
+  <string name="camera_position_top_right">Üleval paremal</string>
+  <string name="camera_position_center_left">Keskel vasakul</string>
+  <string name="camera_position_center">Keskel</string>
+  <string name="camera_position_center_right">Keskel paremal</string>
+  <string name="camera_position_bottom_left">All vasakul</string>
+  <string name="camera_position_bottom_center">All keskel</string>
+  <string name="camera_position_bottom_right">All paremal</string>
+  <string name="camera_lens_type_ultrawide">ülilai</string>
+  <string name="camera_lens_type_main">põhi</string>
+  <string name="camera_lens_type_tele">telefoto</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · loogiline kaamera"</string>
+  <string name="camera_on">SEES</string>
+  <string name="camera_off">VÄLJAS</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Hele</string>
+  <string name="theme_dark" formatted="false">Tume</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Vajalik on Android 10+ ja toetatud HEVC-koodek.</string>
+  <string name="format_hint_avif" formatted="false">Vajalik on Android 14+ ja toetatud AV1-koodek.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Väljund on .jxl; rakenduse teek kontrollib seda, kuid galeriid ja vanemad vaaturid ei pruugi faili avada.</string>
+  <string name="format_hint_ssim" formatted="false">Värvivormingutes valitakse kvaliteet SSIM-i järgi; tulemus sõltub koodekist.</string>
+  <string name="timer_permission_status" formatted="false">Teavitused: %1$s · täpne äratus: %2$s · lukustuskuva aken: %3$s</string>
+  <string name="permission_allowed" formatted="false">lubatud</string>
+  <string name="permission_denied" formatted="false">pole lubatud</string>
+  <string name="preview_pdf_page" formatted="false">Leht %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Eelmine fail</string>
+  <string name="preview_next_file" formatted="false">Järgmine fail</string>
+  <string name="preview_pdf_low_memory" formatted="false">Lehe eelvaateks pole piisavalt mälu</string>
+  <string name="preview_pdf_open_failed" formatted="false">PDF-i ei saanud avada</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF-leht</string>
+  <string name="notification_processing_title" formatted="false">Persistor: töötlemine</string>
+  <string name="notification_ready_title" formatted="false">Valmis: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, faile: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Töötlemise viga</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · töötlemiseni</string>
+  <string name="notification_alarm_text" formatted="false">Töödeldakse kõik failid. Taimeri peatamiseks puudutage Tühista.</string>
+  <string name="camera_pdf_g4">PDF: M/V G4</string>
+  <string name="camera_logs">Kaamera logid</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">M/V: max kaader %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF-i seaded</string>
+  <string name="camera_bw_g4_label">Mustvalge dokument (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Originaalide kustutamine on sees: taimer kustutab lähtefailid alles pärast arhiivi kontrolli.</string>
+  <string name="timer_originals_disabled">Originaalide kustutamine on väljas; taimer rakendab käivitushetke seadet.</string>
+  <string name="subject_default">Dokumendid {date}</string>
+  <string name="processing_copy_pdf">PDF-i kopeerimine</string>
+  <string name="processing_compress">Tihendamine</string>
+  <string name="camera_pdf_page_limit">Ühe PDF-i %1$d lehe piir on täis</string>
+  <string name="camera_pdf_size_limit">See leht ületaks PDF-i 256 MB piiri</string>
+  <string name="camera_pdf_page_added">Leht lisatud PDF-i · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Leht lisatud PDF-i</string>
+  <string name="camera_pdf_memory_encoding">PDF-lehe kodeerimiseks pole piisavalt mälu.</string>
+  <string name="camera_pdf_save_failed">PDF-i ei saanud salvestada: %1$s</string>
+  <string name="camera_wait_page_processing">Oodake, kuni PDF-leht on töödeldud.</string>
+  <string name="camera_wait_capture_processing">Oodake, kuni võte on salvestatud.</string>
+  <string name="camera_pdf_build_memory">PDF-i loomiseks pole piisavalt mälu. Lehed salvestati mustandina.</string>
+  <string name="archive_notification_unavailable">Arhiivi ei saa enam teavitusest saata. Leiate selle ZIP-kaustast.</string>
+  <string name="timer_schedule_failed">Töötlemist ei saanud ajastada</string>
+  <string name="delete_file_failed">%1$s kustutamine nurjus</string>
+  <string name="stats_archive_name">Arhiiv: %1$s</string>
+  <string name="stats_file_count">Faile: %1$d</string>
+  <string name="stats_size_change">Enne: %1$s → arhiiv: %2$s</string>
+  <string name="stats_deleted_originals">Kustutatud originaale: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Arhiiv ületab 17 MB; Gmail võib selle tagasi lükata.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Käivitamine…</string>
+  <string name="processing_scheduled_preparing">Ajastatud töötlemise ettevalmistamine…</string>
+  <string name="processing_create_archive">Arhiivi loomine…</string>
+  <string name="processing_verify_archive">Arhiivi kontrollimine…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Töödeldavaid faile pole.</string>
+  <string name="processing_folder_access_failed">Väljund- või arhiivikausta ei saa kirjutada. Valige mõlemad Seadetes uuesti.</string>
+  <string name="processing_create_folder_failed">Väljundkausta ei saanud luua.</string>
+  <string name="processing_create_file_failed">Väljundfaili ei saanud luua.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: juba optimaalne; kopeeritud muutmata.</string>
+  <string name="processing_warning_ssim">%1$s: SSIM-i sihti ei saavutatud; kasutati kvaliteeti 95.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Väljundkaust on valimata.</string>
+  <string name="processing_archive_folder_missing">ZIP-arhiivi kaust on valimata.</string>
+  <string name="processing_channel_progress">Töötlemine</string>
+  <string name="processing_channel_result">Töötlemise tulemus</string>
+  <string name="timer_error_notifications">Lubage Persistori teavitused lukustuskuva loenduseks.</string>
+  <string name="timer_error_exact_alarm">Lubage täpsed äratused töötlemise ajastamiseks.</string>
+  <string name="timer_error_save_schedule">Ajakava ei saanud salvestada.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Loendust ei saanud käivitada. Kontrollige taimeri lube.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Töötlemine juba käib; ajastatud käivitus tühistati.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Äratusteenus pole saadaval.</string>
+  <string name="timer_channel_title">Töötlemise taimer</string>
+  <string name="timer_channel_description">Tühistatav loendus enne automaatset töötlemist.</string>
+  <string name="timer_stopped_title">Persistor: taimer peatatud</string>
+  <string name="camera_error_size_list_unavailable">Kaamera ei teatanud saadaolevaid suurusi.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Kaameral pole JPEG-suurusi.</string>
+  <string name="camera_error_preview_sizes_unavailable">Kaameral pole eelvaate suurusi.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Vigane PDF-režiim.</string>
+  <string name="camera_pdf_folder_open_failed">PDF-kausta ei saanud avada.</string>
+  <string name="camera_pdf_create_failed">Valitud kausta ei saanud PDF-i luua.</string>
+  <string name="camera_pdf_file_open_failed">PDF-i ei saanud kirjutamiseks avada.</string>
+  <string name="email_send_archive">Saada arhiiv</string>
+  <string name="camera_log_capture_started">Pildistamine algas</string>
+  <string name="camera_log_capture_metadata">Režiim: %1$s · PDF-i stiil: %2$s · OpenCV laaditud: %3$s · võtte suurus: %4$s</string>
+  <string name="camera_log_focus_started">Autofookus käivitus; nurk: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Kaamera või pildistamisseanss pole saadaval.</string>
+  <string name="camera_log_capture_failed">Võte nurjus, kood: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader ei tagastanud kaadrit.</string>
+  <string name="camera_log_read_frame_failed">Kaadrit ei saanud lugeda: %1$s</string>
+  <string name="camera_log_frame_received">Kaader saadud: %1$d baiti</string>
+  <string name="camera_log_processing_start_failed">Töötlemist ei saanud alustada: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">PDF-lehe bittkaardi ettevalmistus algas.</string>
+  <string name="camera_log_pdf_bitmap_ready">PDF-lehe bittkaart valmis: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Pildistamise etapp lõppes %1$d ms-ga.</string>
+  <string name="camera_log_photo_processing_started">Foto töötlemine algas.</string>
+  <string name="camera_log_photo_saved">Foto salvestatud: %1$d baiti; töötlemine kestis %2$d ms.</string>
+  <string name="camera_log_memory_error">Mälu pole piisavalt: %1$s</string>
+  <string name="camera_log_processing_error">Töötlemise viga: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Fotokaust on valimata.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Faili %1$s ei saanud kirjutamiseks avada.</string>
+  <string name="camera_log_pdf_page_encoding_started">PDF-lehe kodeerimine algas (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF-leht kodeeritud: %1$d baiti, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Üheleheküljelise PDF-i koostamine algas.</string>
+  <string name="camera_log_pdf_saved">PDF salvestatud: %1$s, %2$d baiti; koostamine ja salvestamine %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Leht lisatud mitmelehelisse PDF-i: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">PDF-i kodeerimiseks pole piisavalt mälu.</string>
+  <string name="camera_log_pdf_page_save_failed">PDF-lehte ei saanud salvestada: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF-i mustandist loobutud; lehti: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Mitmelehelise PDF-i koostamine algas; lehti: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">Mitmeleheline PDF salvestatud: %1$s, %2$d baiti, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Mitmelehelise PDF-i koostamiseks pole piisavalt mälu.</string>
+  <string name="camera_log_multipage_pdf_save_failed">Mitmelehelist PDF-i ei saanud salvestada: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">M/V PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Valitud faili ei saanud avada</string>
+  <string name="x_copy_all">Kopeeri kõik</string>
+  <string name="x_clear_all">Tühjenda kõik</string>
+  <string name="x_zip_dir">ootamatu kaust arhiivis: %1$s</string>
+  <string name="x_zip_extra">ootamatu või tundmatu fail %1$s</string>
+  <string name="x_zip_dup">topeltfail %1$s</string>
+  <string name="x_zip_size">%1$s suurus: oodati %2$s, saadi %3$s</string>
+  <string name="x_zip_header">ZIP-päise suurus ei klapi: %1$s</string>
+  <string name="x_zip_crc">CRC ei klapi: %1$s</string>
+  <string name="x_zip_read">ZIP/CRC lugemisviga: %1$s</string>
+  <string name="x_zip_missing">arhiivist puudub: %1$s</string>
+  <string name="x_pick_pdf_folder">Valige PDF-i salvestamiseks kaust.</string>
+  <string name="x_bw_auto">M/V automaatne eraldusvõime</string>
+  <string name="x_resolution">Eraldusvõime: %1$s · %2$s px</string>
+  <string name="x_hide">Peida</string>
+  <string name="x_no_cameras">kaameraid pole</string>
+  <string name="x_bw_auto_line">M/V PDF: auto · %1$s · %2$s px</string>
+  <string name="x_bw_line">M/V PDF: %1$s · %2$s px</string>
+  <string name="x_stay">Jää</string>
+  <string name="x_bw_desc">OpenCV-Otsu, auto/käsitsi 1200–2400 px pikemal küljel; 1-bitine CCITT G4 leht.</string>
+  <string name="x_matrix">Matrix-logi lukustuskuval</string>
+  <string name="x_matrix_hint">Kui telefon on lukus, kuvatakse pärast loendust töötlemislogi. Lõpus naaseb lukustuskuva.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF-id arhiveeritakse muutmata.</string>
+  <string name="x_pdf_empty">PDF-is pole lehti</string>
+  <string name="x_pdf_decode">Fotot ei saanud PDF-i jaoks dekodeerida</string>
+  <string name="x_pdf_codec">Koodek ei tagastanud kehtivat JPEG-i</string>
+  <string name="x_pdf_page_jpeg">Android JPEG ei suutnud PDF-lehte tihendada</string>
+  <string name="x_pdf_ssim_range">SSIM-i siht peab olema 0,90–0,99</string>
+  <string name="x_pdf_tmp">Ajutist PDF-kausta ei saanud luua</string>
+  <string name="x_pdf_open">PDF-i %1$s ei saanud avada</string>
+  <string name="x_pdf_pages">PDF-is on %1$s lehte; toetatakse kuni %2$s</string>
+  <string name="x_pdf_check">JPEG-lehte ei saanud kontrollida</string>
+  <string name="x_pdf_bad_size">Vigane PDF-lehe suurus</string>
+  <string name="x_read_photo">Fotot ei saanud lugeda</string>
+  <string name="x_stamp_decode">Fotot ei saanud teksti jaoks dekodeerida</string>
+  <string name="x_stamp_prepare">Fotot ei saanud teksti jaoks ette valmistada</string>
+  <string name="x_stamp_save">Tekstiga fotot ei saanud salvestada</string>
+  <string name="x_form_fail">Pildifaili ei saanud luua</string>
+  <string name="x_bitmap_fail">Bittkaarti ei saanud ette valmistada</string>
+  <string name="x_create_file_named">Faili %1$s ei saanud luua</string>
+  <string name="x_timer_log">Taimeri logi</string>
+  <string name="x_alarm_hint">Töötlemine algab pärast loendust. Peatamiseks puudutage Tühista. Kui täisekraan pole saadaval, avage teavitus.</string>
+  <string name="x_wait_log">Töötlemislogi ootamine...</string>
+  <string name="x_matrix_closed">Matrix-ekraan suleti pärast lõpetamist</string>
+  <string name="x_fgs_start">Esiplaaniteenuse käivitamine</string>
+  <string name="x_fgs_log_fail">Teenuse logi ei saanud luua</string>
+  <string name="x_prepare_fail">Töötlemist ei saanud ette valmistada: %1$s</string>
+  <string name="x_error">Viga: %1$s</string>
+  <string name="x_no_supported">Valitud kaustades pole toetatud faile</string>
+  <string name="x_of">%1$s · %2$s/%3$s</string>
+  <string name="x_run_start">Töötlemine algas: faile=%1$s</string>
+  <string name="x_stage">Etapp: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Valmis: ZIP=%1$s, suurus=%2$s baiti, faile=%3$s, aeg=%4$sms</string>
+  <string name="x_run_err">Töötlemine nurjus: %1$s; aeg=%2$sms</string>
+  <string name="x_run_cancel">Töötlemine tühistatud; aeg=%1$sms</string>
+  <string name="x_settings_log">Seaded: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Tulemuste kaust loodud: %1$s</string>
+  <string name="x_pdf_log">PDF kopeeritud muutmata: %1$s → %2$s, suurus=%3$s baiti</string>
+  <string name="x_img_log">Processor: pilt %1$s kodeeritud, suurus=%2$s baiti, vorming=%3$s, aeg=%4$sms</string>
+  <string name="x_write_in">%1$s loomine kaustas %2$s nurjus</string>
+  <string name="x_write">%1$s kirjutamine nurjus</string>
+  <string name="x_zip_create">Arhiivi %1$s ei saanud luua</string>
+  <string name="x_zip_write">Arhiivi %1$s ei saanud kirjutada</string>
+  <string name="x_zip_input">%1$s lugemine arhiivi jaoks nurjus</string>
+  <string name="x_zip_made">ZIP loodud: %1$s, suurus=%2$s baiti, aeg=%3$sms</string>
+  <string name="x_zip_check_open">Arhiivi ei saanud kontrollimiseks avada</string>
+  <string name="x_zip_bad">ZIP-i kontroll nurjus: %1$s</string>
+  <string name="x_zip_bad_long">Arhiivi kontroll nurjus: %1$s. Originaalid on puutumata; tihendatud failid jäid kausta %2$s.</string>
+  <string name="x_zip_ok">ZIP/CRC kontrollitud %1$sms-ga</string>
+  <string name="x_cleanup">Koristus valmis: tulemuste kaust kustutatud=%1$s, originaale kustutatud=%2$s</string>
+  <string name="x_open">%1$s avamine nurjus</string>
+  <string name="x_empty">%1$s on tühi</string>
+  <string name="x_read">%1$s lugemine nurjus</string>
+  <string name="x_mem_untouched">Mälu pole piisavalt. Originaalid on puutumata.</string>
+  <string name="x_err_untouched">Viga: %1$s. Originaalid on puutumata.</string>
+  <string name="x_service_fail">Töötlemist ei saanud alustada: %1$s. Avage Persistor ja kontrollige kaustu.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Suund: "</string>
+  <string name="x_hw">"HW tase: "</string>
+  <string name="x_caps">"Võimalused: "</string>
+  <string name="x_focal">"Fookuskaugus, mm: "</string>
+  <string name="x_sensor" formatted="false">Sensor, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (ekv. ≈%.0f mm)"</string>
+  <string name="x_flash">"Välk: "</string>
+  <string name="x_jpeg_big">"Suurimad JPEG-id: "</string>
+  <string name="x_jpeg_max">"JPEG, suurim eraldusvõime: "</string>
+  <string name="x_no">puudub</string>
+  <string name="x_nr">"Müravähendus: "</string>
+  <string name="x_edge">"Servade teravustamine: "</string>
+  <string name="x_aber">"Kromaatiline aberratsioon: "</string>
+  <string name="x_af">"Autofookus: "</string>
+  <string name="x_ois">"Stabiliseerimine (OIS): "</string>
+  <string name="cat_folders">Kaustad</string>
+  <string name="cat_compression">Tihendamine</string>
+  <string name="cat_timer">Taimer</string>
+  <string name="cat_mail">E-post</string>
+  <string name="cat_appearance">Välimus</string>
+  <string name="cat_mode">Režiim ja vorming</string>
+  <string name="cat_scan">Dokumentide skannimine</string>
+  <string name="cat_camera">Objektiiv ja tekst</string>
+  <string name="cat_pdf_draft">PDF-i mustand</string>
+  <string name="cat_info">Eraldusvõime ja teave</string>
+  <string name="camera_settings_title">Kaamera seaded</string>
+  <string name="search_settings">Otsi seadetest</string>
+  <string name="select_files">Valik</string>
+  <string name="photo_count">Fotosid: %1$s</string>
+  <string name="about_title">Teave</string>
+  <string name="about_text">Persistor on rakendus dokumentide skannimiseks välitingimustes. See kasutab piltide tegemiseks ja järeltöötluseks nüüdisaegset tehnoloogiat, pakib need arhiivi ja laseb selle e-postiga saata.</string>
+  <string name="about_developer">Arendaja: Oleg Spivakov (Spealberg1969), Kiiev, Ukraina, 2026.</string>
+  <string name="about_site">Veebileht:</string>
+  <string name="about_email">E-post:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

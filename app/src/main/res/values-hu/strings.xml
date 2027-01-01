@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Feldolgozási naplók</string>
+  <string name="log_save_all">Összes mentése</string>
+  <string name="log_empty">Még nincs napló.</string>
+  <string name="log_save">Mentés</string>
+  <string name="log_clear_title">Törli az összes naplót?</string>
+  <string name="log_clear_confirmation">%1$s naplófájl törlődik.</string>
+  <string name="log_saved">Napló mentve</string>
+  <string name="log_save_failed">A napló nem menthető: %1$s</string>
+  <string name="log_copied">Másolva</string>
+  <string name="log_clear_failed">A naplók nem törölhetők: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">A(z) %1$s naplófájl nem hozható létre</string>
+  <string name="log_latest_missing">Nincs %1$s napló a Matrix képernyő eredményéhez</string>
+  <string name="log_delete_failed">A(z) %1$s naplófájl nem törölhető</string>
+  <string name="log_directory_failed">A(z) %1$s naplómappa nem hozható létre</string>
+  <string name="choose_language">Válasszon nyelvet</string>
+  <string name="language_setting">Nyelv</string>
+  <string name="settings">Beállítások</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Statisztika</string>
+  <string name="source_folders">Forrásmappák</string>
+  <string name="remove">Eltávolítás</string>
+  <string name="add_folder">+ Mappa hozzáadása</string>
+  <string name="capture_folders">Felvételi mappák</string>
+  <string name="camera_photo_folder">Kamerafotók (JPEG és más formátumok)</string>
+  <string name="camera_pdf_folder">Kamerás PDF-felvételek</string>
+  <string name="camera_folders_hint">Ezek a mappák automatikusan bekerülnek a megtekintendő és feldolgozandó fájlok listájába.</string>
+  <string name="compressed_folder">Tömörített fájlok (benne dátumozott mappa jön létre)</string>
+  <string name="zip_folder">ZIP-mappa</string>
+  <string name="image_format">Képformátum</string>
+  <string name="no_files">Nincs fájl. Mappaválasztáshoz nyissa meg a Beállításokat.</string>
+  <string name="process_background">A háttérben zajló feldolgozás alatt az alkalmazás kicsinyíthető</string>
+  <string name="select_all">Összes kijelölése</string>
+  <string name="deselect_all">Kijelölés törlése</string>
+  <string name="process_selected">Feldolgozás (%1$d)</string>
+  <string name="choose_folder">Kiválasztás</string>
+  <string name="not_selected">Nincs kiválasztva</string>
+  <string name="back">← Vissza</string>
+  <string name="cancel">Mégse</string>
+  <string name="delete">Törlés</string>
+  <string name="delete_file_title">Törli a fájlt?</string>
+  <string name="delete_file_message">A(z) %1$s törlődik a mappából.</string>
+  <string name="clear">Ürítés</string>
+  <string name="close">Bezárás</string>
+  <string name="target_ssim">Fotók cél SSIM-minősége: %1$.2f</string>
+  <string name="timer_scheduled">Ütemezve: %1$s</string>
+  <string name="timer_countdown">Visszaszámlálás: a feldolgozás %1$d mp múlva indul</string>
+  <string name="file_count">Fájlok (képek és PDF-ek): %1$d, kijelölve: %2$d</string>
+  <string name="only_jpeg">Csak JPEG (%1$d)</string>
+  <string name="only_pdf">Csak PDF (%1$d)</string>
+  <string name="archive_stats">Archívumok: %1$d · teljes méret: %2$s · Gmaillel elküldve: %3$d</string>
+  <string name="archive_size">Méret: %1$s · fotók: %2$d</string>
+  <string name="archive_recipient">Címzett: %1$s</string>
+  <string name="gmail_opened_at">Gmail megnyitva: %1$s</string>
+  <string name="gmail_not_sent">Nincs elküldve a Gmailbe</string>
+  <string name="recipient_not_specified">Nincs megadva</string>
+  <string name="choose_time">Időpont választása</string>
+  <string name="change_time">Időpont módosítása</string>
+  <string name="allow_lock_screen">Megjelenítés engedélyezése a zárképernyőn</string>
+  <string name="request_missing_permissions">Hiányzó engedélyek kérése</string>
+  <string name="email_subject_hint" formatted="false">E-mail tárgya ({date} = archívum dátuma)</string>
+  <string name="error_title">Hiba</string>
+  <string name="countdown_title">Automatikus feldolgozás</string>
+  <string name="countdown_starts_in">Indulásig</string>
+  <string name="countdown_seconds">másodperc</string>
+  <string name="countdown_cancel">Futtatás megszakítása</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM előbeállítások</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">A tömörített fájlok mappájának törlése archiválás után</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Eredeti fotók és PDF-ek törlése sikeres archiválás után</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Feldolgozás indítása időzítővel</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Egyszeri indítás helyi idő szerint. Ekkor 10 másodperces, megszakítható visszaszámlálás jelenik meg, majd minden fájl feldolgozásra kerül és ZIP készül.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Nincs beállítva időzítő</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Teljes képernyős engedéllyel a visszaszámlálás a zárképernyő fölött jelenik meg és felébreszti a kijelzőt. Ha az Android vagy az áruház tiltja, sima értesítés jelenik meg; láthatósága a zárképernyő beállításaitól is függ.</string>
+  <string name="ui_theme" formatted="false">Téma</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Küldés e-mailben (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Címzett e-mail-címe</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Gmail megnyitása archiválás után</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">A JPEG gomb a .jpg/.jpeg fájlokat jelöli ki; más képek egyenként vagy az összes fájllal együtt jelölhetők.</string>
+  <string name="ui_delete_source_files" formatted="false">Törli a forrásfájlokat?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Az archívum elkészülte és ellenőrzése után az eredeti képek és PDF-ek véglegesen törlődnek.</string>
+  <string name="ui_continue" formatted="false">Folytatás</string>
+  <string name="ui_send_to_gmail" formatted="false">Küldés Gmailbe</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Egyelőre üres. Az első feldolgozás után jelennek meg bejegyzések.</string>
+  <string name="ui_clear_statistics" formatted="false">Törli a statisztikát?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Minden bejegyzés törlődik. Az archívumok megmaradnak.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Automatikus felbontásválasztás</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Papírháttér tisztítása</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">Elérte a PDF-munkamenet korlátját. Fejezze be a dokumentumot vagy vesse el a piszkozatot.</string>
+  <string name="ui_reset" formatted="false">Alaphelyzet</string>
+  <string name="ui_diagnostics" formatted="false">Diagnosztika</string>
+  <string name="ui_focus_manual" formatted="false">Fókusz: kézi ✕</string>
+  <string name="ui_camera_quality" formatted="false">Kameraminőség</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">A kereten belül van a dokumentum. A jobb alsó sarok középről méretez; az alsó jel a magasságot állítja.</string>
+  <string name="ui_camera_permission_required" formatted="false">Kameraengedély szükséges</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Törli a PDF-piszkozatot?</string>
+  <string name="ui_delete_pages" formatted="false">Oldalak törlése</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">A PDF még nincs mentve</string>
+  <string name="ui_save_and_exit" formatted="false">Mentés és kilépés</string>
+  <string name="ui_delete_and_exit" formatted="false">Törlés és kilépés</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">A beállítások zárolva vannak a többoldalas PDF befejezéséig.</string>
+  <string name="ui_done" formatted="false">Kész</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Felirat a fotón</string>
+  <string name="ui_stamp_into_photo" formatted="false">Beégetés a fotóba</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Bekapcsolva a szöveg a kép része lesz, és tömörítés vagy küldés után is megmarad.</string>
+  <string name="ui_date_and_time" formatted="false">Dátum és idő</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Vezeték- és keresztnév hozzáadása</string>
+  <string name="ui_first_and_last_name" formatted="false">Vezeték- és keresztnév</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">A név az eszközön tárolódik; bekapcsolt felirat esetén látszik a képeken.</string>
+  <string name="ui_location" formatted="false">Elhelyezés</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Ezek a beállítások a beépített kamera új fotóira érvényesek.</string>
+  <string name="ui_image_resolution" formatted="false">Képfelbontás</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Egyéni méret… (bármely arány)</string>
+  <string name="ui_custom_size" formatted="false">Egyéni méret</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">A kép középen a kívánt arányra vágódik és kicsinyül. A keret tartalmánál több nem nyerhető ki.</string>
+  <string name="ui_width" formatted="false">Szélesség</string>
+  <string name="ui_height" formatted="false">Magasság</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Arányok (a hosszú oldal megmarad):</string>
+  <string name="ui_apply" formatted="false">Alkalmaz</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Lapozás: görgetés · dupla koppintás: nagyítás</string>
+  <string name="ui_delete_the_photo" formatted="false">Törli a fotót?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">A fájl törlődik a mappából.</string>
+  <string name="ui_copy" formatted="false">Másolás</string>
+  <string name="ui_camera_diagnostics" formatted="false">Kameradiagnosztika</string>
+  <string name="ui_page" formatted="false">Oldal ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Oldal</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Lapozzon a fájlok között · dupla koppintás a nagyításhoz</string>
+  <string name="camera_mode_label">Mód: %1$s</string>
+  <string name="camera_mode_photo">Fotó</string>
+  <string name="camera_mode_pdf_single">PDF · 1 oldal</string>
+  <string name="camera_mode_pdf_multi">PDF · több oldal</string>
+  <string name="camera_scan_enabled">Szkennelés: be</string>
+  <string name="camera_scan_disabled">Szkennelés: ki</string>
+  <string name="camera_profile_label">Profil: %1$s</string>
+  <string name="camera_profile_screen">Képernyő · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Képernyő</string>
+  <string name="camera_profile_standard">Normál · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Normál</string>
+  <string name="camera_profile_print">Nyomtatás · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Nyomtatás</string>
+  <string name="camera_format_label">Formátum: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP veszteséges</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">A kép nem dekódolható ehhez: %1$s</string>
+  <string name="camera_error_prepare_format">A kép nem készíthető elő ehhez: %1$s</string>
+  <string name="diag_device">Eszköz: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Kamerák (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ fizikai kamera %1$s (ID %2$s alatt)"</string>
+  <string name="diag_hidden_check">--- Rejtett ID-k (2–9) ellenőrzése ---</string>
+  <string name="diag_hidden_id">REJTETT ID %1$s</string>
+  <string name="diag_no_hidden_cameras">Nincs rejtett kamera.</string>
+  <string name="diag_no_data">nincs adat</string>
+  <string name="diag_unavailable">%1$s: nem elérhető (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">előlapi</string>
+  <string name="diag_facing_rear">hátlapi</string>
+  <string name="diag_facing_external">külső</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Aktív terület: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Érzékelő tájolása: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Kamerahiba (kód: %1$d)</string>
+  <string name="camera_error_open_camera">A kamera nem nyitható meg: %1$s</string>
+  <string name="camera_error_start_preview">Az előnézet nem indítható: %1$s</string>
+  <string name="camera_error_configure_camera">A kamera nem konfigurálható. Lehet, hogy ez az objektív és méret nem támogatott; válasszon másik méretet.</string>
+  <string name="camera_error_create_session">A kamera-munkamenet nem hozható létre: %1$s</string>
+  <string name="camera_error_focus">A fókuszálás sikertelen: %1$s</string>
+  <string name="camera_error_capture_code">A fényképezés sikertelen (kód: %1$d)</string>
+  <string name="camera_error_take_photo">A fotó nem készíthető el: %1$s</string>
+  <string name="camera_error_read_frame">A kameraképkocka nem olvasható: %1$s</string>
+  <string name="camera_error_start_processing">A fotófeldolgozás nem indítható: %1$s</string>
+  <string name="camera_error_process_document">A dokumentum nem dolgozható fel: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · háttér nincs tisztítva"</string>
+  <string name="camera_status_size_target_missed">"a célméret nem teljesült · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Kevés memória a szkenneléshez · az eredeti képkocka vágás nélkül mentve</string>
+  <string name="camera_status_scan_failed">A szkennelés sikertelen · az eredeti képkocka vágás nélkül mentve</string>
+  <string name="camera_error_memory_photo">Kevés memória a fotó feldolgozásához. A fájl nincs mentve.</string>
+  <string name="camera_pdf_decode_failed">A kamerakép nem dekódolható PDF-hez</string>
+  <string name="camera_pdf_bitmap_failed">A PDF-oldal bitképe nem készíthető elő</string>
+  <string name="camera_status_paper_cleaned">" · háttér kiegyenlítve"</string>
+  <string name="camera_status_pdf_page">PDF-oldal %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">A fotómappa nem nyitható meg</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">A fotó nem dolgozható fel: %1$s</string>
+  <string name="camera_android_version_required">újabb Android-verzió szükséges</string>
+  <string name="camera_pdf_page_count">Oldalak a dokumentumban: %1$d</string>
+  <string name="camera_pdf_finalizing">PDF készítése…</string>
+  <string name="camera_pdf_finish">PDF befejezése</string>
+  <string name="camera_hide_settings">Kamerabeállítások elrejtése</string>
+  <string name="camera_show_settings">Kamerabeállítások megjelenítése</string>
+  <string name="camera_stamp_enabled">Felirat: be</string>
+  <string name="camera_stamp_disabled">Felirat: ki</string>
+  <string name="camera_no_cameras">Nem található kamera</string>
+  <string name="camera_flash_enabled">Vaku: be</string>
+  <string name="camera_flash_disabled">Vaku: ki</string>
+  <string name="camera_crop_label">, vágás</string>
+  <string name="camera_photo_size">Fotó: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Felvétel %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF-oldal</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Auto: %1$s · apró szöveg %2$s px</string>
+  <string name="camera_auto_profile_default">Auto: a zöld keret szövegének elemzése · alapprofil: Normál</string>
+  <string name="camera_photo_folder_label">Fotómappa: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF-mappa: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Nincs fotómappa: nyissa meg a Persistor beállításait</string>
+  <string name="camera_pdf_folder_not_selected">Nincs PDF-mappa: nyissa meg a Persistor beállításait</string>
+  <string name="camera_saved_count">Mentve: %1$s · összesen: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Tájolászár bekapcsolva</string>
+  <string name="camera_orientation_lock_disabled">Tájolászár kikapcsolva</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Mind a(z) %1$d ideiglenes oldal törlődik. PDF nem készül.</string>
+  <string name="camera_pdf_exit_message">A dokumentum %1$d oldalas. Kilépés előtt mentse vagy törölje a piszkozatot.</string>
+  <string name="camera_caption_font_size">Betűméret: %1$d sp</string>
+  <string name="camera_position_top_left">Bal felül</string>
+  <string name="camera_position_top_center">Felül középen</string>
+  <string name="camera_position_top_right">Jobb felül</string>
+  <string name="camera_position_center_left">Bal középen</string>
+  <string name="camera_position_center">Középen</string>
+  <string name="camera_position_center_right">Jobb középen</string>
+  <string name="camera_position_bottom_left">Bal alul</string>
+  <string name="camera_position_bottom_center">Alul középen</string>
+  <string name="camera_position_bottom_right">Jobb alul</string>
+  <string name="camera_lens_type_ultrawide">ultraszéles</string>
+  <string name="camera_lens_type_main">fő</string>
+  <string name="camera_lens_type_tele">teleobjektív</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · logikai kamera"</string>
+  <string name="camera_on">BE</string>
+  <string name="camera_off">KI</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Világos</string>
+  <string name="theme_dark" formatted="false">Sötét</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Android 10+ és támogatott HEVC kodek szükséges.</string>
+  <string name="format_hint_avif" formatted="false">Android 14+ és támogatott AV1 kodek szükséges.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">A kimenet .jxl; az alkalmazás könyvtára ellenőrzi, de galériák és régi megjelenítők lehet, hogy nem nyitják meg.</string>
+  <string name="format_hint_ssim" formatted="false">Színes formátumoknál a minőséget SSIM alapján választja; az eredmény a kodektől függ.</string>
+  <string name="timer_permission_status" formatted="false">Értesítések: %1$s · pontos ébresztő: %2$s · zárképernyős ablak: %3$s</string>
+  <string name="permission_allowed" formatted="false">engedélyezve</string>
+  <string name="permission_denied" formatted="false">nincs engedélyezve</string>
+  <string name="preview_pdf_page" formatted="false">Oldal %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Előző fájl</string>
+  <string name="preview_next_file" formatted="false">Következő fájl</string>
+  <string name="preview_pdf_low_memory" formatted="false">Kevés memória az oldal előnézetéhez</string>
+  <string name="preview_pdf_open_failed" formatted="false">A PDF nem nyitható meg</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF-oldal</string>
+  <string name="notification_processing_title" formatted="false">Persistor: feldolgozás</string>
+  <string name="notification_ready_title" formatted="false">Kész: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, fájlok: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Feldolgozási hiba</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · feldolgozásig</string>
+  <string name="notification_alarm_text" formatted="false">Minden fájl feldolgozásra kerül. Az időzítő leállításához koppintson a Mégse gombra.</string>
+  <string name="camera_pdf_g4">PDF: F/F G4</string>
+  <string name="camera_logs">Kameranaplók</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">F/F: max. képkocka %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF-beállítások</string>
+  <string name="camera_bw_g4_label">Fekete-fehér dokumentum (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Az eredetik törlése be van kapcsolva: az időzítő csak az archívum ellenőrzése után töröl.</string>
+  <string name="timer_originals_disabled">Az eredetik törlése ki van kapcsolva; az időzítő az indításkori beállítást alkalmazza.</string>
+  <string name="subject_default">Dokumentumok {date}</string>
+  <string name="processing_copy_pdf">PDF másolása</string>
+  <string name="processing_compress">Tömörítés</string>
+  <string name="camera_pdf_page_limit">Elérte a(z) %1$d oldalas korlátot egy PDF-ben</string>
+  <string name="camera_pdf_size_limit">Ez az oldal túllépné a 256 MB-os PDF-korlátot</string>
+  <string name="camera_pdf_page_added">Oldal hozzáadva a PDF-hez · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Oldal hozzáadva a PDF-hez</string>
+  <string name="camera_pdf_memory_encoding">Kevés memória a PDF-oldal kódolásához.</string>
+  <string name="camera_pdf_save_failed">A PDF nem menthető: %1$s</string>
+  <string name="camera_wait_page_processing">Várja meg a PDF-oldal feldolgozását.</string>
+  <string name="camera_wait_capture_processing">Várja meg a felvétel mentését.</string>
+  <string name="camera_pdf_build_memory">Kevés memória a PDF készítéséhez. Az oldalak piszkozatként mentve.</string>
+  <string name="archive_notification_unavailable">Az archívum már nem küldhető az értesítésből. Keresse a ZIP-mappában.</string>
+  <string name="timer_schedule_failed">A feldolgozás nem ütemezhető</string>
+  <string name="delete_file_failed">A(z) %1$s nem törölhető</string>
+  <string name="stats_archive_name">Archívum: %1$s</string>
+  <string name="stats_file_count">Fájlok: %1$d</string>
+  <string name="stats_size_change">Előtte: %1$s → archívum: %2$s</string>
+  <string name="stats_deleted_originals">Törölt eredeti fájlok: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Az archívum 17 MB-nál nagyobb; a Gmail elutasíthatja.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Indítás…</string>
+  <string name="processing_scheduled_preparing">Ütemezett feldolgozás előkészítése…</string>
+  <string name="processing_create_archive">Archívum készítése…</string>
+  <string name="processing_verify_archive">Archívum ellenőrzése…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Nincs feldolgozandó fájl.</string>
+  <string name="processing_folder_access_failed">A kimeneti vagy archívum mappa nem írható. Válassza ki újra a Beállításokban.</string>
+  <string name="processing_create_folder_failed">A kimeneti mappa nem hozható létre.</string>
+  <string name="processing_create_file_failed">A kimeneti fájl nem hozható létre.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: már optimális; változtatás nélkül másolva.</string>
+  <string name="processing_warning_ssim">%1$s: a cél SSIM nem teljesült; 95-ös minőség használva.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Nincs kimeneti mappa.</string>
+  <string name="processing_archive_folder_missing">Nincs ZIP-archívum mappa.</string>
+  <string name="processing_channel_progress">Feldolgozás</string>
+  <string name="processing_channel_result">Feldolgozás eredménye</string>
+  <string name="timer_error_notifications">Engedélyezze a Persistor értesítéseit a zárképernyős visszaszámláláshoz.</string>
+  <string name="timer_error_exact_alarm">Engedélyezze a pontos ébresztőket az ütemezéshez.</string>
+  <string name="timer_error_save_schedule">Az ütemezés nem menthető.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">A visszaszámlálás nem indítható. Ellenőrizze az időzítő engedélyeit.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">A feldolgozás már fut; az ütemezett indítás törölve.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Az ébresztőszolgáltatás nem elérhető.</string>
+  <string name="timer_channel_title">Feldolgozási időzítő</string>
+  <string name="timer_channel_description">Megszakítható visszaszámlálás az automatikus feldolgozás előtt.</string>
+  <string name="timer_stopped_title">Persistor: az időzítő leállt</string>
+  <string name="camera_error_size_list_unavailable">A kamera nem jelzett elérhető méreteket.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">A kamerának nincs JPEG-mérete.</string>
+  <string name="camera_error_preview_sizes_unavailable">A kamerának nincs előnézeti mérete.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Érvénytelen PDF-felvételi mód.</string>
+  <string name="camera_pdf_folder_open_failed">A PDF-mappa nem nyitható meg.</string>
+  <string name="camera_pdf_create_failed">A PDF nem hozható létre a kiválasztott mappában.</string>
+  <string name="camera_pdf_file_open_failed">A PDF nem nyitható meg írásra.</string>
+  <string name="email_send_archive">Archívum küldése</string>
+  <string name="camera_log_capture_started">A felvétel elindult</string>
+  <string name="camera_log_capture_metadata">Mód: %1$s · PDF-stílus: %2$s · OpenCV betöltve: %3$s · felvételméret: %4$s</string>
+  <string name="camera_log_focus_started">Autofókusz elindult; szög: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">A kamera vagy a felvételi munkamenet nem elérhető.</string>
+  <string name="camera_log_capture_failed">A felvétel sikertelen, kód: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">Az ImageReader nem adott képkockát.</string>
+  <string name="camera_log_read_frame_failed">A képkocka nem olvasható: %1$s</string>
+  <string name="camera_log_frame_received">Képkocka érkezett: %1$d bájt</string>
+  <string name="camera_log_processing_start_failed">A feldolgozás nem indítható: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">A PDF-oldal bitképének előkészítése elindult.</string>
+  <string name="camera_log_pdf_bitmap_ready">A PDF-oldal bitképe kész: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">A felvételi szakasz %1$d ms alatt befejeződött.</string>
+  <string name="camera_log_photo_processing_started">A fotó feldolgozása elindult.</string>
+  <string name="camera_log_photo_saved">Fotó mentve: %1$d bájt; a feldolgozás %2$d ms volt.</string>
+  <string name="camera_log_memory_error">Kevés memória: %1$s</string>
+  <string name="camera_log_processing_error">Feldolgozási hiba: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Nincs fotómappa kiválasztva.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">A(z) %1$s fájl nem nyitható meg írásra.</string>
+  <string name="camera_log_pdf_page_encoding_started">PDF-oldal kódolása elindult (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF-oldal kódolva: %1$d bájt, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Egyoldalas PDF összeállítása elindult.</string>
+  <string name="camera_log_pdf_saved">PDF mentve: %1$s, %2$d bájt; összeállítás és mentés %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Oldal hozzáadva a többoldalas PDF-hez: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">Kevés memória a PDF kódolásához.</string>
+  <string name="camera_log_pdf_page_save_failed">A PDF-oldal nem menthető: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF-piszkozat elvetve; oldalak: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Többoldalas PDF összeállítása elindult; oldalak: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">Többoldalas PDF mentve: %1$s, %2$d bájt, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Kevés memória a többoldalas PDF összeállításához.</string>
+  <string name="camera_log_multipage_pdf_save_failed">A többoldalas PDF nem menthető: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">F/F PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">A kiválasztott fájl nem nyitható meg</string>
+  <string name="x_copy_all">Összes másolása</string>
+  <string name="x_clear_all">Összes törlése</string>
+  <string name="x_zip_dir">váratlan mappa az archívumban: %1$s</string>
+  <string name="x_zip_extra">váratlan vagy ismeretlen fájl: %1$s</string>
+  <string name="x_zip_dup">duplikált fájl: %1$s</string>
+  <string name="x_zip_size">%1$s mérete: várt %2$s, kapott %3$s</string>
+  <string name="x_zip_header">a ZIP-fejléc mérete nem egyezik: %1$s</string>
+  <string name="x_zip_crc">CRC-eltérés: %1$s</string>
+  <string name="x_zip_read">ZIP/CRC olvasási hiba: %1$s</string>
+  <string name="x_zip_missing">hiányzik az archívumból: %1$s</string>
+  <string name="x_pick_pdf_folder">Válasszon mappát a PDF mentéséhez.</string>
+  <string name="x_bw_auto">Automatikus felbontás F/F-hez</string>
+  <string name="x_resolution">Felbontás: %1$s · %2$s px</string>
+  <string name="x_hide">Elrejtés</string>
+  <string name="x_no_cameras">nincs kamera</string>
+  <string name="x_bw_auto_line">F/F PDF: auto · %1$s · %2$s px</string>
+  <string name="x_bw_line">F/F PDF: %1$s · %2$s px</string>
+  <string name="x_stay">Maradok</string>
+  <string name="x_bw_desc">OpenCV-Otsu, auto/kézi 1200–2400 px a hosszú oldalon; 1 bites CCITT G4 oldal.</string>
+  <string name="x_matrix">Matrix napló a zárképernyőn</string>
+  <string name="x_matrix_hint">Ha a telefon zárolva van, a visszaszámlálás után a feldolgozási napló látszik. A végén visszatér a zárképernyő.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">A PDF-ek változtatás nélkül archiválódnak.</string>
+  <string name="x_pdf_empty">A PDF-nek nincs oldala</string>
+  <string name="x_pdf_decode">A fotó nem dekódolható PDF-hez</string>
+  <string name="x_pdf_codec">A kodek nem adott érvényes JPEG-et</string>
+  <string name="x_pdf_page_jpeg">Az Android JPEG nem tudta tömöríteni a PDF-oldalt</string>
+  <string name="x_pdf_ssim_range">A cél SSIM 0,90–0,99 legyen</string>
+  <string name="x_pdf_tmp">Nem hozható létre ideiglenes PDF-mappa</string>
+  <string name="x_pdf_open">A(z) %1$s PDF nem nyitható meg</string>
+  <string name="x_pdf_pages">A PDF %1$s oldalas; legfeljebb %2$s támogatott</string>
+  <string name="x_pdf_check">A JPEG-oldal nem ellenőrizhető</string>
+  <string name="x_pdf_bad_size">Érvénytelen PDF-oldalméret</string>
+  <string name="x_read_photo">A fotó nem olvasható</string>
+  <string name="x_stamp_decode">A fotó nem dekódolható a felirathoz</string>
+  <string name="x_stamp_prepare">A fotó nem készíthető elő a felirathoz</string>
+  <string name="x_stamp_save">A feliratos fotó nem menthető</string>
+  <string name="x_form_fail">A képfájl nem hozható létre</string>
+  <string name="x_bitmap_fail">A bitkép nem készíthető elő</string>
+  <string name="x_create_file_named">A(z) %1$s fájl nem hozható létre</string>
+  <string name="x_timer_log">Időzítő naplója</string>
+  <string name="x_alarm_hint">A feldolgozás a visszaszámlálás után indul. Leállításhoz koppintson a Mégse gombra. Ha nincs teljes képernyő, nyissa meg az értesítést.</string>
+  <string name="x_wait_log">Várakozás a naplóra...</string>
+  <string name="x_matrix_closed">A Matrix képernyő a befejezés után bezárult</string>
+  <string name="x_fgs_start">Előtérszolgáltatás indítása</string>
+  <string name="x_fgs_log_fail">A szolgáltatásnapló nem hozható létre</string>
+  <string name="x_prepare_fail">A feldolgozás nem készíthető elő: %1$s</string>
+  <string name="x_error">Hiba: %1$s</string>
+  <string name="x_no_supported">A kiválasztott mappákban nincs támogatott fájl</string>
+  <string name="x_of">%1$s · %2$s / %3$s</string>
+  <string name="x_run_start">Feldolgozás elindult: fájlok=%1$s</string>
+  <string name="x_stage">Szakasz: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Kész: ZIP=%1$s, méret=%2$s bájt, fájlok=%3$s, idő=%4$sms</string>
+  <string name="x_run_err">A feldolgozás sikertelen: %1$s; idő=%2$sms</string>
+  <string name="x_run_cancel">Feldolgozás megszakítva; idő=%1$sms</string>
+  <string name="x_settings_log">Beállítások: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Eredménymappa létrehozva: %1$s</string>
+  <string name="x_pdf_log">PDF változatlanul másolva: %1$s → %2$s, méret=%3$s bájt</string>
+  <string name="x_img_log">Processor: %1$s kép kódolva, méret=%2$s bájt, formátum=%3$s, idő=%4$sms</string>
+  <string name="x_write_in">A(z) %1$s nem hozható létre a(z) %2$s mappában</string>
+  <string name="x_write">A(z) %1$s nem írható</string>
+  <string name="x_zip_create">A(z) %1$s archívum nem hozható létre</string>
+  <string name="x_zip_write">A(z) %1$s archívum nem írható</string>
+  <string name="x_zip_input">A(z) %1$s nem olvasható az archívumhoz</string>
+  <string name="x_zip_made">ZIP létrehozva: %1$s, méret=%2$s bájt, idő=%3$sms</string>
+  <string name="x_zip_check_open">Az archívum nem nyitható meg ellenőrzésre</string>
+  <string name="x_zip_bad">A ZIP-ellenőrzés sikertelen: %1$s</string>
+  <string name="x_zip_bad_long">Az archívum ellenőrzése sikertelen: %1$s. Az eredetik érintetlenek; a tömörített fájlok itt maradtak: %2$s.</string>
+  <string name="x_zip_ok">ZIP/CRC ellenőrizve %1$sms alatt</string>
+  <string name="x_cleanup">Takarítás kész: eredménymappa törölve=%1$s, eredetik törölve=%2$s</string>
+  <string name="x_open">A(z) %1$s nem nyitható meg</string>
+  <string name="x_empty">A(z) %1$s üres</string>
+  <string name="x_read">A(z) %1$s nem olvasható</string>
+  <string name="x_mem_untouched">Kevés memória. Az eredetik érintetlenek.</string>
+  <string name="x_err_untouched">Hiba: %1$s. Az eredetik érintetlenek.</string>
+  <string name="x_service_fail">A feldolgozás nem indítható: %1$s. Nyissa meg a Persistort és ellenőrizze a mappákat.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Irány: "</string>
+  <string name="x_hw">"HW szint: "</string>
+  <string name="x_caps">"Képességek: "</string>
+  <string name="x_focal">"Fókusztávolság, mm: "</string>
+  <string name="x_sensor" formatted="false">Érzékelő, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (ekv. ≈%.0f mm)"</string>
+  <string name="x_flash">"Vaku: "</string>
+  <string name="x_jpeg_big">"Legnagyobb JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, maximális felbontás: "</string>
+  <string name="x_no">nincs</string>
+  <string name="x_nr">"Zajcsökkentés: "</string>
+  <string name="x_edge">"Élélesítés: "</string>
+  <string name="x_aber">"Színhiba: "</string>
+  <string name="x_af">"Autofókusz: "</string>
+  <string name="x_ois">"Stabilizálás (OIS): "</string>
+  <string name="cat_folders">Mappák</string>
+  <string name="cat_compression">Tömörítés</string>
+  <string name="cat_timer">Időzítő</string>
+  <string name="cat_mail">Levelezés</string>
+  <string name="cat_appearance">Megjelenés</string>
+  <string name="cat_mode">Mód és formátum</string>
+  <string name="cat_scan">Dokumentumszkennelés</string>
+  <string name="cat_camera">Objektív és felirat</string>
+  <string name="cat_pdf_draft">PDF-piszkozat</string>
+  <string name="cat_info">Felbontás és adatok</string>
+  <string name="camera_settings_title">Kamerabeállítások</string>
+  <string name="search_settings">Keresés a beállításokban</string>
+  <string name="select_files">Kijelölés</string>
+  <string name="photo_count">Fotók: %1$s</string>
+  <string name="about_title">Névjegy</string>
+  <string name="about_text">A Persistor terepen való dokumentumszkennelésre készült alkalmazás. Fejlett technológiákkal készíti és utómunkálja a képeket, archívumba csomagolja, és lehetővé teszi e-mailben való elküldését.</string>
+  <string name="about_developer">Fejlesztő: Oleg Spivakov (Spealberg1969), Kijev, Ukrajna, 2026.</string>
+  <string name="about_site">Webhely:</string>
+  <string name="about_email">E-mail:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

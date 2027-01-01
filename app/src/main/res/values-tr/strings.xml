@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">İşlem günlükleri</string>
+  <string name="log_save_all">Tümünü kaydet</string>
+  <string name="log_empty">Henüz günlük yok.</string>
+  <string name="log_save">Kaydet</string>
+  <string name="log_clear_title">Tüm günlükler silinsin mi?</string>
+  <string name="log_clear_confirmation">%1$s günlük dosyası silinecek.</string>
+  <string name="log_saved">Günlük kaydedildi</string>
+  <string name="log_save_failed">Günlük kaydedilemedi: %1$s</string>
+  <string name="log_copied">Kopyalandı</string>
+  <string name="log_clear_failed">Günlükler temizlenemedi: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">%1$s günlük dosyası oluşturulamadı</string>
+  <string name="log_latest_missing">Matrix ekranı sonucunu yazmak için %1$s günlüğü yok</string>
+  <string name="log_delete_failed">%1$s günlük dosyası silinemedi</string>
+  <string name="log_directory_failed">%1$s günlük klasörü oluşturulamadı</string>
+  <string name="choose_language">Dil seçin</string>
+  <string name="language_setting">Dil</string>
+  <string name="settings">Ayarlar</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">İstatistikler</string>
+  <string name="source_folders">Kaynak klasörler</string>
+  <string name="remove">Kaldır</string>
+  <string name="add_folder">+ Klasör ekle</string>
+  <string name="capture_folders">Çekim klasörleri</string>
+  <string name="camera_photo_folder">Kamera fotoğrafları (JPEG ve diğer biçimler)</string>
+  <string name="camera_pdf_folder">Kamera PDF çekimleri</string>
+  <string name="camera_folders_hint">Bu klasörler görüntülenecek ve işlenecek dosyalar listesine otomatik eklenir.</string>
+  <string name="compressed_folder">Sıkıştırılmış dosyalar (içinde tarihli klasör oluşturulur)</string>
+  <string name="zip_folder">ZIP klasörü</string>
+  <string name="image_format">Görüntü biçimi</string>
+  <string name="no_files">Dosya yok. Klasör seçmek için Ayarlar\'ı açın.</string>
+  <string name="process_background">İşlem arka planda sürerken uygulamayı küçültebilirsiniz</string>
+  <string name="select_all">Tümünü seç</string>
+  <string name="deselect_all">Seçimi temizle</string>
+  <string name="process_selected">İşle (%1$d)</string>
+  <string name="choose_folder">Seç</string>
+  <string name="not_selected">Seçilmedi</string>
+  <string name="back">← Geri</string>
+  <string name="cancel">İptal</string>
+  <string name="delete">Sil</string>
+  <string name="delete_file_title">Dosya silinsin mi?</string>
+  <string name="delete_file_message">%1$s klasörden silinecek.</string>
+  <string name="clear">Temizle</string>
+  <string name="close">Kapat</string>
+  <string name="target_ssim">Fotoğraflar için hedef SSIM kalitesi: %1$.2f</string>
+  <string name="timer_scheduled">Planlandı: %1$s</string>
+  <string name="timer_countdown">Geri sayım: işlem %1$d sn sonra başlayacak</string>
+  <string name="file_count">Dosyalar (görüntü ve PDF): %1$d, seçili: %2$d</string>
+  <string name="only_jpeg">Yalnız JPEG (%1$d)</string>
+  <string name="only_pdf">Yalnız PDF (%1$d)</string>
+  <string name="archive_stats">Arşiv: %1$d · toplam boyut: %2$s · Gmail ile gönderilen: %3$d</string>
+  <string name="archive_size">Boyut: %1$s · fotoğraf: %2$d</string>
+  <string name="archive_recipient">Alıcı: %1$s</string>
+  <string name="gmail_opened_at">Gmail açıldı: %1$s</string>
+  <string name="gmail_not_sent">Gmail\'e gönderilmedi</string>
+  <string name="recipient_not_specified">Belirtilmedi</string>
+  <string name="choose_time">Saat seç</string>
+  <string name="change_time">Saati değiştir</string>
+  <string name="allow_lock_screen">Kilit ekranında göstermeye izin ver</string>
+  <string name="request_missing_permissions">Eksik izinleri iste</string>
+  <string name="email_subject_hint" formatted="false">E-posta konusu ({date} = arşiv tarihi)</string>
+  <string name="error_title">Hata</string>
+  <string name="countdown_title">Otomatik işleme</string>
+  <string name="countdown_starts_in">Başlamasına</string>
+  <string name="countdown_seconds">saniye</string>
+  <string name="countdown_cancel">Çalıştırmayı iptal et</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM ön ayarları</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Arşivlemeden sonra sıkıştırılmış dosya klasörünü sil</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Başarılı arşivlemeden sonra özgün fotoğraf ve PDF\'leri sil</string>
+  <string name="ui_start_processing_by_timer" formatted="false">İşlemeyi zamanlayıcıyla başlat</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Yerel saate göre tek seferlik başlatma. Zamanı gelince iptal edilebilen 10 saniyelik geri sayım görünür, ardından tüm dosyalar işlenip ZIP oluşturulur.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Zamanlayıcı ayarlanmadı</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Tam ekran izniyle geri sayım kilit ekranının üzerinde görünür ve ekranı uyandırır. Android veya mağaza bu izni engellerse normal bildirim gösterilir; görünürlüğü kilit ekranı ayarlarına da bağlıdır.</string>
+  <string name="ui_theme" formatted="false">Tema</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Postayla gönder (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Alıcının e-postası</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Arşivlemeden sonra Gmail\'i aç</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">JPEG düğmesi .jpg/.jpeg dosyalarını seçer; diğer görüntüler tek tek veya tüm dosyalarla birlikte seçilebilir.</string>
+  <string name="ui_delete_source_files" formatted="false">Kaynak dosyalar silinsin mi?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Arşiv oluşturulup doğrulandıktan sonra özgün görüntü ve PDF\'ler kalıcı olarak silinecek.</string>
+  <string name="ui_continue" formatted="false">Devam</string>
+  <string name="ui_send_to_gmail" formatted="false">Gmail ile gönder</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Şimdilik boş. İlk işlemden sonra kayıtlar görünür.</string>
+  <string name="ui_clear_statistics" formatted="false">İstatistikler temizlensin mi?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Tüm kayıtlar silinecek. Arşivlerin kendisi etkilenmez.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Otomatik çözünürlük seçimi</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Kâğıt arka planı temizleniyor</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">PDF oturum sınırına ulaşıldı. Belgeyi tamamlayın veya taslağı silin.</string>
+  <string name="ui_reset" formatted="false">Sıfırla</string>
+  <string name="ui_diagnostics" formatted="false">Tanılama</string>
+  <string name="ui_focus_manual" formatted="false">Odak: elle ✕</string>
+  <string name="ui_camera_quality" formatted="false">Kamera kalitesi</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Çerçevenin içi belgedir. Sağ alt köşe merkezden ölçekler; alt işaret yüksekliği değiştirir.</string>
+  <string name="ui_camera_permission_required" formatted="false">Kamera izni gerekli</string>
+  <string name="ui_delete_draft_pdf" formatted="false">PDF taslağı silinsin mi?</string>
+  <string name="ui_delete_pages" formatted="false">Sayfaları sil</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF henüz kaydedilmedi</string>
+  <string name="ui_save_and_exit" formatted="false">Kaydet ve çık</string>
+  <string name="ui_delete_and_exit" formatted="false">Sil ve çık</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Geçerli çok sayfalı PDF tamamlanana kadar ayarlar kilitlidir.</string>
+  <string name="ui_done" formatted="false">Bitti</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Fotoğraftaki yazı</string>
+  <string name="ui_stamp_into_photo" formatted="false">Fotoğrafa damgala</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Açıkken metin görüntünün parçası olur ve sıkıştırma veya gönderme sonrasında da fotoğrafta kalır.</string>
+  <string name="ui_date_and_time" formatted="false">Tarih ve saat</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Ad ve soyad ekle</string>
+  <string name="ui_first_and_last_name" formatted="false">Ad ve soyad</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Ad cihazda saklanır; yazı açıksa fotoğraflarda görünür.</string>
+  <string name="ui_location" formatted="false">Konum</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Bu ayarlar yerleşik kamerayla çekilen yeni fotoğraflara uygulanır.</string>
+  <string name="ui_image_resolution" formatted="false">Görüntü çözünürlüğü</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Özel boyut… (herhangi bir en-boy oranı)</string>
+  <string name="ui_custom_size" formatted="false">Özel boyut</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Kare ortadan istenen orana kırpılır ve küçültülür. Karede olandan fazlası elde edilemez.</string>
+  <string name="ui_width" formatted="false">Genişlik</string>
+  <string name="ui_height" formatted="false">Yükseklik</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Oranlar (uzun kenar korunur):</string>
+  <string name="ui_apply" formatted="false">Uygula</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Kaydırma: gezinme · çift dokunma: yakınlaştırma</string>
+  <string name="ui_delete_the_photo" formatted="false">Fotoğraf silinsin mi?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Dosya klasörden silinecek.</string>
+  <string name="ui_copy" formatted="false">Kopyala</string>
+  <string name="ui_camera_diagnostics" formatted="false">Kamera tanılaması</string>
+  <string name="ui_page" formatted="false">Sayfa ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Sayfa</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Dosyalar için kaydırın · yakınlaştırmak için çift dokunun</string>
+  <string name="camera_mode_label">Mod: %1$s</string>
+  <string name="camera_mode_photo">Fotoğraf</string>
+  <string name="camera_mode_pdf_single">PDF · 1 sayfa</string>
+  <string name="camera_mode_pdf_multi">PDF · çok sayfa</string>
+  <string name="camera_scan_enabled">Tarama: açık</string>
+  <string name="camera_scan_disabled">Tarama: kapalı</string>
+  <string name="camera_profile_label">Profil: %1$s</string>
+  <string name="camera_profile_screen">Ekran · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Ekran</string>
+  <string name="camera_profile_standard">Standart · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Standart</string>
+  <string name="camera_profile_print">Baskı · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Baskı</string>
+  <string name="camera_format_label">Biçim: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP kayıplı</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">%1$s için görüntü çözülemedi</string>
+  <string name="camera_error_prepare_format">%1$s için görüntü hazırlanamadı</string>
+  <string name="diag_device">Cihaz: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Kameralar (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ fiziksel kamera %1$s (ID %2$s içinde)"</string>
+  <string name="diag_hidden_check">--- Gizli ID 2–9 denetleniyor ---</string>
+  <string name="diag_hidden_id">GİZLİ ID %1$s</string>
+  <string name="diag_no_hidden_cameras">Gizli kamera bulunamadı.</string>
+  <string name="diag_no_data">veri yok</string>
+  <string name="diag_unavailable">%1$s: kullanılamıyor (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">ön</string>
+  <string name="diag_facing_rear">arka</string>
+  <string name="diag_facing_external">harici</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Etkin alan: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Sensör yönü: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Kamera hatası (kod %1$d)</string>
+  <string name="camera_error_open_camera">Kamera açılamadı: %1$s</string>
+  <string name="camera_error_start_preview">Önizleme başlatılamadı: %1$s</string>
+  <string name="camera_error_configure_camera">Kamera yapılandırılamadı. Bu lens ve boyut birleşimi desteklenmiyor olabilir; başka boyut seçin.</string>
+  <string name="camera_error_create_session">Kamera oturumu oluşturulamadı: %1$s</string>
+  <string name="camera_error_focus">Odaklanılamadı: %1$s</string>
+  <string name="camera_error_capture_code">Fotoğraf çekilemedi (kod %1$d)</string>
+  <string name="camera_error_take_photo">Fotoğraf çekilemedi: %1$s</string>
+  <string name="camera_error_read_frame">Kamera karesi okunamadı: %1$s</string>
+  <string name="camera_error_start_processing">Fotoğraf işleme başlatılamadı: %1$s</string>
+  <string name="camera_error_process_document">Belge işlenemedi: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · arka plan temizlenmedi"</string>
+  <string name="camera_status_size_target_missed">"boyut hedefine ulaşılamadı · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Tarama için bellek yetersiz · özgün kare kırpılmadan kaydedildi</string>
+  <string name="camera_status_scan_failed">Tarama başarısız · özgün kare kırpılmadan kaydedildi</string>
+  <string name="camera_error_memory_photo">Fotoğrafı işlemek için bellek yetersiz. Dosya kaydedilmedi.</string>
+  <string name="camera_pdf_decode_failed">Kamera görüntüsü PDF için çözülemedi</string>
+  <string name="camera_pdf_bitmap_failed">PDF sayfa görüntüsü hazırlanamadı</string>
+  <string name="camera_status_paper_cleaned">" · arka plan düzeltildi"</string>
+  <string name="camera_status_pdf_page">PDF sayfası %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Fotoğraf klasörü açılamadı</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Fotoğraf işlenemedi: %1$s</string>
+  <string name="camera_android_version_required">daha yeni bir Android sürümü gerekir</string>
+  <string name="camera_pdf_page_count">Belgedeki sayfa: %1$d</string>
+  <string name="camera_pdf_finalizing">PDF oluşturuluyor…</string>
+  <string name="camera_pdf_finish">PDF\'yi bitir</string>
+  <string name="camera_hide_settings">Kamera ayarlarını gizle</string>
+  <string name="camera_show_settings">Kamera ayarlarını göster</string>
+  <string name="camera_stamp_enabled">Yazı: açık</string>
+  <string name="camera_stamp_disabled">Yazı: kapalı</string>
+  <string name="camera_no_cameras">Kamera bulunamadı</string>
+  <string name="camera_flash_enabled">Flaş: açık</string>
+  <string name="camera_flash_disabled">Flaş: kapalı</string>
+  <string name="camera_crop_label">, kırpma</string>
+  <string name="camera_photo_size">Fotoğraf: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Çekim %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF sayfası</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Otomatik: %1$s · küçük metin %2$s px</string>
+  <string name="camera_auto_profile_default">Otomatik: yeşil çerçevedeki metin inceleniyor · varsayılan profil: Standart</string>
+  <string name="camera_photo_folder_label">Fotoğraf klasörü: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF klasörü: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Fotoğraf klasörü seçilmedi: Persistor Ayarları\'nı açın</string>
+  <string name="camera_pdf_folder_not_selected">PDF klasörü seçilmedi: Persistor Ayarları\'nı açın</string>
+  <string name="camera_saved_count">Kaydedildi: %1$s · toplam: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Yön kilidi açık</string>
+  <string name="camera_orientation_lock_disabled">Yön kilidi kapalı</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">%1$d geçici sayfanın tümü silinecek. PDF oluşturulmayacak.</string>
+  <string name="camera_pdf_exit_message">Belgede %1$d sayfa var. Çıkmadan önce kaydedin veya taslağı silin.</string>
+  <string name="camera_caption_font_size">Yazı boyutu: %1$d sp</string>
+  <string name="camera_position_top_left">Sol üst</string>
+  <string name="camera_position_top_center">Üst orta</string>
+  <string name="camera_position_top_right">Sağ üst</string>
+  <string name="camera_position_center_left">Sol orta</string>
+  <string name="camera_position_center">Orta</string>
+  <string name="camera_position_center_right">Sağ orta</string>
+  <string name="camera_position_bottom_left">Sol alt</string>
+  <string name="camera_position_bottom_center">Alt orta</string>
+  <string name="camera_position_bottom_right">Sağ alt</string>
+  <string name="camera_lens_type_ultrawide">ultra geniş</string>
+  <string name="camera_lens_type_main">ana</string>
+  <string name="camera_lens_type_tele">telefoto</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d mm, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · mantıksal kamera"</string>
+  <string name="camera_on">AÇIK</string>
+  <string name="camera_off">KAPALI</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Açık</string>
+  <string name="theme_dark" formatted="false">Koyu</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Android 10+ ve desteklenen bir HEVC kodlayıcı gerekir.</string>
+  <string name="format_hint_avif" formatted="false">Android 14+ ve desteklenen bir AV1 kodlayıcı gerekir.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Çıktı .jxl olur; uygulama kitaplığı doğrular ancak galeriler ve eski görüntüleyiciler açamayabilir.</string>
+  <string name="format_hint_ssim" formatted="false">Renkli biçimlerde kalite SSIM ile seçilir; sonuç kodlayıcıya bağlıdır.</string>
+  <string name="timer_permission_status" formatted="false">Bildirimler: %1$s · kesin alarm: %2$s · kilit ekranı penceresi: %3$s</string>
+  <string name="permission_allowed" formatted="false">izin verildi</string>
+  <string name="permission_denied" formatted="false">izin verilmedi</string>
+  <string name="preview_pdf_page" formatted="false">Sayfa %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Önceki dosya</string>
+  <string name="preview_next_file" formatted="false">Sonraki dosya</string>
+  <string name="preview_pdf_low_memory" formatted="false">Bu sayfayı önizlemek için bellek yetersiz</string>
+  <string name="preview_pdf_open_failed" formatted="false">PDF açılamadı</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF sayfası</string>
+  <string name="notification_processing_title" formatted="false">Persistor: işleniyor</string>
+  <string name="notification_ready_title" formatted="false">Hazır: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, dosya: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">İşlem hatası</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · işleme kalan</string>
+  <string name="notification_alarm_text" formatted="false">Tüm dosyalar işlenecek. Zamanlayıcıyı durdurmak için İptal\'e dokunun.</string>
+  <string name="camera_pdf_g4">PDF: S/B G4</string>
+  <string name="camera_logs">Kamera günlükleri</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">S/B: en büyük kare %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF ayarları</string>
+  <string name="camera_bw_g4_label">S/B belge (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Özgünleri silme açık: zamanlayıcı kaynakları yalnız arşiv doğrulandıktan sonra siler.</string>
+  <string name="timer_originals_disabled">Özgünleri silme kapalı; zamanlayıcı başlatma anındaki ayarı uygular.</string>
+  <string name="subject_default">Belgeler {date}</string>
+  <string name="processing_copy_pdf">PDF kopyalanıyor</string>
+  <string name="processing_compress">Sıkıştırma</string>
+  <string name="camera_pdf_page_limit">Bir PDF\'de %1$d sayfa sınırına ulaşıldı</string>
+  <string name="camera_pdf_size_limit">Bu sayfa 256 MB PDF oturum sınırını aşar</string>
+  <string name="camera_pdf_page_added">Sayfa PDF\'ye eklendi · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Sayfa PDF\'ye eklendi</string>
+  <string name="camera_pdf_memory_encoding">PDF sayfasını kodlamak için bellek yetersiz.</string>
+  <string name="camera_pdf_save_failed">PDF kaydedilemedi: %1$s</string>
+  <string name="camera_wait_page_processing">Geçerli PDF sayfasının işlenmesini bekleyin.</string>
+  <string name="camera_wait_capture_processing">Geçerli çekimin kaydedilmesini bekleyin.</string>
+  <string name="camera_pdf_build_memory">PDF oluşturmak için bellek yetersiz. Sayfalar taslak olarak saklandı.</string>
+  <string name="archive_notification_unavailable">Arşiv artık bildirimden gönderilemiyor. ZIP klasöründe bulun.</string>
+  <string name="timer_schedule_failed">İşlem planlanamadı</string>
+  <string name="delete_file_failed">%1$s silinemedi</string>
+  <string name="stats_archive_name">Arşiv: %1$s</string>
+  <string name="stats_file_count">Dosya: %1$d</string>
+  <string name="stats_size_change">Önce: %1$s → arşiv: %2$s</string>
+  <string name="stats_deleted_originals">Silinen özgün dosya: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Arşiv 17 MB\'ı aşıyor; Gmail reddedebilir.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Başlatılıyor…</string>
+  <string name="processing_scheduled_preparing">Planlı işlem hazırlanıyor…</string>
+  <string name="processing_create_archive">Arşiv oluşturuluyor…</string>
+  <string name="processing_verify_archive">Arşiv doğrulanıyor…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">İşlenecek dosya yok.</string>
+  <string name="processing_folder_access_failed">Çıktı veya arşiv klasörüne yazılamıyor. Ayarlar\'dan iki klasörü yeniden seçin.</string>
+  <string name="processing_create_folder_failed">Çıktı klasörü oluşturulamadı.</string>
+  <string name="processing_create_file_failed">Çıktı dosyası oluşturulamadı.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: zaten en uygun; değiştirilmeden kopyalandı.</string>
+  <string name="processing_warning_ssim">%1$s: hedef SSIM\'e ulaşılamadı; 95 kalite kullanıldı.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Çıktı klasörü seçilmedi.</string>
+  <string name="processing_archive_folder_missing">ZIP arşiv klasörü seçilmedi.</string>
+  <string name="processing_channel_progress">İşleniyor</string>
+  <string name="processing_channel_result">İşlem sonucu</string>
+  <string name="timer_error_notifications">Kilit ekranı geri sayımı için Persistor bildirimlerine izin verin.</string>
+  <string name="timer_error_exact_alarm">İşlem planlamak için kesin alarmlara izin verin.</string>
+  <string name="timer_error_save_schedule">Plan kaydedilemedi.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Geri sayım başlatılamadı. Zamanlayıcı izinlerini denetleyin.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">İşlem zaten sürüyor; planlı çalıştırma iptal edildi.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Alarm hizmeti kullanılamıyor.</string>
+  <string name="timer_channel_title">İşlem zamanlayıcısı</string>
+  <string name="timer_channel_description">Otomatik dosya işlemeden önce iptal edilebilir geri sayım.</string>
+  <string name="timer_stopped_title">Persistor: zamanlayıcı durdu</string>
+  <string name="camera_error_size_list_unavailable">Kamera kullanılabilir boyutları bildirmedi.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Kamera JPEG boyutu sunmuyor.</string>
+  <string name="camera_error_preview_sizes_unavailable">Kamera önizleme boyutu sunmuyor.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Geçersiz PDF çekim modu.</string>
+  <string name="camera_pdf_folder_open_failed">PDF klasörü açılamadı.</string>
+  <string name="camera_pdf_create_failed">Seçilen klasörde PDF oluşturulamadı.</string>
+  <string name="camera_pdf_file_open_failed">PDF yazmak için açılamadı.</string>
+  <string name="email_send_archive">Arşivi gönder</string>
+  <string name="camera_log_capture_started">Çekim başladı</string>
+  <string name="camera_log_capture_metadata">Mod: %1$s · PDF stili: %2$s · OpenCV yüklü: %3$s · çekim boyutu: %4$s</string>
+  <string name="camera_log_focus_started">Otomatik odak başladı; açı: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Kamera veya çekim oturumu kullanılamıyor.</string>
+  <string name="camera_log_capture_failed">Çekim başarısız, kod: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader kare döndürmedi.</string>
+  <string name="camera_log_read_frame_failed">Kare okunamadı: %1$s</string>
+  <string name="camera_log_frame_received">Kare alındı: %1$d bayt</string>
+  <string name="camera_log_processing_start_failed">İşlem başlatılamadı: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">PDF sayfa görüntüsü hazırlanmaya başlandı.</string>
+  <string name="camera_log_pdf_bitmap_ready">PDF sayfa görüntüsü hazır: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Çekim aşaması %1$d ms\'de tamamlandı.</string>
+  <string name="camera_log_photo_processing_started">Fotoğraf işleme başladı.</string>
+  <string name="camera_log_photo_saved">Fotoğraf kaydedildi: %1$d bayt; işlem %2$d ms sürdü.</string>
+  <string name="camera_log_memory_error">Bellek yetersiz: %1$s</string>
+  <string name="camera_log_processing_error">İşlem hatası: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Fotoğraf klasörü seçilmedi.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">%1$s dosyası yazmak için açılamadı.</string>
+  <string name="camera_log_pdf_page_encoding_started">PDF sayfası kodlanıyor (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF sayfası kodlandı: %1$d bayt, %2$d ms.</string>
+  <string name="camera_log_single_pdf_assembly_started">Tek sayfalı PDF birleştiriliyor.</string>
+  <string name="camera_log_pdf_saved">PDF kaydedildi: %1$s, %2$d bayt; birleştirme ve kaydetme %3$d ms.</string>
+  <string name="camera_log_pdf_page_added">Sayfa çok sayfalı PDF\'ye eklendi: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">PDF\'yi kodlamak için bellek yetersiz.</string>
+  <string name="camera_log_pdf_page_save_failed">PDF sayfası kaydedilemedi: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF taslağı silindi; sayfa: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Çok sayfalı PDF birleştiriliyor; sayfa: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">Çok sayfalı PDF kaydedildi: %1$s, %2$d bayt, %3$d ms.</string>
+  <string name="camera_log_pdf_memory_assembly">Çok sayfalı PDF için bellek yetersiz.</string>
+  <string name="camera_log_multipage_pdf_save_failed">Çok sayfalı PDF kaydedilemedi: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">S/B PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Seçilen dosya açılamadı</string>
+  <string name="x_copy_all">Tümünü kopyala</string>
+  <string name="x_clear_all">Tümünü temizle</string>
+  <string name="x_zip_dir">arşivde beklenmeyen klasör: %1$s</string>
+  <string name="x_zip_extra">beklenmeyen veya bilinmeyen dosya %1$s</string>
+  <string name="x_zip_dup">yinelenen dosya %1$s</string>
+  <string name="x_zip_size">%1$s boyutu: beklenen %2$s, alınan %3$s</string>
+  <string name="x_zip_header">%1$s için ZIP başlık boyutu uyuşmuyor</string>
+  <string name="x_zip_crc">%1$s için CRC uyuşmuyor</string>
+  <string name="x_zip_read">ZIP/CRC okuma hatası: %1$s</string>
+  <string name="x_zip_missing">arşivde eksik: %1$s</string>
+  <string name="x_pick_pdf_folder">PDF\'nin kaydedileceği klasörü seçin.</string>
+  <string name="x_bw_auto">S/B için otomatik çözünürlük</string>
+  <string name="x_resolution">Çözünürlük: %1$s · %2$s px</string>
+  <string name="x_hide">Gizle</string>
+  <string name="x_no_cameras">kamera yok</string>
+  <string name="x_bw_auto_line">S/B PDF: otomatik · %1$s · %2$s px</string>
+  <string name="x_bw_line">S/B PDF: %1$s · %2$s px</string>
+  <string name="x_stay">Kal</string>
+  <string name="x_bw_desc">OpenCV-Otsu, uzun kenarda otomatik/elle 1200–2400 px; 1 bit CCITT G4 sayfa.</string>
+  <string name="x_matrix">Kilit ekranında Matrix günlüğü</string>
+  <string name="x_matrix_hint">Telefon kilitliyse geri sayımdan sonra işlem günlüğü gösterilir. İşlem bitince kilit ekranı döner.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF\'ler değiştirilmeden arşivlenir.</string>
+  <string name="x_pdf_empty">PDF\'de sayfa yok</string>
+  <string name="x_pdf_decode">Fotoğraf PDF için çözülemedi</string>
+  <string name="x_pdf_codec">Kodlayıcı geçerli bir JPEG döndürmedi</string>
+  <string name="x_pdf_page_jpeg">Android JPEG PDF sayfasını sıkıştıramadı</string>
+  <string name="x_pdf_ssim_range">Hedef SSIM 0,90–0,99 olmalı</string>
+  <string name="x_pdf_tmp">Geçici PDF klasörü oluşturulamadı</string>
+  <string name="x_pdf_open">%1$s PDF\'si açılamadı</string>
+  <string name="x_pdf_pages">PDF %1$s sayfa; en çok %2$s desteklenir</string>
+  <string name="x_pdf_check">JPEG sayfası doğrulanamadı</string>
+  <string name="x_pdf_bad_size">Geçersiz PDF sayfa boyutu</string>
+  <string name="x_read_photo">Fotoğraf okunamadı</string>
+  <string name="x_stamp_decode">Yazı için fotoğraf çözülemedi</string>
+  <string name="x_stamp_prepare">Yazı için fotoğraf hazırlanamadı</string>
+  <string name="x_stamp_save">Yazılı fotoğraf kaydedilemedi</string>
+  <string name="x_form_fail">Görüntü dosyası oluşturulamadı</string>
+  <string name="x_bitmap_fail">Bit eşlem hazırlanamadı</string>
+  <string name="x_create_file_named">%1$s dosyası oluşturulamadı</string>
+  <string name="x_timer_log">Zamanlayıcı günlüğü</string>
+  <string name="x_alarm_hint">İşlem geri sayımdan sonra başlar. Durdurmak için İptal\'e dokunun. Tam ekran yoksa bildirimi açın.</string>
+  <string name="x_wait_log">İşlem günlüğü bekleniyor...</string>
+  <string name="x_matrix_closed">Matrix ekranı tamamlanınca kapatıldı</string>
+  <string name="x_fgs_start">Ön plan hizmeti başlatılıyor</string>
+  <string name="x_fgs_log_fail">Hizmet günlüğü oluşturulamadı</string>
+  <string name="x_prepare_fail">İşlem hazırlanamadı: %1$s</string>
+  <string name="x_error">Hata: %1$s</string>
+  <string name="x_no_supported">Seçili klasörlerde desteklenen dosya yok</string>
+  <string name="x_of">%1$s · %2$s/%3$s</string>
+  <string name="x_run_start">İşlem başladı: dosya=%1$s</string>
+  <string name="x_stage">Aşama: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Tamam: ZIP=%1$s, boyut=%2$s bayt, dosya=%3$s, süre=%4$sms</string>
+  <string name="x_run_err">İşlem başarısız: %1$s; süre=%2$sms</string>
+  <string name="x_run_cancel">İşlem iptal edildi; süre=%1$sms</string>
+  <string name="x_settings_log">Ayarlar: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Sonuç klasörü oluşturuldu: %1$s</string>
+  <string name="x_pdf_log">PDF değiştirilmeden kopyalandı: %1$s → %2$s, boyut=%3$s bayt</string>
+  <string name="x_img_log">Processor: %1$s görüntüsü kodlandı, boyut=%2$s bayt, biçim=%3$s, süre=%4$sms</string>
+  <string name="x_write_in">%2$s klasöründe %1$s oluşturulamadı</string>
+  <string name="x_write">%1$s yazılamadı</string>
+  <string name="x_zip_create">%1$s arşivi oluşturulamadı</string>
+  <string name="x_zip_write">%1$s arşivi yazılamadı</string>
+  <string name="x_zip_input">%1$s arşiv için okunamadı</string>
+  <string name="x_zip_made">ZIP oluşturuldu: %1$s, boyut=%2$s bayt, süre=%3$sms</string>
+  <string name="x_zip_check_open">Arşiv denetim için açılamadı</string>
+  <string name="x_zip_bad">ZIP denetimi başarısız: %1$s</string>
+  <string name="x_zip_bad_long">Arşiv denetimi başarısız: %1$s. Özgünlere dokunulmadı; sıkıştırılmış dosyalar %2$s içinde.</string>
+  <string name="x_zip_ok">ZIP/CRC %1$sms\'de doğrulandı</string>
+  <string name="x_cleanup">Temizlik tamam: sonuç klasörü silindi=%1$s, silinen özgün=%2$s</string>
+  <string name="x_open">%1$s açılamadı</string>
+  <string name="x_empty">%1$s boş</string>
+  <string name="x_read">%1$s okunamadı</string>
+  <string name="x_mem_untouched">Bellek yetersiz. Özgünlere dokunulmadı.</string>
+  <string name="x_err_untouched">Hata: %1$s. Özgünlere dokunulmadı.</string>
+  <string name="x_service_fail">İşlem başlatılamadı: %1$s. Persistor\'u açıp klasörleri denetleyin.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Yön: "</string>
+  <string name="x_hw">"HW düzeyi: "</string>
+  <string name="x_caps">"Yetenekler: "</string>
+  <string name="x_focal">"Odak uzaklığı, mm: "</string>
+  <string name="x_sensor" formatted="false">Sensör, mm: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (eşd. ≈%.0f mm)"</string>
+  <string name="x_flash">"Flaş: "</string>
+  <string name="x_jpeg_big">"En büyük JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, en yüksek çözünürlük modu: "</string>
+  <string name="x_no">yok</string>
+  <string name="x_nr">"Gürültü azaltma: "</string>
+  <string name="x_edge">"Kenar keskinleştirme: "</string>
+  <string name="x_aber">"Renk sapması: "</string>
+  <string name="x_af">"Otomatik odak: "</string>
+  <string name="x_ois">"Sabitleme (OIS): "</string>
+  <string name="cat_folders">Klasörler</string>
+  <string name="cat_compression">Sıkıştırma</string>
+  <string name="cat_timer">Zamanlayıcı</string>
+  <string name="cat_mail">Posta</string>
+  <string name="cat_appearance">Görünüm</string>
+  <string name="cat_mode">Mod ve biçim</string>
+  <string name="cat_scan">Belge tarama</string>
+  <string name="cat_camera">Lens ve yazı</string>
+  <string name="cat_pdf_draft">PDF taslağı</string>
+  <string name="cat_info">Çözünürlük ve bilgi</string>
+  <string name="camera_settings_title">Kamera ayarları</string>
+  <string name="search_settings">Ayarlarda ara</string>
+  <string name="select_files">Seçim</string>
+  <string name="photo_count">Fotoğraf: %1$s</string>
+  <string name="about_title">Hakkında</string>
+  <string name="about_text">Persistor, sahada belge taramak için bir uygulamadır. Görüntüleri çekmek ve sonradan işlemek için ileri teknolojiler kullanır, arşiv oluşturur ve e-postayla göndermenizi sağlar.</string>
+  <string name="about_developer">Geliştirici: Oleg Spivakov (Spealberg1969), Kiev, Ukrayna, 2026.</string>
+  <string name="about_site">Web sitesi:</string>
+  <string name="about_email">E-posta:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

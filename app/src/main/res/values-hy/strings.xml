@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Մշակման մատյաններ</string>
+  <string name="log_save_all">Պահպանել բոլորը</string>
+  <string name="log_empty">Մատյաններ դեռ չկան։</string>
+  <string name="log_save">Պահպանել</string>
+  <string name="log_clear_title">Մաքրե՞լ բոլոր մատյանները</string>
+  <string name="log_clear_confirmation">Կջնջվի մատյանի %1$s ֆայլ։</string>
+  <string name="log_saved">Մատյանը պահպանվեց</string>
+  <string name="log_save_failed">Չհաջողվեց պահպանել մատյանը՝ %1$s</string>
+  <string name="log_copied">Պատճենվեց</string>
+  <string name="log_clear_failed">Չհաջողվեց մաքրել մատյանները՝ %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Չհաջողվեց ստեղծել %1$s մատյանի ֆայլը</string>
+  <string name="log_latest_missing">Matrix էկրանի արդյունքի համար %1$s մատյան չկա</string>
+  <string name="log_delete_failed">Չհաջողվեց ջնջել %1$s մատյանի ֆայլը</string>
+  <string name="log_directory_failed">Չհաջողվեց ստեղծել %1$s մատյանների թղթապանակը</string>
+  <string name="choose_language">Ընտրեք լեզուն</string>
+  <string name="language_setting">Լեզու</string>
+  <string name="settings">Կարգավորումներ</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Վիճակագրություն</string>
+  <string name="source_folders">Սկզբնաղբյուր թղթապանակներ</string>
+  <string name="remove">Հեռացնել</string>
+  <string name="add_folder">+ Ավելացնել թղթապանակ</string>
+  <string name="capture_folders">Նկարահանման թղթապանակներ</string>
+  <string name="camera_photo_folder">Տեսախցիկի լուսանկարներ (JPEG և այլ ձևաչափեր)</string>
+  <string name="camera_pdf_folder">Տեսախցիկի PDF կադրեր</string>
+  <string name="camera_folders_hint">Այս թղթապանակներն ինքնաշխատ ավելանում են դիտման և մշակման ցանկին։</string>
+  <string name="compressed_folder">Սեղմված ֆայլեր (ներսում ստեղծվում է ամսաթվով թղթապանակ)</string>
+  <string name="zip_folder">ZIP թղթապանակ</string>
+  <string name="image_format">Պատկերի ձևաչափ</string>
+  <string name="no_files">Ֆայլեր չկան։ Թղթապանակներ ընտրելու համար բացեք Կարգավորումները։</string>
+  <string name="process_background">Կարող եք ծալել հավելվածը, մինչ մշակումն ընթանում է ֆոնում</string>
+  <string name="select_all">Ընտրել բոլորը</string>
+  <string name="deselect_all">Չեղարկել ընտրությունը</string>
+  <string name="process_selected">Մշակել (%1$d)</string>
+  <string name="choose_folder">Ընտրել</string>
+  <string name="not_selected">Ընտրված չէ</string>
+  <string name="back">← Հետ</string>
+  <string name="cancel">Չեղարկել</string>
+  <string name="delete">Ջնջել</string>
+  <string name="delete_file_title">Ջնջե՞լ ֆայլը</string>
+  <string name="delete_file_message">%1$s-ը կջնջվի թղթապանակից։</string>
+  <string name="clear">Մաքրել</string>
+  <string name="close">Փակել</string>
+  <string name="target_ssim">Լուսանկարների նպատակային SSIM որակ՝ %1$.2f</string>
+  <string name="timer_scheduled">Պլանավորված է՝ %1$s</string>
+  <string name="timer_countdown">Հետհաշվարկ՝ մշակումը կսկսվի %1$d վ-ից</string>
+  <string name="file_count">Ֆայլեր (պատկեր և PDF)՝ %1$d, ընտրված՝ %2$d</string>
+  <string name="only_jpeg">Միայն JPEG (%1$d)</string>
+  <string name="only_pdf">Միայն PDF (%1$d)</string>
+  <string name="archive_stats">Արխիվներ՝ %1$d · ընդհանուր չափ՝ %2$s · Gmail-ով ուղարկված՝ %3$d</string>
+  <string name="archive_size">Չափ՝ %1$s · լուսանկար՝ %2$d</string>
+  <string name="archive_recipient">Ում՝ %1$s</string>
+  <string name="gmail_opened_at">Gmail-ը բացվեց՝ %1$s</string>
+  <string name="gmail_not_sent">Gmail չի ուղարկվել</string>
+  <string name="recipient_not_specified">Նշված չէ</string>
+  <string name="choose_time">Ընտրել ժամը</string>
+  <string name="change_time">Փոխել ժամը</string>
+  <string name="allow_lock_screen">Թույլատրել ցուցադրումը կողպէկրանին</string>
+  <string name="request_missing_permissions">Հայցել բացակայող թույլտվությունները</string>
+  <string name="email_subject_hint" formatted="false">Նամակի թեմա ({date} = արխիվի ամսաթիվ)</string>
+  <string name="error_title">Սխալ</string>
+  <string name="countdown_title">Ինքնաշխատ մշակում</string>
+  <string name="countdown_starts_in">Մինչև մեկնարկ</string>
+  <string name="countdown_seconds">վայրկյան</string>
+  <string name="countdown_cancel">Չեղարկել գործարկումը</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM-ի պատրաստի արժեքներ</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Արխիվացումից հետո ջնջել սեղմված ֆայլերի թղթապանակը</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Հաջող արխիվացումից հետո ջնջել բնօրինակ լուսանկարներն ու PDF-ները</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Մշակումը սկսել ժամաչափով</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Մեկանգամյա գործարկում տեղական ժամով։ Ժամը գալիս է՝ հայտնվում է չեղարկելի 10 վայրկյան հետհաշվարկ, հետո բոլոր ֆայլերը մշակվում են և ստեղծվում է ZIP։</string>
+  <string name="ui_timer_not_assigned" formatted="false">Ժամաչափը դրված չէ</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Լիաէկրան թույլտվությամբ հետհաշվարկը երևում է կողպէկրանի վրա և արթնացնում էկրանը։ Եթե Android-ը կամ խանութն արգելափակում է, ցուցադրվում է սովորական ծանուցում. դրա տեսանելիությունը կախված է նաև կողպէկրանի կարգավորումներից։</string>
+  <string name="ui_theme" formatted="false">Թեմա</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Ուղարկել փոստով (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Ստացողի էլ. փոստ</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Արխիվացումից հետո բացել Gmail-ը</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">JPEG կոճակն ընտրում է .jpg/.jpeg ֆայլերը. մյուս պատկերները կարելի է նշել առանձին կամ բոլոր ֆայլերի հետ։</string>
+  <string name="ui_delete_source_files" formatted="false">Ջնջե՞լ սկզբնաղբյուր ֆայլերը</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Արխիվը ստեղծելուց և ստուգելուց հետո բնօրինակ պատկերներն ու PDF-ները կջնջվեն ընդմիշտ։</string>
+  <string name="ui_continue" formatted="false">Շարունակել</string>
+  <string name="ui_send_to_gmail" formatted="false">Ուղարկել Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Առայժմ դատարկ է։ Գրառումները կհայտնվեն առաջին մշակումից հետո։</string>
+  <string name="ui_clear_statistics" formatted="false">Մաքրե՞լ վիճակագրությունը</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Բոլոր գրառումները կջնջվեն։ Արխիվներն իրենք չեն փոխվի։</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Լուծաչափի ինքնաշխատ ընտրություն</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Մաքրվում է թղթի ֆոնը</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">Հասել եք PDF նստաշրջանի սահմանին։ Ավարտեք փաստաթուղթը կամ հրաժարվեք սևագրից։</string>
+  <string name="ui_reset" formatted="false">Վերակայել</string>
+  <string name="ui_diagnostics" formatted="false">Ախտորոշում</string>
+  <string name="ui_focus_manual" formatted="false">Ֆոկուս՝ ձեռքով ✕</string>
+  <string name="ui_camera_quality" formatted="false">Տեսախցիկի որակ</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Շրջանակի ներսում փաստաթուղթն է։ Ներքևի աջ անկյունը մասշտաբը փոխում է կենտրոնից, ներքևի նշիչը՝ բարձրությունը։</string>
+  <string name="ui_camera_permission_required" formatted="false">Պահանջվում է տեսախցիկի թույլտվություն</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Ջնջե՞լ PDF սևագիրը</string>
+  <string name="ui_delete_pages" formatted="false">Ջնջել էջերը</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF-ը դեռ պահպանված չէ</string>
+  <string name="ui_save_and_exit" formatted="false">Պահպանել և դուրս գալ</string>
+  <string name="ui_delete_and_exit" formatted="false">Ջնջել և դուրս գալ</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">Կարգավորումները կողպված են, մինչև բազմաէջ PDF-ն ավարտվի։</string>
+  <string name="ui_done" formatted="false">Պատրաստ է</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Մակագրություն լուսանկարի վրա</string>
+  <string name="ui_stamp_into_photo" formatted="false">Դրոշմել լուսանկարի վրա</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Միացնելիս տեքստը դառնում է պատկերի մաս և մնում է սեղմելուց կամ ուղարկելուց հետո։</string>
+  <string name="ui_date_and_time" formatted="false">Ամսաթիվ և ժամ</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Ավելացնել անուն ազգանուն</string>
+  <string name="ui_first_and_last_name" formatted="false">Անուն ազգանուն</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Անունը պահվում է սարքում. մակագրությունը միացված լինելիս այն երևում է լուսանկարներում։</string>
+  <string name="ui_location" formatted="false">Դիրք</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Այս կարգավորումները վերաբերում են ներկառուցված տեսախցիկի նոր լուսանկարներին։</string>
+  <string name="ui_image_resolution" formatted="false">Պատկերի լուծաչափ</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Սեփական չափ… (ցանկացած հարաբերակցություն)</string>
+  <string name="ui_custom_size" formatted="false">Սեփական չափ</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Կադրը կենտրոնից կտրվում է պահանջվող հարաբերակցությամբ և փոքրացվում։ Կադրում եղածից ավելին ստանալ հնարավոր չէ։</string>
+  <string name="ui_width" formatted="false">Լայնություն</string>
+  <string name="ui_height" formatted="false">Բարձրություն</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Համամասնություններ (երկար կողմը պահպանվում է)՝</string>
+  <string name="ui_apply" formatted="false">Կիրառել</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Սահեցում՝ թերթել · կրկնակի հպում՝ խոշորացնել</string>
+  <string name="ui_delete_the_photo" formatted="false">Ջնջե՞լ լուսանկարը</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Ֆայլը կջնջվի թղթապանակից։</string>
+  <string name="ui_copy" formatted="false">Պատճենել</string>
+  <string name="ui_camera_diagnostics" formatted="false">Տեսախցիկի ախտորոշում</string>
+  <string name="ui_page" formatted="false">Էջ ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Էջ</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Սահեցրեք ֆայլերը թերթելու համար · խոշորացնելու համար հպեք երկու անգամ</string>
+  <string name="camera_mode_label">Ռեժիմ՝ %1$s</string>
+  <string name="camera_mode_photo">Լուսանկար</string>
+  <string name="camera_mode_pdf_single">PDF · 1 էջ</string>
+  <string name="camera_mode_pdf_multi">PDF · մի քանի էջ</string>
+  <string name="camera_scan_enabled">Սկան՝ միաց.</string>
+  <string name="camera_scan_disabled">Սկան՝ անջ.</string>
+  <string name="camera_profile_label">Պրոֆիլ՝ %1$s</string>
+  <string name="camera_profile_screen">Էկրան · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">Էկրան</string>
+  <string name="camera_profile_standard">Սովորական · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">Սովորական</string>
+  <string name="camera_profile_print">Տպագրություն · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">Տպագրություն</string>
+  <string name="camera_format_label">Ձևաչափ՝ %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">Կորուստներով WebP</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Չհաջողվեց ապակոդավորել պատկերը %1$s-ի համար</string>
+  <string name="camera_error_prepare_format">Չհաջողվեց պատրաստել պատկերը %1$s-ի համար</string>
+  <string name="diag_device">Սարք՝ %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Տեսախցիկներ (cameraIdList)՝ %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ ֆիզիկական տեսախցիկ %1$s (ID %2$s-ի ներսում)"</string>
+  <string name="diag_hidden_check">--- Ստուգվում են թաքնված ID 2–9 ---</string>
+  <string name="diag_hidden_id">ԹԱՔՆՎԱԾ ID %1$s</string>
+  <string name="diag_no_hidden_cameras">Թաքնված տեսախցիկներ չեն գտնվել։</string>
+  <string name="diag_no_data">տվյալներ չկան</string>
+  <string name="diag_unavailable">%1$s՝ անհասանելի (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">առջևի</string>
+  <string name="diag_facing_rear">հետևի</string>
+  <string name="diag_facing_external">արտաքին</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Ակտիվ տիրույթ՝ %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Սենսորի կողմնորոշում՝ %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Տեսախցիկի սխալ (կոդ %1$d)</string>
+  <string name="camera_error_open_camera">Չհաջողվեց բացել տեսախցիկը՝ %1$s</string>
+  <string name="camera_error_start_preview">Չհաջողվեց սկսել նախադիտումը՝ %1$s</string>
+  <string name="camera_error_configure_camera">Չհաջողվեց կարգավորել տեսախցիկը։ Օբյեկտիվի և չափի այս համադրությունը կարող է չաջակցվել. ընտրեք այլ չափ։</string>
+  <string name="camera_error_create_session">Չհաջողվեց ստեղծել տեսախցիկի նստաշրջան՝ %1$s</string>
+  <string name="camera_error_focus">Չհաջողվեց ֆոկուսավորել՝ %1$s</string>
+  <string name="camera_error_capture_code">Նկարահանումը չհաջողվեց (կոդ %1$d)</string>
+  <string name="camera_error_take_photo">Չհաջողվեց լուսանկարել՝ %1$s</string>
+  <string name="camera_error_read_frame">Չհաջողվեց կարդալ տեսախցիկի կադրը՝ %1$s</string>
+  <string name="camera_error_start_processing">Չհաջողվեց սկսել լուսանկարի մշակումը՝ %1$s</string>
+  <string name="camera_error_process_document">Չհաջողվեց մշակել փաստաթուղթը՝ %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · ֆոնը չի մաքրվել"</string>
+  <string name="camera_status_size_target_missed">"նպատակային չափը չի ստացվել · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Սկանի համար հիշողությունը չբավարարեց · բնօրինակ կադրը պահպանվեց առանց կտրելու</string>
+  <string name="camera_status_scan_failed">Սկանը չհաջողվեց · բնօրինակ կադրը պահպանվեց առանց կտրելու</string>
+  <string name="camera_error_memory_photo">Լուսանկարը մշակելու հիշողությունը չբավարարեց։ Ֆայլը չի պահպանվել։</string>
+  <string name="camera_pdf_decode_failed">Չհաջողվեց ապակոդավորել տեսախցիկի պատկերը PDF-ի համար</string>
+  <string name="camera_pdf_bitmap_failed">Չհաջողվեց պատրաստել PDF էջի ռաստրը</string>
+  <string name="camera_status_paper_cleaned">" · ֆոնը հարթեցվեց"</string>
+  <string name="camera_status_pdf_page">PDF էջ %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Չհաջողվեց բացել լուսանկարների թղթապանակը</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Չհաջողվեց մշակել լուսանկարը՝ %1$s</string>
+  <string name="camera_android_version_required">պահանջվում է Android-ի ավելի նոր տարբերակ</string>
+  <string name="camera_pdf_page_count">Էջեր փաստաթղթում՝ %1$d</string>
+  <string name="camera_pdf_finalizing">Ստեղծվում է PDF…</string>
+  <string name="camera_pdf_finish">Ավարտել PDF-ը</string>
+  <string name="camera_hide_settings">Թաքցնել տեսախցիկի կարգավորումները</string>
+  <string name="camera_show_settings">Ցույց տալ տեսախցիկի կարգավորումները</string>
+  <string name="camera_stamp_enabled">Մակագրություն՝ միաց.</string>
+  <string name="camera_stamp_disabled">Մակագրություն՝ անջ.</string>
+  <string name="camera_no_cameras">Տեսախցիկներ չեն գտնվել</string>
+  <string name="camera_flash_enabled">Ֆլեշ՝ միաց.</string>
+  <string name="camera_flash_disabled">Ֆլեշ՝ անջ.</string>
+  <string name="camera_crop_label">, կտրում</string>
+  <string name="camera_photo_size">Լուսանկար՝ %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Կադր %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF էջ</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">Ավտո՝ %1$s · մանր տեքստ %2$s px</string>
+  <string name="camera_auto_profile_default">Ավտո՝ վերլուծվում է կանաչ շրջանակի տեքստը · լռելյայն պրոֆիլ՝ Սովորական</string>
+  <string name="camera_photo_folder_label">Լուսանկարների թղթապանակ՝ %1$s</string>
+  <string name="camera_pdf_folder_label">PDF թղթապանակ՝ %1$s</string>
+  <string name="camera_photo_folder_not_selected">Լուսանկարների թղթապանակն ընտրված չէ. բացեք Persistor-ի կարգավորումները</string>
+  <string name="camera_pdf_folder_not_selected">PDF թղթապանակն ընտրված չէ. բացեք Persistor-ի կարգավորումները</string>
+  <string name="camera_saved_count">Պահպանվեց՝ %1$s · ընդամենը՝ %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Կողմնորոշման կողպումը միացված է</string>
+  <string name="camera_orientation_lock_disabled">Կողմնորոշման կողպումն անջատված է</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Բոլոր ժամանակավոր էջերը (%1$d) կջնջվեն։ PDF չի ստեղծվի։</string>
+  <string name="camera_pdf_exit_message">Փաստաթուղթն ունի %1$d էջ։ Դուրս գալուց առաջ պահպանեք այն կամ ջնջեք սևագիրը։</string>
+  <string name="camera_caption_font_size">Տառաչափ՝ %1$d sp</string>
+  <string name="camera_position_top_left">Վերևում ձախ</string>
+  <string name="camera_position_top_center">Վերևում մեջտեղ</string>
+  <string name="camera_position_top_right">Վերևում աջ</string>
+  <string name="camera_position_center_left">Մեջտեղում ձախ</string>
+  <string name="camera_position_center">Կենտրոն</string>
+  <string name="camera_position_center_right">Մեջտեղում աջ</string>
+  <string name="camera_position_bottom_left">Ներքևում ձախ</string>
+  <string name="camera_position_bottom_center">Ներքևում մեջտեղ</string>
+  <string name="camera_position_bottom_right">Ներքևում աջ</string>
+  <string name="camera_lens_type_ultrawide">գերլայն</string>
+  <string name="camera_lens_type_main">հիմնական</string>
+  <string name="camera_lens_type_tele">հեռաֆոտո</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d մմ, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · տրամաբանական տեսախցիկ"</string>
+  <string name="camera_on">ՄԻԱՑ.</string>
+  <string name="camera_off">ԱՆՋ.</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Բաց</string>
+  <string name="theme_dark" formatted="false">Մուգ</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Պահանջվում է Android 10+ և աջակցվող HEVC կոդեկ։</string>
+  <string name="format_hint_avif" formatted="false">Պահանջվում է Android 14+ և աջակցվող AV1 կոդեկ։</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Արդյունքը .jxl է. հավելվածի գրադարանն ստուգում է այն, բայց պատկերասրահներն ու հին ծրագրերը կարող են չբացել։</string>
+  <string name="format_hint_ssim" formatted="false">Գունավոր ձևաչափերում որակն ընտրվում է SSIM-ով. արդյունքը կախված է կոդեկից։</string>
+  <string name="timer_permission_status" formatted="false">Ծանուցումներ՝ %1$s · ճշգրիտ զարթուցիչ՝ %2$s · կողպէկրանի պատուհան՝ %3$s</string>
+  <string name="permission_allowed" formatted="false">թույլատրված է</string>
+  <string name="permission_denied" formatted="false">թույլատրված չէ</string>
+  <string name="preview_pdf_page" formatted="false">Էջ %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Նախորդ ֆայլ</string>
+  <string name="preview_next_file" formatted="false">Հաջորդ ֆայլ</string>
+  <string name="preview_pdf_low_memory" formatted="false">Էջը ցուցադրելու հիշողությունը չի բավարարում</string>
+  <string name="preview_pdf_open_failed" formatted="false">Չհաջողվեց բացել PDF-ը</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF էջ</string>
+  <string name="notification_processing_title" formatted="false">Persistor՝ մշակվում է</string>
+  <string name="notification_ready_title" formatted="false">Պատրաստ է՝ %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, ֆայլեր՝ %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Մշակման սխալ</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · մշակմանը մնաց</string>
+  <string name="notification_alarm_text" formatted="false">Կմշակվեն բոլոր ֆայլերը։ Ժամաչափը կանգնեցնելու համար հպեք «Չեղարկել»։</string>
+  <string name="camera_pdf_g4">PDF՝ ս/ս G4</string>
+  <string name="camera_logs">Տեսախցիկի մատյաններ</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">Ս/ս՝ առավ. կադր %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF կարգավորումներ</string>
+  <string name="camera_bw_g4_label">Սև-սպիտակ փաստաթուղթ (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Բնօրինակների ջնջումը միացված է. ժամաչափը դրանք կջնջի միայն արխիվի ստուգումից հետո։</string>
+  <string name="timer_originals_disabled">Բնօրինակների ջնջումն անջատված է. ժամաչափը կկիրառի գործարկման պահի կարգավորումը։</string>
+  <string name="subject_default">Փաստաթղթեր {date}</string>
+  <string name="processing_copy_pdf">Պատճենվում է PDF-ը</string>
+  <string name="processing_compress">Սեղմում</string>
+  <string name="camera_pdf_page_limit">Հասել եք մեկ PDF-ում %1$d էջի սահմանին</string>
+  <string name="camera_pdf_size_limit">Այս էջը կգերազանցի PDF-ի 256 MB սահմանը</string>
+  <string name="camera_pdf_page_added">Էջն ավելացվեց PDF-ին · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Էջն ավելացվեց PDF-ին</string>
+  <string name="camera_pdf_memory_encoding">PDF էջը կոդավորելու հիշողությունը չբավարարեց։</string>
+  <string name="camera_pdf_save_failed">Չհաջողվեց պահպանել PDF-ը՝ %1$s</string>
+  <string name="camera_wait_page_processing">Սպասեք PDF էջի մշակմանը։</string>
+  <string name="camera_wait_capture_processing">Սպասեք ընթացիկ կադրի պահպանմանը։</string>
+  <string name="camera_pdf_build_memory">PDF-ի համար հիշողությունը չբավարարեց։ Էջերը պահվեցին սևագրում։</string>
+  <string name="archive_notification_unavailable">Արխիվն այլևս հնարավոր չէ ուղարկել ծանուցումից։ Գտեք այն ZIP թղթապանակում։</string>
+  <string name="timer_schedule_failed">Չհաջողվեց պլանավորել մշակումը</string>
+  <string name="delete_file_failed">Չհաջողվեց ջնջել %1$s-ը</string>
+  <string name="stats_archive_name">Արխիվ՝ %1$s</string>
+  <string name="stats_file_count">Ֆայլեր՝ %1$d</string>
+  <string name="stats_size_change">Նախքան՝ %1$s → արխիվ՝ %2$s</string>
+  <string name="stats_deleted_originals">Ջնջված բնօրինակներ՝ %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Արխիվը գերազանցում է 17 MB-ը. Gmail-ը կարող է մերժել։</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Մեկնարկ…</string>
+  <string name="processing_scheduled_preparing">Պատրաստվում է պլանավորված մշակումը…</string>
+  <string name="processing_create_archive">Ստեղծվում է արխիվ…</string>
+  <string name="processing_verify_archive">Ստուգվում է արխիվը…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Մշակելու ֆայլեր չկան։</string>
+  <string name="processing_folder_access_failed">Հնարավոր չէ գրել արդյունքների կամ արխիվի թղթապանակում։ Կրկին ընտրեք Կարգավորումներում։</string>
+  <string name="processing_create_folder_failed">Չհաջողվեց ստեղծել արդյունքների թղթապանակը։</string>
+  <string name="processing_create_file_failed">Չհաջողվեց ստեղծել արդյունքի ֆայլը։</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s՝ արդեն օպտիմալ է, պատճենվեց առանց փոփոխության։</string>
+  <string name="processing_warning_ssim">%1$s՝ նպատակային SSIM-ը չի ստացվել, կիրառվեց 95 որակ։</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Արդյունքների թղթապանակն ընտրված չէ։</string>
+  <string name="processing_archive_folder_missing">ZIP արխիվի թղթապանակն ընտրված չէ։</string>
+  <string name="processing_channel_progress">Մշակվում է</string>
+  <string name="processing_channel_result">Մշակման արդյունք</string>
+  <string name="timer_error_notifications">Կողպէկրանի հետհաշվարկի համար թույլատրեք Persistor-ի ծանուցումները։</string>
+  <string name="timer_error_exact_alarm">Մշակումը պլանավորելու համար թույլատրեք ճշգրիտ զարթուցիչները։</string>
+  <string name="timer_error_save_schedule">Չհաջողվեց պահպանել ժամանակացույցը։</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Չհաջողվեց սկսել հետհաշվարկը։ Ստուգեք ժամաչափի թույլտվությունները։</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Մշակումն արդեն ընթանում է. պլանավորված գործարկումը չեղարկվեց։</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Զարթուցիչի ծառայությունը հասանելի չէ։</string>
+  <string name="timer_channel_title">Մշակման ժամաչափ</string>
+  <string name="timer_channel_description">Չեղարկելի հետհաշվարկ ինքնաշխատ մշակումից առաջ։</string>
+  <string name="timer_stopped_title">Persistor՝ ժամաչափը կանգնեց</string>
+  <string name="camera_error_size_list_unavailable">Տեսախցիկը չհայտնեց հասանելի չափերը։</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Տեսախցիկը JPEG չափեր չունի։</string>
+  <string name="camera_error_preview_sizes_unavailable">Տեսախցիկը նախադիտման չափեր չունի։</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Անվավեր PDF ռեժիմ։</string>
+  <string name="camera_pdf_folder_open_failed">Չհաջողվեց բացել PDF թղթապանակը։</string>
+  <string name="camera_pdf_create_failed">Չհաջողվեց ստեղծել PDF ընտրված թղթապանակում։</string>
+  <string name="camera_pdf_file_open_failed">Չհաջողվեց բացել PDF-ը գրելու համար։</string>
+  <string name="email_send_archive">Ուղարկել արխիվը</string>
+  <string name="camera_log_capture_started">Նկարահանումը սկսվեց</string>
+  <string name="camera_log_capture_metadata">Ռեժիմ՝ %1$s · PDF ոճ՝ %2$s · OpenCV-ն բեռնված է՝ %3$s · չափ՝ %4$s</string>
+  <string name="camera_log_focus_started">Ինքնաֆոկուսը սկսվեց. անկյուն՝ %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Տեսախցիկը կամ նկարահանման նստաշրջանը հասանելի չէ։</string>
+  <string name="camera_log_capture_failed">Նկարահանումը չհաջողվեց, կոդ՝ %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader-ը կադր չվերադարձրեց։</string>
+  <string name="camera_log_read_frame_failed">Չհաջողվեց կարդալ կադրը՝ %1$s</string>
+  <string name="camera_log_frame_received">Ստացվեց կադր՝ %1$d բայթ</string>
+  <string name="camera_log_processing_start_failed">Չհաջողվեց սկսել մշակումը՝ %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">Սկսվեց PDF էջի ռաստրի պատրաստումը։</string>
+  <string name="camera_log_pdf_bitmap_ready">PDF էջի ռաստրը պատրաստ է՝ %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Նկարահանման փուլն ավարտվեց %1$d մվ-ում։</string>
+  <string name="camera_log_photo_processing_started">Լուսանկարի մշակումը սկսվեց։</string>
+  <string name="camera_log_photo_saved">Լուսանկարը պահպանվեց՝ %1$d բայթ. մշակումը՝ %2$d մվ։</string>
+  <string name="camera_log_memory_error">Հիշողությունը չբավարարեց՝ %1$s</string>
+  <string name="camera_log_processing_error">Մշակման սխալ՝ %1$s</string>
+  <string name="camera_log_photo_folder_missing">Լուսանկարների թղթապանակն ընտրված չէ։</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Չհաջողվեց բացել %1$s ֆայլը գրելու համար։</string>
+  <string name="camera_log_pdf_page_encoding_started">Սկսվեց PDF էջի կոդավորումը (%1$s)։</string>
+  <string name="camera_log_pdf_page_encoded">PDF էջը կոդավորվեց՝ %1$d բայթ, %2$d մվ։</string>
+  <string name="camera_log_single_pdf_assembly_started">Սկսվեց մեկ էջանոց PDF-ի հավաքումը։</string>
+  <string name="camera_log_pdf_saved">PDF-ը պահպանվեց՝ %1$s, %2$d բայթ. հավաքում և պահպանում՝ %3$d մվ։</string>
+  <string name="camera_log_pdf_page_added">Էջ ավելացվեց բազմաէջ PDF-ին՝ %1$d։</string>
+  <string name="camera_log_pdf_memory_encoding">PDF-ը կոդավորելու հիշողությունը չբավարարեց։</string>
+  <string name="camera_log_pdf_page_save_failed">Չհաջողվեց պահպանել PDF էջը՝ %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF սևագրից հրաժարվեցին. էջեր՝ %1$d։</string>
+  <string name="camera_log_multipage_assembly_started">Սկսվեց բազմաէջ PDF-ի հավաքումը. էջեր՝ %1$d։</string>
+  <string name="camera_log_multipage_pdf_saved">Բազմաէջ PDF-ը պահպանվեց՝ %1$s, %2$d բայթ, %3$d մվ։</string>
+  <string name="camera_log_pdf_memory_assembly">Բազմաէջ PDF-ի համար հիշողությունը չբավարարեց։</string>
+  <string name="camera_log_multipage_pdf_save_failed">Չհաջողվեց պահպանել բազմաէջ PDF-ը՝ %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">Ս/ս PDF՝ %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Չհաջողվեց բացել ընտրված ֆայլը</string>
+  <string name="x_copy_all">Պատճենել բոլորը</string>
+  <string name="x_clear_all">Մաքրել բոլորը</string>
+  <string name="x_zip_dir">անսպասելի թղթապանակ արխիվում՝ %1$s</string>
+  <string name="x_zip_extra">ավելորդ կամ անհայտ ֆայլ %1$s</string>
+  <string name="x_zip_dup">կրկնվող ֆայլ %1$s</string>
+  <string name="x_zip_size">%1$s-ի չափը՝ սպասվում էր %2$s, ստացվեց %3$s</string>
+  <string name="x_zip_header">%1$s-ի ZIP վերնագրի չափը չի համընկնում</string>
+  <string name="x_zip_crc">%1$s-ի CRC-ն չի համընկնում</string>
+  <string name="x_zip_read">ZIP/CRC ընթերցման սխալ՝ %1$s</string>
+  <string name="x_zip_missing">արխիվում բացակայում են՝ %1$s</string>
+  <string name="x_pick_pdf_folder">Ընտրեք թղթապանակ PDF-ը պահպանելու համար։</string>
+  <string name="x_bw_auto">Ինքնաշխատ լուծաչափ ս/ս-ի համար</string>
+  <string name="x_resolution">Լուծաչափ՝ %1$s · %2$s px</string>
+  <string name="x_hide">Թաքցնել</string>
+  <string name="x_no_cameras">տեսախցիկներ չկան</string>
+  <string name="x_bw_auto_line">Ս/ս PDF՝ ավտո · %1$s · %2$s px</string>
+  <string name="x_bw_line">Ս/ս PDF՝ %1$s · %2$s px</string>
+  <string name="x_stay">Մնալ</string>
+  <string name="x_bw_desc">OpenCV-Otsu, ավտո/ձեռքով 1200–2400 px երկար կողմով. 1-բիթանոց CCITT G4 էջ։</string>
+  <string name="x_matrix">Matrix մատյան կողպէկրանին</string>
+  <string name="x_matrix_hint">Եթե հեռախոսը կողպված է, հետհաշվարկից հետո ցուցադրվում է մշակման մատյանը։ Վերջում կողպէկրանը վերադառնում է։</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF-ներն արխիվացվում են առանց փոփոխության։</string>
+  <string name="x_pdf_empty">PDF-ում էջեր չկան</string>
+  <string name="x_pdf_decode">Չհաջողվեց ապակոդավորել լուսանկարը PDF-ի համար</string>
+  <string name="x_pdf_codec">Կոդեկը վավեր JPEG չվերադարձրեց</string>
+  <string name="x_pdf_page_jpeg">Android JPEG-ը չկարողացավ սեղմել PDF էջը</string>
+  <string name="x_pdf_ssim_range">Նպատակային SSIM-ը պետք է լինի 0,90–0,99</string>
+  <string name="x_pdf_tmp">Չհաջողվեց ստեղծել ժամանակավոր PDF թղթապանակ</string>
+  <string name="x_pdf_open">Չհաջողվեց բացել %1$s PDF-ը</string>
+  <string name="x_pdf_pages">PDF-ն ունի %1$s էջ. աջակցվում է առավելագույնը %2$s</string>
+  <string name="x_pdf_check">Չհաջողվեց ստուգել JPEG էջը</string>
+  <string name="x_pdf_bad_size">PDF էջի անվավեր չափ</string>
+  <string name="x_read_photo">Չհաջողվեց կարդալ լուսանկարը</string>
+  <string name="x_stamp_decode">Չհաջողվեց ապակոդավորել լուսանկարը մակագրության համար</string>
+  <string name="x_stamp_prepare">Չհաջողվեց պատրաստել լուսանկարը մակագրության համար</string>
+  <string name="x_stamp_save">Չհաջողվեց պահպանել մակագրությամբ լուսանկարը</string>
+  <string name="x_form_fail">Չհաջողվեց ստեղծել պատկերի ֆայլը</string>
+  <string name="x_bitmap_fail">Չհաջողվեց պատրաստել ռաստրը</string>
+  <string name="x_create_file_named">Չհաջողվեց ստեղծել %1$s ֆայլը</string>
+  <string name="x_timer_log">Մշակման ժամաչափի մատյան</string>
+  <string name="x_alarm_hint">Մշակումը կսկսվի հետհաշվարկից հետո։ Կանգնեցնելու համար հպեք «Չեղարկել»։ Եթե լիաէկրանը հասանելի չէ, բացեք ծանուցումը։</string>
+  <string name="x_wait_log">Սպասում ենք մշակման մատյանին...</string>
+  <string name="x_matrix_closed">Matrix էկրանը փակվեց ավարտից հետո</string>
+  <string name="x_fgs_start">Գործարկվում է առաջին պլանի ծառայությունը</string>
+  <string name="x_fgs_log_fail">Չհաջողվեց ստեղծել ծառայության մատյանը</string>
+  <string name="x_prepare_fail">Չհաջողվեց պատրաստել մշակումը՝ %1$s</string>
+  <string name="x_error">Սխալ՝ %1$s</string>
+  <string name="x_no_supported">Ընտրված թղթապանակներում աջակցվող ֆայլեր չկան</string>
+  <string name="x_of">%1$s · %2$s/%3$s</string>
+  <string name="x_run_start">Մշակումը սկսվեց՝ ֆայլեր=%1$s</string>
+  <string name="x_stage">Փուլ՝ %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Պատրաստ է՝ ZIP=%1$s, չափ=%2$s բայթ, ֆայլեր=%3$s, ժամանակ=%4$sms</string>
+  <string name="x_run_err">Մշակումը չհաջողվեց՝ %1$s. ժամանակ=%2$sms</string>
+  <string name="x_run_cancel">Մշակումը չեղարկվեց. ժամանակ=%1$sms</string>
+  <string name="x_settings_log">Կարգավորումներ՝ codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Ստեղծվեց արդյունքների թղթապանակ՝ %1$s</string>
+  <string name="x_pdf_log">PDF-ը պատճենվեց առանց փոփոխության՝ %1$s → %2$s, չափ=%3$s բայթ</string>
+  <string name="x_img_log">Processor՝ %1$s պատկերը կոդավորվեց, չափ=%2$s բայթ, ձևաչափ=%3$s, ժամանակ=%4$sms</string>
+  <string name="x_write_in">Չհաջողվեց ստեղծել %1$s-ը %2$s թղթապանակում</string>
+  <string name="x_write">Չհաջողվեց գրել %1$s-ը</string>
+  <string name="x_zip_create">Չհաջողվեց ստեղծել %1$s արխիվը</string>
+  <string name="x_zip_write">Չհաջողվեց գրել %1$s արխիվը</string>
+  <string name="x_zip_input">Չհաջողվեց կարդալ %1$s-ը արխիվի համար</string>
+  <string name="x_zip_made">ZIP-ը ստեղծվեց՝ %1$s, չափ=%2$s բայթ, ժամանակ=%3$sms</string>
+  <string name="x_zip_check_open">Չհաջողվեց բացել արխիվը ստուգման համար</string>
+  <string name="x_zip_bad">ZIP ստուգումը չանցավ՝ %1$s</string>
+  <string name="x_zip_bad_long">Արխիվի ստուգումը չանցավ՝ %1$s։ Բնօրինակները չեն փոխվել. սեղմված ֆայլերը մնացել են %2$s-ում։</string>
+  <string name="x_zip_ok">ZIP/CRC-ն ստուգվեց %1$sms-ում</string>
+  <string name="x_cleanup">Մաքրումն ավարտվեց՝ արդյունքների թղթապանակը ջնջվեց=%1$s, ջնջված բնօրինակներ=%2$s</string>
+  <string name="x_open">Չհաջողվեց բացել %1$s-ը</string>
+  <string name="x_empty">%1$s-ը դատարկ է</string>
+  <string name="x_read">Չհաջողվեց կարդալ %1$s-ը</string>
+  <string name="x_mem_untouched">Հիշողությունը չբավարարեց։ Բնօրինակները չեն փոխվել։</string>
+  <string name="x_err_untouched">Սխալ՝ %1$s։ Բնօրինակները չեն փոխվել։</string>
+  <string name="x_service_fail">Չհաջողվեց սկսել մշակումը՝ %1$s։ Բացեք Persistor-ը և ստուգեք թղթապանակները։</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"Կողմ՝ "</string>
+  <string name="x_hw">"HW մակարդակ՝ "</string>
+  <string name="x_caps">"Հնարավորություններ՝ "</string>
+  <string name="x_focal">"Ֆոկուսային հեռավորություն, մմ՝ "</string>
+  <string name="x_sensor" formatted="false">Սենսոր, մմ՝ %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (համ. ≈%.0f մմ)"</string>
+  <string name="x_flash">"Ֆլեշ՝ "</string>
+  <string name="x_jpeg_big">"Ամենամեծ JPEG՝ "</string>
+  <string name="x_jpeg_max">"JPEG, առավ. լուծաչափ՝ "</string>
+  <string name="x_no">չկա</string>
+  <string name="x_nr">"Աղմուկի նվազեցում՝ "</string>
+  <string name="x_edge">"Եզրերի սրություն՝ "</string>
+  <string name="x_aber">"Քրոմ. աբերացիա՝ "</string>
+  <string name="x_af">"Ինքնաֆոկուս՝ "</string>
+  <string name="x_ois">"Կայունացում (OIS)՝ "</string>
+  <string name="cat_folders">Թղթապանակներ</string>
+  <string name="cat_compression">Սեղմում</string>
+  <string name="cat_timer">Ժամաչափ</string>
+  <string name="cat_mail">Փոստ</string>
+  <string name="cat_appearance">Տեսք</string>
+  <string name="cat_mode">Ռեժիմ և ձևաչափ</string>
+  <string name="cat_scan">Փաստաթղթերի սկանավորում</string>
+  <string name="cat_camera">Օբյեկտիվ և մակագրություն</string>
+  <string name="cat_pdf_draft">PDF սևագիր</string>
+  <string name="cat_info">Լուծաչափ և տեղեկություն</string>
+  <string name="camera_settings_title">Տեսախցիկի կարգավորումներ</string>
+  <string name="search_settings">Որոնել կարգավորումներում</string>
+  <string name="select_files">Ընտրություն</string>
+  <string name="photo_count">Լուսանկարներ՝ %1$s</string>
+  <string name="about_title">Հավելվածի մասին</string>
+  <string name="about_text">Persistor-ը հավելված է դաշտային պայմաններում փաստաթղթեր սկանավորելու համար։ Այն լուսանկարելիս և մշակելիս օգտագործում է առաջադեմ տեխնոլոգիաներ, պատկերները հավաքում է արխիվում և թույլ է տալիս ուղարկել էլ. փոստով։</string>
+  <string name="about_developer">Մշակող՝ Օլեգ Սպիվակով (Spealberg1969), Կիև, Ուկրաինա, 2026։</string>
+  <string name="about_site">Կայք՝</string>
+  <string name="about_email">Էլ. փոստ՝</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

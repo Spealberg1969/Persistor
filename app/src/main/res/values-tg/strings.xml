@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">Журналҳои коркард</string>
+  <string name="log_save_all">Ҳамаро нигоҳ доштан</string>
+  <string name="log_empty">Ҳоло журнал нест.</string>
+  <string name="log_save">Нигоҳ доштан</string>
+  <string name="log_clear_title">Ҳамаи журналҳо тоза карда шаванд?</string>
+  <string name="log_clear_confirmation">%1$s файли журнал нест карда мешавад.</string>
+  <string name="log_saved">Журнал нигоҳ дошта шуд</string>
+  <string name="log_save_failed">Журнал нигоҳ дошта нашуд: %1$s</string>
+  <string name="log_copied">Нусхабардорӣ шуд</string>
+  <string name="log_clear_failed">Журналҳо тоза нашуданд: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">Файли журнали %1$s сохта нашуд</string>
+  <string name="log_latest_missing">Барои натиҷаи экрани Matrix журнали %1$s нест</string>
+  <string name="log_delete_failed">Файли журнали %1$s нест нашуд</string>
+  <string name="log_directory_failed">Ҷузвдони журналҳои %1$s сохта нашуд</string>
+  <string name="choose_language">Забонро интихоб кунед</string>
+  <string name="language_setting">Забон</string>
+  <string name="settings">Танзимот</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">Омор</string>
+  <string name="source_folders">Ҷузвдонҳои манбаъ</string>
+  <string name="remove">Гирифтан</string>
+  <string name="add_folder">+ Илова кардани ҷузвдон</string>
+  <string name="capture_folders">Ҷузвдонҳои аксгирӣ</string>
+  <string name="camera_photo_folder">Аксҳои камера (JPEG ва форматҳои дигар)</string>
+  <string name="camera_pdf_folder">Аксҳои PDF аз камера</string>
+  <string name="camera_folders_hint">Ин ҷузвдонҳо худкор ба рӯйхати дидан ва коркард илова мешаванд.</string>
+  <string name="compressed_folder">Файлҳои фишурда (дар дохил ҷузвдони санадор сохта мешавад)</string>
+  <string name="zip_folder">Ҷузвдони ZIP</string>
+  <string name="image_format">Формати тасвир</string>
+  <string name="no_files">Файл нест. Барои интихоби ҷузвдон Танзимотро кушоед.</string>
+  <string name="process_background">Ҳангоми коркард дар замина барномаро печонда метавонед</string>
+  <string name="select_all">Ҳамаро интихоб кардан</string>
+  <string name="deselect_all">Бекор кардани интихоб</string>
+  <string name="process_selected">Коркард (%1$d)</string>
+  <string name="choose_folder">Интихоб</string>
+  <string name="not_selected">Интихоб нашудааст</string>
+  <string name="back">← Ба қафо</string>
+  <string name="cancel">Бекор кардан</string>
+  <string name="delete">Нест кардан</string>
+  <string name="delete_file_title">Файл нест карда шавад?</string>
+  <string name="delete_file_message">%1$s аз ҷузвдон нест мешавад.</string>
+  <string name="clear">Тоза кардан</string>
+  <string name="close">Пӯшидан</string>
+  <string name="target_ssim">Сифати дилхоҳи SSIM барои аксҳо: %1$.2f</string>
+  <string name="timer_scheduled">Ба нақша гирифта шуд: %1$s</string>
+  <string name="timer_countdown">Ҳисоби баръакс: коркард баъди %1$d сония оғоз мешавад</string>
+  <string name="file_count">Файлҳо (тасвир ва PDF): %1$d, интихобшуда: %2$d</string>
+  <string name="only_jpeg">Танҳо JPEG (%1$d)</string>
+  <string name="only_pdf">Танҳо PDF (%1$d)</string>
+  <string name="archive_stats">Бойгониҳо: %1$d · ҳаҷми умумӣ: %2$s · тавассути Gmail фиристода: %3$d</string>
+  <string name="archive_size">Ҳаҷм: %1$s · акс: %2$d</string>
+  <string name="archive_recipient">Ба: %1$s</string>
+  <string name="gmail_opened_at">Gmail кушода шуд: %1$s</string>
+  <string name="gmail_not_sent">Ба Gmail фиристода нашудааст</string>
+  <string name="recipient_not_specified">Нишон дода нашудааст</string>
+  <string name="choose_time">Интихоби вақт</string>
+  <string name="change_time">Иваз кардани вақт</string>
+  <string name="allow_lock_screen">Иҷозати намоиш дар экрани қулф</string>
+  <string name="request_missing_permissions">Дархости иҷозатҳои намерасида</string>
+  <string name="email_subject_hint" formatted="false">Мавзӯи мактуб ({date} = санаи бойгонӣ)</string>
+  <string name="error_title">Хато</string>
+  <string name="countdown_title">Коркарди худкор</string>
+  <string name="countdown_starts_in">То оғоз</string>
+  <string name="countdown_seconds">сония</string>
+  <string name="countdown_cancel">Бекор кардани оғоз</string>
+  <string name="ui_ssim_presets" formatted="false">Қиматҳои тайёри SSIM</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">Нест кардани ҷузвдони файлҳои фишурда баъди бойгонӣ</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">Нест кардани аксҳо ва PDF-ҳои аслӣ баъди бойгонии бомуваффақият</string>
+  <string name="ui_start_processing_by_timer" formatted="false">Оғози коркард бо таймер</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">Оғози яккарата аз рӯи вақти маҳаллӣ. Дар он вақт ҳисоби 10-сонияи бекоршаванда пайдо мешавад, сипас ҳамаи файлҳо коркард шуда, ZIP сохта мешавад.</string>
+  <string name="ui_timer_not_assigned" formatted="false">Таймер гузошта нашудааст</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">Бо иҷозати экрани пурра ҳисоб болои экрани қулф намоён шуда, экранро бедор мекунад. Агар Android ё мағоза инро манъ кунад, огоҳиномаи оддӣ пайдо мешавад; намоёнии он аз танзимоти экрани қулф низ вобаста аст.</string>
+  <string name="ui_theme" formatted="false">Мавзӯъ</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">Фиристодан бо почта (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">Email-и гиранда</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">Кушодани Gmail баъди бойгонӣ</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">Тугмаи JPEG файлҳои .jpg/.jpeg-ро интихоб мекунад; тасвирҳои дигарро алоҳида ё бо ҳамаи файлҳо интихоб кардан мумкин аст.</string>
+  <string name="ui_delete_source_files" formatted="false">Файлҳои манбаъ нест карда шаванд?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">Баъди сохтан ва санҷидани бойгонӣ тасвирҳо ва PDF-ҳои аслӣ тамоман нест мешаванд.</string>
+  <string name="ui_continue" formatted="false">Идома</string>
+  <string name="ui_send_to_gmail" formatted="false">Фиристодан ба Gmail</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">Ҳоло холӣ аст. Сабтҳо баъди коркарди аввал пайдо мешаванд.</string>
+  <string name="ui_clear_statistics" formatted="false">Омор тоза карда шавад?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">Ҳамаи сабтҳо нест мешаванд. Ба худи бойгониҳо даст расонида намешавад.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">Интихоби худкори возеҳият</string>
+  <string name="ui_cleaning_paper_background" formatted="false">Заминаи коғаз тоза мешавад</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">Ҳадди сессияи PDF пур шуд. Ҳуҷҷатро анҷом диҳед ё сиёҳнависро партоед.</string>
+  <string name="ui_reset" formatted="false">Барқарор кардан</string>
+  <string name="ui_diagnostics" formatted="false">Ташхис</string>
+  <string name="ui_focus_manual" formatted="false">Фокус: дастӣ ✕</string>
+  <string name="ui_camera_quality" formatted="false">Сифати камера</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">Дарунаи чорчӯба ҳуҷҷат аст. Кунҷи поёни рост аз марказ миқёсро иваз мекунад; аломати поён баландиро.</string>
+  <string name="ui_camera_permission_required" formatted="false">Иҷозати камера лозим аст</string>
+  <string name="ui_delete_draft_pdf" formatted="false">Сиёҳнависи PDF нест карда шавад?</string>
+  <string name="ui_delete_pages" formatted="false">Нест кардани саҳифаҳо</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF ҳоло нигоҳ дошта нашудааст</string>
+  <string name="ui_save_and_exit" formatted="false">Нигоҳ дошта баромадан</string>
+  <string name="ui_delete_and_exit" formatted="false">Нест карда баромадан</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">То анҷоми PDF-и бисёрсаҳифа танзимот қулфанд.</string>
+  <string name="ui_done" formatted="false">Тайёр</string>
+  <string name="ui_caption_on_the_photo" formatted="false">Навишта рӯи акс</string>
+  <string name="ui_stamp_into_photo" formatted="false">Чоп кардан рӯи акс</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">Ҳангоми фаъол будан матн қисми тасвир мешавад ва баъди фишурдан ё фиристодан низ мемонад.</string>
+  <string name="ui_date_and_time" formatted="false">Сана ва вақт</string>
+  <string name="ui_add_first_and_last_name" formatted="false">Илова кардани ном ва насаб</string>
+  <string name="ui_first_and_last_name" formatted="false">Ном ва насаб</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">Ном дар дастгоҳ нигоҳ дошта мешавад; ҳангоми фаъол будани навишта дар аксҳо дида мешавад.</string>
+  <string name="ui_location" formatted="false">Ҷойгиршавӣ</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">Ин танзимот ба аксҳои нави камераи дарунсохт дахл доранд.</string>
+  <string name="ui_image_resolution" formatted="false">Возеҳияти тасвир</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">Андозаи худӣ… (ҳар гуна таносуб)</string>
+  <string name="ui_custom_size" formatted="false">Андозаи худӣ</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">Кадр аз марказ бо таносуби дилхоҳ бурида ва хурд мешавад. Аз он чи дар кадр аст, зиёдтар гирифтан мумкин нест.</string>
+  <string name="ui_width" formatted="false">Паҳноӣ</string>
+  <string name="ui_height" formatted="false">Баландӣ</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">Таносубҳо (тарафи дароз нигоҳ дошта мешавад):</string>
+  <string name="ui_apply" formatted="false">Татбиқ</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">Лағжондан: гузариш · ду бор ламс: калон кардан</string>
+  <string name="ui_delete_the_photo" formatted="false">Акс нест карда шавад?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">Файл аз ҷузвдон нест мешавад.</string>
+  <string name="ui_copy" formatted="false">Нусхабардорӣ</string>
+  <string name="ui_camera_diagnostics" formatted="false">Ташхиси камера</string>
+  <string name="ui_page" formatted="false">Саҳифаи ◀</string>
+  <string name="ui_page_2" formatted="false">▶ Саҳифа</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">Барои гузаштан байни файлҳо лағжонед · барои калон кардан ду бор ламс кунед</string>
+  <string name="camera_mode_label">Реҷа: %1$s</string>
+  <string name="camera_mode_photo">Акс</string>
+  <string name="camera_mode_pdf_single">PDF · 1 саҳифа</string>
+  <string name="camera_mode_pdf_multi">PDF · чанд саҳифа</string>
+  <string name="camera_scan_enabled">Скан: фаъол</string>
+  <string name="camera_scan_disabled">Скан: хомӯш</string>
+  <string name="camera_profile_label">Профил: %1$s</string>
+  <string name="camera_profile_screen">Экран · 1000 px / 200 КБ</string>
+  <string name="camera_profile_screen_short">Экран</string>
+  <string name="camera_profile_standard">Оддӣ · 1600 px / 450 КБ</string>
+  <string name="camera_profile_standard_short">Оддӣ</string>
+  <string name="camera_profile_print">Чоп · 2400 px / 1,2 МБ</string>
+  <string name="camera_profile_print_short">Чоп</string>
+  <string name="camera_format_label">Формат: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">WebP бо талафот</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">Тасвир барои %1$s декод нашуд</string>
+  <string name="camera_error_prepare_format">Тасвир барои %1$s омода нашуд</string>
+  <string name="diag_device">Дастгоҳ: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">Камераҳо (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ камераи физикии %1$s (дар дохили ID %2$s)"</string>
+  <string name="diag_hidden_check">--- Санҷиши ID-ҳои пинҳонии 2–9 ---</string>
+  <string name="diag_hidden_id">ID-И ПИНҲОНӢ %1$s</string>
+  <string name="diag_no_hidden_cameras">Камераи пинҳонӣ ёфт нашуд.</string>
+  <string name="diag_no_data">маълумот нест</string>
+  <string name="diag_unavailable">%1$s: дастнорас (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">пеш</string>
+  <string name="diag_facing_rear">қафо</string>
+  <string name="diag_facing_external">беруна</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">Майдони фаъол: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">Самти сенсор: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">Хатои камера (рамзи %1$d)</string>
+  <string name="camera_error_open_camera">Камера кушода нашуд: %1$s</string>
+  <string name="camera_error_start_preview">Пешнамоиш оғоз нашуд: %1$s</string>
+  <string name="camera_error_configure_camera">Камера танзим нашуд. Шояд ин объектив ва андоза дастгирӣ намешавад; андозаи дигарро интихоб кунед.</string>
+  <string name="camera_error_create_session">Сессияи камера сохта нашуд: %1$s</string>
+  <string name="camera_error_focus">Фокус гирифта нашуд: %1$s</string>
+  <string name="camera_error_capture_code">Аксгирӣ нашуд (рамзи %1$d)</string>
+  <string name="camera_error_take_photo">Акс гирифта нашуд: %1$s</string>
+  <string name="camera_error_read_frame">Кадри камера хонда нашуд: %1$s</string>
+  <string name="camera_error_start_processing">Коркарди акс оғоз нашуд: %1$s</string>
+  <string name="camera_error_process_document">Ҳуҷҷат коркард нашуд: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · замина тоза нашуд"</string>
+  <string name="camera_status_size_target_missed">"ҳаҷми дилхоҳ ба даст наомад · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d КБ · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">Барои скан хотира нарасид · кадри аслӣ бе буриш нигоҳ дошта шуд</string>
+  <string name="camera_status_scan_failed">Скан нашуд · кадри аслӣ бе буриш нигоҳ дошта шуд</string>
+  <string name="camera_error_memory_photo">Барои коркарди акс хотира нарасид. Файл нигоҳ дошта нашуд.</string>
+  <string name="camera_pdf_decode_failed">Тасвири камера барои PDF декод нашуд</string>
+  <string name="camera_pdf_bitmap_failed">Растри саҳифаи PDF омода нашуд</string>
+  <string name="camera_status_paper_cleaned">" · замина ҳамвор шуд"</string>
+  <string name="camera_status_pdf_page">Саҳифаи PDF %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">Ҷузвдони аксҳо кушода нашуд</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">Акс коркард нашуд: %1$s</string>
+  <string name="camera_android_version_required">версияи навтари Android лозим аст</string>
+  <string name="camera_pdf_page_count">Саҳифаҳо дар ҳуҷҷат: %1$d</string>
+  <string name="camera_pdf_finalizing">PDF сохта мешавад…</string>
+  <string name="camera_pdf_finish">Анҷоми PDF</string>
+  <string name="camera_hide_settings">Пинҳон кардани танзимоти камера</string>
+  <string name="camera_show_settings">Намоиши танзимоти камера</string>
+  <string name="camera_stamp_enabled">Навишта: фаъол</string>
+  <string name="camera_stamp_disabled">Навишта: хомӯш</string>
+  <string name="camera_no_cameras">Камера ёфт нашуд</string>
+  <string name="camera_flash_enabled">Дурахш: фаъол</string>
+  <string name="camera_flash_disabled">Дурахш: хомӯш</string>
+  <string name="camera_crop_label">, буриш</string>
+  <string name="camera_photo_size">Акс: %1$d×%2$d (%3$s Мп%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">Кадр %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">Саҳифаи PDF</string>
+  <string name="camera_max_file_size">≤%1$d КБ</string>
+  <string name="camera_auto_profile_estimate">Авто: %1$s · матни майда %2$s px</string>
+  <string name="camera_auto_profile_default">Авто: матни чорчӯбаи сабз таҳлил мешавад · профили пешфарз: Оддӣ</string>
+  <string name="camera_photo_folder_label">Ҷузвдони аксҳо: %1$s</string>
+  <string name="camera_pdf_folder_label">Ҷузвдони PDF: %1$s</string>
+  <string name="camera_photo_folder_not_selected">Ҷузвдони аксҳо интихоб нашудааст: танзимоти Persistor-ро кушоед</string>
+  <string name="camera_pdf_folder_not_selected">Ҷузвдони PDF интихоб нашудааст: танзимоти Persistor-ро кушоед</string>
+  <string name="camera_saved_count">Нигоҳ дошта шуд: %1$s · ҳамагӣ: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">Қулфи самт фаъол аст</string>
+  <string name="camera_orientation_lock_disabled">Қулфи самт хомӯш аст</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">Ҳамаи саҳифаҳои муваққатӣ (%1$d) нест мешаванд. PDF сохта намешавад.</string>
+  <string name="camera_pdf_exit_message">Ҳуҷҷат %1$d саҳифа дорад. Пеш аз баромадан нигоҳ доред ё сиёҳнависро нест кунед.</string>
+  <string name="camera_caption_font_size">Андозаи ҳуруф: %1$d sp</string>
+  <string name="camera_position_top_left">Болои чап</string>
+  <string name="camera_position_top_center">Болои миёна</string>
+  <string name="camera_position_top_right">Болои рост</string>
+  <string name="camera_position_center_left">Миёнаи чап</string>
+  <string name="camera_position_center">Марказ</string>
+  <string name="camera_position_center_right">Миёнаи рост</string>
+  <string name="camera_position_bottom_left">Поёни чап</string>
+  <string name="camera_position_bottom_center">Поёни миёна</string>
+  <string name="camera_position_bottom_right">Поёни рост</string>
+  <string name="camera_lens_type_ultrawide">фавқулвасеъ</string>
+  <string name="camera_lens_type_main">асосӣ</string>
+  <string name="camera_lens_type_tele">телефото</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d мм, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · камераи мантиқӣ"</string>
+  <string name="camera_on">ФАЪОЛ</string>
+  <string name="camera_off">ХОМӮШ</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d КБ</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">Равшан</string>
+  <string name="theme_dark" formatted="false">Торик</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">Android 10+ ва кодеки дастгиришавандаи HEVC лозим аст.</string>
+  <string name="format_hint_avif" formatted="false">Android 14+ ва кодеки дастгиришавандаи AV1 лозим аст.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">Натиҷа .jxl аст; китобхонаи барнома онро месанҷад, аммо галереяҳо ва барномаҳои кӯҳна шояд накушоянд.</string>
+  <string name="format_hint_ssim" formatted="false">Дар форматҳои ранга сифат аз рӯи SSIM интихоб мешавад; натиҷа аз кодек вобаста аст.</string>
+  <string name="timer_permission_status" formatted="false">Огоҳиномаҳо: %1$s · соати зангдори дақиқ: %2$s · равзанаи экрани қулф: %3$s</string>
+  <string name="permission_allowed" formatted="false">иҷозат дода шуд</string>
+  <string name="permission_denied" formatted="false">иҷозат нест</string>
+  <string name="preview_pdf_page" formatted="false">Саҳифа %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">Файли пештара</string>
+  <string name="preview_next_file" formatted="false">Файли оянда</string>
+  <string name="preview_pdf_low_memory" formatted="false">Барои намоиши саҳифа хотира намерасад</string>
+  <string name="preview_pdf_open_failed" formatted="false">PDF кушода нашуд</string>
+  <string name="preview_pdf_page_content" formatted="false">Саҳифаи PDF</string>
+  <string name="notification_processing_title" formatted="false">Persistor: коркард</string>
+  <string name="notification_ready_title" formatted="false">Тайёр: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, файлҳо: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">Хатои коркард</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · то коркард</string>
+  <string name="notification_alarm_text" formatted="false">Ҳамаи файлҳо коркард мешаванд. Барои қатъи таймер «Бекор кардан»-ро пахш кунед.</string>
+  <string name="camera_pdf_g4">PDF: С/С G4</string>
+  <string name="camera_logs">Журналҳои камера</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">С/С: кадри калонтарин %1$d×%2$d (%3$s Мп%4$s)</string>
+  <string name="camera_pdf_settings">Танзимоти PDF</string>
+  <string name="camera_bw_g4_label">Ҳуҷҷати сиёҳу сафед (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">Нест кардани аслҳо фаъол аст: таймер онҳоро танҳо баъди санҷиши бойгонӣ нест мекунад.</string>
+  <string name="timer_originals_disabled">Нест кардани аслҳо хомӯш аст; таймер танзими лаҳзаи оғозро истифода мебарад.</string>
+  <string name="subject_default">Ҳуҷҷатҳо {date}</string>
+  <string name="processing_copy_pdf">PDF нусхабардорӣ мешавад</string>
+  <string name="processing_compress">Фишурдан</string>
+  <string name="camera_pdf_page_limit">Ҳадди %1$d саҳифа дар як PDF пур шуд</string>
+  <string name="camera_pdf_size_limit">Ин саҳифа аз ҳадди 256 МБ-и PDF мегузарад</string>
+  <string name="camera_pdf_page_added">Саҳифа ба PDF илова шуд · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">Саҳифа ба PDF илова шуд</string>
+  <string name="camera_pdf_memory_encoding">Барои кодкунии саҳифаи PDF хотира нарасид.</string>
+  <string name="camera_pdf_save_failed">PDF нигоҳ дошта нашуд: %1$s</string>
+  <string name="camera_wait_page_processing">Интизор шавед, ки саҳифаи PDF коркард шавад.</string>
+  <string name="camera_wait_capture_processing">Интизор шавед, ки кадр нигоҳ дошта шавад.</string>
+  <string name="camera_pdf_build_memory">Барои PDF хотира нарасид. Саҳифаҳо дар сиёҳнавис монданд.</string>
+  <string name="archive_notification_unavailable">Бойгониро дигар аз огоҳинома фиристодан намешавад. Онро дар ҷузвдони ZIP ёбед.</string>
+  <string name="timer_schedule_failed">Коркард ба нақша гирифта нашуд</string>
+  <string name="delete_file_failed">%1$s нест нашуд</string>
+  <string name="stats_archive_name">Бойгонӣ: %1$s</string>
+  <string name="stats_file_count">Файлҳо: %1$d</string>
+  <string name="stats_size_change">Пеш: %1$s → бойгонӣ: %2$s</string>
+  <string name="stats_deleted_originals">Аслҳои несткардашуда: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ Бойгонӣ аз 17 МБ калон аст; Gmail шояд рад кунад.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">Оғоз мешавад…</string>
+  <string name="processing_scheduled_preparing">Коркарди ба нақша гирифта омода мешавад…</string>
+  <string name="processing_create_archive">Бойгонӣ сохта мешавад…</string>
+  <string name="processing_verify_archive">Бойгонӣ санҷида мешавад…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">Барои коркард файл нест.</string>
+  <string name="processing_folder_access_failed">Ба ҷузвдони натиҷа ё бойгонӣ навиштан намешавад. Ҳардуро дар Танзимот аз нав интихоб кунед.</string>
+  <string name="processing_create_folder_failed">Ҷузвдони натиҷа сохта нашуд.</string>
+  <string name="processing_create_file_failed">Файли натиҷа сохта нашуд.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: аллакай оптималӣ, бе тағйир нусхабардорӣ шуд.</string>
+  <string name="processing_warning_ssim">%1$s: SSIM-и дилхоҳ ба даст наомад, сифати 95 истифода шуд.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">Ҷузвдони натиҷа интихоб нашудааст.</string>
+  <string name="processing_archive_folder_missing">Ҷузвдони бойгонии ZIP интихоб нашудааст.</string>
+  <string name="processing_channel_progress">Коркард мешавад</string>
+  <string name="processing_channel_result">Натиҷаи коркард</string>
+  <string name="timer_error_notifications">Барои ҳисоб дар экрани қулф огоҳиномаҳои Persistor-ро иҷозат диҳед.</string>
+  <string name="timer_error_exact_alarm">Барои ба нақша гирифтан соатҳои зангдори дақиқро иҷозат диҳед.</string>
+  <string name="timer_error_save_schedule">Ҷадвал нигоҳ дошта нашуд.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">Ҳисоб оғоз нашуд. Иҷозатҳои таймерро санҷед.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">Коркард аллакай идома дорад; оғози ба нақша гирифта бекор шуд.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">Хидмати соати зангдор дастнорас аст.</string>
+  <string name="timer_channel_title">Таймери коркард</string>
+  <string name="timer_channel_description">Ҳисоби бекоршаванда пеш аз коркарди худкор.</string>
+  <string name="timer_stopped_title">Persistor: таймер қатъ шуд</string>
+  <string name="camera_error_size_list_unavailable">Камера андозаҳои дастрасро хабар надод.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">Камера андозаи JPEG надорад.</string>
+  <string name="camera_error_preview_sizes_unavailable">Камера андозаи пешнамоиш надорад.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">Реҷаи нодурусти PDF.</string>
+  <string name="camera_pdf_folder_open_failed">Ҷузвдони PDF кушода нашуд.</string>
+  <string name="camera_pdf_create_failed">Дар ҷузвдони интихобшуда PDF сохта нашуд.</string>
+  <string name="camera_pdf_file_open_failed">PDF барои навиштан кушода нашуд.</string>
+  <string name="email_send_archive">Фиристодани бойгонӣ</string>
+  <string name="camera_log_capture_started">Аксгирӣ оғоз шуд</string>
+  <string name="camera_log_capture_metadata">Реҷа: %1$s · услуби PDF: %2$s · OpenCV бор шуд: %3$s · андоза: %4$s</string>
+  <string name="camera_log_focus_started">Автофокус оғоз шуд; кунҷ: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">Камера ё сессияи аксгирӣ дастнорас аст.</string>
+  <string name="camera_log_capture_failed">Аксгирӣ нашуд, рамз: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader кадр надод.</string>
+  <string name="camera_log_read_frame_failed">Кадр хонда нашуд: %1$s</string>
+  <string name="camera_log_frame_received">Кадр гирифта шуд: %1$d байт</string>
+  <string name="camera_log_processing_start_failed">Коркард оғоз нашуд: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">Омодасозии растри саҳифаи PDF оғоз шуд.</string>
+  <string name="camera_log_pdf_bitmap_ready">Растри саҳифаи PDF тайёр: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">Марҳилаи аксгирӣ дар %1$d мс анҷом ёфт.</string>
+  <string name="camera_log_photo_processing_started">Коркарди акс оғоз шуд.</string>
+  <string name="camera_log_photo_saved">Акс нигоҳ дошта шуд: %1$d байт; коркард %2$d мс.</string>
+  <string name="camera_log_memory_error">Хотира нарасид: %1$s</string>
+  <string name="camera_log_processing_error">Хатои коркард: %1$s</string>
+  <string name="camera_log_photo_folder_missing">Ҷузвдони аксҳо интихоб нашудааст.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">Файли %1$s барои навиштан кушода нашуд.</string>
+  <string name="camera_log_pdf_page_encoding_started">Кодкунии саҳифаи PDF оғоз шуд (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">Саҳифаи PDF код шуд: %1$d байт, %2$d мс.</string>
+  <string name="camera_log_single_pdf_assembly_started">Ҷамъкунии PDF-и яксаҳифа оғоз шуд.</string>
+  <string name="camera_log_pdf_saved">PDF нигоҳ дошта шуд: %1$s, %2$d байт; ҷамъкунӣ ва нигоҳдорӣ %3$d мс.</string>
+  <string name="camera_log_pdf_page_added">Саҳифа ба PDF-и бисёрсаҳифа илова шуд: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">Барои кодкунии PDF хотира нарасид.</string>
+  <string name="camera_log_pdf_page_save_failed">Саҳифаи PDF нигоҳ дошта нашуд: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">Сиёҳнависи PDF партофта шуд; саҳифаҳо: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">Ҷамъкунии PDF-и бисёрсаҳифа оғоз шуд; саҳифаҳо: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">PDF-и бисёрсаҳифа нигоҳ дошта шуд: %1$s, %2$d байт, %3$d мс.</string>
+  <string name="camera_log_pdf_memory_assembly">Барои PDF-и бисёрсаҳифа хотира нарасид.</string>
+  <string name="camera_log_multipage_pdf_save_failed">PDF-и бисёрсаҳифа нигоҳ дошта нашуд: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">PDF С/С: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">Файли интихобшуда кушода нашуд</string>
+  <string name="x_copy_all">Нусхабардории ҳама</string>
+  <string name="x_clear_all">Тоза кардани ҳама</string>
+  <string name="x_zip_dir">ҷузвдони ногаҳонӣ дар бойгонӣ: %1$s</string>
+  <string name="x_zip_extra">файли зиёдатӣ ё номаълум %1$s</string>
+  <string name="x_zip_dup">файли такрорӣ %1$s</string>
+  <string name="x_zip_size">ҳаҷми %1$s: интизор %2$s, гирифта %3$s</string>
+  <string name="x_zip_header">ҳаҷми сарлавҳаи ZIP барои %1$s мувофиқ нест</string>
+  <string name="x_zip_crc">CRC барои %1$s мувофиқ нест</string>
+  <string name="x_zip_read">хатои хондани ZIP/CRC: %1$s</string>
+  <string name="x_zip_missing">дар бойгонӣ нестанд: %1$s</string>
+  <string name="x_pick_pdf_folder">Барои нигоҳ доштани PDF ҷузвдон интихоб кунед.</string>
+  <string name="x_bw_auto">Возеҳияти худкор барои С/С</string>
+  <string name="x_resolution">Возеҳият: %1$s · %2$s px</string>
+  <string name="x_hide">Пинҳон кардан</string>
+  <string name="x_no_cameras">камера нест</string>
+  <string name="x_bw_auto_line">PDF С/С: авто · %1$s · %2$s px</string>
+  <string name="x_bw_line">PDF С/С: %1$s · %2$s px</string>
+  <string name="x_stay">Мондан</string>
+  <string name="x_bw_desc">OpenCV-Otsu, авто/дастӣ 1200–2400 px аз тарафи дароз; саҳифаи 1-битаи CCITT G4.</string>
+  <string name="x_matrix">Журнали Matrix дар экрани қулф</string>
+  <string name="x_matrix_hint">Агар телефон қулф бошад, баъди ҳисоб журнали коркард намоиш дода мешавад. Дар охир экрани қулф бармегардад.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF-ҳо бе тағйир бойгонӣ мешаванд.</string>
+  <string name="x_pdf_empty">PDF саҳифа надорад</string>
+  <string name="x_pdf_decode">Акс барои PDF декод нашуд</string>
+  <string name="x_pdf_codec">Кодек JPEG-и дуруст надод</string>
+  <string name="x_pdf_page_jpeg">Android JPEG саҳифаи PDF-ро фишурда натавонист</string>
+  <string name="x_pdf_ssim_range">SSIM-и дилхоҳ бояд 0,90–0,99 бошад</string>
+  <string name="x_pdf_tmp">Ҷузвдони муваққатии PDF сохта нашуд</string>
+  <string name="x_pdf_open">PDF %1$s кушода нашуд</string>
+  <string name="x_pdf_pages">PDF %1$s саҳифа дорад; ҳадди аксар %2$s дастгирӣ мешавад</string>
+  <string name="x_pdf_check">Саҳифаи JPEG санҷида нашуд</string>
+  <string name="x_pdf_bad_size">Андозаи нодурусти саҳифаи PDF</string>
+  <string name="x_read_photo">Акс хонда нашуд</string>
+  <string name="x_stamp_decode">Акс барои навишта декод нашуд</string>
+  <string name="x_stamp_prepare">Акс барои навишта омода нашуд</string>
+  <string name="x_stamp_save">Акси навиштадор нигоҳ дошта нашуд</string>
+  <string name="x_form_fail">Файли тасвир сохта нашуд</string>
+  <string name="x_bitmap_fail">Растр омода нашуд</string>
+  <string name="x_create_file_named">Файли %1$s сохта нашуд</string>
+  <string name="x_timer_log">Журнали таймери коркард</string>
+  <string name="x_alarm_hint">Коркард баъди ҳисоб оғоз мешавад. Барои қатъ «Бекор кардан»-ро пахш кунед. Агар экрани пурра дастрас набошад, огоҳиномаро кушоед.</string>
+  <string name="x_wait_log">Интизории журнали коркард...</string>
+  <string name="x_matrix_closed">Экрани Matrix баъди анҷом пӯшида шуд</string>
+  <string name="x_fgs_start">Хидмати пешнамо оғоз мешавад</string>
+  <string name="x_fgs_log_fail">Журнали хидмат сохта нашуд</string>
+  <string name="x_prepare_fail">Коркард омода нашуд: %1$s</string>
+  <string name="x_error">Хато: %1$s</string>
+  <string name="x_no_supported">Дар ҷузвдонҳои интихобшуда файли дастгиришаванда нест</string>
+  <string name="x_of">%1$s · %2$s аз %3$s</string>
+  <string name="x_run_start">Коркард оғоз шуд: файлҳо=%1$s</string>
+  <string name="x_stage">Марҳила: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">Тайёр: ZIP=%1$s, ҳаҷм=%2$s байт, файлҳо=%3$s, вақт=%4$sms</string>
+  <string name="x_run_err">Коркард нашуд: %1$s; вақт=%2$sms</string>
+  <string name="x_run_cancel">Коркард бекор шуд; вақт=%1$sms</string>
+  <string name="x_settings_log">Танзимот: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">Ҷузвдони натиҷаҳо сохта шуд: %1$s</string>
+  <string name="x_pdf_log">PDF бе тағйир нусхабардорӣ шуд: %1$s → %2$s, ҳаҷм=%3$s байт</string>
+  <string name="x_img_log">Processor: тасвири %1$s код шуд, ҳаҷм=%2$s байт, формат=%3$s, вақт=%4$sms</string>
+  <string name="x_write_in">%1$s дар ҷузвдони %2$s сохта нашуд</string>
+  <string name="x_write">%1$s навишта нашуд</string>
+  <string name="x_zip_create">Бойгонии %1$s сохта нашуд</string>
+  <string name="x_zip_write">Бойгонии %1$s навишта нашуд</string>
+  <string name="x_zip_input">%1$s барои бойгонӣ хонда нашуд</string>
+  <string name="x_zip_made">ZIP сохта шуд: %1$s, ҳаҷм=%2$s байт, вақт=%3$sms</string>
+  <string name="x_zip_check_open">Бойгонӣ барои санҷиш кушода нашуд</string>
+  <string name="x_zip_bad">Санҷиши ZIP нагузашт: %1$s</string>
+  <string name="x_zip_bad_long">Санҷиши бойгонӣ нагузашт: %1$s. Ба аслҳо даст нарасид; файлҳои фишурда дар %2$s монданд.</string>
+  <string name="x_zip_ok">ZIP/CRC дар %1$sms санҷида шуд</string>
+  <string name="x_cleanup">Тозакунӣ анҷом ёфт: ҷузвдони натиҷа нест=%1$s, аслҳои несткардашуда=%2$s</string>
+  <string name="x_open">%1$s кушода нашуд</string>
+  <string name="x_empty">%1$s холӣ аст</string>
+  <string name="x_read">%1$s хонда нашуд</string>
+  <string name="x_mem_untouched">Хотира нарасид. Ба аслҳо даст нарасид.</string>
+  <string name="x_err_untouched">Хато: %1$s. Ба аслҳо даст нарасид.</string>
+  <string name="x_service_fail">Коркард оғоз нашуд: %1$s. Persistor-ро кушода, ҷузвдонҳоро санҷед.</string>
+  <string name="x_mb">%1$s МБ</string>
+  <string name="x_side">"Тараф: "</string>
+  <string name="x_hw">"Сатҳи HW: "</string>
+  <string name="x_caps">"Имкониятҳо: "</string>
+  <string name="x_focal">"Масофаи фокус, мм: "</string>
+  <string name="x_sensor" formatted="false">Сенсор, мм: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (экв. ≈%.0f мм)"</string>
+  <string name="x_flash">"Дурахш: "</string>
+  <string name="x_jpeg_big">"JPEG-ҳои калонтарин: "</string>
+  <string name="x_jpeg_max">"JPEG, возеҳияти ҳадди аксар: "</string>
+  <string name="x_no">нест</string>
+  <string name="x_nr">"Кам кардани садо: "</string>
+  <string name="x_edge">"Тезии канорҳо: "</string>
+  <string name="x_aber">"Аберратсияи хроматикӣ: "</string>
+  <string name="x_af">"Автофокус: "</string>
+  <string name="x_ois">"Устуворкунӣ (OIS): "</string>
+  <string name="cat_folders">Ҷузвдонҳо</string>
+  <string name="cat_compression">Фишурдан</string>
+  <string name="cat_timer">Таймер</string>
+  <string name="cat_mail">Почта</string>
+  <string name="cat_appearance">Намуд</string>
+  <string name="cat_mode">Реҷа ва формат</string>
+  <string name="cat_scan">Сканкунии ҳуҷҷатҳо</string>
+  <string name="cat_camera">Объектив ва навишта</string>
+  <string name="cat_pdf_draft">Сиёҳнависи PDF</string>
+  <string name="cat_info">Возеҳият ва маълумот</string>
+  <string name="camera_settings_title">Танзимоти камера</string>
+  <string name="search_settings">Ҷустуҷӯ дар танзимот</string>
+  <string name="select_files">Интихоб</string>
+  <string name="photo_count">Аксҳо: %1$s</string>
+  <string name="about_title">Дар бораи барнома</string>
+  <string name="about_text">Persistor барномаест барои скан кардани ҳуҷҷатҳо дар шароити саҳроӣ. Он барои аксгирӣ ва коркард технологияҳои пешрафтаро истифода мебарад, аксҳоро бойгонӣ мекунад ва имкон медиҳад бо email фиристода шаванд.</string>
+  <string name="about_developer">Таҳиягар: Олег Спиваков (Spealberg1969), Киев, Украина, 2026.</string>
+  <string name="about_site">Сомона:</string>
+  <string name="about_email">Email:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>

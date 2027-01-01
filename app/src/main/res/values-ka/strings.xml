@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Persistor</string>
+  <string name="ok">OK</string>
+  <string name="language_name_ru">Русский</string>
+  <string name="language_name_uk">Українська</string>
+  <string name="language_name_en">English</string>
+  <string name="language_name_de">Deutsch</string>
+  <string name="language_name_fr">Français</string>
+  <string name="language_name_es">Español</string>
+  <string name="language_name_it">Italiano</string>
+  <string name="language_name_pt">Português</string>
+  <string name="language_name_zh">中文</string>
+  <string name="processing_logs">დამუშავების ჟურნალები</string>
+  <string name="log_save_all">ყველას შენახვა</string>
+  <string name="log_empty">ჟურნალები ჯერ არ არის.</string>
+  <string name="log_save">შენახვა</string>
+  <string name="log_clear_title">გასუფთავდეს ყველა ჟურნალი?</string>
+  <string name="log_clear_confirmation">წაიშლება ჟურნალის %1$s ფაილი.</string>
+  <string name="log_saved">ჟურნალი შენახულია</string>
+  <string name="log_save_failed">ჟურნალი ვერ შეინახა: %1$s</string>
+  <string name="log_copied">დაკოპირდა</string>
+  <string name="log_clear_failed">ჟურნალები ვერ გასუფთავდა: %1$s</string>
+  <string name="log_file_open_failed">Could not open the selected file for writing</string>
+  <string name="log_create_failed">ჟურნალის ფაილი %1$s ვერ შეიქმნა</string>
+  <string name="log_latest_missing">Matrix ეკრანის შედეგისთვის %1$s ჟურნალი არ არის</string>
+  <string name="log_delete_failed">ჟურნალის ფაილი %1$s ვერ წაიშალა</string>
+  <string name="log_directory_failed">ჟურნალების საქაღალდე %1$s ვერ შეიქმნა</string>
+  <string name="choose_language">აირჩიეთ ენა</string>
+  <string name="language_setting">ენა</string>
+  <string name="settings">პარამეტრები</string>
+  <string name="hide_settings">Hide settings</string>
+  <string name="statistics">სტატისტიკა</string>
+  <string name="source_folders">საწყისი საქაღალდეები</string>
+  <string name="remove">მოხსნა</string>
+  <string name="add_folder">+ საქაღალდის დამატება</string>
+  <string name="capture_folders">გადაღების საქაღალდეები</string>
+  <string name="camera_photo_folder">კამერის ფოტოები (JPEG და სხვა ფორმატები)</string>
+  <string name="camera_pdf_folder">კამერის PDF კადრები</string>
+  <string name="camera_folders_hint">ეს საქაღალდეები ავტომატურად ემატება სანახავი და დასამუშავებელი ფაილების სიას.</string>
+  <string name="compressed_folder">შეკუმშული ფაილები (შიგნით იქმნება თარიღიანი საქაღალდე)</string>
+  <string name="zip_folder">ZIP საქაღალდე</string>
+  <string name="image_format">გამოსახულების ფორმატი</string>
+  <string name="no_files">ფაილები არ არის. საქაღალდეების ასარჩევად გახსენით პარამეტრები.</string>
+  <string name="process_background">შეგიძლიათ აპი ჩაკეცოთ, სანამ დამუშავება ფონში მიმდინარეობს</string>
+  <string name="select_all">ყველას მონიშვნა</string>
+  <string name="deselect_all">მონიშვნის მოხსნა</string>
+  <string name="process_selected">დამუშავება (%1$d)</string>
+  <string name="choose_folder">არჩევა</string>
+  <string name="not_selected">არ არის არჩეული</string>
+  <string name="back">← უკან</string>
+  <string name="cancel">გაუქმება</string>
+  <string name="delete">წაშლა</string>
+  <string name="delete_file_title">წაიშალოს ფაილი?</string>
+  <string name="delete_file_message">%1$s წაიშლება საქაღალდიდან.</string>
+  <string name="clear">გასუფთავება</string>
+  <string name="close">დახურვა</string>
+  <string name="target_ssim">ფოტოების სამიზნე SSIM ხარისხი: %1$.2f</string>
+  <string name="timer_scheduled">დაგეგმილია: %1$s</string>
+  <string name="timer_countdown">უკუთვლა: დამუშავება დაიწყება %1$d წმ-ში</string>
+  <string name="file_count">ფაილები (გამოსახულება და PDF): %1$d, მონიშნული: %2$d</string>
+  <string name="only_jpeg">მხოლოდ JPEG (%1$d)</string>
+  <string name="only_pdf">მხოლოდ PDF (%1$d)</string>
+  <string name="archive_stats">არქივები: %1$d · საერთო ზომა: %2$s · Gmail-ით გაგზავნილი: %3$d</string>
+  <string name="archive_size">ზომა: %1$s · ფოტო: %2$d</string>
+  <string name="archive_recipient">ვის: %1$s</string>
+  <string name="gmail_opened_at">Gmail გაიხსნა: %1$s</string>
+  <string name="gmail_not_sent">Gmail-ში არ გაგზავნილა</string>
+  <string name="recipient_not_specified">არ არის მითითებული</string>
+  <string name="choose_time">დროის არჩევა</string>
+  <string name="change_time">დროის შეცვლა</string>
+  <string name="allow_lock_screen">დაბლოკილ ეკრანზე ჩვენების ნებართვა</string>
+  <string name="request_missing_permissions">ნაკლული ნებართვების მოთხოვნა</string>
+  <string name="email_subject_hint" formatted="false">წერილის თემა ({date} = არქივის თარიღი)</string>
+  <string name="error_title">შეცდომა</string>
+  <string name="countdown_title">ავტომატური დამუშავება</string>
+  <string name="countdown_starts_in">დაწყებამდე</string>
+  <string name="countdown_seconds">წამი</string>
+  <string name="countdown_cancel">გაშვების გაუქმება</string>
+  <string name="ui_ssim_presets" formatted="false">SSIM-ის მზა მნიშვნელობები</string>
+  <string name="ui_delete_the_folder_with_compressed" formatted="false">დაარქივების შემდეგ შეკუმშული ფაილების საქაღალდის წაშლა</string>
+  <string name="ui_delete_original_photos_and_pdfs_af" formatted="false">წარმატებული დაარქივების შემდეგ ორიგინალი ფოტოებისა და PDF-ების წაშლა</string>
+  <string name="ui_start_processing_by_timer" formatted="false">დამუშავების ტაიმერით დაწყება</string>
+  <string name="ui_one_time_launch_in_local_time_when" formatted="false">ერთჯერადი გაშვება ადგილობრივი დროით. დროის დადგომისას ჩნდება გაუქმებადი 10-წამიანი უკუთვლა, შემდეგ ყველა ფაილი მუშავდება და იქმნება ZIP.</string>
+  <string name="ui_timer_not_assigned" formatted="false">ტაიმერი არ არის დაყენებული</string>
+  <string name="ui_cancel" formatted="false">Cancel</string>
+  <string name="ui_when_full_screen_access_is_allowed" formatted="false">სრული ეკრანის ნებართვით უკუთვლა ჩანს დაბლოკილი ეკრანის თავზე და აღვიძებს ეკრანს. თუ Android ან მაღაზია ამას ბლოკავს, ჩნდება ჩვეულებრივი შეტყობინება; მისი ხილვადობა დაბლოკილი ეკრანის პარამეტრებზეცაა დამოკიდებული.</string>
+  <string name="ui_theme" formatted="false">თემა</string>
+  <string name="ui_send_by_mail_gmail" formatted="false">ფოსტით გაგზავნა (Gmail)</string>
+  <string name="ui_recipient_s_email" formatted="false">მიმღების ელფოსტა</string>
+  <string name="ui_open_gmail_after_archiving" formatted="false">დაარქივების შემდეგ Gmail-ის გახსნა</string>
+  <string name="ui_the_jpeg_button_selects_jpg_jpeg_f" formatted="false">JPEG ღილაკი ნიშნავს .jpg/.jpeg ფაილებს; სხვა გამოსახულებები შეიძლება ცალკე ან ყველა ფაილთან ერთად მონიშნოთ.</string>
+  <string name="ui_delete_source_files" formatted="false">წაიშალოს საწყისი ფაილები?</string>
+  <string name="ui_once_the_archive_is_created_and_ve" formatted="false">არქივის შექმნისა და შემოწმების შემდეგ ორიგინალი გამოსახულებები და PDF-ები სამუდამოდ წაიშლება.</string>
+  <string name="ui_continue" formatted="false">გაგრძელება</string>
+  <string name="ui_send_to_gmail" formatted="false">Gmail-ში გაგზავნა</string>
+  <string name="ui_statistics" formatted="false">Statistics</string>
+  <string name="ui_empty_for_now_entries_will_appear" formatted="false">ჯერ ცარიელია. ჩანაწერები პირველი დამუშავების შემდეგ გამოჩნდება.</string>
+  <string name="ui_clear_statistics" formatted="false">გასუფთავდეს სტატისტიკა?</string>
+  <string name="ui_all_entries_will_be_deleted_the_ar" formatted="false">ყველა ჩანაწერი წაიშლება. თავად არქივებს არ შეეხება.</string>
+  <string name="ui_clear" formatted="false">Clear</string>
+  <string name="ui_automatic_resolution_selection" formatted="false">გარჩევადობის ავტომატური შერჩევა</string>
+  <string name="ui_cleaning_paper_background" formatted="false">ქაღალდის ფონი სუფთავდება</string>
+  <string name="ui_pdf_session_limit_reached_complete" formatted="false">PDF სესიის ლიმიტი ამოიწურა. დაასრულეთ დოკუმენტი ან გააუქმეთ მონახაზი.</string>
+  <string name="ui_reset" formatted="false">აღდგენა</string>
+  <string name="ui_diagnostics" formatted="false">დიაგნოსტიკა</string>
+  <string name="ui_focus_manual" formatted="false">ფოკუსი: ხელით ✕</string>
+  <string name="ui_camera_quality" formatted="false">კამერის ხარისხი</string>
+  <string name="ui_inside_the_frame_is_a_document_the" formatted="false">ჩარჩოს შიგნით დოკუმენტია. ქვედა მარჯვენა კუთხე მასშტაბს ცენტრიდან ცვლის; ქვედა ნიშნული სიმაღლეს ცვლის.</string>
+  <string name="ui_camera_permission_required" formatted="false">საჭიროა კამერის ნებართვა</string>
+  <string name="ui_delete_draft_pdf" formatted="false">წაიშალოს PDF მონახაზი?</string>
+  <string name="ui_delete_pages" formatted="false">გვერდების წაშლა</string>
+  <string name="ui_pdf_not_saved_yet" formatted="false">PDF ჯერ არ არის შენახული</string>
+  <string name="ui_save_and_exit" formatted="false">შენახვა და გასვლა</string>
+  <string name="ui_delete_and_exit" formatted="false">წაშლა და გასვლა</string>
+  <string name="ui_the_settings_are_frozen_until_the" formatted="false">პარამეტრები დაბლოკილია, სანამ მრავალგვერდიანი PDF არ დასრულდება.</string>
+  <string name="ui_done" formatted="false">მზადაა</string>
+  <string name="ui_caption_on_the_photo" formatted="false">წარწერა ფოტოზე</string>
+  <string name="ui_stamp_into_photo" formatted="false">ფოტოზე დაბეჭდვა</string>
+  <string name="ui_when_enabled_the_text_becomes_part" formatted="false">ჩართვისას ტექსტი გამოსახულების ნაწილი ხდება და რჩება შეკუმშვისა და გაგზავნის შემდეგაც.</string>
+  <string name="ui_date_and_time" formatted="false">თარიღი და დრო</string>
+  <string name="ui_add_first_and_last_name" formatted="false">სახელისა და გვარის დამატება</string>
+  <string name="ui_first_and_last_name" formatted="false">სახელი და გვარი</string>
+  <string name="ui_the_name_is_stored_locally_when_th" formatted="false">სახელი ინახება მოწყობილობაში; ჩართული წარწერისას ფოტოებზე ჩანს.</string>
+  <string name="ui_location" formatted="false">მდებარეობა</string>
+  <string name="ui_these_settings_apply_to_new_photos" formatted="false">ეს პარამეტრები ეხება ჩაშენებული კამერის ახალ ფოტოებს.</string>
+  <string name="ui_image_resolution" formatted="false">გამოსახულების გარჩევადობა</string>
+  <string name="ui_custom_size_any_proportions" formatted="false">საკუთარი ზომა… (ნებისმიერი თანაფარდობა)</string>
+  <string name="ui_custom_size" formatted="false">საკუთარი ზომა</string>
+  <string name="ui_the_frame_is_cropped_in_the_center" formatted="false">კადრი ცენტრში იჭრება სასურველი თანაფარდობით და პატარავდება. კადრში არსებულზე მეტის მიღება შეუძლებელია.</string>
+  <string name="ui_width" formatted="false">სიგანე</string>
+  <string name="ui_height" formatted="false">სიმაღლე</string>
+  <string name="ui_proportions_long_side_preserved" formatted="false">პროპორციები (გრძელი გვერდი ნარჩუნდება):</string>
+  <string name="ui_apply" formatted="false">გამოყენება</string>
+  <string name="ui_swipe_scroll_double_tap_zoom" formatted="false">გასრიალება: გადასვლა · ორმაგი შეხება: გადიდება</string>
+  <string name="ui_delete_the_photo" formatted="false">წაიშალოს ფოტო?</string>
+  <string name="ui_the_file_will_be_deleted_from_the" formatted="false">ფაილი წაიშლება საქაღალდიდან.</string>
+  <string name="ui_copy" formatted="false">კოპირება</string>
+  <string name="ui_camera_diagnostics" formatted="false">კამერის დიაგნოსტიკა</string>
+  <string name="ui_page" formatted="false">გვერდი ◀</string>
+  <string name="ui_page_2" formatted="false">▶ გვერდი</string>
+  <string name="ui_swipe_scroll_through_files_double" formatted="false">გაასრიალეთ ფაილებს შორის გადასასვლელად · გასადიდებლად ორჯერ შეეხეთ</string>
+  <string name="camera_mode_label">რეჟიმი: %1$s</string>
+  <string name="camera_mode_photo">ფოტო</string>
+  <string name="camera_mode_pdf_single">PDF · 1 გვერდი</string>
+  <string name="camera_mode_pdf_multi">PDF · რამდენიმე გვერდი</string>
+  <string name="camera_scan_enabled">სკანირება: ჩართული</string>
+  <string name="camera_scan_disabled">სკანირება: გამორთული</string>
+  <string name="camera_profile_label">პროფილი: %1$s</string>
+  <string name="camera_profile_screen">ეკრანი · 1000 px / 200 KB</string>
+  <string name="camera_profile_screen_short">ეკრანი</string>
+  <string name="camera_profile_standard">ჩვეულებრივი · 1600 px / 450 KB</string>
+  <string name="camera_profile_standard_short">ჩვეულებრივი</string>
+  <string name="camera_profile_print">ბეჭდვა · 2400 px / 1,2 MB</string>
+  <string name="camera_profile_print_short">ბეჭდვა</string>
+  <string name="camera_format_label">ფორმატი: %1$s</string>
+  <string name="camera_format_android">JPEG (Android)</string>
+  <string name="camera_format_jpegli">JPEGli (JPEG)</string>
+  <string name="camera_format_mozjpeg">MozJPEG (JPEG)</string>
+  <string name="camera_format_webp">დანაკარგიანი WebP</string>
+  <string name="camera_format_jpeg_xl">JPEG XL</string>
+  <string name="camera_format_heif">HEIF / HEIC</string>
+  <string name="camera_format_avif">AVIF</string>
+  <string name="camera_error_decode_format">გამოსახულება ვერ გაიშიფრა %1$s-ისთვის</string>
+  <string name="camera_error_prepare_format">გამოსახულება ვერ მომზადდა %1$s-ისთვის</string>
+  <string name="diag_device">მოწყობილობა: %1$s %2$s</string>
+  <string name="diag_android_version">Android %1$s (API %2$d)</string>
+  <string name="diag_camera_ids">კამერები (cameraIdList): %1$s</string>
+  <string name="diag_camera_id">ID %1$s</string>
+  <string name="diag_physical_camera">"  └ ფიზიკური კამერა %1$s (ID %2$s-ის შიგნით)"</string>
+  <string name="diag_hidden_check">--- მოწმდება ფარული ID 2–9 ---</string>
+  <string name="diag_hidden_id">ფარული ID %1$s</string>
+  <string name="diag_no_hidden_cameras">ფარული კამერები ვერ მოიძებნა.</string>
+  <string name="diag_no_data">მონაცემები არ არის</string>
+  <string name="diag_unavailable">%1$s: მიუწვდომელია (%2$s)</string>
+  <string name="diag_section_title">=== %1$s ===</string>
+  <string name="diag_lens_facing">Lens facing: %1$s</string>
+  <string name="diag_facing_front">წინა</string>
+  <string name="diag_facing_rear">უკანა</string>
+  <string name="diag_facing_external">გარე</string>
+  <string name="diag_hardware_level">Hardware level: %1$s</string>
+  <string name="diag_capabilities">Capabilities: %1$s</string>
+  <string name="diag_focal_length">Focal length, mm: %1$s</string>
+  <string name="diag_sensor_size">Sensor size, mm: %1$.2f×%2$.2f</string>
+  <string name="diag_equivalent_focal_length">" (equivalent ≈%1$.0f mm)"</string>
+  <string name="diag_active_array">აქტიური არე: %1$d×%2$d</string>
+  <string name="diag_sensor_orientation">სენსორის ორიენტაცია: %1$d°</string>
+  <string name="diag_flash">Flash: %1$s</string>
+  <string name="diag_jpeg_largest">Largest JPEG sizes: %1$s</string>
+  <string name="diag_jpeg_max_resolution">JPEG maximum-resolution mode: %1$s</string>
+  <string name="diag_noise_reduction">Noise reduction: %1$s</string>
+  <string name="diag_sharpness">Edge enhancement: %1$s</string>
+  <string name="diag_chromatic_aberration">Chromatic aberration: %1$s</string>
+  <string name="diag_autofocus">Autofocus: %1$s</string>
+  <string name="diag_stabilization">Optical stabilization (OIS): %1$s</string>
+  <string name="camera_error_camera_code">კამერის შეცდომა (კოდი %1$d)</string>
+  <string name="camera_error_open_camera">კამერა ვერ გაიხსნა: %1$s</string>
+  <string name="camera_error_start_preview">წინასწარი ხედი ვერ ჩაირთო: %1$s</string>
+  <string name="camera_error_configure_camera">კამერა ვერ დაკონფიგურირდა. ობიექტივისა და ზომის ეს კომბინაცია შესაძლოა არ იყოს მხარდაჭერილი; აირჩიეთ სხვა ზომა.</string>
+  <string name="camera_error_create_session">კამერის სესია ვერ შეიქმნა: %1$s</string>
+  <string name="camera_error_focus">ფოკუსირება ვერ მოხერხდა: %1$s</string>
+  <string name="camera_error_capture_code">გადაღება ვერ მოხერხდა (კოდი %1$d)</string>
+  <string name="camera_error_take_photo">ფოტო ვერ გადაიღო: %1$s</string>
+  <string name="camera_error_read_frame">კამერის კადრი ვერ წაიკითხა: %1$s</string>
+  <string name="camera_error_start_processing">ფოტოს დამუშავება ვერ დაიწყო: %1$s</string>
+  <string name="camera_error_process_document">დოკუმენტი ვერ დამუშავდა: %1$s</string>
+  <string name="camera_status_paper_not_cleaned">" · ფონი არ გასუფთავდა"</string>
+  <string name="camera_status_size_target_missed">"სამიზნე ზომა ვერ მიღწეულია · "</string>
+  <string name="camera_status_document">%1$d×%2$d · %3$d KB · %4$s%5$s %6$s</string>
+  <string name="camera_status_memory_fallback">სკანირებისთვის მეხსიერება არ კმარა · ორიგინალი კადრი შენახულია მოუჭრელად</string>
+  <string name="camera_status_scan_failed">სკანირება ვერ მოხერხდა · ორიგინალი კადრი შენახულია მოუჭრელად</string>
+  <string name="camera_error_memory_photo">ფოტოს დასამუშავებლად მეხსიერება არ კმარა. ფაილი არ შენახულა.</string>
+  <string name="camera_pdf_decode_failed">კამერის გამოსახულება PDF-ისთვის ვერ გაიშიფრა</string>
+  <string name="camera_pdf_bitmap_failed">PDF გვერდის რასტრი ვერ მომზადდა</string>
+  <string name="camera_status_paper_cleaned">" · ფონი გათანაბრდა"</string>
+  <string name="camera_status_pdf_page">PDF გვერდი %1$d×%2$d px%3$s</string>
+  <string name="camera_error_open_photo_folder">ფოტოების საქაღალდე ვერ გაიხსნა</string>
+  <string name="camera_error_create_photo_file">Could not create file %1$s in the folder</string>
+  <string name="camera_error_write_photo_file">Could not write file %1$s</string>
+  <string name="camera_error_process_photo">ფოტო ვერ დამუშავდა: %1$s</string>
+  <string name="camera_android_version_required">საჭიროა Android-ის უფრო ახალი ვერსია</string>
+  <string name="camera_pdf_page_count">გვერდები დოკუმენტში: %1$d</string>
+  <string name="camera_pdf_finalizing">იქმნება PDF…</string>
+  <string name="camera_pdf_finish">PDF-ის დასრულება</string>
+  <string name="camera_hide_settings">კამერის პარამეტრების დამალვა</string>
+  <string name="camera_show_settings">კამერის პარამეტრების ჩვენება</string>
+  <string name="camera_stamp_enabled">წარწერა: ჩართული</string>
+  <string name="camera_stamp_disabled">წარწერა: გამორთული</string>
+  <string name="camera_no_cameras">კამერები ვერ მოიძებნა</string>
+  <string name="camera_flash_enabled">განათება: ჩართული</string>
+  <string name="camera_flash_disabled">განათება: გამორთული</string>
+  <string name="camera_crop_label">, მოჭრა</string>
+  <string name="camera_photo_size">ფოტო: %1$d×%2$d (%3$s MP%4$s) ▾</string>
+  <string name="camera_select_photo_size">Select photo resolution: %1$d by %2$d</string>
+  <string name="camera_document_output">კადრი %1$s → %2$d px · %3$s</string>
+  <string name="camera_pdf_page">PDF გვერდი</string>
+  <string name="camera_max_file_size">≤%1$d KB</string>
+  <string name="camera_auto_profile_estimate">ავტო: %1$s · წვრილი ტექსტი %2$s px</string>
+  <string name="camera_auto_profile_default">ავტო: მწვანე ჩარჩოს ტექსტი ანალიზდება · ნაგულისხმევი პროფილი: ჩვეულებრივი</string>
+  <string name="camera_photo_folder_label">ფოტოების საქაღალდე: %1$s</string>
+  <string name="camera_pdf_folder_label">PDF საქაღალდე: %1$s</string>
+  <string name="camera_photo_folder_not_selected">ფოტოების საქაღალდე არ არის არჩეული: გახსენით Persistor-ის პარამეტრები</string>
+  <string name="camera_pdf_folder_not_selected">PDF საქაღალდე არ არის არჩეული: გახსენით Persistor-ის პარამეტრები</string>
+  <string name="camera_saved_count">შენახულია: %1$s · სულ: %2$d</string>
+  <string name="camera_take_picture">Take photo</string>
+  <string name="camera_orientation_lock_enabled">ორიენტაციის ბლოკი ჩართულია</string>
+  <string name="camera_orientation_lock_disabled">ორიენტაციის ბლოკი გამორთულია</string>
+  <string name="camera_open_latest_photo">Open latest photo</string>
+  <string name="camera_no_latest_photo">No recent photos</string>
+  <string name="camera_pdf_discard_message">წაიშლება ყველა დროებითი გვერდი (%1$d). PDF არ შეიქმნება.</string>
+  <string name="camera_pdf_exit_message">დოკუმენტში %1$d გვერდია. გასვლამდე შეინახეთ ან წაშალეთ მონახაზი.</string>
+  <string name="camera_caption_font_size">შრიფტის ზომა: %1$d sp</string>
+  <string name="camera_position_top_left">ზემოთ მარცხნივ</string>
+  <string name="camera_position_top_center">ზემოთ შუაში</string>
+  <string name="camera_position_top_right">ზემოთ მარჯვნივ</string>
+  <string name="camera_position_center_left">შუაში მარცხნივ</string>
+  <string name="camera_position_center">ცენტრი</string>
+  <string name="camera_position_center_right">შუაში მარჯვნივ</string>
+  <string name="camera_position_bottom_left">ქვემოთ მარცხნივ</string>
+  <string name="camera_position_bottom_center">ქვემოთ შუაში</string>
+  <string name="camera_position_bottom_right">ქვემოთ მარჯვნივ</string>
+  <string name="camera_lens_type_ultrawide">ულტრაფართო</string>
+  <string name="camera_lens_type_main">მთავარი</string>
+  <string name="camera_lens_type_tele">ტელეფოტო</string>
+  <string name="camera_lens_type_unknown">unknown</string>
+  <string name="camera_lens_focal_length">≈%1$d მმ, %2$s</string>
+  <string name="camera_lens_focal_length_unknown">focal length unknown</string>
+  <string name="camera_lens_label">ID %1$s · %2$s%3$s</string>
+  <string name="camera_lens_logical_suffix">" · ლოგიკური კამერა"</string>
+  <string name="camera_on">ჩართ.</string>
+  <string name="camera_off">გამორთ.</string>
+  <string name="camera_photo_viewer_details">%1$d/%2$d · %3$d KB</string>
+  <string name="camera_report_copied">Copied</string>
+  <string name="theme_light" formatted="false">ნათელი</string>
+  <string name="theme_dark" formatted="false">მუქი</string>
+  <string name="theme_amoled" formatted="false">AMOLED</string>
+  <string name="format_hint_heif" formatted="false">საჭიროა Android 10+ და მხარდაჭერილი HEVC კოდეკი.</string>
+  <string name="format_hint_avif" formatted="false">საჭიროა Android 14+ და მხარდაჭერილი AV1 კოდეკი.</string>
+  <string name="format_hint_jpeg_xl" formatted="false">შედეგია .jxl; აპის ბიბლიოთეკა ამოწმებს მას, მაგრამ გალერეებმა და ძველმა პროგრამებმა შესაძლოა ვერ გახსნან.</string>
+  <string name="format_hint_ssim" formatted="false">ფერად ფორმატებში ხარისხი SSIM-ით შეირჩევა; შედეგი კოდეკზეა დამოკიდებული.</string>
+  <string name="timer_permission_status" formatted="false">შეტყობინებები: %1$s · ზუსტი მაღვიძარა: %2$s · დაბლოკილი ეკრანის ფანჯარა: %3$s</string>
+  <string name="permission_allowed" formatted="false">ნებადართულია</string>
+  <string name="permission_denied" formatted="false">არ არის ნებადართული</string>
+  <string name="preview_pdf_page" formatted="false">გვერდი %1$d / %2$d</string>
+  <string name="preview_previous_file" formatted="false">წინა ფაილი</string>
+  <string name="preview_next_file" formatted="false">შემდეგი ფაილი</string>
+  <string name="preview_pdf_low_memory" formatted="false">გვერდის საჩვენებლად მეხსიერება არ კმარა</string>
+  <string name="preview_pdf_open_failed" formatted="false">PDF ვერ გაიხსნა</string>
+  <string name="preview_pdf_page_content" formatted="false">PDF გვერდი</string>
+  <string name="notification_processing_title" formatted="false">Persistor: მუშავდება</string>
+  <string name="notification_ready_title" formatted="false">მზადაა: %1$s</string>
+  <string name="notification_ready_text" formatted="false">%1$s, ფაილები: %2$d</string>
+  <string name="notification_send_gmail" formatted="false">Send to Gmail</string>
+  <string name="notification_error_title" formatted="false">დამუშავების შეცდომა</string>
+  <string name="notification_alarm_processing" formatted="false">Persistor · დამუშავებამდე</string>
+  <string name="notification_alarm_text" formatted="false">დამუშავდება ყველა ფაილი. ტაიმერის შესაჩერებლად შეეხეთ გაუქმებას.</string>
+  <string name="camera_pdf_g4">PDF: შ/თ G4</string>
+  <string name="camera_logs">კამერის ჟურნალები</string>
+  <string name="camera_bw_auto_disabled">Automatic B/W resolution selection disabled</string>
+  <string name="camera_bw_pdf_description">B/W PDF: CCITT G4, OpenCV-Otsu threshold, maximum 1200 px</string>
+  <string name="camera_bw_photo_size">შ/თ: მაქს. კადრი %1$d×%2$d (%3$s MP%4$s)</string>
+  <string name="camera_pdf_settings">PDF პარამეტრები</string>
+  <string name="camera_bw_g4_label">შავ-თეთრი დოკუმენტი (CCITT G4)</string>
+  <string name="camera_bw_g4_description">OpenCV-Otsu, maximum 1200 px on the long side; page is 1-bit CCITT G4.</string>
+  <string name="timer_originals_enabled">ორიგინალების წაშლა ჩართულია: ტაიმერი მათ მხოლოდ არქივის შემოწმების შემდეგ წაშლის.</string>
+  <string name="timer_originals_disabled">ორიგინალების წაშლა გამორთულია; ტაიმერი გაშვების მომენტის პარამეტრს გამოიყენებს.</string>
+  <string name="subject_default">დოკუმენტები {date}</string>
+  <string name="processing_copy_pdf">PDF კოპირდება</string>
+  <string name="processing_compress">შეკუმშვა</string>
+  <string name="camera_pdf_page_limit">ერთ PDF-ში %1$d გვერდის ლიმიტი ამოიწურა</string>
+  <string name="camera_pdf_size_limit">ეს გვერდი PDF-ის 256 MB ლიმიტს გადააჭარბებს</string>
+  <string name="camera_pdf_page_added">გვერდი დაემატა PDF-ს · %1$d</string>
+  <string name="camera_pdf_page_added_prefix">გვერდი დაემატა PDF-ს</string>
+  <string name="camera_pdf_memory_encoding">PDF გვერდის კოდირებისთვის მეხსიერება არ კმარა.</string>
+  <string name="camera_pdf_save_failed">PDF ვერ შეინახა: %1$s</string>
+  <string name="camera_wait_page_processing">დაელოდეთ PDF გვერდის დამუშავებას.</string>
+  <string name="camera_wait_capture_processing">დაელოდეთ მიმდინარე კადრის შენახვას.</string>
+  <string name="camera_pdf_build_memory">PDF-ისთვის მეხსიერება არ კმარა. გვერდები მონახაზად შეინახა.</string>
+  <string name="archive_notification_unavailable">არქივის გაგზავნა შეტყობინებიდან აღარ შეიძლება. იპოვეთ ის ZIP საქაღალდეში.</string>
+  <string name="timer_schedule_failed">დამუშავება ვერ დაიგეგმა</string>
+  <string name="delete_file_failed">%1$s ვერ წაიშალა</string>
+  <string name="stats_archive_name">არქივი: %1$s</string>
+  <string name="stats_file_count">ფაილები: %1$d</string>
+  <string name="stats_size_change">მანამდე: %1$s → არქივი: %2$s</string>
+  <string name="stats_deleted_originals">წაშლილი ორიგინალები: %1$d</string>
+  <string name="stats_gmail_limit_warning">⚠ არქივი 17 MB-ზე დიდია; Gmail-მა შესაძლოა უარყოს.</string>
+  <string name="preview_pdf_label">PDF</string>
+  <string name="camera_pdf_saved">PDF: %1$s</string>
+  <string name="processing_starting">იწყება…</string>
+  <string name="processing_scheduled_preparing">მზადდება დაგეგმილი დამუშავება…</string>
+  <string name="processing_create_archive">იქმნება არქივი…</string>
+  <string name="processing_verify_archive">მოწმდება არქივი…</string>
+  <string name="processing_failed_generic">Processing failed. Original files were not changed.</string>
+  <string name="processing_failed_memory">Not enough memory to process files. Original files were not changed.</string>
+  <string name="processing_failed_start">Could not start processing.</string>
+  <string name="processing_no_files">დასამუშავებელი ფაილები არ არის.</string>
+  <string name="processing_folder_access_failed">შედეგის ან არქივის საქაღალდეში ჩაწერა შეუძლებელია. ხელახლა აირჩიეთ პარამეტრებში.</string>
+  <string name="processing_create_folder_failed">შედეგის საქაღალდე ვერ შეიქმნა.</string>
+  <string name="processing_create_file_failed">შედეგის ფაილი ვერ შეიქმნა.</string>
+  <string name="processing_create_zip_failed">Could not create the ZIP archive.</string>
+  <string name="processing_archive_verification_failed">Archive verification failed. Original files were not changed.</string>
+  <string name="processing_warning_unchanged">%1$s: უკვე ოპტიმალურია; დაკოპირდა უცვლელად.</string>
+  <string name="processing_warning_ssim">%1$s: სამიზნე SSIM ვერ მიღწეულია; გამოყენებულია ხარისხი 95.</string>
+  <string name="processing_warning_temp_folder">Could not delete temporary folder %1$s.</string>
+  <string name="processing_warning_delete_original">Could not delete original file %1$s.</string>
+  <string name="processing_output_folder_missing">შედეგის საქაღალდე არ არის არჩეული.</string>
+  <string name="processing_archive_folder_missing">ZIP არქივის საქაღალდე არ არის არჩეული.</string>
+  <string name="processing_channel_progress">მუშავდება</string>
+  <string name="processing_channel_result">დამუშავების შედეგი</string>
+  <string name="timer_error_notifications">დაბლოკილ ეკრანზე უკუთვლისთვის ნება დართეთ Persistor-ის შეტყობინებებს.</string>
+  <string name="timer_error_exact_alarm">დამუშავების დასაგეგმად ნება დართეთ ზუსტ მაღვიძარებს.</string>
+  <string name="timer_error_save_schedule">განრიგი ვერ შეინახა.</string>
+  <string name="timer_error_exact_alarm_revoked">Timer stopped: Android revoked exact-alarm access. Restore access and schedule the timer again.</string>
+  <string name="timer_error_countdown_permission">Countdown not started: notification or exact-alarm permission is missing.</string>
+  <string name="timer_error_countdown_start">უკუთვლა ვერ დაიწყო. შეამოწმეთ ტაიმერის ნებართვები.</string>
+  <string name="timer_error_run_permission_revoked">Processing not started: notification or exact-alarm permission was revoked during the countdown.</string>
+  <string name="timer_error_finish_save">Could not save countdown completion. Processing was not started.</string>
+  <string name="timer_error_already_running">დამუშავება უკვე მიმდინარეობს; დაგეგმილი გაშვება გაუქმდა.</string>
+  <string name="timer_error_service_start">Could not start scheduled processing. Open Persistor and check the folder settings.</string>
+  <string name="timer_error_alarm_manager">მაღვიძარას სერვისი მიუწვდომელია.</string>
+  <string name="timer_channel_title">დამუშავების ტაიმერი</string>
+  <string name="timer_channel_description">გაუქმებადი უკუთვლა ავტომატური დამუშავების წინ.</string>
+  <string name="timer_stopped_title">Persistor: ტაიმერი გაჩერდა</string>
+  <string name="camera_error_size_list_unavailable">კამერამ ხელმისაწვდომი ზომები არ მოგვაწოდა.</string>
+  <string name="camera_error_jpeg_sizes_unavailable">კამერას JPEG ზომები არ აქვს.</string>
+  <string name="camera_error_preview_sizes_unavailable">კამერას წინასწარი ხედის ზომები არ აქვს.</string>
+  <string name="camera_error_custom_pdf_size">PDF dimensions must be positive.</string>
+  <string name="camera_error_invalid_pdf_mode">არასწორი PDF რეჟიმი.</string>
+  <string name="camera_pdf_folder_open_failed">PDF საქაღალდე ვერ გაიხსნა.</string>
+  <string name="camera_pdf_create_failed">არჩეულ საქაღალდეში PDF ვერ შეიქმნა.</string>
+  <string name="camera_pdf_file_open_failed">PDF ჩასაწერად ვერ გაიხსნა.</string>
+  <string name="email_send_archive">არქივის გაგზავნა</string>
+  <string name="camera_log_capture_started">გადაღება დაიწყო</string>
+  <string name="camera_log_capture_metadata">რეჟიმი: %1$s · PDF სტილი: %2$s · OpenCV ჩაიტვირთა: %3$s · ზომა: %4$s</string>
+  <string name="camera_log_focus_started">ავტოფოკუსი დაიწყო; კუთხე: %1$d°</string>
+  <string name="camera_log_focus_failed">Could not focus: %1$s</string>
+  <string name="camera_log_camera_unavailable">კამერა ან გადაღების სესია მიუწვდომელია.</string>
+  <string name="camera_log_capture_failed">გადაღება ვერ მოხერხდა, კოდი: %1$d</string>
+  <string name="camera_log_take_photo_failed">Could not take photo: %1$s</string>
+  <string name="camera_log_frame_unavailable">ImageReader-მა კადრი არ დააბრუნა.</string>
+  <string name="camera_log_read_frame_failed">კადრი ვერ წაიკითხა: %1$s</string>
+  <string name="camera_log_frame_received">კადრი მიღებულია: %1$d ბაიტი</string>
+  <string name="camera_log_processing_start_failed">დამუშავება ვერ დაიწყო: %1$s</string>
+  <string name="camera_log_pdf_bitmap_start">დაიწყო PDF გვერდის რასტრის მომზადება.</string>
+  <string name="camera_log_pdf_bitmap_ready">PDF გვერდის რასტრი მზადაა: %1$d × %2$d</string>
+  <string name="camera_log_capture_completed">გადაღების ეტაპი დასრულდა %1$d მწმ-ში.</string>
+  <string name="camera_log_photo_processing_started">ფოტოს დამუშავება დაიწყო.</string>
+  <string name="camera_log_photo_saved">ფოტო შენახულია: %1$d ბაიტი; დამუშავება %2$d მწმ.</string>
+  <string name="camera_log_memory_error">მეხსიერება არ კმარა: %1$s</string>
+  <string name="camera_log_processing_error">დამუშავების შეცდომა: %1$s</string>
+  <string name="camera_log_photo_folder_missing">ფოტოების საქაღალდე არ არის არჩეული.</string>
+  <string name="camera_log_photo_folder_open_failed">Could not open the photo folder.</string>
+  <string name="camera_log_photo_file_create_failed">Could not create file %1$s.</string>
+  <string name="camera_log_photo_file_open_failed">ფაილი %1$s ჩასაწერად ვერ გაიხსნა.</string>
+  <string name="camera_log_pdf_page_encoding_started">დაიწყო PDF გვერდის კოდირება (%1$s).</string>
+  <string name="camera_log_pdf_page_encoded">PDF გვერდი დაკოდირდა: %1$d ბაიტი, %2$d მწმ.</string>
+  <string name="camera_log_single_pdf_assembly_started">დაიწყო ერთგვერდიანი PDF-ის აწყობა.</string>
+  <string name="camera_log_pdf_saved">PDF შენახულია: %1$s, %2$d ბაიტი; აწყობა და შენახვა %3$d მწმ.</string>
+  <string name="camera_log_pdf_page_added">გვერდი დაემატა მრავალგვერდიან PDF-ს: %1$d.</string>
+  <string name="camera_log_pdf_memory_encoding">PDF-ის კოდირებისთვის მეხსიერება არ კმარა.</string>
+  <string name="camera_log_pdf_page_save_failed">PDF გვერდი ვერ შეინახა: %1$s</string>
+  <string name="camera_log_pdf_draft_discarded">PDF მონახაზი გაუქმდა; გვერდები: %1$d.</string>
+  <string name="camera_log_multipage_assembly_started">დაიწყო მრავალგვერდიანი PDF-ის აწყობა; გვერდები: %1$d.</string>
+  <string name="camera_log_multipage_pdf_saved">მრავალგვერდიანი PDF შენახულია: %1$s, %2$d ბაიტი, %3$d მწმ.</string>
+  <string name="camera_log_pdf_memory_assembly">მრავალგვერდიანი PDF-ისთვის მეხსიერება არ კმარა.</string>
+  <string name="camera_log_multipage_pdf_save_failed">მრავალგვერდიანი PDF ვერ შეინახა: %1$s</string>
+  <string name="camera_log_bw_pdf_diagnostic">შ/თ PDF: %1$s</string>
+  <string name="camera_report_clip_label">Camera report</string>
+  <string name="x_log_open">არჩეული ფაილი ვერ გაიხსნა</string>
+  <string name="x_copy_all">ყველას კოპირება</string>
+  <string name="x_clear_all">ყველას გასუფთავება</string>
+  <string name="x_zip_dir">მოულოდნელი საქაღალდე არქივში: %1$s</string>
+  <string name="x_zip_extra">ზედმეტი ან უცნობი ფაილი %1$s</string>
+  <string name="x_zip_dup">დუბლირებული ფაილი %1$s</string>
+  <string name="x_zip_size">%1$s ზომა: მოსალოდნელი %2$s, მიღებული %3$s</string>
+  <string name="x_zip_header">%1$s-ის ZIP სათაურის ზომა არ ემთხვევა</string>
+  <string name="x_zip_crc">%1$s-ის CRC არ ემთხვევა</string>
+  <string name="x_zip_read">ZIP/CRC კითხვის შეცდომა: %1$s</string>
+  <string name="x_zip_missing">არქივში აკლია: %1$s</string>
+  <string name="x_pick_pdf_folder">აირჩიეთ საქაღალდე PDF-ის შესანახად.</string>
+  <string name="x_bw_auto">ავტომატური გარჩევადობა შ/თ-ისთვის</string>
+  <string name="x_resolution">გარჩევადობა: %1$s · %2$s px</string>
+  <string name="x_hide">დამალვა</string>
+  <string name="x_no_cameras">კამერები არ არის</string>
+  <string name="x_bw_auto_line">შ/თ PDF: ავტო · %1$s · %2$s px</string>
+  <string name="x_bw_line">შ/თ PDF: %1$s · %2$s px</string>
+  <string name="x_stay">დარჩენა</string>
+  <string name="x_bw_desc">OpenCV-Otsu, ავტო/ხელით 1200–2400 px გრძელ გვერდზე; 1-ბიტიანი CCITT G4 გვერდი.</string>
+  <string name="x_matrix">Matrix ჟურნალი დაბლოკილ ეკრანზე</string>
+  <string name="x_matrix_hint">თუ ტელეფონი დაბლოკილია, უკუთვლის შემდეგ ჩანს დამუშავების ჟურნალი. ბოლოს დაბლოკილი ეკრანი ბრუნდება.</string>
+  <string name="x_logs">Logs</string>
+  <string name="x_pdf_copied">PDF-ები უცვლელად არქივდება.</string>
+  <string name="x_pdf_empty">PDF-ში გვერდები არ არის</string>
+  <string name="x_pdf_decode">ფოტო PDF-ისთვის ვერ გაიშიფრა</string>
+  <string name="x_pdf_codec">კოდეკმა ვალიდური JPEG არ დააბრუნა</string>
+  <string name="x_pdf_page_jpeg">Android JPEG-მა PDF გვერდი ვერ შეკუმშა</string>
+  <string name="x_pdf_ssim_range">სამიზნე SSIM უნდა იყოს 0,90–0,99</string>
+  <string name="x_pdf_tmp">დროებითი PDF საქაღალდე ვერ შეიქმნა</string>
+  <string name="x_pdf_open">PDF %1$s ვერ გაიხსნა</string>
+  <string name="x_pdf_pages">PDF-ში %1$s გვერდია; მაქსიმუმ %2$s არის მხარდაჭერილი</string>
+  <string name="x_pdf_check">JPEG გვერდი ვერ შემოწმდა</string>
+  <string name="x_pdf_bad_size">PDF გვერდის არასწორი ზომა</string>
+  <string name="x_read_photo">ფოტო ვერ წაიკითხა</string>
+  <string name="x_stamp_decode">ფოტო წარწერისთვის ვერ გაიშიფრა</string>
+  <string name="x_stamp_prepare">ფოტო წარწერისთვის ვერ მომზადდა</string>
+  <string name="x_stamp_save">წარწერიანი ფოტო ვერ შეინახა</string>
+  <string name="x_form_fail">გამოსახულების ფაილი ვერ შეიქმნა</string>
+  <string name="x_bitmap_fail">რასტრი ვერ მომზადდა</string>
+  <string name="x_create_file_named">ფაილი %1$s ვერ შეიქმნა</string>
+  <string name="x_timer_log">დამუშავების ტაიმერის ჟურნალი</string>
+  <string name="x_alarm_hint">დამუშავება უკუთვლის შემდეგ დაიწყება. შესაჩერებლად შეეხეთ გაუქმებას. თუ სრული ეკრანი მიუწვდომელია, გახსენით შეტყობინება.</string>
+  <string name="x_wait_log">ველოდებით დამუშავების ჟურნალს...</string>
+  <string name="x_matrix_closed">Matrix ეკრანი დასრულების შემდეგ დაიხურა</string>
+  <string name="x_fgs_start">ეშვება წინა პლანის სერვისი</string>
+  <string name="x_fgs_log_fail">სერვისის ჟურნალი ვერ შეიქმნა</string>
+  <string name="x_prepare_fail">დამუშავება ვერ მომზადდა: %1$s</string>
+  <string name="x_error">შეცდომა: %1$s</string>
+  <string name="x_no_supported">არჩეულ საქაღალდეებში მხარდაჭერილი ფაილები არ არის</string>
+  <string name="x_of">%1$s · %2$s/%3$s</string>
+  <string name="x_run_start">დამუშავება დაიწყო: ფაილები=%1$s</string>
+  <string name="x_stage">ეტაპი: %1$s (%2$s/%3$s)</string>
+  <string name="x_run_ok">მზადაა: ZIP=%1$s, ზომა=%2$s ბაიტი, ფაილები=%3$s, დრო=%4$sms</string>
+  <string name="x_run_err">დამუშავება ვერ მოხერხდა: %1$s; დრო=%2$sms</string>
+  <string name="x_run_cancel">დამუშავება გაუქმდა; დრო=%1$sms</string>
+  <string name="x_settings_log">პარამეტრები: codec=%1$s, SSIM=%2$s</string>
+  <string name="x_folder_made">შეიქმნა შედეგების საქაღალდე: %1$s</string>
+  <string name="x_pdf_log">PDF დაკოპირდა უცვლელად: %1$s → %2$s, ზომა=%3$s ბაიტი</string>
+  <string name="x_img_log">Processor: გამოსახულება %1$s დაკოდირდა, ზომა=%2$s ბაიტი, ფორმატი=%3$s, დრო=%4$sms</string>
+  <string name="x_write_in">საქაღალდეში %2$s ვერ შეიქმნა %1$s</string>
+  <string name="x_write">%1$s ვერ ჩაიწერა</string>
+  <string name="x_zip_create">არქივი %1$s ვერ შეიქმნა</string>
+  <string name="x_zip_write">არქივი %1$s ვერ ჩაიწერა</string>
+  <string name="x_zip_input">%1$s არქივისთვის ვერ წაიკითხა</string>
+  <string name="x_zip_made">ZIP შეიქმნა: %1$s, ზომა=%2$s ბაიტი, დრო=%3$sms</string>
+  <string name="x_zip_check_open">არქივი შესამოწმებლად ვერ გაიხსნა</string>
+  <string name="x_zip_bad">ZIP შემოწმება ვერ გაიარა: %1$s</string>
+  <string name="x_zip_bad_long">არქივის შემოწმება ვერ გაიარა: %1$s. ორიგინალებს არ შეხებია; შეკუმშული ფაილები დარჩა %2$s-ში.</string>
+  <string name="x_zip_ok">ZIP/CRC შემოწმდა %1$sms-ში</string>
+  <string name="x_cleanup">გასუფთავება დასრულდა: შედეგების საქაღალდე წაიშალა=%1$s, წაშლილი ორიგინალები=%2$s</string>
+  <string name="x_open">%1$s ვერ გაიხსნა</string>
+  <string name="x_empty">%1$s ცარიელია</string>
+  <string name="x_read">%1$s ვერ წაიკითხა</string>
+  <string name="x_mem_untouched">მეხსიერება არ კმარა. ორიგინალებს არ შეხებია.</string>
+  <string name="x_err_untouched">შეცდომა: %1$s. ორიგინალებს არ შეხებია.</string>
+  <string name="x_service_fail">დამუშავება ვერ დაიწყო: %1$s. გახსენით Persistor და შეამოწმეთ საქაღალდეები.</string>
+  <string name="x_mb">%1$s MB</string>
+  <string name="x_side">"მხარე: "</string>
+  <string name="x_hw">"HW დონე: "</string>
+  <string name="x_caps">"შესაძლებლობები: "</string>
+  <string name="x_focal">"ფოკუსური მანძილი, მმ: "</string>
+  <string name="x_sensor" formatted="false">სენსორი, მმ: %.2f×%.2f</string>
+  <string name="x_equiv" formatted="false">" (ეკვ. ≈%.0f მმ)"</string>
+  <string name="x_flash">"განათება: "</string>
+  <string name="x_jpeg_big">"უდიდესი JPEG: "</string>
+  <string name="x_jpeg_max">"JPEG, მაქს. გარჩევადობა: "</string>
+  <string name="x_no">არ არის</string>
+  <string name="x_nr">"ხმაურის შემცირება: "</string>
+  <string name="x_edge">"კიდეების სიმკვეთრე: "</string>
+  <string name="x_aber">"ქრომ. აბერაცია: "</string>
+  <string name="x_af">"ავტოფოკუსი: "</string>
+  <string name="x_ois">"სტაბილიზაცია (OIS): "</string>
+  <string name="cat_folders">საქაღალდეები</string>
+  <string name="cat_compression">შეკუმშვა</string>
+  <string name="cat_timer">ტაიმერი</string>
+  <string name="cat_mail">ფოსტა</string>
+  <string name="cat_appearance">იერსახე</string>
+  <string name="cat_mode">რეჟიმი და ფორმატი</string>
+  <string name="cat_scan">დოკუმენტების სკანირება</string>
+  <string name="cat_camera">ობიექტივი და წარწერა</string>
+  <string name="cat_pdf_draft">PDF მონახაზი</string>
+  <string name="cat_info">გარჩევადობა და ინფორმაცია</string>
+  <string name="camera_settings_title">კამერის პარამეტრები</string>
+  <string name="search_settings">ძებნა პარამეტრებში</string>
+  <string name="select_files">მონიშვნა</string>
+  <string name="photo_count">ფოტოები: %1$s</string>
+  <string name="about_title">აპის შესახებ</string>
+  <string name="about_text">Persistor არის აპი საველე პირობებში დოკუმენტების სკანირებისთვის. ის იყენებს მოწინავე ტექნოლოგიებს გადასაღებად და დასამუშავებლად, აგროვებს გამოსახულებებს არქივში და საშუალებას გაძლევთ ელფოსტით გააგზავნოთ.</string>
+  <string name="about_developer">დეველოპერი: ოლეგ სპივაკოვი (Spealberg1969), კიევი, უკრაინა, 2026.</string>
+  <string name="about_site">საიტი:</string>
+  <string name="about_email">ელფოსტა:</string>
+  <string name="language_name_he">עברית</string>
+  <string name="language_name_ar">العربية</string>
+  <string name="language_name_ko">한국어</string>
+  <string name="language_name_tr">Türkçe</string>
+  <string name="language_name_hi">हिन्दी</string>
+  <string name="language_name_id">Bahasa Indonesia</string>
+  <string name="language_name_sq">Shqip</string>
+  <string name="language_name_hu">Magyar</string>
+  <string name="language_name_ro">Română</string>
+  <string name="language_name_ja">日本語</string>
+  <string name="language_name_da">Dansk</string>
+  <string name="language_name_sv">Svenska</string>
+  <string name="language_name_nb">Norsk bokmål</string>
+  <string name="language_name_is">Íslenska</string>
+  <string name="language_name_fo">Føroyskt</string>
+  <string name="language_name_fi">Suomi</string>
+  <string name="language_name_et">Eesti</string>
+  <string name="language_name_lv">Latviešu</string>
+  <string name="language_name_lt">Lietuvių</string>
+  <string name="language_name_nl">Nederlands</string>
+  <string name="language_name_pl">Polski</string>
+  <string name="language_name_bg">Български</string>
+  <string name="language_name_ga">Gaeilge</string>
+  <string name="language_name_gd">Gàidhlig</string>
+  <string name="language_name_be">Беларуская</string>
+  <string name="language_name_az">Azərbaycanca</string>
+  <string name="language_name_uz">O‘zbekcha</string>
+  <string name="language_name_kk">Қазақша</string>
+  <string name="language_name_ky">Кыргызча</string>
+  <string name="language_name_ka">ქართული</string>
+  <string name="language_name_hy">Հայերեն</string>
+  <string name="language_name_tg">Тоҷикӣ</string>
+  <string name="language_name_tk">Türkmençe</string>
+</resources>
