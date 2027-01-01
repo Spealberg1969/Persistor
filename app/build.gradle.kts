@@ -36,6 +36,7 @@ android {
                 storePassword = releaseSigningProperties.getProperty("storePassword")
                 keyAlias = releaseSigningProperties.getProperty("keyAlias")
                 keyPassword = releaseSigningProperties.getProperty("keyPassword")
+                storeType = "PKCS12"
             }
         }
     }
