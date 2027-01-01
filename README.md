@@ -1,8 +1,6 @@
 <p align="center"><img src="logo.png" width="128" alt="Persistor"></p>
 # Persistor 0.6.3 — recovery / ARM64 candidate
 
-> This source archive is a recovery candidate based on `Persistor-0.6.3-pdf-modes-v15.zip`. See `RECOVERY_PATCH_REPORT.md` for the source/APK mismatch and validation limitations.
-
 [![Android CI](https://github.com/Spealberg1969/Persistor/actions/workflows/android-ci.yml/badge.svg)](https://github.com/Spealberg1969/Persistor/actions/workflows/android-ci.yml)
 
 **Persistor** — Android-приложение для подготовки фотографий документов: оно обрабатывает выбранные снимки, собирает ZIP-архив и помогает открыть письмо с ним в Gmail или другом почтовом приложении. Приложение не распознаёт текст, не исправляет перспективу и не отправляет письма самостоятельно.
