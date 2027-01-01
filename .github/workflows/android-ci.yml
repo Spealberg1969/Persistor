@@ -36,10 +36,7 @@ jobs:
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
       - name: Decode keystore
-        run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > ${{ runner.temp }}/release.jks
-          ls -l ${{ runner.temp }}/release.jks
-          file ${{ runner.temp }}/release.jks
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > ${{ runner.temp }}/release.jks
 
       - name: Write keystore.properties
         run: |
@@ -49,9 +46,6 @@ jobs:
           keyAlias=${{ secrets.KEY_ALIAS }}
           keyPassword=${{ secrets.KEY_PASSWORD }}
           EOF
-          pwd
-          ls -l keystore.properties
-          sed 's/storePassword=.*/storePassword=***/; s/keyPassword=.*/keyPassword=***/' keystore.properties
 
       - name: Build signed release APK
         run: ./gradlew clean assembleRelease --no-daemon --max-workers=1
