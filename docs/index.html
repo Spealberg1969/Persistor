@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Persistor — Android document scanner, JPEG and compact B/W PDFs</title>
-<meta name="description" content="Фото в Android JPEG, MozJPEG, WebP, JPEG XL, HEIF/HEIC и AVIF, а также компактные Ч/Б PDF (Otsu + CCITT G4), Matrix-лог и архивация. Бесплатное Android-приложение с открытым кодом.">
+<meta name="description" content="Android-приложение для подготовки фотографий документов: 42 языка, камера с рамкой и «Сканом», JPEG/WebP/JPEG XL/HEIF/AVIF, компактные Ч/Б PDF (Otsu + CCITT G4), ZIP с проверкой CRC и Matrix-лог. Работает локально.">
 <link rel="canonical" href="https://spealberg1969.github.io/Persistor/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Persistor — JPEG and compact B/W PDFs for Android">
-<meta property="og:description" content="Фото в шести форматах, компактные Ч/Б PDF (Otsu + CCITT G4), Matrix-лог и архивирование на устройстве.">
+<meta property="og:title" content="Persistor — Android document scanner, JPEG and compact B/W PDFs">
+<meta property="og:description" content="42 языка, камера с рамкой и «Сканом», JPEG/WebP/JPEG XL/HEIF/AVIF, Ч/Б PDF (Otsu + CCITT G4), ZIP с CRC и Matrix-лог. Локальная обработка.">
 <meta property="og:url" content="https://spealberg1969.github.io/Persistor/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,7 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Android 9+",
   "softwareVersion": "0.6.3",
-  "description": "Фото в Android JPEG, MozJPEG, WebP, JPEG XL, HEIF/HEIC и AVIF; Ч/Б PDF с Otsu и CCITT G4, Matrix-лог и пакетная обработка.",
+  "description": "Android-приложение для подготовки фотографий документов: 42 языка, камера с рамкой и «Сканом», JPEG/WebP/JPEG XL/HEIF/AVIF, Ч/Б PDF (Otsu + CCITT G4), ZIP с CRC и Matrix-лог.",
   "license": "https://opensource.org/licenses/MIT",
   "codeRepository": "https://github.com/Spealberg1969/Persistor",
   "downloadUrl": "https://github.com/Spealberg1969/Persistor/releases/latest",
@@ -57,6 +57,7 @@ ul{padding-left:1.2rem}li{margin:.5rem 0}
 code{background:var(--code);padding:.1rem .35rem;border-radius:.25rem;font-size:.95em}
 a{color:inherit;text-decoration-color:var(--frame);text-underline-offset:3px}
 footer{color:var(--muted);font-size:.95rem;border-top:1px solid var(--line);padding-top:1.25rem}
+img.shot{max-width:100%;height:auto;border:1px solid var(--line);border-radius:.4rem;margin:1rem 0}
 </style>
 </head>
 <body>
@@ -64,42 +65,110 @@ footer{color:var(--muted);font-size:.95rem;border-top:1px solid var(--line);padd
 <header class="hero">
   <i></i><i></i><i></i><i></i>
   <h1>Persistor</h1>
-  <p class="lead">Capture photos in seven formats or create compact black-and-white PDFs with Otsu and CCITT Group 4. Review Matrix-style logs and batch-process files on your device.</p>
+  <p class="lead">An Android app for preparing document photos: it captures and processes documents, builds a verified ZIP archive, and helps open a ready email with it in Gmail or another mail app. It does not recognize text, fix perspective, or send mail by itself.</p>
   <p>
     <a class="btn" href="https://github.com/Spealberg1969/Persistor/releases/latest">Download latest release</a>
     <a class="btn alt" href="https://github.com/Spealberg1969/Persistor">Source on GitHub</a>
   </p>
+  <p class="meta">Minimum Android 9 (API 28). Some formats and camera features depend on the Android version and device.</p>
 </header>
 
 <section>
   <h2>What it does</h2>
-  <p>Persistor is a free, open-source Android document scanner. Its photo mode supports Android JPEG, MozJPEG, WebP, JPEG XL, HEIF/HEIC, and AVIF, with automatic or manual resolution, paper cleanup, and codec quality selection for a size limit. It also creates compact black-and-white PDFs using Otsu binarization and CCITT Group 4 compression, shows processing details in logs and a Matrix-style screen, and supports batch re-encoding with ZIP and CRC verification.</p>
+  <p>Persistor is a free, open-source Android document scanner. Its camera and processing pipeline support Android JPEG, MozJPEG, WebP, JPEG XL, HEIF/HEIC, and AVIF, with automatic or manual resolution, paper cleanup, and codec quality selection for a size limit. It also creates compact black-and-white PDFs using Otsu binarization and CCITT Group 4 compression, shows processing details in logs and a Matrix-style screen, and supports batch re-encoding with ZIP and CRC verification.</p>
 </section>
 
 <section>
   <h2>Features</h2>
   <ul>
-    <li><strong>Compact B/W PDFs:</strong> Otsu thresholding with CCITT Group 4 compression.</li>
-    <li><strong>Six photo formats:</strong> Android JPEG, MozJPEG, WebP, JPEG XL, HEIF/HEIC, and AVIF.</li>
-    <li><strong>Photo tools:</strong> text-based or manual resolution, paper cleanup, size-limited codec quality, date/time/name stamps in 9 positions with adjustable font size (new camera photos only), full-screen swipe viewing, and deletion.</li>
-    <li><strong>Batch processing:</strong> re-encode photos, package them in ZIP, and verify CRC.</li>
+    <li><strong>42 interface languages:</strong> Russian, Ukrainian, English, German, French, Spanish, Italian, Portuguese, Chinese, Hebrew, Arabic, Korean, Turkish, Hindi, Indonesian, Albanian, Hungarian, Romanian, Japanese, Danish, Swedish, Norwegian Bokmål, Icelandic, Faroese, Finnish, Estonian, Latvian, Lithuanian, Dutch, Polish, Bulgarian, Irish, Scottish Gaelic, Belarusian, Azerbaijani, Uzbek, Kazakh, Kyrgyz, Georgian, Armenian, Tajik, and Turkmen. The language is chosen on first launch and can be changed in settings.</li>
+    <li><strong>Compact B/W PDFs:</strong> Otsu thresholding with CCITT Group 4 compression, plus PDF archiving without recompression.</li>
+    <li><strong>Photo formats:</strong> Android JPEG, MozJPEG, WebP, JPEG XL, HEIF/HEIC, and AVIF.</li>
+    <li><strong>Camera tools:</strong> green frame with resizable markers, “Scan” mode with Screen/Regular/Print profiles, paper lighting correction, lens selection, tap-to-focus, flash, and date/time/name stamps in 9 positions with adjustable font size.</li>
+    <li><strong>Photo tools:</strong> text-based or manual resolution, paper cleanup, size-limited codec quality, full-screen swipe viewing, and deletion.</li>
+    <li><strong>Batch processing:</strong> select photos and PDFs across folders, re-encode photos, package them in ZIP, and verify CRC32.</li>
     <li><strong>Matrix-style log:</strong> see processing and archiving progress at a glance.</li>
-    <li><strong>Detailed logs:</strong> inspect processing stages, timings, file sizes and errors.</li>
-    <li><strong>PDF archiving:</strong> archive existing PDFs without recompressing them.</li>
+    <li><strong>Detailed logs:</strong> inspect processing stages, timings, file sizes, and errors.</li>
+    <li><strong>Background processing:</strong> progress notifications, immediate or timer-based runs, and ZIP verification before optional cleanup.</li>
+    <li><strong>Archive statistics and logs:</strong> view archive stats, configure recipients, and set the email subject with a date.</li>
     <li><strong>Private by design:</strong> processing happens on your device.</li>
+    <li><strong>Themes:</strong> light, dark, and AMOLED.</li>
+    <li><strong>About screen:</strong> shows app and developer information.</li>
   </ul>
 </section>
 
 <section>
+  <h2>Camera</h2>
+  <ul>
+    <li>The green frame defines the document area. The bottom-right marker resizes from the center; the bottom marker changes height. The default frame returns after saving.</li>
+    <li>“Scan” mode estimates printed symbol size and picks a profile: Screen (up to 1000 px, 200 KB), Regular (up to 1600 px, 450 KB), or Print (up to 2400 px, 1.2 MB). You can also choose the profile manually; with “Scan” off, you choose resolution.</li>
+    <li>Optional paper lighting equalization.</li>
+    <li>Modes: photo, single-page PDF, and multi-page PDF. One session: up to 100 pages and 256 MB.</li>
+    <li>Camera PDFs are black-and-white (CCITT G4): 1200, 1800, or 2400 px on the long side, manually or automatically.</li>
+    <li>Lens selection, tap-to-focus, and flash on the main camera screen.</li>
+    <li>After 2 seconds of stable position, orientation locks. The button is green when locked and orange when unlocked.</li>
+  </ul>
+  <h3>Camera interface</h3>
+  <p>Portrait: the viewfinder sits against the status bar, with a large A4-ratio preview of the last shot below it. Top to bottom on the right: Settings, shutter, then flash and orientation lock side by side.</p>
+  <p>Landscape: viewfinder on the left, A4-ratio preview on the right, with flash, orientation lock, shutter, and Settings below it.</p>
+  <img class="shot" src="screenshot-landscape.png" alt="Camera in landscape orientation">
+</section>
+
+<section>
+  <h2>Formats</h2>
+  <p>Available: Android JPEG, MozJPEG, WebP, JPEG XL, HEIF/HEIC, and AVIF. HEIF/HEIC requires Android 10 and a compatible codec; AVIF requires Android 14 and an available codec. JPEG XL may not open in the standard gallery.</p>
+</section>
+
+<section>
   <h2>Install</h2>
-  <p>Download the APK from the <a href="https://github.com/Spealberg1969/Persistor/releases/latest">Releases page</a> and open it on your phone. Android will ask you to allow installs from your browser or file manager.</p>
-  <p class="note">The APKs are debug builds signed with a debug key. There is no production signature yet. Deleting source photos is off by default, so check that setting before you turn it on.</p>
+  <p>Download the APK from the <a href="https://github.com/Spealberg1969/Persistor/releases/latest">Releases page</a> and open it on your phone. Android will ask you to allow installs from your browser or file manager. The release APK is built for arm64-v8a.</p>
+  <p class="note">The APKs are debug builds signed with a debug key. There is no production signature yet. Deleting source photos is off by default, so check that setting before you turn it on. If a debug build is installed over another build, you may need to uninstall the app first, and its settings will be lost.</p>
+</section>
+
+<section>
+  <h2>Build and test</h2>
+  <p>Requires JDK 17, Android SDK 34, and for native libraries Android NDK 27.2.12479018 and CMake 3.22.1. Run from the project root:</p>
+  <p><code>./gradlew testDebugUnitTest</code><br><code>./gradlew assembleDebug</code></p>
+  <p>The debug APK is at <code>app/build/outputs/apk/debug/app-debug.apk</code>. On Windows use <code>gradlew.bat</code>. Tests cover ZIP/CRC and archive names, compression modes, photo orientation, paging, PDF structure, frame geometry, profile selection, background cleanup, timer, and themes.</p>
+</section>
+
+<section>
+  <h2>Processing, deletion, and email</h2>
+  <p>Files are processed locally. Images are re-encoded with the selected codec while respecting EXIF orientation. Quality is chosen to target SSIM from 0.90 to 0.99. This is a simplified brightness SSIM, so scores may differ from other tools. Finished PDFs are copied unchanged.</p>
+  <p>The “JPEG only” and “PDF only” buttons select the desired category; “Select all” selects both types. The results folder and ZIP get a name with the date and a suffix: <code>_jpeg</code>, <code>_pdf</code>, or <code>_jpeg_pdf</code>. On repeated runs, <code>_2</code>, <code>_3</code>, and so on are appended.</p>
+  <p>After packing, archive entries, sizes, and CRC32 are checked. If the check fails, the ZIP is deleted while source and processed files remain. For cleanup, only files included in the archive count as sources.</p>
+  <p>Persistor passes the ZIP to the mail app; you confirm sending. History does not confirm delivery. A warning is shown for ZIPs larger than 17 MB.</p>
+</section>
+
+<section>
+  <h2>Privacy and permissions</h2>
+  <p>Folder access is granted through Android’s system picker, not to all storage. The camera requests a separate permission. Notifications, a foreground service, and WakeLock keep processing running with the screen off. The timer uses exact alarms and a full-screen countdown.</p>
 </section>
 
 <section lang="ru">
   <h2>Persistor по-русски</h2>
-  <p>Persistor — бесплатное Android-приложение с открытым кодом для сканирования документов. Режим фото поддерживает Android JPEG, MozJPEG, WebP, JPEG XL, HEIF/HEIC и AVIF, автоматический или ручной выбор разрешения, очистку фона бумаги и подбор качества под лимит размера. В новые снимки камеры можно впечатывать дату, время и имя, выбирая одно из 9 положений и размер шрифта. Фото можно просматривать на весь экран, листать свайпом и удалять. Пакетная обработка перекодирует фото, упаковывает их в ZIP и проверяет CRC. Также приложение создаёт компактные Ч/Б PDF (Otsu + CCITT G4), показывает Matrix-лог и подробные логи. Обработка выполняется на устройстве. Нужен Android 9 или новее.</p>
+  <p>Persistor — Android-приложение для подготовки фотографий документов: оно снимает и обрабатывает документы, собирает ZIP-архив и помогает открыть письмо с ним в Gmail или другом почтовом приложении. Приложение не распознаёт текст, не исправляет перспективу и не отправляет письма самостоятельно. Минимальная версия — Android 9 (API 28).</p>
+  <p>Поддерживаются 42 языка интерфейса. Камера использует зелёную рамку и режим «Скан» с профилями «Экран», «Обычный» и «Печать», умеет выравнивать освещение бумаги, выбирать объектив, фокусироваться касанием и ставить дату, время и имя в 9 положениях. Доступны фото, одностраничный и многостраничный PDF (до 100 страниц и 256 МБ), Ч/Б PDF на основе CCITT G4, а также пакетная обработка с ZIP и проверкой CRC32. Есть Matrix-лог, подробные логи, статистика архивов и темы: светлая, тёмная и AMOLED. Удаление исходников по умолчанию выключено.</p>
+  <p>Форматы: Android JPEG, MozJPEG, WebP, JPEG XL, HEIF/HEIC и AVIF. HEIF/HEIC требует Android 10 и совместимого кодека, AVIF — Android 14 и доступного кодека. JPEG XL может не открываться стандартной галереей. Обработка выполняется локально.</p>
   <p><a href="https://github.com/Spealberg1969/Persistor/releases/latest">Скачать последний релиз</a> · <a href="https://github.com/Spealberg1969/Persistor#readme">Подробная инструкция в README</a></p>
+</section>
+
+<section>
+  <h2>Known limitations</h2>
+  <ul>
+    <li>Codec availability, quality, and speed depend on the device. An unavailable format is not replaced automatically.</li>
+    <li>No OCR, edge detection, or perspective correction. Check that the document fits inside the frame before shooting.</li>
+    <li>A target photo size may be unreachable on a very detailed frame.</li>
+    <li>Paper cleanup does not replace checking the original, especially for faint pencil marks.</li>
+    <li>If originals are not deleted, timer runs may include them in the next archive again.</li>
+    <li>Very large images may require more memory than is available.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Technologies and licenses</h2>
+  <p>Kotlin, Jetpack Compose, Material 3, Camera2, Storage Access Framework, DataStore, OpenCV 5.1.0, and native codec libraries. PDFs are read with Android’s built-in PdfRenderer and generated without a separate PDF library.</p>
+  <p>Persistor is released under the MIT license (LICENSE file), © 2026 Oleg Spivakov. Third-party components keep their own licenses; notices are in <code>app/src/main/assets/THIRD_PARTY_NOTICES.txt</code>.</p>
 </section>
 
 <footer>
