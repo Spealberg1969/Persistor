@@ -1,5 +1,4 @@
 <p align="center"><img src="logo.png" width="128" alt="Persistor"></p>
-# Persistor 0.6.3 — recovery / ARM64 candidate
 
 [![Android CI](https://github.com/Spealberg1969/Persistor/actions/workflows/android-ci.yml/badge.svg)](https://github.com/Spealberg1969/Persistor/actions/workflows/android-ci.yml)
 
