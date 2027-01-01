@@ -1,4 +1,4 @@
-<p align="center"><img src="icon.png" width="128" alt="Persistor"></p>
+<p align="center"><img src="logo.png" width="128" alt="Persistor"></p>
 
 # Persistor 0.6.3
 
