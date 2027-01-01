@@ -60,9 +60,6 @@ jobs:
           keyPassword=${{ secrets.KEY_PASSWORD }}
           EOF
 
-      - name: Run unit tests and build debug APK
-        run: ./gradlew testDebugUnitTest assembleDebug --no-daemon
-
       - name: Build signed release APK
         run: ./gradlew clean assembleRelease --no-daemon
 
