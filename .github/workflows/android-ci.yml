@@ -72,7 +72,7 @@ jobs:
         run: ./gradlew testDebugUnitTest assembleDebug --no-daemon
 
       - name: Build signed release APK
-        run: ./gradlew assembleRelease --no-daemon
+        run: ./gradlew clean assembleRelease --no-daemon
 
       - name: Upload debug APK for testing
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
