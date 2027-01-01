@@ -1,1 +1,0 @@
-Scan documents into compact black-and-white PDFs and JPEG images.
