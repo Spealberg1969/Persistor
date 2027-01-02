@@ -1,0 +1,30 @@
+name: Apply update
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/apply-update.yml', 'update.zip']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack, commit, start build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f update.zip || { echo "update.zip is not in the repository root"; exit 1; }
+          unzip -o update.zip
+          rm -f update.zip Persistor-*-source.zip
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A
+          git commit -m "Apply auto send update (0.6.5)"
+          git push
+          gh workflow run android-ci.yml --ref main
