@@ -135,6 +135,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun setAutoMail(v: Boolean) = viewModelScope.launch { store.setAutoMail(v) }
     fun clearHistory() = viewModelScope.launch { store.clearHistory() }
     fun setTheme(v: ThemeMode) = viewModelScope.launch { store.setTheme(v) }
+    fun setAutoSend(v: Boolean) = viewModelScope.launch { store.setAutoSend(v) }
     fun setMonet(v: Boolean) = viewModelScope.launch { store.setMonet(v) }
     fun setMatrixLogOnLockScreen(v: Boolean) =
         viewModelScope.launch { store.setMatrixLogOnLockScreen(v) }

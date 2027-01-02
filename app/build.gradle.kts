@@ -33,8 +33,8 @@ android {
         applicationId = "com.persistor"
         minSdk = 28
         targetSdk = 34
-        versionCode = 22
-        versionName = "0.6.4"
+        versionCode = 23
+        versionName = "0.6.5"
         ndk {
             abiFilters += listOf("arm64-v8a")
         }
@@ -49,6 +49,12 @@ android {
 }
 
     buildFeatures { compose = true }
+
+    packaging {
+        resources {
+            excludes += listOf("META-INF/LICENSE*", "META-INF/NOTICE*")
+        }
+    }
 
     externalNativeBuild {
         cmake {
@@ -79,5 +85,7 @@ dependencies {
     implementation("androidx.heifwriter:heifwriter:1.2.0-rc02")
     implementation("io.github.awxkee:jxl-coder:2.2.0")
     implementation("org.opencv:opencv:5.1.0")
+    implementation("com.sun.mail:android-mail:1.6.7")
+    implementation("com.sun.mail:android-activation:1.6.7")
     testImplementation("junit:junit:4.13.2")
 }

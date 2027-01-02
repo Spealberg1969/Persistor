@@ -24,6 +24,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -51,6 +53,20 @@ class ProcessingService : Service() {
     private val nm get() = getSystemService(NotificationManager::class.java)
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    private val mailSignal = Channel<Unit>(Channel.CONFLATED)
+
+    override fun onCreate() {
+        super.onCreate()
+        scope.launch(Dispatchers.IO) {
+            while (true) {
+                val retry = runCatching { Outbox.flush(applicationContext) }
+                    .onFailure { logFailure("outbox failed", it) }
+                    .getOrDefault(false)
+                if (retry) withTimeoutOrNull(120_000L) { mailSignal.receive() } else mailSignal.receive()
+            }
+        }
+    }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val action = intent?.action
@@ -89,6 +105,7 @@ class ProcessingService : Service() {
         }
 
         startStatusObservers()
+        mailSignal.trySend(Unit)
 
         if (scheduled || runNow) {
             if (isProcessing) {
@@ -288,6 +305,14 @@ class ProcessingService : Service() {
             if (resultToReport is ProcessResult.Success && completedJob != null) {
                 ProcessingState.lastSuccess = resultToReport
                 ProcessingState.lastPlan = completedJob.mail
+                val plan = completedJob.mail
+                if (plan != null) {
+                    runCatching {
+                        if (FolderStore(applicationContext).mail.first().autoSend) {
+                            Outbox.enqueue(applicationContext, resultToReport, plan)
+                        }
+                    }.onFailure { logFailure("auto send enqueue failed", it) }
+                }
                 try {
                     FolderStore(applicationContext).addHistory(
                         HistoryEntry(
@@ -306,6 +331,7 @@ class ProcessingService : Service() {
 
             ProcessingState.progress.value = ProcessProgress()
             ProcessingState.result.value = resultToReport
+            mailSignal.trySend(Unit) // после записи в статистику
             runCatching { postFinalNotification(resultToReport) }
                 .onFailure { logFailure("final notification failed", it) }
             ProcessingState.job = null

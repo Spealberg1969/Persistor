@@ -562,4 +562,17 @@
   <string name="language_name_hy">Հայերեն</string>
   <string name="language_name_tg">Тоҷикӣ</string>
   <string name="language_name_tk">Türkmençe</string>
+  <string name="auto_send_switch" formatted="false">Отправлять автоматически (без Gmail)</string>
+  <string name="auto_send_email" formatted="false">Gmail отправителя</string>
+  <string name="auto_send_password" formatted="false">Пароль приложения Google</string>
+  <string name="auto_send_password_saved" formatted="false">Пароль сохранён (новый — по желанию)</string>
+  <string name="auto_send_check" formatted="false">Проверить и сохранить</string>
+  <string name="auto_send_login_ok" formatted="false">Вход выполнен, настройки сохранены</string>
+  <string name="auto_send_help" formatted="false">Архив уходит сам после архивации. Нужен пароль приложения Google (16 символов), а не обычный пароль, и отмеченный получатель.</string>
+  <string name="auto_send_no_account" formatted="false">Автоотправка: не настроен аккаунт Gmail</string>
+  <string name="auto_send_too_big" formatted="false">%1$s больше 18 МБ и не отправлен</string>
+  <string name="auto_send_missing" formatted="false">файл не найден</string>
+  <string name="auto_send_failed" formatted="false">Не отправлено: %1$s — %2$s</string>
+  <string name="auto_send_sent" formatted="false">Отправлено: %1$s</string>
+  <string name="auto_send_auth" formatted="false">Gmail не принял пароль. Нужен пароль приложения</string>
 </resources>

@@ -230,7 +230,7 @@ fun MainScreen(vm: MainViewModel) {
     // Автоматически открыть Gmail, когда обработка закончилась и приложение на экране
     LaunchedEffect(s.result) {
         val r = s.result
-        if (r is ProcessResult.Success && r.shareUri != null && s.mail.autoOpen && s.mail.selected.isNotEmpty() &&
+        if (r is ProcessResult.Success && r.shareUri != null && s.mail.autoOpen && !s.mail.autoSend && s.mail.selected.isNotEmpty() &&
             activity.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) && vm.consumeAutoSend(r)
         ) {
             vm.sendLast(ctx)
@@ -435,7 +435,12 @@ fun MainScreen(vm: MainViewModel) {
                         colors = themedFieldColors(),
                         modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                     )
-                    SwitchRow(tr(R.string.ui_open_gmail_after_archiving), s.mail.autoOpen, vm::setAutoMail)
+                    SwitchRow(tr(R.string.auto_send_switch), s.mail.autoSend, vm::setAutoSend)
+                    if (s.mail.autoSend) {
+                        AutoSendAccount()
+                    } else {
+                        SwitchRow(tr(R.string.ui_open_gmail_after_archiving), s.mail.autoOpen, vm::setAutoMail)
+                    }
                                         },
                     ),
                     listOf(
@@ -705,7 +710,7 @@ private fun FolderRow(label: String, name: String?, onPick: () -> Unit) {
 }
 
 @Composable
-private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         PText(label, Modifier.weight(1f))
         Spacer(Modifier.width(8.dp))

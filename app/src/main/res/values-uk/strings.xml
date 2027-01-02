@@ -562,4 +562,17 @@
   <string name="language_name_hy">Հայերեն</string>
   <string name="language_name_tg">Тоҷикӣ</string>
   <string name="language_name_tk">Türkmençe</string>
+  <string name="auto_send_switch" formatted="false">Надсилати автоматично (без Gmail)</string>
+  <string name="auto_send_email" formatted="false">Gmail відправника</string>
+  <string name="auto_send_password" formatted="false">Пароль застосунку Google</string>
+  <string name="auto_send_password_saved" formatted="false">Пароль збережено (новий — за бажанням)</string>
+  <string name="auto_send_check" formatted="false">Перевірити й зберегти</string>
+  <string name="auto_send_login_ok" formatted="false">Вхід виконано, налаштування збережено</string>
+  <string name="auto_send_help" formatted="false">Архів надсилається сам після архівації. Потрібен пароль застосунку Google (16 символів), а не звичайний пароль, і позначений отримувач.</string>
+  <string name="auto_send_no_account" formatted="false">Автонадсилання: не налаштовано обліковий запис Gmail</string>
+  <string name="auto_send_too_big" formatted="false">%1$s більший за 18 МБ і не надісланий</string>
+  <string name="auto_send_missing" formatted="false">файл не знайдено</string>
+  <string name="auto_send_failed" formatted="false">Не надіслано: %1$s — %2$s</string>
+  <string name="auto_send_sent" formatted="false">Надіслано: %1$s</string>
+  <string name="auto_send_auth" formatted="false">Gmail не прийняв пароль. Потрібен пароль застосунку</string>
 </resources>

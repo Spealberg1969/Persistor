@@ -63,6 +63,7 @@ class FolderStore(private val context: Context) {
     private val SELECTED = stringSetPreferencesKey("recipients_selected")
     private val SUBJECT = stringPreferencesKey("mail_subject")
     private val MONET = booleanPreferencesKey("theme_monet")
+    private val SMTP_AUTO = booleanPreferencesKey("mail_smtp_auto")
     private val AUTO_MAIL = booleanPreferencesKey("mail_auto")
     private val HISTORY = stringPreferencesKey("history")
     private val THEME = stringPreferencesKey("theme")
@@ -113,6 +114,7 @@ class FolderStore(private val context: Context) {
     val mail: Flow<MailSettings> = context.dataStore.data.map { p ->
         val rec = p[RECIPIENTS].orEmpty().sorted()
         MailSettings(
+            autoSend = p[SMTP_AUTO] ?: false,
             recipients = rec,
             selected = p[SELECTED].orEmpty().intersect(rec.toSet()),
             subject = p[SUBJECT] ?: tr(R.string.subject_default),
@@ -201,6 +203,7 @@ class FolderStore(private val context: Context) {
     }
 
     suspend fun setSubject(v: String) = context.dataStore.edit { it[SUBJECT] = v }
+    suspend fun setAutoSend(v: Boolean) = context.dataStore.edit { it[SMTP_AUTO] = v }
     suspend fun setAutoMail(v: Boolean) = context.dataStore.edit { it[AUTO_MAIL] = v }
     suspend fun setTheme(v: ThemeMode) = context.dataStore.edit { it[THEME] = v.key }
     suspend fun setMonet(v: Boolean) = context.dataStore.edit { it[MONET] = v }

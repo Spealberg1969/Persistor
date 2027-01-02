@@ -9,6 +9,7 @@ data class MailSettings(
     val selected: Set<String> = emptySet(),
     val subject: String = tr(R.string.subject_default),
     val autoOpen: Boolean = true,
+    val autoSend: Boolean = false,
 )
 
 data class MailPlan(val to: List<String>, val subject: String)

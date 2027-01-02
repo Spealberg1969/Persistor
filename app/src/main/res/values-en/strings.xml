@@ -562,4 +562,17 @@
   <string name="language_name_hy">Հայերեն</string>
   <string name="language_name_tg">Тоҷикӣ</string>
   <string name="language_name_tk">Türkmençe</string>
+  <string name="auto_send_switch" formatted="false">Send automatically (without Gmail)</string>
+  <string name="auto_send_email" formatted="false">Sender Gmail</string>
+  <string name="auto_send_password" formatted="false">Google app password</string>
+  <string name="auto_send_password_saved" formatted="false">Password saved (enter to replace)</string>
+  <string name="auto_send_check" formatted="false">Check and save</string>
+  <string name="auto_send_login_ok" formatted="false">Signed in, settings saved</string>
+  <string name="auto_send_help" formatted="false">The archive is sent on its own after archiving. You need a Google app password (16 characters), not your usual one, and a ticked recipient.</string>
+  <string name="auto_send_no_account" formatted="false">Auto send: no Gmail account set up</string>
+  <string name="auto_send_too_big" formatted="false">%1$s is over 18 MB and was not sent</string>
+  <string name="auto_send_missing" formatted="false">file not found</string>
+  <string name="auto_send_failed" formatted="false">Not sent: %1$s — %2$s</string>
+  <string name="auto_send_sent" formatted="false">Sent: %1$s</string>
+  <string name="auto_send_auth" formatted="false">Gmail rejected the password. An app password is required</string>
 </resources>
